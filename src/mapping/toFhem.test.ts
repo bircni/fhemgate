@@ -21,6 +21,14 @@ describe('commandFor', () => {
     expect(commandFor(source(), mapping, 25)).toBe('set dev bri 381');
   });
 
+  it('keeps the fraction when max is smaller than the range in homekit', () => {
+    const mapping = prepared({ cmd: 'level', maxValue: 100, max: 1 });
+
+    expect(commandFor(source(), mapping, 30)).toBe('set dev level 0.3');
+    expect(commandFor(source(), mapping, 70)).toBe('set dev level 0.7');
+    expect(commandFor(source(), mapping, 100)).toBe('set dev level 1');
+  });
+
   it('divides by the factor without the noise of binary fractions', () => {
     const mapping = prepared({ cmd: 'x', factor: 0.1 });
 

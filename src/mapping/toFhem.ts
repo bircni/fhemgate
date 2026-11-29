@@ -117,7 +117,9 @@ export function commandFor(source: CommandSource, target: PreparedMapping | stri
         }
 
         if (mapping.max !== undefined && mapping.maxValue != null) {
-          value = Math.round((value * mapping.max) / mapping.maxValue);
+          const scaled = ((value as number) * mapping.max) / mapping.maxValue;
+          // a reading of 0..1 for 0..100 in homekit keeps its fraction: 30 is sent as 0.3, not 0
+          value = mapping.max >= mapping.maxValue ? Math.round(scaled) : parseFloat(scaled.toPrecision(12));
         }
       }
     }

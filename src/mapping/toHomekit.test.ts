@@ -27,6 +27,14 @@ describe('reading2homekit', () => {
     expect(reading2homekit(mapping, 'x low')).toBe(10);
   });
 
+  it('scales a fractional reading by max before it rounds it to a whole number', () => {
+    const { mapping } = prepared({ reading: 'r', format: 'int', max: 1, maxValue: 100 });
+
+    expect(reading2homekit(mapping, '0.25')).toBe(25);
+    expect(reading2homekit(mapping, '0.5')).toBe(50);
+    expect(reading2homekit({ ...mapping, max: 10 }, '2.5')).toBe(25);
+  });
+
   it('clips to the limits before it inverts', () => {
     const { mapping } = prepared({ reading: 'r', format: 'float', factor: 2, minValue: 0, maxValue: 30, invert: true });
 
