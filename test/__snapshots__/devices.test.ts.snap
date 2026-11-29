@@ -24183,7 +24183,6 @@ exports[`hmccu/hmip-etrv-thermostat > gets its services 1`] = `
             "validValues": [
               0,
               1,
-              2,
               3,
             ],
           },
@@ -24419,7 +24418,6 @@ exports[`hmccu/hmip-etrv-thermostat > is detected 1`] = `
       "valid": [
         0,
         1,
-        2,
         3,
       ],
       "value2homekit": {},
@@ -28954,7 +28952,6 @@ exports[`hmccu/hmip-thermostat-with-off > gets its services 1`] = `
             "validValues": [
               0,
               1,
-              2,
               3,
             ],
           },
@@ -29131,7 +29128,6 @@ exports[`hmccu/hmip-thermostat-with-off > is detected 1`] = `
       "valid": [
         0,
         1,
-        2,
         3,
       ],
       "value2homekit": {},
@@ -29488,9 +29484,7 @@ exports[`hmccu/hmip-wth-wall-thermostat > gets its services 1`] = `
               "pw",
             ],
             "validValues": [
-              0,
               1,
-              2,
               3,
             ],
           },
@@ -29649,9 +29643,7 @@ exports[`hmccu/hmip-wth-wall-thermostat > is detected 1`] = `
       "last_update": 1786881600,
       "reading": "1.CONTROL_MODE",
       "valid": [
-        0,
         1,
-        2,
         3,
       ],
       "value2homekit": {},

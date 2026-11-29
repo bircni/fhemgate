@@ -1,6 +1,6 @@
 // what an accessory does once homekit talks to it
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { device } from './support/devices.ts';
+import { device, hmccuDevice } from './support/devices.ts';
 import { characteristicOf, read, serviceOf, settle, write } from './support/homekit.ts';
 import { createWorld, hap } from './support/subject.ts';
 import type { Mapping } from './support/types.ts';
@@ -1358,6 +1358,34 @@ describe('the modes a thermostat offers', () => {
     const { target } = targetState('TargetHeatingCoolingState=mode,cmds=/[0-3]/:mode+set');
 
     expect(target.props.validValues).toEqual([OFF, HEAT, COOL, AUTO]);
+  });
+
+  const hmip = (sets: string) => {
+    const world = createWorld();
+    const eTRV = hmccuDevice({
+      Internals: { NAME: 'valve', ccutype: 'HmIP-eTRV-2', ccurole: 'HEATING_CLIMATECONTROL_TRANSCEIVER' },
+      Readings: { '1.SET_POINT_TEMPERATURE': '21.0', '1.ACTUAL_TEMPERATURE': '19.4', '1.SET_POINT_MODE': '1' },
+      PossibleSets: sets,
+    });
+    const service = serviceOf(world.accessory(eTRV).getServices(), 'Thermostat');
+    return { world, target: characteristicOf(service, Characteristic.TargetHeatingCoolingState) };
+  };
+
+  it('are heating and automatic for a HMCCU thermostat without an off command, without cooling', () => {
+    const { target } = hmip('desired-temp:slider,4.5,0.5,30.5 auto manu datapoint');
+
+    expect(target.props.validValues).toEqual([HEAT, AUTO]);
+  });
+
+  it('are off, heating and automatic for a HMCCU thermostat with an off command, and off sends it', () => {
+    vi.useFakeTimers();
+    const { world, target } = hmip('desired-temp:slider,4.5,0.5,30.5 auto manu boost on off datapoint');
+
+    expect(target.props.validValues).toEqual([OFF, HEAT, AUTO]);
+
+    write(target, OFF);
+    vi.advanceTimersByTime(1000);
+    expect(world.sent).toEqual(['set valve off']);
   });
 });
 
