@@ -65,7 +65,7 @@ is a switch that also shows a temperature.
 
 | Device has | Becomes | Details |
 | --- | --- | --- |
-| `set dim` with a slider from 0 to 99 (ZWave) | light with brightness | brightness from the `state` reading (`dim 50`) |
+| `set dim` with a slider from 0 to 99 (ZWave) | light with brightness | brightness from the `state` reading (`dim 50`), 100 % is sent as `dim 99` |
 | `set bri` (HUEDevice) | light with brightness | on from `onoff`, brightness from `bri`, set with `set pct` |
 | `set pct` (HomeMatic) | light with brightness | on and brightness from `pct` |
 | `set dim06%` ... `dim100%` (FS20) | light with brightness | brightness from `state`, set to the nearest of the sixteen steps |
