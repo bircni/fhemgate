@@ -1,7 +1,7 @@
 // the eve history kept through fakegato-history
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { describeService } from './support/describe.ts';
-import { device, fixtureDevice } from './support/devices.ts';
+import { device, fixtureDevice, hmccuDevice } from './support/devices.ts';
 import { characteristicOf, read, serviceOf, write } from './support/homekit.ts';
 import { createWorld, customUUIDs, hap } from './support/subject.ts';
 
@@ -150,6 +150,24 @@ describe('a contact sensor with history', () => {
       { time: 1786882200, status: 1 },
       { time: 1786882200, status: 0 },
     ]);
+  });
+
+  it('keeps the battery and the motion history of a HmIP-SMI on the motion sensor, beside its light sensor', () => {
+    const w = world();
+    const services = w
+      .accessory(
+        hmccuDevice({
+          Internals: { NAME: 'smi', ccutype: 'HmIP-SMI', ccurole: 'MOTIONDETECTOR_TRANSCEIVER' },
+          Readings: { '1.MOTION': '0', '1.ILLUMINATION': '23', '0.LOW_BAT': '1' },
+          PossibleSets: 'datapoint',
+          Attributes: { homebridgeMapping: 'history=size=10' },
+        }),
+      )
+      .getServices();
+
+    expect(FakeHistory.instances.map((history) => history.type)).toEqual(['motion']);
+    expect(characteristicOf(serviceOf(services, 'MotionSensor'), hap.Characteristic.StatusLowBattery).value).toBe(1);
+    expect(serviceOf(services, 'LightSensor').characteristics.map((characteristic) => characteristic.displayName)).not.toContain('Status Low Battery');
   });
 
   it('answers the eve characteristics', () => {
