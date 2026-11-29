@@ -199,6 +199,16 @@ describe('prepareMappings', () => {
     expect(commandFor({ device: 'dev', mappings: {}, log: inverted.log as PreparedMapping['log'] }, inverted as PreparedMapping, 30)).toBe('set dev level 70');
   });
 
+  it('turns a delay given as text into milliseconds and keeps a delay of true', () => {
+    const mapping: Mapping = { reading: 'pct', cmd: 'pct', delay: '3000' } as unknown as Mapping;
+    const second: Mapping = { reading: 'pct', cmd: 'pct', delay: true };
+
+    prepare({ Brightness: mapping, 'Lightbulb#Brightness': second });
+
+    expect(mapping.delay).toBe(3000);
+    expect(second.delay).toBe(true);
+  });
+
   it('scales a reading with only max to the largest value of the characteristic, in both directions', () => {
     const mapping: Mapping = { reading: 'level', cmd: 'level', max: 255 };
     const own: Mapping = { reading: 'level', cmd: 'level', max: 1, maxValue: 50 };

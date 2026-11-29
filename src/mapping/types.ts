@@ -164,8 +164,8 @@ export function settleSwitches(mapping: Mapping): void {
   }
 }
 
-/** the parameters of a mapping the conversions add and subtract */
-const NUMBERS = ['minValue', 'maxValue', 'minStep', 'max', 'factor'] as const;
+/** the parameters of a mapping the conversions add and subtract, and the milliseconds of the delay */
+const NUMBERS = ['minValue', 'maxValue', 'minStep', 'max', 'factor', 'delay'] as const;
 
 /**
  * Makes the numbers of a mapping that are given as text, as the JSON form of the attribute allows,
