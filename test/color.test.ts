@@ -157,6 +157,37 @@ describe('a light that is set with rgb and has not reported a colour yet', () =>
   });
 });
 
+describe('a light that is set with rgb and given a hue', () => {
+  const { Hue } = hap.Characteristic;
+  const strip = () => fhemDevice({ Internals: { NAME: 'strip' }, Readings: { state: 'on' }, PossibleSets: 'on off rgb:colorpicker,RGB' });
+
+  it.each([
+    [90, '80ff00'],
+    [180, '00ffff'],
+    [270, '8000ff'],
+    [300, 'ff00ff'],
+    [359, 'ff0004'],
+  ])('keeps hue %i when fhem reports %s back', (hue, rgb) => {
+    const world = createWorld();
+    const light = serviceOf(world.accessory(strip()).getServices(), 'Lightbulb');
+
+    write(characteristicOf(light, Hue), hue);
+    expect(world.sent.at(-1)).toBe('set strip rgb ' + rgb);
+    world.update('strip-rgb', rgb);
+
+    expect(read(characteristicOf(light, Hue)).value).toBe(hue);
+  });
+
+  it('reads the hue of a colour fhem reports in whole degrees', () => {
+    const world = createWorld();
+    const light = serviceOf(world.accessory(strip()).getServices(), 'Lightbulb');
+
+    world.update('strip-rgb', '00ffff');
+
+    expect(read(characteristicOf(light, Hue)).value).toBe(180);
+  });
+});
+
 describe('a light that is set with rgb and dimmed', () => {
   const { Brightness } = hap.Characteristic;
   const strip = (rgb: string) => ({

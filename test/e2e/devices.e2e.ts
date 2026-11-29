@@ -458,7 +458,7 @@ describe('a reading that changes in fhem', () => {
     ['e2e_color', 'hue', '0', 'Lightbulb', 'Hue', 0],
     ['e2e_color', 'sat', '127', 'Lightbulb', 'Saturation', 50],
     // two thirds of the 359 the hue is scaled to
-    ['e2e_rgb', 'rgb', '0000FF', 'Lightbulb', 'Hue', 239],
+    ['e2e_rgb', 'rgb', '0000FF', 'Lightbulb', 'Hue', 240],
     ['e2e_rgb', 'rgb', '0000CC', 'Lightbulb', 'Brightness', 80],
     ['e2e_rgb_wheel', 'rgb', '000000', 'Lightbulb', 'Brightness', 0],
     ['e2e_ct', 'ct', '200', 'Lightbulb', 'ColorTemperature', 200],

@@ -186,7 +186,7 @@ function rgb2component(state: PluginState, mapping: Mapping, index: 0 | 1 | 2, s
   // the rgb the cached fractions make, as the plugin sends it, keeps them: worked out again from
   // the rounded rgb they would drift, and at brightness 0 the colour would be gone
   if (typeof h === 'number' && typeof s === 'number' && typeof v === 'number' && hsv2rgb(h, s, v) === orig.toLowerCase()) {
-    return toInt((cached[mapping.device + suffix] as number) * (mapping.maxValue as number));
+    return fraction2component(mapping, cached[mapping.device + suffix] as number);
   }
 
   const fraction = (rgb2hsv(orig) as Hsv)[index];
@@ -195,6 +195,18 @@ function rgb2component(state: PluginState, mapping: Mapping, index: 0 | 1 | 2, s
   }
 
   cached[mapping.device + suffix] = fraction;
+
+  return fraction2component(mapping, fraction);
+}
+
+/**
+ * A fraction in the range of the characteristic. Hue goes round the circle in 360 degrees, as
+ * hsvComponent2rgb divides it, so the hue HomeKit set comes back as it was, rounded, with 360 as 0.
+ */
+function fraction2component(mapping: Mapping, fraction: number): number {
+  if (mapping.characteristic_type === 'Hue') {
+    return Math.round(fraction * 360) % 360;
+  }
 
   return toInt(fraction * (mapping.maxValue as number));
 }
