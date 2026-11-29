@@ -86,6 +86,11 @@ export function prepareMappings(owner: MappingOwner, s: Jsonlist2Device, environ
       }
 
       mapping.characteristic = owner.characteristicOfName(characteristic_type);
+      // max scales the reading to maxValue: without one it is the largest value of the characteristic,
+      // so max=255 turns a level of 0..255 into a brightness of 0..100 and back
+      if (mapping.max !== undefined && mapping.maxValue === undefined && mapping.characteristic) {
+        mapping.maxValue = new mapping.characteristic().props.maxValue;
+      }
       // a mapping with only a default has no reading to hear from. its id is removed again below.
       mapping.informId = device + '-' + mapping.reading;
       mapping.characteristic_type = characteristic_type;

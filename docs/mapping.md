@@ -98,7 +98,7 @@ An entry the plugin can not read is reported in the log with `wrong syntax:` and
 | `threshold` | a reading above the threshold becomes 1, any other 0 |
 | `part` | the reading is split at blanks and the part with this number is used, counted from 0 |
 | `factor` | the reading is multiplied by this |
-| `max` | the largest value of the reading in FHEM, if it differs from `maxValue`: the reading is scaled from `0..max` to `0..maxValue`, so `max=1,maxValue=100` turns 0.25 into 25 |
+| `max` | the largest value of the reading in FHEM, if it differs from `maxValue`: the reading is scaled from `0..max` to `0..maxValue`, so `max=1,maxValue=100` turns 0.25 into 25. Without `maxValue` it is the largest value of the characteristic: `Brightness=level::level,max=255` turns 127 into 50 |
 | `minValue`, `maxValue`, `minStep` | the range and the step HomeKit is told for a number. The value is brought into the range and rounded to the step. |
 | `invert` | inverts the value within `minValue` and `maxValue`, within 0 and 100 if they are not given, and on and off for an on/off characteristic |
 | `default` | the value if the reading does not exist or none of the `values` matches. A literal value or the name of a HomeKit value. A mapping with only a `default` and no reading is a constant. |
