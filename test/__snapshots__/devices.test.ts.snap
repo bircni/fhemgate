@@ -25028,11 +25028,11 @@ exports[`hmccu/hmip-etrv-datapoint-only > converts readings 1`] = `
     """ <- """,
   ],
   "TargetTemperature": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "4.5 <- "0" "1" "2" "3" "-5" "0.35" "000000" "0.4573,0.41"",
+    "30.5 <- "on" "ON" "50" "99" "100" "254" "1500"",
+    "4.5 <- "off" "0" "1" "2" "3" "-5" "0.35" "000000" "0.4573,0.41"",
     "20 <- "20"",
-    "30.5 <- "50" "99" "100" "254" "1500"",
     "21.5 <- "21.5"",
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
 }
 `;
@@ -25291,6 +25291,7 @@ exports[`hmccu/hmip-etrv-datapoint-only > is detected 1`] = `
       "minStep": 0.5,
       "minValue": 4.5,
       "reading": "1.SET_POINT_TEMPERATURE",
+      "reading2homekit": "[function]",
     },
   },
   "model": "HmIP-eTRV",
@@ -25346,9 +25347,8 @@ exports[`hmccu/hmip-etrv-datapoint-only > updates characteristics 1`] = `
     "Current Temperature=21.5 <- "21.5" "closed" "open" "ff8000" """,
   ],
   "hmip_etrv_datapoint_only-1.SET_POINT_TEMPERATURE": [
-    "Target Temperature=18 <- "on" "off"",
-    "Target Temperature=4.5 <- "0" "1"",
-    "Target Temperature=30.5 <- "50" "100"",
+    "Target Temperature=30.5 <- "on" "50" "100"",
+    "Target Temperature=4.5 <- "off" "0" "1"",
     "Target Temperature=21.5 <- "21.5" "closed" "open" "ff8000" """,
   ],
 }
@@ -25401,11 +25401,11 @@ exports[`hmccu/hmip-etrv-thermostat > converts readings 1`] = `
     "undefined <- "set-on" "set_off" """,
   ],
   "TargetTemperature": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "4.5 <- "0" "1" "2" "3" "-5" "0.35" "000000" "0.4573,0.41"",
+    "30.5 <- "on" "ON" "50" "99" "100" "254" "1500"",
+    "4.5 <- "off" "0" "1" "2" "3" "-5" "0.35" "000000" "0.4573,0.41"",
     "20 <- "20"",
-    "30.5 <- "50" "99" "100" "254" "1500"",
     "21.5 <- "21.5"",
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
 }
 `;
@@ -25803,6 +25803,7 @@ exports[`hmccu/hmip-etrv-thermostat > is detected 1`] = `
       "minStep": 0.5,
       "minValue": 4.5,
       "reading": "1.SET_POINT_TEMPERATURE",
+      "reading2homekit": "[function]",
     },
   },
   "model": "HmIP-eTRV-2",
@@ -25883,9 +25884,8 @@ exports[`hmccu/hmip-etrv-thermostat > updates characteristics 1`] = `
     "Target Heating Cooling State=3 <- "0"",
   ],
   "hmip_etrv_thermostat-1.SET_POINT_TEMPERATURE": [
-    "Target Temperature=21 <- "on" "off"",
-    "Target Temperature=4.5 <- "0" "1"",
-    "Target Temperature=30.5 <- "50" "100"",
+    "Target Temperature=30.5 <- "on" "50" "100"",
+    "Target Temperature=4.5 <- "off" "0" "1"",
     "Target Temperature=21.5 <- "21.5" "closed" "open" "ff8000" """,
   ],
 }
@@ -29781,11 +29781,11 @@ exports[`hmccu/hmip-thermostat-by-reading > converts readings 1`] = `
     """ <- """,
   ],
   "TargetTemperature": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "4.5 <- "0" "1" "2" "3" "-5" "0.35" "000000" "0.4573,0.41"",
+    "30.5 <- "on" "ON" "50" "99" "100" "254" "1500"",
+    "4.5 <- "off" "0" "1" "2" "3" "-5" "0.35" "000000" "0.4573,0.41"",
     "20 <- "20"",
-    "30.5 <- "50" "99" "100" "254" "1500"",
     "21.5 <- "21.5"",
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
 }
 `;
@@ -30044,6 +30044,7 @@ exports[`hmccu/hmip-thermostat-by-reading > is detected 1`] = `
       "minStep": 0.5,
       "minValue": 4.5,
       "reading": "1.SET_TEMPERATURE",
+      "reading2homekit": "[function]",
     },
   },
   "model": "HM-TC-IT",
@@ -30099,9 +30100,8 @@ exports[`hmccu/hmip-thermostat-by-reading > updates characteristics 1`] = `
     "Current Temperature=21.5 <- "21.5" "closed" "open" "ff8000" """,
   ],
   "hmip_thermostat_by_reading-1.SET_TEMPERATURE": [
-    "Target Temperature=20 <- "on" "off"",
-    "Target Temperature=4.5 <- "0" "1"",
-    "Target Temperature=30.5 <- "50" "100"",
+    "Target Temperature=30.5 <- "on" "50" "100"",
+    "Target Temperature=4.5 <- "off" "0" "1"",
     "Target Temperature=21.5 <- "21.5" "closed" "open" "ff8000" """,
   ],
 }
@@ -30132,11 +30132,11 @@ exports[`hmccu/hmip-thermostat-with-off > converts readings 1`] = `
     "undefined <- "set-on" "set_off" """,
   ],
   "TargetTemperature": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "4.5 <- "0" "1" "2" "3" "-5" "0.35" "000000" "0.4573,0.41"",
+    "30.5 <- "on" "ON" "50" "99" "100" "254" "1500"",
+    "4.5 <- "off" "0" "1" "2" "3" "-5" "0.35" "000000" "0.4573,0.41"",
     "20 <- "20"",
-    "30.5 <- "50" "99" "100" "254" "1500"",
     "21.5 <- "21.5"",
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
 }
 `;
@@ -30475,6 +30475,7 @@ exports[`hmccu/hmip-thermostat-with-off > is detected 1`] = `
       "minStep": 0.5,
       "minValue": 4.5,
       "reading": "1.SET_POINT_TEMPERATURE",
+      "reading2homekit": "[function]",
     },
   },
   "model": "HM-CC-RT-DN",
@@ -30537,9 +30538,8 @@ exports[`hmccu/hmip-thermostat-with-off > updates characteristics 1`] = `
     "Current Heating Cooling State=1 Actuation=22 <- "21.5"",
   ],
   "hmip_thermostat_with_off-1.SET_POINT_TEMPERATURE": [
-    "Target Temperature=22 <- "on" "off"",
-    "Target Temperature=4.5 <- "0" "1"",
-    "Target Temperature=30.5 <- "50" "100"",
+    "Target Temperature=30.5 <- "on" "50" "100"",
+    "Target Temperature=4.5 <- "off" "0" "1"",
     "Target Temperature=21.5 <- "21.5" "closed" "open" "ff8000" """,
   ],
 }
@@ -30658,11 +30658,11 @@ exports[`hmccu/hmip-wth-wall-thermostat > converts readings 1`] = `
     "undefined <- "set-on" "set_off" """,
   ],
   "TargetTemperature": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "4.5 <- "0" "1" "2" "3" "-5" "0.35" "000000" "0.4573,0.41"",
+    "30.5 <- "on" "ON" "50" "99" "100" "254" "1500"",
+    "4.5 <- "off" "0" "1" "2" "3" "-5" "0.35" "000000" "0.4573,0.41"",
     "20 <- "20"",
-    "30.5 <- "50" "99" "100" "254" "1500"",
     "21.5 <- "21.5"",
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
 }
 `;
@@ -30983,6 +30983,7 @@ exports[`hmccu/hmip-wth-wall-thermostat > is detected 1`] = `
       "minStep": 0.5,
       "minValue": 4.5,
       "reading": "1.SET_POINT_TEMPERATURE",
+      "reading2homekit": "[function]",
     },
   },
   "model": "HmIP-WTH-2",
@@ -31055,9 +31056,8 @@ exports[`hmccu/hmip-wth-wall-thermostat > updates characteristics 1`] = `
     "Current Relative Humidity=22 <- "21.5" "closed" "open" "ff8000" """,
   ],
   "hmip_wth_wall_thermostat-1.SET_POINT_TEMPERATURE": [
-    "Target Temperature=22 <- "on" "off"",
-    "Target Temperature=4.5 <- "0" "1"",
-    "Target Temperature=30.5 <- "50" "100"",
+    "Target Temperature=30.5 <- "on" "50" "100"",
+    "Target Temperature=4.5 <- "off" "0" "1"",
     "Target Temperature=21.5 <- "21.5" "closed" "open" "ff8000" """,
   ],
 }

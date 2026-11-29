@@ -211,7 +211,8 @@ fills with the operating voltage of the device.
   `motion`, `presence`, `smoke` and `leak` are understood for these devices.
 - A bare `STATE` or `LEVEL` datapoint is only taken for an actuator if the device also has a
   command to set it, so sensors do not become switches.
-- The target temperature of a thermostat ranges from 4.5 to 30.5 degrees in steps of 0.5. The
+- The target temperature of a thermostat ranges from 4.5 to 30.5 degrees in steps of 0.5. A set
+  point that HMCCU shows as `off` is read as 4.5 degrees, one it shows as `on` as 30.5. The
   modes auto and heat are offered when the device has the commands `auto` and `manu`, and off
   when it also has the command `off`.
 
