@@ -37,6 +37,24 @@ export type HistoryServiceClass = new (type: string, accessory: unknown, options
 
 const cachedOf = (mapping: Mapping | Mapping[] | undefined): HomekitValue | undefined => (mapping as Mapping | undefined)?.cached;
 
+/**
+ * Whether the new value of a contact or motion sensor is the state it had before. A reading can
+ * change and still mean the same state, like a window handle that goes from tilted to open, and
+ * the history counts and records only the changes of the state.
+ */
+export function keepsState(mapping: PreparedMapping, before: HomekitValue | undefined, value: HomekitValue): boolean {
+  if (before === undefined) {
+    return false;
+  }
+  if (mapping.characteristic_type === 'ContactSensorState') {
+    return before === value;
+  }
+  if (mapping.characteristic_type === 'MotionDetected') {
+    return Boolean(before) === Boolean(value);
+  }
+  return false;
+}
+
 /** adds the new value of a characteristic to the history of its accessory, if it is one the history has a place for */
 export function recordHistory(
   accessory: SubscribedAccessory,

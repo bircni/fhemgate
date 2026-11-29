@@ -1,7 +1,7 @@
 import type { Characteristic } from '@homebridge/hap-nodejs';
 import type { HAP } from 'homebridge';
 import { acceptableValue } from '../accessory/acceptable.ts';
-import { recordHistory, type HistoryService, type HistoryServiceClass } from '../accessory/history.ts';
+import { keepsState, recordHistory, type HistoryService, type HistoryServiceClass } from '../accessory/history.ts';
 import type { ConnectionStatus } from '../fhem/client.ts';
 import { reading2homekit } from '../mapping/toHomekit.ts';
 import { isNocache, type PreparedMapping } from '../mapping/types.ts';
@@ -132,6 +132,8 @@ export class PluginState {
             return;
           }
 
+          const before = mapping.cached;
+          const lastUpdate = mapping.last_update;
           mapping.last_update = now;
 
           const value = reading2homekit(mapping, orig);
@@ -141,7 +143,12 @@ export class PluginState {
 
           const accessory = subscription.accessory;
           if (accessory.historyService) {
-            recordHistory(accessory, accessory.historyService, mapping, value, this);
+            if (keepsState(mapping, before, value)) {
+              // the sensor was last activated when its state changed, not when the reading did
+              mapping.last_update = lastUpdate;
+            } else {
+              recordHistory(accessory, accessory.historyService, mapping, value, this);
+            }
           }
 
           if ((source === 'event' || source === 'answer') && characteristic) {
