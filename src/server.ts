@@ -97,10 +97,12 @@ export class FhemServer {
 
     this.connection = {
       base_url: baseUrl(config, log),
-      auth: config.auth,
       log: log,
       rejectUnauthorized: optionalSwitch(config.rejectUnauthorized),
     };
+    // user and password are there to be sent, not to be listed: whatever walks the connection
+    // or an accessory that holds it, as a dump of it does, does not come across them
+    Object.defineProperty(this.connection, 'auth', { value: config.auth, enumerable: false });
   }
 
   /**

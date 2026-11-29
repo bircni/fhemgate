@@ -4,6 +4,7 @@ import util from 'node:util';
 import type { Logging } from 'homebridge';
 import type { ConnectionStatus } from '../fhem/client.ts';
 import type { PluginState } from '../state/pluginState.ts';
+import type { Subscription } from '../state/subscriptions.ts';
 
 export interface DebugResponse {
   write(chunk: string): unknown;
@@ -16,8 +17,24 @@ export function escapeHtml(text: unknown): string {
 }
 
 /**
+ * What the subscriptions page shows of a subscription: plain values only. The accessory itself
+ * is not written out, as it holds the connection to fhem, and with it user and password.
+ */
+function describeSubscription(subscription: Subscription): Record<string, unknown> {
+  const mapping = subscription.characteristic?.FHEM_mapping ?? subscription.mapping;
+  return {
+    device: subscription.accessory.device,
+    characteristic: subscription.characteristic?.displayName,
+    characteristic_type: mapping?.characteristic_type,
+    mapping_device: mapping?.device,
+    reading: mapping?.reading,
+    cached: mapping?.cached,
+  };
+}
+
+/**
  * Answers a request to the debug server: `/cached` lists the connections and the cached value
- * of every subscribed reading, `/subscriptions` dumps the subscriptions.
+ * of every subscribed reading, `/subscriptions` lists who is subscribed to which reading.
  *
  * Names and values come from fhem and are escaped. Nobody is asked for a password.
  */
@@ -75,7 +92,10 @@ export function handleDebugRequest(
     response.end('');
   } else if (request.url === '/subscriptions') {
     response.write('<a href="/">home</a><br><br>');
-    response.end('<pre>subscriptions: ' + escapeHtml(util.inspect(state.subscriptions.byInformId, { depth: 5 })) + '</pre>');
+    const subscriptions = Object.fromEntries(
+      Object.entries(state.subscriptions.byInformId).map(([informId, each]) => [informId, (each ?? []).map(describeSubscription)]),
+    );
+    response.end('<pre>subscriptions: ' + escapeHtml(util.inspect(subscriptions, { depth: 5 })) + '</pre>');
   } else {
     response.end('<a href="/cached">cached</a><br><a href="/subscriptions">subscriptions</a>');
   }

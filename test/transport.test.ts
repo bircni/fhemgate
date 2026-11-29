@@ -180,6 +180,18 @@ describe('connecting', () => {
     expect(world.platform({ server: 'fhem.invalid', ssl: true, rejectUnauthorized: 'false' }).servers[0]?.connection?.rejectUnauthorized).toBe(false);
   });
 
+  it('keeps user and password at the connection, where a dump of it does not list them', () => {
+    fhem = { close: () => Promise.resolve() } as FakeFhem;
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    world = createWorld();
+    const auth = { user: 'fhem', pass: 'secret' };
+
+    const connection = world.platform({ server: 'fhem.invalid', auth }).servers[0]?.connection;
+
+    expect(connection?.auth).toEqual(auth);
+    expect(Object.keys(connection ?? {})).not.toContain('auth');
+  });
+
   it('does not connect without a server', async () => {
     fhem = { close: () => Promise.resolve() } as FakeFhem;
     world = createWorld();
