@@ -36,7 +36,7 @@ A device FHEM lists but the plugin can not make an accessory of keeps its access
 | --- | --- | --- | --- |
 | `platform` | text | | Has to be `fhemgate`. |
 | `name` | text | | The name of the platform in the log of Homebridge. |
-| `server` | text | | Host name or address of FHEM. Required unless the entry has `connections`: without it the entry logs `incomplete configuration` and publishes nothing of its own. |
+| `server` | text | | Host name or address of FHEM, an IPv6 address with or without brackets. Required unless the entry has `connections`: without it the entry logs `incomplete configuration` and publishes nothing of its own. A whole address such as `http://fhem.local:8083/fhem` is taken apart with a warning: its scheme stands for `ssl`, its port for `port` and its path for `webname` where those are not given. |
 | `port` | number | `8083` | The port of FHEMWEB. |
 | `webname` | text | `fhem` | The `webname` of the FHEMWEB instance, the path in its address. |
 | `ssl` | boolean | `false` | `true` to talk https to FHEMWEB. |
