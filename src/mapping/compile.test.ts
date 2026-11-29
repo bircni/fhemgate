@@ -198,4 +198,18 @@ describe('prepareMappings', () => {
     expect(reading2homekit(inverted as PreparedMapping, '30')).toBe(70);
     expect(commandFor({ device: 'dev', mappings: {}, log: inverted.log as PreparedMapping['log'] }, inverted as PreparedMapping, 30)).toBe('set dev level 70');
   });
+
+  it('turns a value for on or off that the JSON form gives as a number into text', () => {
+    const on: Mapping = { reading: 'state', valueOn: 1, cmdOn: '1', cmdOff: '0' } as unknown as Mapping;
+    const off: Mapping = { reading: 'state', valueOff: 0, cmdOn: '1', cmdOff: '0' } as unknown as Mapping;
+
+    prepare({ On: on, 'Switch#On': off });
+
+    expect(on.valueOn).toBe('1');
+    expect(off.valueOff).toBe('0');
+    expect(reading2homekit(on as PreparedMapping, '1')).toBe(true);
+    expect(reading2homekit(on as PreparedMapping, '0')).toBe(false);
+    expect(reading2homekit(off as PreparedMapping, '0')).toBe(false);
+    expect(reading2homekit(off as PreparedMapping, '1')).toBe(true);
+  });
 });
