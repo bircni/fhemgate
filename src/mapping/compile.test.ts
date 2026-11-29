@@ -70,6 +70,26 @@ describe('prepareMappings', () => {
     expect(mapping.homekit2cmd_re).toEqual([{ re: '1|4', to: 'zu' }]);
   });
 
+  it('splits a pair whose value or regular expression holds a colon at the right colon', () => {
+    const mapping: Mapping = { values: ['/^\\d+:\\d+$/:OPEN', '12:00:CLOSED', 'a:b'], cmds: ['/^1:4$/:set:x', 'OPEN:at+12:00'] };
+
+    prepare({ CurrentDoorState: mapping });
+
+    expect(mapping.value2homekit_re).toEqual([{ re: '^\\d+:\\d+$', to: 0 }]);
+    expect(mapping.value2homekit).toEqual({ '12:00': 1, a: 'b' });
+    expect(mapping.homekit2cmd_re).toEqual([{ re: '^1:4$', to: 'set:x' }]);
+    expect(mapping.homekit2cmd).toEqual({ 0: 'at 12:00' });
+  });
+
+  it('refuses a pair of values that runs over the end of its line', () => {
+    const mapping: Mapping = { values: ['an:1\n', 'aus:0'] };
+
+    const { log } = prepare({ On: mapping });
+
+    expect(log).toContain('error values: format wrong for an:1\n');
+    expect(mapping.value2homekit).toEqual({ aus: '0' });
+  });
+
   it('names a value that is given as its number, and nothing the class only inherits', () => {
     const mapping: Mapping = { values: ['zu:0', 'auf:1', 'halb:7', 'leer:'] };
 
