@@ -38,7 +38,7 @@ export function devicesUrl(baseUrl: string, filter: string | undefined, csrfToke
     cmd += '%20' + encodeURIComponent(filter);
   }
   if (csrfToken) {
-    cmd += '&fwcsrf=' + csrfToken;
+    cmd += '&fwcsrf=' + encodeURIComponent(csrfToken);
   }
   return baseUrl + '?cmd=' + cmd + '&XHR=1';
 }

@@ -36,6 +36,10 @@ describe('urls', () => {
     expect(devicesUrl(fhem, 'room=A&B,TYPE=x', 'csrf_1')).toBe(fhem + '?cmd=jsonlist2%20room%3DA%26B%2CTYPE%3Dx&fwcsrf=csrf_1&XHR=1');
     expect(devicesUrl('http://fhem:8083/fhem', undefined, undefined)).toBe('http://fhem:8083/fhem?cmd=jsonlist2&XHR=1');
   });
+
+  it('encode a csrf token of the user in the device list as in a command', () => {
+    expect(devicesUrl(fhem, undefined, 'my+secret&x#1%')).toBe(fhem + '?cmd=jsonlist2&fwcsrf=my%2Bsecret%26x%231%25&XHR=1');
+  });
 });
 
 describe('parseEventLine', () => {
