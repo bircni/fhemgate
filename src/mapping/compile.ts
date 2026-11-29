@@ -251,7 +251,9 @@ export function prepareMappings(owner: MappingOwner, s: Jsonlist2Device, environ
         orig = s.Readings[reading].Value;
       }
 
-      if (orig === undefined && own && mapping.default !== undefined) {
+      // only a mapping without a reading of its own (none or an empty name) is a constant. one with a reading that fhem does not
+      // list yet still hears from it, and answers its default until the reading comes.
+      if (!mapping.reading && own && mapping.default !== undefined) {
         delete mapping.informId;
       } else {
         const informId = mapping.informId;
