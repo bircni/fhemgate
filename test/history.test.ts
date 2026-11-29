@@ -1,7 +1,7 @@
 // the eve history kept through fakegato-history
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { describeService } from './support/describe.ts';
-import { device } from './support/devices.ts';
+import { device, fixtureDevice } from './support/devices.ts';
 import { characteristicOf, read, serviceOf, write } from './support/homekit.ts';
 import { createWorld, customUUIDs, hap } from './support/subject.ts';
 
@@ -358,7 +358,7 @@ describe('history entries', () => {
     expect(customUUIDs.Actuation).toBe('E863F12E-079E-48FF-8F27-9C2605A29F52');
   });
 
-  it('records the readings of sensors', async () => {
+  it('records the readings of sensors that the type of the history has a place for', async () => {
     const w = world();
     w.accessory(
       device({
@@ -378,17 +378,99 @@ describe('history entries', () => {
     w.update('wetter-bewegung', '0');
     await vi.advanceTimersByTimeAsync(0);
 
+    // a room history has no place for pressure, power or motion
     expect(history?.type).toBe('room');
     expect(history?.entries).toEqual([
       { time: 1786882200, temp: 21.5 },
       { time: 1786882200, humidity: 55 },
       // the co2 concentration, not the air quality level it stands for
       { time: 1786882200, ppm: 900 },
-      { time: 1786882200, pressure: 1013 },
-      { time: 1786882200, power: 7 },
-      { time: 1786882200, status: 1 },
-      { time: 1786882200, status: 0 },
     ]);
+  });
+
+  it('records the pressure in a weather history and the power in an energy history', async () => {
+    const w = world();
+    w.accessory(
+      device({
+        Internals: { NAME: 'aussen', TYPE: 'netatmo' },
+        Readings: { temperature: '20', pressure: '1000', power: '5' },
+        Attributes: { genericDeviceType: 'thermometer', homebridgeMapping: 'history=size=10' },
+      }),
+    ).getServices();
+    w.accessory(
+      device({
+        Internals: { NAME: 'plug', TYPE: 'dummy' },
+        Readings: { temperature: '30', power: '5', state: 'on' },
+        Attributes: { genericDeviceType: 'outlet', homebridgeMapping: 'history=type=energy' },
+      }),
+    ).getServices();
+
+    w.update('aussen-pressure', '1013');
+    w.update('aussen-power', '7');
+    w.update('plug-temperature', '31');
+    w.update('plug-power', '9');
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(FakeHistory.instances.map((history) => history.type)).toEqual(['weather', 'energy']);
+    expect(FakeHistory.instances[0]?.entries).toEqual([{ time: 1786882200, pressure: 1013 }]);
+    expect(FakeHistory.instances[1]?.entries).toEqual([{ time: 1786882200, power: 9 }]);
+  });
+
+  it('records no humidity in the history of a thermostat, which would be written as 0 degrees', async () => {
+    const w = world();
+    w.accessory(
+      fixtureDevice('thermostat/cul_hm-tc', (tc) => {
+        tc.Attributes.homebridgeMapping = 'history=size=1024';
+      }),
+    ).getServices();
+    const history = FakeHistory.instances[0];
+
+    w.update('cul_hm_tc-measured-temp', '20.7');
+    w.update('cul_hm_tc-humidity', '50');
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(history?.type).toBe('thermo');
+    expect(history?.entries).toEqual([{ time: 1786882200, setTemp: 21, currentTemp: 20.7, valvePosition: 30 }]);
+  });
+
+  it('records no temperature in the history of a motion sensor, which would be written as no motion', async () => {
+    const w = world();
+    w.accessory(
+      device({
+        Internals: { NAME: 'pir', TYPE: 'dummy' },
+        Readings: { motion: 'off', temperature: '20' },
+        Attributes: { genericDeviceType: 'MotionSensor', homebridgeMapping: 'MotionDetected=motion,values=on:1;/.*/:0 history=size=10' },
+      }),
+    ).getServices();
+    const history = FakeHistory.instances[0];
+
+    w.update('pir-motion', 'on');
+    w.update('pir-temperature', '22');
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(history?.type).toBe('motion');
+    expect(history?.entries).toEqual([{ time: 1786882200, status: 1 }]);
+  });
+
+  it('records no temperature in the history of a contact sensor', async () => {
+    const w = world();
+    w.accessory(
+      device({
+        Internals: { NAME: 'door' },
+        Readings: { state: 'closed', temperature: '20' },
+        Attributes: {
+          genericDeviceType: 'ContactSensor',
+          homebridgeMapping: 'ContactSensorState=state,values=closed:CONTACT_DETECTED;/.*/:CONTACT_NOT_DETECTED history=size=10',
+        },
+      }),
+    ).getServices();
+    const history = FakeHistory.instances[0];
+
+    w.update('door-temperature', '22');
+    w.update('door-state', 'open');
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(history?.entries).toEqual([{ time: 1786882200, status: 1 }]);
   });
 
   it('records no air quality when its reading is no concentration', async () => {

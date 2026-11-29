@@ -35,6 +35,11 @@ attr Plug homebridgeMapping history=type=energy
 
 A plug with a `power` reading then records its power.
 
+A history records only what its type has a place for. A thermostat with a humidity reading, or a
+motion sensor with a temperature reading, shows these values in Home, but they are left out of
+the history. A thermostat records an entry once both its current and target temperature are known,
+with a valve position of 0 if it has none.
+
 ## What to know
 
 - An accessory has one history. A second `history` entry is refused with a line in the log.
