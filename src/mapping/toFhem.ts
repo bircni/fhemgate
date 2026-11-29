@@ -90,7 +90,11 @@ export function commandFor(source: CommandSource, target: PreparedMapping | stri
 
       mapping.log.info('  value converted to ' + value);
     } else {
-      if (typeof value === 'number') {
+      if (typeof value === 'boolean' && mapping.invert) {
+        // on and off swap, as they do for the reading
+        mapping.log.debug('  value: ' + value + ' inverted to ' + !value);
+        value = !value;
+      } else if (typeof value === 'number') {
         let mapped = value;
         if (mapping.invert && mapping.minValue !== undefined && mapping.maxValue !== undefined) {
           mapped = mapping.maxValue - value + mapping.minValue;
@@ -106,7 +110,8 @@ export function commandFor(source: CommandSource, target: PreparedMapping | stri
         }
 
         if (mapping.factor) {
-          mapped /= mapping.factor;
+          // without the noise of binary fractions: 0.3 / 0.1 is 2.9999999999999996, and fhem is sent 3
+          mapped = parseFloat((mapped / mapping.factor).toPrecision(12));
           mapping.log.debug('  value: ' + value + ' mapped to ' + mapped);
           value = mapped;
         }

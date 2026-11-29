@@ -4,7 +4,9 @@ import { createLog } from '../../test/support/log.ts';
 import type { Jsonlist2Device } from '../devices/types.ts';
 import { toInt } from '../util/loose.ts';
 import { prepareMappings, type MappingOwner, type PrepareEnvironment } from './compile.ts';
-import type { CharacteristicClass, Mapping, Mappings } from './types.ts';
+import { commandFor } from './toFhem.ts';
+import { reading2homekit } from './toHomekit.ts';
+import type { CharacteristicClass, Mapping, Mappings, PreparedMapping } from './types.ts';
 
 function prepare(
   mappings: Mappings,
@@ -171,5 +173,17 @@ describe('prepareMappings', () => {
     prepare({ On: mapping }, { Attributes: { eventMap: 'BI:on B0:off B1:toggle' } });
 
     expect(mapping.event_map).toEqual({ BI: 'on', B0: 'off' });
+  });
+
+  it('turns the numbers of a mapping given as text into numbers', () => {
+    const mapping: Mapping = { reading: 'desired-temp', minValue: '5', maxValue: '30', minStep: '0.5', factor: '2', max: '254' } as unknown as Mapping;
+    const inverted: Mapping = { reading: 'level', cmd: 'level', format: 'int', minValue: '0', maxValue: '100', invert: true } as unknown as Mapping;
+
+    prepare({ TargetTemperature: mapping, Brightness: inverted });
+
+    expect(mapping).toMatchObject({ minValue: 5, maxValue: 30, minStep: 0.5, factor: 2, max: 254 });
+    expect(reading2homekit(mapping as PreparedMapping, '21.3')).toBe(21.5);
+    expect(reading2homekit(inverted as PreparedMapping, '30')).toBe(70);
+    expect(commandFor({ device: 'dev', mappings: {}, log: inverted.log as PreparedMapping['log'] }, inverted as PreparedMapping, 30)).toBe('set dev level 70');
   });
 });

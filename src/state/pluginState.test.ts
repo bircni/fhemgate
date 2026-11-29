@@ -105,6 +105,21 @@ describe('PluginState.update', () => {
     expect(updateValue).not.toHaveBeenCalled();
   });
 
+  it('tells every characteristic that follows the reading, also when one before it fails', () => {
+    const failing = subscribed(
+      'lamp-state',
+      vi.fn(() => {
+        throw new TypeError('broken');
+      }),
+    );
+    const { updateValue } = subscribed('lamp-state');
+
+    state.update('lamp-state', 'on');
+
+    expect(updateValue).toHaveBeenCalledWith('on');
+    expect((failing.mapping.log as unknown as ReturnType<typeof createLog>).lines).toEqual(['error lamp-state: TypeError: broken']);
+  });
+
   it('keeps a reading nobody is subscribed to', () => {
     state.update('other-state', 'x');
 

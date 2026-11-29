@@ -240,7 +240,8 @@ function convert(mapping: PreparedMapping, orig: unknown): unknown {
       let mapped: any = undefined;
       if (typeof mapping.value2homekit_re === 'object') {
         for (const entry of mapping.value2homekit_re) {
-          if (value && value.match(entry.re)) {
+          // the threshold makes the reading a number, also 0, which a pattern can match
+          if (value !== '' && String(value).match(entry.re)) {
             mapped = entry.to;
             break;
           }

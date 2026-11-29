@@ -165,8 +165,8 @@ Example:
 attr Heating homebridgeMapping TargetHeatingCoolingState=mode,values=off:OFF;;manual:HEAT;;auto:AUTO,cmds=OFF:mode+off;;HEAT:mode+manual;;AUTO:mode+auto
 ```
 
-A number from HomeKit is converted in the order `invert`, `factor`, `max`. The command is then the
-first of these that applies:
+A number from HomeKit is converted in the order `invert`, `factor`, `max`; on and off are only
+inverted. The command is then the first of these that applies:
 
 1. `cmdOn` for the value 1 or true, `cmdOff` for 0 or false
 2. the entry of `cmds` for the value
