@@ -19,12 +19,11 @@
 
       "server": {
         "type": "string",
-        "format": "hostname",
         "title": "Server",
         "required": true,
         "default": "localhost",
         "placeholder": "e.g. localhost",
-        "description": "IP Address / Hostname of the FHEM server"
+        "description": "IP address or hostname of the FHEM server, an IPv6 address with or without brackets"
       },
 
       "port": {
@@ -132,12 +131,11 @@
           "properties": {
             "server": {
               "type": "string",
-              "format": "hostname",
               "title": "Server",
               "required": true,
               "default": "localhost",
               "placeholder": "e.g. localhost",
-              "description": "IP Address / Hostname of the FHEM server"
+              "description": "IP address or hostname of the FHEM server, an IPv6 address with or without brackets"
             },
             "port": {
               "type": "integer",

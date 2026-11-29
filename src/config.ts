@@ -108,18 +108,67 @@ function wantsSsl(ssl: unknown, log: Logging): boolean {
   return false;
 }
 
+/** what a whole address pasted into `server` says besides the host */
+interface ServerParts {
+  host: string;
+  https?: boolean;
+  port?: string;
+  path?: string;
+}
+
+/**
+ * Takes `server` apart when it is more than a host: a scheme, a port or a path pasted along are
+ * taken off with a warning, and an ipv6 address gets the brackets an url needs.
+ */
+function serverParts(server: unknown, log: Logging): ServerParts {
+  const given = String(server).trim();
+  const parts: ServerParts = { host: given };
+
+  const scheme = /^https?:\/\//i.exec(parts.host)?.[0];
+  if (scheme) {
+    parts.https = scheme.toLowerCase() === 'https://';
+    parts.host = parts.host.slice(scheme.length);
+  }
+
+  const slash = parts.host.indexOf('/');
+  if (slash >= 0) {
+    parts.path = parts.host.slice(slash + 1).replace(/\/+$/, '');
+    parts.host = parts.host.slice(0, slash);
+  }
+
+  // a host with one colon, or an address in brackets, followed by a port
+  const port = /^(?<host>\[[^\]]*\]|[^:]*):(?<port>\d+)$/.exec(parts.host)?.groups;
+  if (port?.host !== undefined && port.port !== undefined) {
+    parts.host = port.host;
+    parts.port = port.port;
+  }
+
+  if (parts.host !== given) {
+    log.warn('config: value for server has to be a host name or address. taking ' + JSON.stringify(parts.host) + ' of ' + JSON.stringify(given) + '.');
+  }
+
+  // an ipv6 address on its own
+  if (parts.host.includes(':') && !parts.host.startsWith('[')) {
+    parts.host = '[' + parts.host + ']';
+  }
+
+  return parts;
+}
+
 /** the url of FHEMWEB for the configuration */
 export function baseUrl(config: ConnectionConfig, log: Logging): string {
+  const server = serverParts(config.server, log);
+
   let base_url = 'http://';
-  if (wantsSsl(config.ssl, log)) {
+  if (config.ssl === undefined && server.https !== undefined ? server.https : wantsSsl(config.ssl, log)) {
     base_url = 'https://';
   }
-  base_url += config.server + ':' + String(config.port || DEFAULT_PORT);
+  base_url += server.host + ':' + String(config.port || server.port || DEFAULT_PORT);
 
   if (config.webname) {
     base_url += '/' + config.webname;
   } else {
-    base_url += '/fhem';
+    base_url += '/' + (server.path || 'fhem');
   }
 
   return base_url;

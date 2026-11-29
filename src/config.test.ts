@@ -92,6 +92,36 @@ describe('baseUrl', () => {
     expect(baseUrl({ server: 'fhem', ssl: ssl as unknown as boolean }, target)).toBe('http://fhem:8083/fhem');
     expect(log.lines).toEqual([]);
   });
+
+  it.each([
+    ['http://fhem.local', {}, 'http://fhem.local:8083/fhem'],
+    ['https://fhem.local', {}, 'https://fhem.local:8083/fhem'],
+    ['HTTPS://fhem.local', { ssl: false }, 'http://fhem.local:8083/fhem'],
+    ['fhem.local:8088', {}, 'http://fhem.local:8088/fhem'],
+    ['fhem.local:8088', { port: 8090 }, 'http://fhem.local:8090/fhem'],
+    ['http://192.0.2.1:8088/haus/', {}, 'http://192.0.2.1:8088/haus'],
+    ['http://fhem.local/fhem', { webname: 'garden' }, 'http://fhem.local:8083/garden'],
+    ['[2001:db8::1]:8088', {}, 'http://[2001:db8::1]:8088/fhem'],
+  ])('takes the host of %j, with a warning', (server, more, url) => {
+    const { log, logging: target } = logging();
+    const config = { server, ...more } as ConnectionConfig;
+
+    expect(baseUrl(config, target)).toBe(url);
+    expect(log.lines[0]).toMatch(/^warn config: value for server has to be a host name or address\. taking "/);
+  });
+
+  it.each([
+    ['2001:db8::1', 'http://[2001:db8::1]:8083/fhem'],
+    ['::1', 'http://[::1]:8083/fhem'],
+    ['[::1]', 'http://[::1]:8083/fhem'],
+    [' fhem.local ', 'http://fhem.local:8083/fhem'],
+  ])('makes a working url of %j without a warning', (server, url) => {
+    const { log, logging: target } = logging();
+
+    expect(baseUrl({ server }, target)).toBe(url);
+    expect(() => new URL(url)).not.toThrow();
+    expect(log.lines).toEqual([]);
+  });
 });
 
 describe('isSwitchedOff', () => {
