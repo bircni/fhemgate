@@ -73,8 +73,12 @@ export function sortByKey<T>(array: T[], key: keyof T): T[] {
 /** milliseconds a device has to be gone from what fhem publishes before its accessory is removed */
 export const REMOVAL_DELAY = 10 * 60 * 1000;
 
-/** what removes the accessory of a device fhem lists: it is left out on purpose. one the plugin failed on stays, as that may pass. */
-const removedFor = new Set<Outcome>(['ignored', 'outOfScope']);
+/**
+ * what removes the accessory of a device fhem lists: it is left out on purpose, or it is published
+ * under another uuid now, as after it was defined again or given a SerialNumber. one the plugin
+ * failed on stays, as that may pass.
+ */
+const removedFor = new Set<Outcome>(['published', 'ignored', 'outOfScope']);
 
 /** whether this homebridge runs a child bridge, which is a process of its own */
 function isChildBridge(): boolean {
@@ -374,8 +378,9 @@ export class FhemPlatform implements DynamicPlatformPlugin {
    * Removes the accessories of the fhem whose devices are gone: fhem no longer lists them, or
    * they are left out on purpose now. That is only decided once every fhem of the entry has
    * listed its devices, and only for a device that is still gone REMOVAL_DELAY later. A device
-   * fhem lists but the plugin could not make an accessory of keeps its accessory, and so does an
-   * accessory whose uuid was made with another migrateFrom.
+   * published under another uuid now is gone from its old accessory. A device fhem lists but the
+   * plugin could not make an accessory of keeps its accessory, and so does an accessory whose uuid
+   * was made with another migrateFrom.
    */
   #removeGone(server: FhemServer, listing: Listing, now: number): void {
     const index = this.servers.indexOf(server);
