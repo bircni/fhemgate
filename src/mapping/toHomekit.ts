@@ -342,8 +342,9 @@ function convert(mapping: PreparedMapping, orig: unknown): unknown {
       value = Math.round((value * mapping.maxValue) / mapping.max);
       mapping.log.debug(mapping.informId + ' value ' + orig + ' scaled to: ' + value);
     } else if (format && format.match(/int/i)) {
-      // rounded only after the scaling: a reading of 0.25 with max=1 is 25 of 100, not 0
-      value = toInt(value + 0.5);
+      // rounded only after the scaling: a reading of 0.25 with max=1 is 25 of 100, not 0.
+      // math.round and not parseInt, which cuts toward zero: a tilt of -45.7 is -46, not -45
+      value = Math.round(value);
     }
 
     if (mapping.minValue !== undefined && value < mapping.minValue) {
