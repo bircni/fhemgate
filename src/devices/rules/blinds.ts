@@ -20,6 +20,16 @@ export const positionState: Rule = ({ s, target }) => {
   return false;
 };
 
+/**
+ * a blind or window whose module reports no movement stands still. without this its position
+ * state keeps the initial value of HAP, which tells HomeKit it is closing.
+ */
+function stoppedWithoutMovement(target: DetectionTarget): void {
+  if (!target.mappings.PositionState) {
+    target.mappings.PositionState = { default: 'STOPPED' };
+  }
+}
+
 export const doorState: Rule = ({ s, target }) => {
   if (!s.Readings.doorState) {
     return false;
@@ -109,6 +119,7 @@ export const blind: Rule = ({ s, target, genericType, isHMCCU }) => {
   if (!isHMCCU) {
     mapPosition(s, target, genericType);
   }
+  stoppedWithoutMovement(target);
 
   // HomeKit sets HoldPosition to stop a blind where it is. it has no reading to follow.
   if (s.PossibleSets.match(/(^| )stop\b/)) {
@@ -166,6 +177,7 @@ export const window: Rule = ({ s, target, genericType }) => {
   }
 
   delete target.mappings.Brightness;
+  stoppedWithoutMovement(target);
 
   if (!s.PossibleSets.match(/(^| )pct\b/)) {
     return false;
@@ -189,6 +201,7 @@ export const hmSecWin: Rule = ({ s, target }) => {
   const targetPosition: Mapping = { reading: 'state', cmd: ' ', delay: true };
   target.mappings.CurrentPosition = currentPosition;
   target.mappings.TargetPosition = targetPosition;
+  stoppedWithoutMovement(target);
 
   currentPosition.reading2homekit = winState2position.bind(null, currentPosition);
   targetPosition.reading2homekit = winState2position.bind(null, targetPosition);

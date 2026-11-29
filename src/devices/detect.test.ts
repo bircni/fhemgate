@@ -160,6 +160,29 @@ describe('detectMappings', () => {
   });
 });
 
+describe('a blind or window without a reading of its movement', () => {
+  it('stands still, and is not closing for good', () => {
+    const blind = { PossibleSets: 'pct:slider,0,1,100', Readings: { pct: { Value: '40' } }, Attributes: { genericDeviceType: 'blind' } };
+    const somfy = {
+      TYPE: 'SOMFY',
+      Internals: { NAME: 'dev', TYPE: 'SOMFY' },
+      PossibleSets: 'position:slider,0,10,100',
+      Readings: { position: { Value: '40' } },
+    };
+
+    for (const device of [blind, somfy, { ...blind, Attributes: { genericDeviceType: 'window' } }, { Attributes: { genericDeviceType: 'window' } }]) {
+      expect(detect(device).target.mappings.PositionState, JSON.stringify(device)).toEqual({ default: 'STOPPED' });
+    }
+    expect(detect({ Attributes: { model: 'HM-SEC-WIN' }, Readings: { state: { Value: '20' } } }).target.mappings.PositionState).toEqual({ default: 'STOPPED' });
+  });
+
+  it('follows the reading of its movement where it has one', () => {
+    const { target } = detect({ PossibleSets: 'pct', Readings: { pct: { Value: '40' }, motor: { Value: 'up' } }, Attributes: { genericDeviceType: 'blind' } });
+
+    expect(target.mappings.PositionState).toMatchObject({ reading: 'motor' });
+  });
+});
+
 describe('a window', () => {
   const skylight = { PossibleSets: 'pct:slider,0,1,100', Readings: { pct: { Value: '10' } }, Attributes: { genericDeviceType: 'window' } };
 
@@ -168,7 +191,11 @@ describe('a window', () => {
     reviseMappings(target, s);
 
     expect(target.service_name).toBe('window');
-    expect(target.mappings).toEqual({ CurrentPosition: { reading: 'pct' }, TargetPosition: { reading: 'pct', cmd: 'pct', delay: true } });
+    expect(target.mappings).toEqual({
+      CurrentPosition: { reading: 'pct' },
+      TargetPosition: { reading: 'pct', cmd: 'pct', delay: true },
+      PositionState: { default: 'STOPPED' },
+    });
   });
 
   it('has no brightness with any command a dimmer is set with', () => {
@@ -299,7 +326,7 @@ describe('reviseMappings', () => {
 
     reviseMappings(target, s);
 
-    expect(Object.keys(target.mappings)).toEqual(['CurrentPosition', 'TargetPosition']);
+    expect(Object.keys(target.mappings)).toEqual(['CurrentPosition', 'TargetPosition', 'PositionState']);
   });
 
   it('takes the target temperature away when the device has no command for it', () => {
