@@ -223,8 +223,9 @@ function convert(mapping: PreparedMapping, orig: unknown): unknown {
       const mapped = value.split(' ')[mapping.part];
 
       if (mapped === undefined) {
+        // the raw text would skip all other conversions, so the default is used instead
         mapping.log.error(mapping.informId + ' value ' + value + ' has no part ' + mapping.part);
-        return value;
+        return undefined;
       }
       mapping.log.debug(mapping.informId + ' parts: using part ' + mapping.part + ' of: ' + value + ' results in: ' + mapped);
       value = mapped;

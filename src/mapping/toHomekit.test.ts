@@ -27,6 +27,17 @@ describe('reading2homekit', () => {
     expect(reading2homekit(mapping, 'x low')).toBe(10);
   });
 
+  it('uses the default for a reading without the part instead of the raw text', () => {
+    const { mapping } = prepared({ reading: 'r', format: 'float', part: 1, factor: 2, default: 0 });
+
+    expect(reading2homekit(mapping, 'T: 21.5')).toBe(43);
+    expect(reading2homekit(mapping, '21.5')).toBe(0);
+    expect(mapping.cached).toBe(0);
+
+    const { mapping: bool } = prepared({ reading: 'r', format: 'bool', part: 1, valueOn: 'open' });
+    expect(reading2homekit(bool, 'closed')).toBeUndefined();
+  });
+
   it('scales a fractional reading by max before it rounds it to a whole number', () => {
     const { mapping } = prepared({ reading: 'r', format: 'int', max: 1, maxValue: 100 });
 
