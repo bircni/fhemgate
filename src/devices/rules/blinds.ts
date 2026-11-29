@@ -47,7 +47,8 @@ export const garage: Rule = ({ s, target, genericType }) => {
   if (s.PossibleAttrs.match(/(^| )setList\b/) && !s.Attributes.setList) {
     s.Attributes.setList = 'on off';
   }
-  const parts = s.Attributes.setList?.split(' ');
+  // an entry may carry its FHEMWEB widget (`open:noArg`), which is no part of the command
+  const parts = s.Attributes.setList?.split(' ').map((p) => p.split(':')[0] as string);
   if (parts?.length === 2) {
     const [open, closed] = parts as [string, string];
     target.mappings.CurrentDoorState = { reading: 'state', values: [open + ':OPEN', closed + ':CLOSED'] };
