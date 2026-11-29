@@ -1,7 +1,7 @@
 // builds the HomeKit services of an accessory from its mappings and connects their
 // characteristics to fhem
 import util from 'node:util';
-import type { Characteristic, CharacteristicSetCallback, CharacteristicValue, Service } from '@homebridge/hap-nodejs';
+import type { Characteristic, CharacteristicProps, CharacteristicSetCallback, CharacteristicValue, Service } from '@homebridge/hap-nodejs';
 import { reading2homekit } from '../mapping/toHomekit.ts';
 import type { CharacteristicClass, HomekitValue, Mapping, PreparedMapping } from '../mapping/types.ts';
 import type { PluginState } from '../state/pluginState.ts';
@@ -324,18 +324,24 @@ export function createServices(accessory: FhemAccessory, state: PluginState): Se
       }
       // only a number has a range, steps and a list of valid values. the conversion gives an
       // inverted on/off value the limits 0 and 1, which are no properties of a boolean.
+      // they go to hap in one call, as hap checks the range after each call: a lower limit
+      // above the default upper one would be refused if the upper one came second.
       if (numericFormats.has(characteristic.props.format)) {
+        const props: Partial<CharacteristicProps> = {};
         if (each.minValue !== undefined) {
-          characteristic.setProps({ minValue: each.minValue });
+          props.minValue = each.minValue;
         }
         if (each.maxValue !== undefined) {
-          characteristic.setProps({ maxValue: each.maxValue });
+          props.maxValue = each.maxValue;
         }
         if (each.minStep !== undefined) {
-          characteristic.setProps({ minStep: each.minStep });
+          props.minStep = each.minStep;
         }
         if (each.valid !== undefined) {
-          characteristic.setProps({ validValues: each.valid as number[] });
+          props.validValues = each.valid as number[];
+        }
+        if (Object.keys(props).length) {
+          characteristic.setProps(props);
         }
       }
 

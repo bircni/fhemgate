@@ -70,4 +70,21 @@ describe('FhemAccessory', () => {
     expect(state.subscriptions.publishedAccessory('lamp')).toBe(accessory);
     expect(accessory.displayName).toBe('f-1');
   });
+
+  it('takes a range of a thermostat that lies above the default range of homekit', () => {
+    const boiler: Jsonlist2Device = {
+      Internals: { NAME: 'boiler', TYPE: 'dummy', FUUID: 'f-2' },
+      Readings: { 'desired-temp': { Value: '55' }, temperature: { Value: '50' } },
+      Attributes: {},
+      PossibleSets: 'desired-temp:slider,40,1,75',
+      PossibleAttrs: '',
+    };
+    const { accessory } = create(boiler);
+
+    const thermostat = accessory.getServices().find((service) => service.UUID === hap.Service.Thermostat.UUID);
+    const target = thermostat?.getCharacteristic(hap.Characteristic.TargetTemperature);
+
+    expect(target?.props).toMatchObject({ minValue: 40, maxValue: 75, minStep: 1 });
+    expect(target?.value).toBe(55);
+  });
 });
