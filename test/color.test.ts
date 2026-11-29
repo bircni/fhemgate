@@ -1,5 +1,5 @@
 // the colour conversions between what fhem reports and hue, saturation and brightness
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { device as fhemDevice } from './support/devices.ts';
 import { characteristicOf, read, serviceOf, write } from './support/homekit.ts';
 import { color, createWorld, hap, sortByKey } from './support/subject.ts';
@@ -154,6 +154,42 @@ describe('a light that is set with rgb and has not reported a colour yet', () =>
     expect(world.log.errors()).toContain('error strip-rgb not a number: on');
     // still blue, with half of its saturation
     expect(world.sent.at(-1)).toBe('set strip rgb 8080ff');
+  });
+});
+
+describe('a light that is set with rgb and dimmed', () => {
+  const { Brightness } = hap.Characteristic;
+  const strip = (rgb: string) => ({
+    ...fhemDevice({ Internals: { NAME: 'strip' }, Readings: { state: 'on' }, PossibleSets: 'on off rgb:colorpicker,RGB' }),
+    Readings: { state: { Value: 'on', Time: '2026-08-16 12:00:00' }, rgb: { Value: rgb, Time: '2026-08-16 12:00:00' } },
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  // brightness is sent after a delay; fhem reports the new rgb back, as it does on the long poll
+  const dim = (world: ReturnType<typeof createWorld>, light: ReturnType<typeof serviceOf>, value: number): string | undefined => {
+    write(characteristicOf(light, Brightness), value);
+    vi.runAllTimers();
+    const sent = world.sent.at(-1);
+    world.update('strip-rgb', sent?.split(' ').at(-1)?.toUpperCase() ?? '');
+    return sent;
+  };
+
+  it.each([
+    ['ff8000', 2],
+    ['ffb380', 1],
+    ['ff0000', 0],
+  ])('comes back to %s after brightness %i', (rgb, low) => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const world = createWorld();
+    const light = serviceOf(world.accessory(strip(rgb)).getServices(), 'Lightbulb');
+    world.update('strip-rgb', rgb);
+
+    dim(world, light, low);
+
+    expect(dim(world, light, 100)).toBe('set strip rgb ' + rgb);
   });
 });
 

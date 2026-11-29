@@ -170,10 +170,23 @@ export const rgb: Rule = ({ s, target, state }) => {
  * when it is asked for it. That says nothing about the light: there is no value for HomeKit, and
  * the fractions stay as they are. So do they for a reading that is no colour, which is reported
  * as no number.
+ *
+ * The rgb the cached fractions make keeps them, as the one the plugin just sent does when fhem
+ * reports it back.
  */
 function rgb2component(state: PluginState, mapping: Mapping, index: 0 | 1 | 2, suffix: string, orig: string | undefined): number | undefined {
   if (!orig) {
     return undefined;
+  }
+
+  const cached = state.cache.values;
+  const h = cached[mapping.device + '-h'];
+  const s = cached[mapping.device + '-s'];
+  const v = cached[mapping.device + '-v'];
+  // the rgb the cached fractions make, as the plugin sends it, keeps them: worked out again from
+  // the rounded rgb they would drift, and at brightness 0 the colour would be gone
+  if (typeof h === 'number' && typeof s === 'number' && typeof v === 'number' && hsv2rgb(h, s, v) === orig.toLowerCase()) {
+    return toInt((cached[mapping.device + suffix] as number) * (mapping.maxValue as number));
   }
 
   const fraction = (rgb2hsv(orig) as Hsv)[index];
@@ -181,7 +194,7 @@ function rgb2component(state: PluginState, mapping: Mapping, index: 0 | 1 | 2, s
     return NaN;
   }
 
-  state.cache.values[mapping.device + suffix] = fraction;
+  cached[mapping.device + suffix] = fraction;
 
   return toInt(fraction * (mapping.maxValue as number));
 }
