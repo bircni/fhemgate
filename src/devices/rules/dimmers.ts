@@ -16,6 +16,7 @@ export const zwaveDimmer: Rule = ({ s, target }) => {
   target.mappings.Brightness = brightness;
 
   brightness.reading2homekit = zwaveBrightness.bind(null, brightness);
+  brightness.homekit2reading = percent2zwaveDim;
   return true;
 };
 
@@ -26,6 +27,11 @@ function zwaveBrightness(_mapping: Mapping, orig: string): number {
   }
 
   return 0;
+}
+
+/** the slider ends at 99: the full brightness of homekit is sent as 99, not as 100 that the device does not take */
+function percent2zwaveDim(orig: unknown): unknown {
+  return typeof orig === 'number' ? Math.min(orig, 99) : orig;
 }
 
 /** HUEDevice: `set bri <0-254>` exists, brightness is set with `set pct` */

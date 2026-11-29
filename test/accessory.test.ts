@@ -1213,6 +1213,21 @@ describe('a zwave dimmer', () => {
     expect(characteristicOf(light, Characteristic.Brightness).value).toBe(brightness);
   });
 
+  it.each([
+    [100, 'set dimmer dim 99'],
+    [99, 'set dimmer dim 99'],
+    [40, 'set dimmer dim 40'],
+  ])('sends the brightness %d as %j, within the slider of 0 to 99', (value, command) => {
+    vi.useFakeTimers();
+    const world = createWorld();
+    const light = serviceOf(world.accessory(dimmer('dim 60')).getServices(), 'Lightbulb');
+
+    write(characteristicOf(light, Characteristic.Brightness), value);
+    vi.runAllTimers();
+
+    expect(world.sent).toEqual([command]);
+  });
+
   it('goes off in HomeKit when fhem reports off after it was switched off', () => {
     const world = createWorld();
     const light = serviceOf(world.accessory(dimmer('dim 60')).getServices(), 'Lightbulb');
