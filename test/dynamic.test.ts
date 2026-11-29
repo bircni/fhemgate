@@ -58,7 +58,7 @@ const lamp = (name: string, fuuid = 'fuuid-' + name): FhemDevice => ({
 
 /** homebridge, as far as the platform deals with it */
 function homebridge() {
-  let finished: (() => void) | undefined;
+  const finished: (() => void)[] = [];
   const accessories = new Map<string, PlatformAccessory>();
   const api = {
     hap,
@@ -67,7 +67,7 @@ function homebridge() {
     platformAccessory: PlatformAccessory,
     on: (event: string, handler: () => void) => {
       if (event === 'didFinishLaunching') {
-        finished = handler;
+        finished.push(handler);
       }
     },
     registerPlatformAccessories: vi.fn((_plugin: string, _platform: string, added: PlatformAccessory[]) => {
@@ -82,14 +82,26 @@ function homebridge() {
       }
     }),
   };
-  return { api, accessories, launch: () => finished?.() };
+  return {
+    api,
+    accessories,
+    launch: () => {
+      for (const handler of finished) {
+        handler();
+      }
+    },
+  };
 }
 
 type Homebridge = ReturnType<typeof homebridge>;
 
 /** a platform for the fhem, with what homebridge kept from before restored */
-function platform(bridge: Homebridge, config: Record<string, unknown> = {}, restored: PlatformAccessory[] = []): FhemPlatform {
-  const plugin: Plugin = { state: new PluginState(hap), storagePath: () => storage, debugServers: new Map() };
+function platform(
+  bridge: Homebridge,
+  config: Record<string, unknown> = {},
+  restored: PlatformAccessory[] = [],
+  plugin: Plugin = { state: new PluginState(hap), storagePath: () => storage, debugServers: new Map() },
+): FhemPlatform {
   plugin.state.historyServiceClass = historyClass;
   const created = new FhemPlatform(
     log as unknown as Logging,
@@ -282,18 +294,23 @@ describe('a dynamic platform', () => {
     expect([...bridge.accessories.values()].map((accessory) => accessory.displayName)).toEqual(['lamp-a']);
   });
 
-  it('publishes nothing from a second platform in the same homebridge, and says what to do', async () => {
-    const bridge = await launched([lamp('lamp_a')]);
-    const plugin: Plugin = { state: new PluginState(hap), storagePath: () => storage, debugServers: new Map(), platformCreated: true };
+  it('publishes nothing from a second platform in the same homebridge, and hands what homebridge 1 restored on it to the first', async () => {
+    const first = await launched([lamp('lamp_a')]);
+    const restored = kept([...first.accessories.values()][0] as PlatformAccessory);
+    const bridge = homebridge();
+    // homebridge 1 creates both platforms, restores what it kept on the one created last and puts it on the bridge
+    const plugin: Plugin = { state: new PluginState(hap), storagePath: () => storage, debugServers: new Map() };
+    const publishing = platform(bridge, {}, [], plugin);
+    const second = platform(bridge, {}, [restored], plugin);
+    bridge.accessories.set(restored.UUID, restored);
+    bridge.launch();
+    await waitFor(() => bridge.api.updatePlatformAccessories.mock.calls.length > 0, 'the accessory to be updated');
 
-    const second = new FhemPlatform(
-      log as unknown as Logging,
-      { platform: 'fhemgate', debugPort: false, server: '127.0.0.1' },
-      bridge.api as unknown as API,
-      plugin,
-    );
-
+    expect(publishing.servers).toHaveLength(1);
     expect(second.servers).toEqual([]);
+    // publishing it again would be refused by the bridge, which has an accessory with the uuid
+    expect(bridge.api.registerPlatformAccessories).not.toHaveBeenCalled();
+    expect(await read(switchOf(bridge.accessories.get(restored.UUID)))).toBe(true);
     expect(log.errors()).toContain(
       'error there is another fhemgate platform on this bridge. this one publishes nothing: merge them into one entry with connections, see docs/configuration.md.',
     );

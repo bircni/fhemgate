@@ -148,7 +148,7 @@ export function createWorld(options: WorldOptions = {}): World {
       // the tests also hand in what a config.json could wrongly contain
       // without a word in the config the debug page would take its default port on this machine
       // the tests start a platform after another, as homebridge does with one on each start
-      plugin.platformCreated = false;
+      plugin.platform = undefined;
       const platform = new FhemPlatform(logging, { platform: 'fhemgate', debugPort: false, ...config } as FhemPlatformConfig, api(extra), plugin);
       // homebridge would start the platform once it restored its accessories, and the platform
       // would publish what each fhem lists. the tests open the long polls and ask for the lists.
@@ -186,7 +186,7 @@ export function createWorld(options: WorldOptions = {}): World {
 
     shutdown() {
       // any platform does: they all save the histories of the one state
-      plugin.platformCreated = false;
+      plugin.platform = undefined;
       new FhemPlatform(createLog() as unknown as Logging, { platform: 'fhemgate', debugPort: false }, api({}), plugin).shutdown();
     },
 
