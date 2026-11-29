@@ -121,10 +121,9 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
     });
   };
 
-  // set when FHEMWEB answers that user and password are missing or wrong
+  // set when the long poll is answered with anything but 200: user and password missing or wrong,
+  // a wrong webname, a redirect or the error page of a proxy. what comes with it is no event.
   let refused: HttpResponse | undefined;
-  // set when FHEMWEB answers the long poll as it should. with or without a csrf token, fhem was reached then.
-  let answered = false;
 
   let silence: ReturnType<typeof setTimeout> | undefined;
 
@@ -237,21 +236,19 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
         input = input.substring(offset);
         offset = 0;
 
-        if (answered) {
-          status.disconnects = 0;
-        }
+        // FHEMWEB answers the long poll as it should. with or without a csrf token, fhem was reached then.
+        status.disconnects = 0;
       },
 
       onResponse: (response) => {
         clearTimeout(unanswered);
-        if (response.statusCode === 401 || response.statusCode === 403) {
+        if (response.statusCode !== 200) {
           refused = response;
           return;
         }
 
         state.csrfToken[connection.base_url] = csrfTokenOf(response);
         status.reachable = true;
-        answered = response.statusCode === 200;
 
         watchSilence();
         for (const listener of told) {
@@ -268,16 +265,14 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
 
         if (refused) {
           // trying again at once does not help. the pause grows as after a failure, and it is
-          // tried for as long as homebridge runs: the password may be corrected in fhem.
+          // tried for as long as homebridge runs: the password or the address may be corrected in fhem.
           const timeout = retryDelayAfterError(status.disconnects);
+          const reason =
+            refused.statusCode === 401 || refused.statusCode === 403
+              ? 'authentication failed. check user and password (auth) of the platform.'
+              : 'this is no long poll of FHEMWEB. check server, port, webname and ssl of the platform.';
           connection.log.error(
-            'longpoll refused by fhem with ' +
-              refused.statusCode +
-              ' ' +
-              refused.statusMessage +
-              ': authentication failed. check user and password (auth) of the platform. retry in: ' +
-              timeout +
-              'msec',
+            'longpoll refused by fhem with ' + refused.statusCode + ' ' + refused.statusMessage + ': ' + reason + ' retry in: ' + timeout + 'msec',
           );
           setTimeout(() => {
             startLongpoll(state, connection, onConnected);
