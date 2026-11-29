@@ -806,14 +806,13 @@ describe('a value HomeKit writes', () => {
     expect(logged(/executing: .*set%20e2e_m_failing/)).toEqual([]);
   });
 
-  it('is not sent for a readOnly mapping', async () => {
-    await world.homebridge.write(world.named('e2e_m_readonly', 'Switch', 'On'), true);
+  it('is not sent for a readOnly mapping, which HomeKit is not allowed to write', async () => {
+    const on = world.named('e2e_m_readonly', 'Switch', 'On');
+    expect(on.perms).not.toContain('pw');
 
-    await eventually(
-      'the plugin to log that it sends nothing',
-      () => (logged(/e2e-m-readonly NOT sending command \S+ with value (true|1) for readOnly characteristic/).length ? true : undefined),
-      world.homebridge,
-    );
+    // hap refuses the write itself, before the plugin hears of it
+    await world.homebridge.write(on, true);
+
     expect(logged(/executing: .*set%20e2e_m_readonly/)).toEqual([]);
   });
 });

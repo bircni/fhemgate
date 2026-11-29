@@ -362,6 +362,9 @@ export function createServices(accessory: FhemAccessory, state: PluginState): Se
         } else {
           characteristic.setProps({ perms: [Perms.PAIRED_READ, Perms.NOTIFY] });
         }
+      } else if (each.readOnly && characteristic.props.perms.includes(Perms.PAIRED_WRITE)) {
+        // a characteristic of hap comes writable: HomeKit would keep a value nothing is sent for
+        characteristic.setProps({ perms: characteristic.props.perms.filter((perm) => perm !== Perms.PAIRED_WRITE) });
       }
 
       log.debug('      props: ' + util.inspect(characteristic.props));
