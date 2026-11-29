@@ -545,7 +545,7 @@ function main(argv: string[]): number {
   const aboutPublishing =
     'Pushing the tag starts ' +
     WORKFLOW +
-    ', which checks the tagged commit again, publishes ' +
+    ', which checks the tag, publishes ' +
     pkg.name +
     '@' +
     version +
