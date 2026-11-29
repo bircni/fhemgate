@@ -154,6 +154,20 @@ describe('datapoint lookup and service type detection for HMCCUCHN/HMCCUDEV devi
     check('valve 25 stays 25%', m[customUUIDs.Actuation]?.reading2homekit('25') === 25, m[customUUIDs.Actuation]?.reading2homekit('25'));
   });
 
+  it('reads the set point that hmccu turns into off at 4.5 and on at 30.5 degrees', () => {
+    const target = (setPoint: string): unknown =>
+      accessoryFor(
+        device({
+          Internals: { NAME: 'Valve', ccutype: 'HmIP-eTRV-2', ccurole: 'HEATING_CLIMATECONTROL_TRANSCEIVER' },
+          Readings: { '1.SET_POINT_TEMPERATURE': setPoint, '1.ACTUAL_TEMPERATURE': '19.4', '1.SET_POINT_MODE': 'manual' },
+          PossibleSets: 'desired-temp:slider,4.5,0.5,30.5 auto manu boost on off datapoint',
+        }),
+      ).mappings.TargetTemperature.cached;
+    check('off is 4.5 degrees', target('off') === 4.5, target('off'));
+    check('on is 30.5 degrees', target('on') === 30.5, target('on'));
+    check('a number stays a number', target('21.0') === 21, target('21.0'));
+  });
+
   it('HmIP-WTH-2 wall thermostat', () => {
     const r = mappingsFor(
       device({

@@ -155,6 +155,27 @@ function level2homekit(mapping: Mapping, orig: string): number | undefined {
   return value < 0 ? 0 : value > 100 ? 100 : value;
 }
 
+/**
+ * The words HMCCU puts into a set point reading in place of its ends: 4.5 degrees, which turns
+ * the thermostat off, reads off and 30.5 degrees, which keeps the valve open, reads on.
+ */
+const SETPOINT_WORDS: Record<string, number> = { off: 4.5, on: 30.5 };
+
+// the set point in degrees, also where HMCCU has made a word of it, kept within 4.5 to 30.5
+function setpoint2homekit(orig: string): number | undefined {
+  const word = SETPOINT_WORDS[orig.trim().toLowerCase()];
+  if (word !== undefined) {
+    return word;
+  }
+
+  const value = parseFloat(orig);
+  if (isNaN(value)) {
+    return undefined;
+  }
+
+  return value < 4.5 ? 4.5 : value > 30.5 ? 30.5 : value;
+}
+
 function homekit2level(mapping: Mapping, orig: number): number {
   return Math.round((orig / (mapping.levelWriteFactor as number)) * 1000) / 1000;
 }
@@ -392,7 +413,15 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
 
     const tempCmd = sets.match(/(^| )desired-temp\b/) ? 'desired-temp' : 'datapoint ' + hmccuDatapoint(s, SETPOINT, SETPOINT_DATAPOINT);
 
-    accessory.mappings.TargetTemperature = { reading: SETPOINT, cmd: tempCmd, delay: true, minValue: 4.5, maxValue: 30.5, minStep: 0.5 };
+    accessory.mappings.TargetTemperature = {
+      reading: SETPOINT,
+      cmd: tempCmd,
+      delay: true,
+      minValue: 4.5,
+      maxValue: 30.5,
+      minStep: 0.5,
+      reading2homekit: setpoint2homekit,
+    };
 
     if (ACTUAL) {
       accessory.mappings.CurrentTemperature = { reading: ACTUAL, minValue: -30 };
