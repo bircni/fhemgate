@@ -115,7 +115,7 @@ export const maxDesiredTemperature: Rule = ({ s, target, isHMCCU }) => {
 
 /** PID20: `set desired` */
 export const pid20Desired: Rule = ({ s, target, isHMCCU }) => {
-  if (isHMCCU || !s.PossibleSets.match(/(^| )desired(:[^\d]*([^$ ]*))?/)) {
+  if (isHMCCU || !s.PossibleSets.match(/(^| )desired(:|\s|$)/)) {
     return false;
   }
 

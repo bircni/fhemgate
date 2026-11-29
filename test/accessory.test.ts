@@ -1378,6 +1378,16 @@ describe('the range of the target temperature of a thermostat', () => {
   });
 });
 
+describe('a set command that starts with desired', () => {
+  it('does not make a switch a PID20 thermostat', () => {
+    const world = createWorld();
+    const services = world.accessory(device({ Readings: { state: 'on' }, PossibleSets: 'desiredState:open,closed on off' })).getServices();
+
+    expect(services.find((service) => service.UUID === hap.Service.Thermostat.UUID)).toBeUndefined();
+    expect(characteristicOf(serviceOf(services, 'Switch'), Characteristic.On).value).toBe(true);
+  });
+});
+
 describe('the colour temperature of a light', () => {
   const bulb = (sets: string, readings: Record<string, string> = { ct: '366 (2732K)' }) =>
     device({
