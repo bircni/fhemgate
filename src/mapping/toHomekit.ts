@@ -336,13 +336,14 @@ function convert(mapping: PreparedMapping, orig: unknown): unknown {
         mapping.log.debug(mapping.informId + ' factor: value ' + value + ' mapped to ' + value * mapping.factor);
         value *= mapping.factor;
       }
-
-      value = toInt(value + 0.5);
     }
 
     if (mapping.max && mapping.maxValue) {
       value = Math.round((value * mapping.maxValue) / mapping.max);
       mapping.log.debug(mapping.informId + ' value ' + orig + ' scaled to: ' + value);
+    } else if (format && format.match(/int/i)) {
+      // rounded only after the scaling: a reading of 0.25 with max=1 is 25 of 100, not 0
+      value = toInt(value + 0.5);
     }
 
     if (mapping.minValue !== undefined && value < mapping.minValue) {

@@ -6140,7 +6140,7 @@ exports[`color/milight-rgbw > converts readings 1`] = `
     "99 <- "99"",
     "100 <- "100" "254" "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
   "Hue": [
     "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
@@ -6531,7 +6531,7 @@ exports[`color/milight-white > converts readings 1`] = `
     "99 <- "99"",
     "100 <- "100" "254" "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
   "On": [
     "true <- "on" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
@@ -8035,7 +8035,7 @@ exports[`color/wifilight-hsv > converts readings 1`] = `
     "99 <- "99"",
     "100 <- "100" "254" "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
   "Hue": [
     "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
@@ -34924,11 +34924,10 @@ exports[`mapping/factor-and-limits > converts readings 1`] = `
     "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0 <- "0" "1" "0.35" "000000" "0.4573,0.41"",
     "1 <- "2" "3"",
-    "8 <- "20"",
+    "8 <- "20" "21.5"",
     "20 <- "50"",
     "39 <- "99" "100"",
     "100 <- "254" "1500"",
-    "9 <- "21.5"",
     "-2 <- "-5"",
   ],
   "CurrentTemperature": [
@@ -35209,7 +35208,7 @@ exports[`mapping/factor-and-limits > updates characteristics 1`] = `
     "Brightness=0 <- "0" "1"",
     "Brightness=20 <- "50"",
     "Brightness=39 <- "100"",
-    "Brightness=9 <- "21.5" "closed" "open" "ff8000" """,
+    "Brightness=8 <- "21.5" "closed" "open" "ff8000" """,
   ],
   "factor_and_limits-state": [
     "On=true <- "on" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
