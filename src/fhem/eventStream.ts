@@ -1,7 +1,7 @@
 // the long poll: one request to fhem that stays open and carries every event as a line
 import type { PluginState } from '../state/pluginState.ts';
 import { ct2rgb, rgb2hsv, xyY2rgb, type Hsv } from '../util/color.ts';
-import { csrfTokenOf, describeError, requestOptions, type ConnectionStatus, type FhemConnection } from './client.ts';
+import { csrfTokenOf, describeError, rememberCsrfToken, requestOptions, type ConnectionStatus, type FhemConnection } from './client.ts';
 import { get, getText, type GetRequest, type HttpResponse } from './http.ts';
 import { commandUrl, longpollUrl, parseEventLine, reconnectDelayAfterEnd, retryDelayAfterError } from './protocol.ts';
 
@@ -151,6 +151,9 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
 
       const probe = commandUrl(connection.base_url, '{1}', state.csrfToken[connection.base_url]);
       getText(probe, { ...requestOptions(connection), timeout: LONGPOLL_PROBE_TIMEOUT }, (err, response) => {
+        if (response) {
+          rememberCsrfToken(state, connection.base_url, response);
+        }
         if (!status.connected || request !== current.get(status)) {
           // the long poll ended or was replaced while fhem was asked
           return;

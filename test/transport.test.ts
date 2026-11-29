@@ -1163,6 +1163,39 @@ describe('commands', () => {
     expect(answered).not.toHaveBeenCalled();
   });
 
+  it('sends a command fhem refuses for an old csrf token once more with the new one, which it answered with', async () => {
+    const platform = await connect({ csrfToken: 'csrf_old' });
+    // fhem restarted, and the long poll has not been opened again yet
+    fhem.options.csrfToken = 'csrf_new';
+    world.log.clear();
+
+    const result = await new Promise((resolve) => {
+      platform.servers[0]?.execute('set lamp off', resolve);
+    });
+
+    expect(result).toBe('');
+    expect(fhem.requests.slice(-2).map((request) => request.url)).toEqual([
+      '/fhem?cmd=set%20lamp%20off&fwcsrf=csrf_old&XHR=1',
+      '/fhem?cmd=set%20lamp%20off&fwcsrf=csrf_new&XHR=1',
+    ]);
+    expect(world.csrfToken[baseUrl()]).toBe('csrf_new');
+    expect(world.log.lines).toEqual([]);
+  });
+
+  it('sends a command fhem refuses with 400 only once when the token is not what is wrong', async () => {
+    const platform = await connect({ answer: (cmd) => (cmd === 'boom' ? { status: 400, body: 'no' } : undefined) });
+    world.log.clear();
+
+    platform.servers[0]?.execute('boom');
+    await waitFor(() => world.log.lines.length === 2, 'the report');
+
+    expect(fhem.commands.filter((cmd) => cmd === 'boom')).toHaveLength(1);
+    expect(world.log.lines.map(withoutPort)).toEqual([
+      'log There was a problem connecting to FHEM (http://127.0.0.1:PORT/fhem?cmd=boom&fwcsrf=***&XHR=1).',
+      'log   400: Bad Request',
+    ]);
+  });
+
   it('reports a command fhem takes and never answers after 30 seconds, and does not answer the caller', async () => {
     const platform = await connect();
     const answered = vi.fn();
