@@ -1003,6 +1003,28 @@ describe('reconnecting', () => {
     );
   });
 
+  it('gives up on a long poll FHEMWEB takes and does not answer within 30 seconds, and tries again like after any failure', async () => {
+    fhem = await startFakeFhem({ streamsHang: true });
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    world = createWorld();
+
+    world.platform({ server: '127.0.0.1', port: fhem.port });
+    await waitFor(() => fhem.streams.length === 1, 'the long poll');
+    vi.advanceTimersByTime(29_999);
+    expect(world.log.errors()).toEqual([]);
+    expect(world.longpoll[baseUrl()]).toMatchObject({ connected: true, reachable: false });
+
+    vi.advanceTimersByTime(1);
+    await waitFor(() => world.log.errors().length === 1, 'the failure to be reported');
+    expect(world.log.errors()).toEqual(['error longpoll error: Error: no answer within 30 seconds, retry in: 3000msec']);
+    expect(world.longpoll[baseUrl()]).toMatchObject({ connected: false, disconnects: 1 });
+
+    fhem.options.streamsHang = false;
+    vi.advanceTimersByTime(3000);
+    await waitFor(() => fhem.commands.includes('jsonlist2 TYPE=siri'), 'the platform to connect');
+    expect(world.longpoll[baseUrl()]).toMatchObject({ connected: true, reachable: true });
+  });
+
   it('waits half a minute at most between two attempts', async () => {
     fhem = await startFakeFhem();
     const port = fhem.port;
