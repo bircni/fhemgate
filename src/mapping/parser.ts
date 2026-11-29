@@ -2,6 +2,9 @@
 import type { Logging } from 'homebridge';
 import type { Mapping, Mappings } from './types.ts';
 
+// entries of the accessory, not of a service, which never get the service named last
+const accessoryEntries = new Set(['AccessoryCategory', 'Manufacturer', 'Model', 'SerialNumber', 'FirmwareRevision', 'history']);
+
 /** the part of an accessory the attribute is read into */
 export interface MappingTarget {
   mappings: Mappings;
@@ -71,7 +74,7 @@ export function parseHomebridgeMapping(
     const parts = characteristic.split('#');
     if (parts[1]) {
       service = parts[0];
-    } else if (service !== undefined) {
+    } else if (service !== undefined && !accessoryEntries.has(characteristic)) {
       characteristic = service + '#' + characteristic;
     }
 
