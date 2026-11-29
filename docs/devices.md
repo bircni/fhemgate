@@ -139,7 +139,7 @@ HomeKit counts how far a blind is open: 100 is open. See
 
 | Device has | Becomes | Details |
 | --- | --- | --- |
-| reading `measured-temp` or `temperature` | temperature sensor | down to -30 degrees |
+| reading `measured-temp` or `temperature` | temperature sensor | down to -270 degrees, as low as homekit goes |
 | reading `humidity` | humidity sensor | |
 | reading `pressure` | | air pressure, shown by the Eve app |
 | reading `luminance`, `illuminance` or `luminosity` | light sensor | |

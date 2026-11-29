@@ -148,17 +148,21 @@ export const threeStateSensor: Rule = ({ s, target }) => {
   return true;
 };
 
+// the lowest temperature homekit takes, as hap itself has it. a higher floor would clip real
+// readings of a freezer or an outdoor sensor in a cold winter
+export const minTemperature = -270;
+
 export const temperature: Rule = ({ s, target }) => {
   if (s.Readings['measured-temp']) {
     if (!target.service_name) {
       target.service_name = 'thermometer';
     }
-    target.mappings.CurrentTemperature = { reading: 'measured-temp', minValue: -30 };
+    target.mappings.CurrentTemperature = { reading: 'measured-temp', minValue: minTemperature };
   } else if (s.Readings.temperature) {
     if (!target.service_name) {
       target.service_name = 'thermometer';
     }
-    target.mappings.CurrentTemperature = { reading: 'temperature', minValue: -30 };
+    target.mappings.CurrentTemperature = { reading: 'temperature', minValue: minTemperature };
   } else {
     return false;
   }

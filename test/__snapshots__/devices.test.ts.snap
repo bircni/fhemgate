@@ -11916,7 +11916,7 @@ exports[`hmccu/captured/elv-sh-cth-1 > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -12017,7 +12017,7 @@ exports[`hmccu/captured/elv-sh-cth-1 > is detected 1`] = `
       "device": "elv_sh_cth_1",
       "informId": "elv_sh_cth_1-measured-temp",
       "last_update": 1795362934,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "measured-temp",
     },
     "E863F10A-079E-48FF-8F27-9C2605A29F52": {
@@ -12281,7 +12281,7 @@ exports[`hmccu/captured/elv-sh-cth-2 > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -12289,7 +12289,7 @@ exports[`hmccu/captured/elv-sh-cth-2 > gets its services 1`] = `
             "unit": "celsius",
           },
           "uuid": "00000011-0000-1000-8000-0026BB765291",
-          "value": 20.1,
+          "value": 20.100000000000023,
         },
         {
           "name": "Voltage",
@@ -12382,7 +12382,7 @@ exports[`hmccu/captured/elv-sh-cth-2 > is detected 1`] = `
       "device": "elv_sh_cth_2",
       "informId": "elv_sh_cth_2-measured-temp",
       "last_update": 1795362759,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "measured-temp",
     },
     "E863F10A-079E-48FF-8F27-9C2605A29F52": {
@@ -21608,7 +21608,7 @@ exports[`hmccu/captured/hmip-swo-pr-1 > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -21616,7 +21616,7 @@ exports[`hmccu/captured/hmip-swo-pr-1 > gets its services 1`] = `
             "unit": "celsius",
           },
           "uuid": "00000011-0000-1000-8000-0026BB765291",
-          "value": 3.1000000000000014,
+          "value": 3.1000000000000227,
         },
         {
           "name": "Status Low Battery",
@@ -21696,7 +21696,7 @@ exports[`hmccu/captured/hmip-swo-pr-1 > is detected 1`] = `
       "device": "hmip_swo_pr_1",
       "informId": "hmip_swo_pr_1-temperature",
       "last_update": 1795362932,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "temperature",
     },
     "StatusLowBattery": {
@@ -25951,7 +25951,7 @@ exports[`hmccu/hmip-etrv-datapoint-only > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -26040,7 +26040,7 @@ exports[`hmccu/hmip-etrv-datapoint-only > is detected 1`] = `
       "device": "hmip_etrv_datapoint_only",
       "informId": "hmip_etrv_datapoint_only-1.ACTUAL_TEMPERATURE",
       "last_update": 1786881600,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "1.ACTUAL_TEMPERATURE",
     },
     "TargetHeatingCoolingState": {
@@ -26327,7 +26327,7 @@ exports[`hmccu/hmip-etrv-thermostat > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -26335,7 +26335,7 @@ exports[`hmccu/hmip-etrv-thermostat > gets its services 1`] = `
             "unit": "celsius",
           },
           "uuid": "00000011-0000-1000-8000-0026BB765291",
-          "value": 19.400000000000006,
+          "value": 19.400000000000034,
         },
         {
           "name": "Target Temperature",
@@ -26473,7 +26473,7 @@ exports[`hmccu/hmip-etrv-thermostat > is detected 1`] = `
       "device": "hmip_etrv_thermostat",
       "informId": "hmip_etrv_thermostat-1.ACTUAL_TEMPERATURE",
       "last_update": 1786881600,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "1.ACTUAL_TEMPERATURE",
     },
     "E863F12E-079E-48FF-8F27-9C2605A29F52": {
@@ -26642,7 +26642,7 @@ exports[`hmccu/hmip-etrv-thermostat > updates characteristics 1`] = `
     "Status Low Battery=0 <- "0"",
   ],
   "hmip_etrv_thermostat-1.ACTUAL_TEMPERATURE": [
-    "Current Temperature=19.400000000000006 <- "on" "off"",
+    "Current Temperature=19.400000000000034 <- "on" "off"",
     "Current Temperature=0 <- "0"",
     "Current Temperature=1 <- "1"",
     "Current Temperature=50 <- "50"",
@@ -30704,7 +30704,7 @@ exports[`hmccu/hmip-thermostat-by-reading > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -30793,7 +30793,7 @@ exports[`hmccu/hmip-thermostat-by-reading > is detected 1`] = `
       "device": "hmip_thermostat_by_reading",
       "informId": "hmip_thermostat_by_reading-1.ACTUAL_TEMPERATURE",
       "last_update": 1786881600,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "1.ACTUAL_TEMPERATURE",
     },
     "TargetHeatingCoolingState": {
@@ -31583,7 +31583,7 @@ exports[`hmccu/hmip-wth-wall-thermostat > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -31591,7 +31591,7 @@ exports[`hmccu/hmip-wth-wall-thermostat > gets its services 1`] = `
             "unit": "celsius",
           },
           "uuid": "00000011-0000-1000-8000-0026BB765291",
-          "value": 21.1,
+          "value": 21.100000000000023,
         },
         {
           "name": "Target Temperature",
@@ -31699,7 +31699,7 @@ exports[`hmccu/hmip-wth-wall-thermostat > is detected 1`] = `
       "device": "hmip_wth_wall_thermostat",
       "informId": "hmip_wth_wall_thermostat-1.ACTUAL_TEMPERATURE",
       "last_update": 1786881600,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "1.ACTUAL_TEMPERATURE",
     },
     "TargetHeatingCoolingState": {
@@ -31814,7 +31814,7 @@ exports[`hmccu/hmip-wth-wall-thermostat > sends commands 1`] = `
 exports[`hmccu/hmip-wth-wall-thermostat > updates characteristics 1`] = `
 {
   "hmip_wth_wall_thermostat-1.ACTUAL_TEMPERATURE": [
-    "Current Temperature=21.1 <- "on" "off"",
+    "Current Temperature=21.100000000000023 <- "on" "off"",
     "Current Temperature=0 <- "0"",
     "Current Temperature=1 <- "1"",
     "Current Temperature=50 <- "50"",
@@ -33632,7 +33632,7 @@ exports[`mapping/clear-one-characteristic > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -33673,7 +33673,7 @@ exports[`mapping/clear-one-characteristic > is detected 1`] = `
       "device": "clear_one_characteristic",
       "informId": "clear_one_characteristic-temperature",
       "last_update": 1786881600,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "temperature",
     },
   },
@@ -42010,7 +42010,7 @@ exports[`mapping/thermostat-states > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -42099,7 +42099,7 @@ exports[`mapping/thermostat-states > is detected 1`] = `
       "device": "thermostat_states",
       "informId": "thermostat_states-measured-temp",
       "last_update": 1786881600,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "measured-temp",
     },
     "TargetHeatingCoolingState": {
@@ -43707,7 +43707,7 @@ exports[`mapping/values-and-cmds > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -43815,7 +43815,7 @@ exports[`mapping/values-and-cmds > is detected 1`] = `
       "device": "values_and_cmds",
       "informId": "values_and_cmds-temperature",
       "last_update": 1786881600,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "temperature",
     },
     "TargetHeatingCoolingState": {
@@ -47580,7 +47580,7 @@ exports[`sensor/cul_hm-measured-temp > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -47588,7 +47588,7 @@ exports[`sensor/cul_hm-measured-temp > gets its services 1`] = `
             "unit": "celsius",
           },
           "uuid": "00000011-0000-1000-8000-0026BB765291",
-          "value": -30,
+          "value": -31.5,
         },
         {
           "name": "Status Low Battery",
@@ -47635,13 +47635,13 @@ exports[`sensor/cul_hm-measured-temp > is detected 1`] = `
   ],
   "mappings": {
     "CurrentTemperature": {
-      "cached": -30,
+      "cached": -31.5,
       "characteristic": "class CurrentTemperature",
       "characteristic_type": "CurrentTemperature",
       "device": "cul_hm_measured_temp",
       "informId": "cul_hm_measured_temp-measured-temp",
       "last_update": 1786881600,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "measured-temp",
     },
     "StatusLowBattery": {
@@ -48168,7 +48168,7 @@ exports[`sensor/cul_ws-temp-humidity > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -48176,7 +48176,7 @@ exports[`sensor/cul_ws-temp-humidity > gets its services 1`] = `
             "unit": "celsius",
           },
           "uuid": "00000011-0000-1000-8000-0026BB765291",
-          "value": 21.300000000000004,
+          "value": 21.30000000000001,
         },
         {
           "name": "Current Relative Humidity",
@@ -48235,7 +48235,7 @@ exports[`sensor/cul_ws-temp-humidity > is detected 1`] = `
       "device": "cul_ws_temp_humidity",
       "informId": "cul_ws_temp_humidity-temperature",
       "last_update": 1786881600,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "temperature",
     },
   },
@@ -50553,7 +50553,7 @@ exports[`sensor/netatmo-co2 > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -50561,7 +50561,7 @@ exports[`sensor/netatmo-co2 > gets its services 1`] = `
             "unit": "celsius",
           },
           "uuid": "00000011-0000-1000-8000-0026BB765291",
-          "value": 21.900000000000006,
+          "value": 21.900000000000034,
         },
         {
           "name": "Current Relative Humidity",
@@ -50653,7 +50653,7 @@ exports[`sensor/netatmo-co2 > is detected 1`] = `
       "device": "netatmo_co2",
       "informId": "netatmo_co2-temperature",
       "last_update": 1786881600,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "temperature",
     },
     "E863F10F-079E-48FF-8F27-9C2605A29F52": {
@@ -51380,7 +51380,7 @@ exports[`sensor/zwave-multisensor > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -51388,7 +51388,7 @@ exports[`sensor/zwave-multisensor > gets its services 1`] = `
             "unit": "celsius",
           },
           "uuid": "00000011-0000-1000-8000-0026BB765291",
-          "value": 22.400000000000006,
+          "value": 22.400000000000034,
         },
         {
           "name": "Current Relative Humidity",
@@ -51469,7 +51469,7 @@ exports[`sensor/zwave-multisensor > is detected 1`] = `
       "device": "zwave_multisensor",
       "informId": "zwave_multisensor-temperature",
       "last_update": 1786881600,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "temperature",
     },
     "FirmwareRevision": {
@@ -55866,7 +55866,7 @@ exports[`thermostat/comet-dect > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -55998,7 +55998,7 @@ exports[`thermostat/comet-dect > is detected 1`] = `
       "device": "comet_dect",
       "informId": "comet_dect-temperature",
       "last_update": 1786881600,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "temperature",
     },
     "StatusLowBattery": {
@@ -56357,7 +56357,7 @@ exports[`thermostat/cul_hm-rt > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -56502,7 +56502,7 @@ exports[`thermostat/cul_hm-rt > is detected 1`] = `
       "device": "cul_hm_rt",
       "informId": "cul_hm_rt-measured-temp",
       "last_update": 1786881600,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "measured-temp",
     },
     "E863F12E-079E-48FF-8F27-9C2605A29F52": {
@@ -56881,7 +56881,7 @@ exports[`thermostat/cul_hm-rt-valve-closed > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -57006,7 +57006,7 @@ exports[`thermostat/cul_hm-rt-valve-closed > is detected 1`] = `
       "device": "cul_hm_rt_valve_closed",
       "informId": "cul_hm_rt_valve_closed-measured-temp",
       "last_update": 1786881600,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "measured-temp",
     },
     "E863F12E-079E-48FF-8F27-9C2605A29F52": {
@@ -57335,7 +57335,7 @@ exports[`thermostat/cul_hm-tc > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -57507,7 +57507,7 @@ exports[`thermostat/cul_hm-tc > is detected 1`] = `
       "device": "cul_hm_tc",
       "informId": "cul_hm_tc-measured-temp",
       "last_update": 1786881600,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "measured-temp",
     },
     "E863F12E-079E-48FF-8F27-9C2605A29F52": {
@@ -57965,7 +57965,7 @@ exports[`thermostat/generic-without-set > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -58053,7 +58053,7 @@ exports[`thermostat/generic-without-set > is detected 1`] = `
       "device": "generic_without_set",
       "informId": "generic_without_set-temperature",
       "last_update": 1786881600,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "temperature",
     },
     "TargetHeatingCoolingState": {
@@ -58345,7 +58345,7 @@ exports[`thermostat/max-heating > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -58353,7 +58353,7 @@ exports[`thermostat/max-heating > gets its services 1`] = `
             "unit": "celsius",
           },
           "uuid": "00000011-0000-1000-8000-0026BB765291",
-          "value": 20.300000000000004,
+          "value": 20.30000000000001,
         },
         {
           "name": "Target Temperature",
@@ -58490,7 +58490,7 @@ exports[`thermostat/max-heating > is detected 1`] = `
       "device": "max_heating",
       "informId": "max_heating-temperature",
       "last_update": 1786881600,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "temperature",
     },
     "E863F12E-079E-48FF-8F27-9C2605A29F52": {
@@ -59373,7 +59373,7 @@ exports[`thermostat/subtype-with-measured > gets its services 1`] = `
             "format": "float",
             "maxValue": 100,
             "minStep": 0.1,
-            "minValue": -30,
+            "minValue": -270,
             "perms": [
               "ev",
               "pr",
@@ -59381,7 +59381,7 @@ exports[`thermostat/subtype-with-measured > gets its services 1`] = `
             "unit": "celsius",
           },
           "uuid": "00000011-0000-1000-8000-0026BB765291",
-          "value": 18.200000000000003,
+          "value": 18.19999999999999,
         },
         {
           "name": "Target Temperature",
@@ -59461,7 +59461,7 @@ exports[`thermostat/subtype-with-measured > is detected 1`] = `
       "device": "subtype_with_measured",
       "informId": "subtype_with_measured-measured-temp",
       "last_update": 1786881600,
-      "minValue": -30,
+      "minValue": -270,
       "reading": "measured-temp",
     },
     "TargetHeatingCoolingState": {

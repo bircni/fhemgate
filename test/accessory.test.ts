@@ -1559,6 +1559,28 @@ describe('the range of the target temperature of a thermostat', () => {
   });
 });
 
+describe('a temperature below -30 degrees', () => {
+  it('reaches homekit as it is for a thermometer, as a freezer or an outdoor sensor reads it', () => {
+    const world = createWorld();
+    const freezer = device({ Internals: { NAME: 'freezer' }, Readings: { temperature: '-38.5' } });
+    const current = characteristicOf(serviceOf(world.accessory(freezer).getServices(), 'TemperatureSensor'), Characteristic.CurrentTemperature);
+
+    expect(current.value).toBe(-38.5);
+  });
+
+  it('reaches homekit as it is for the actual temperature of a HMCCU thermostat', () => {
+    const world = createWorld();
+    const eTRV = hmccuDevice({
+      Internals: { NAME: 'valve', ccutype: 'HmIP-eTRV-2', ccurole: 'HEATING_CLIMATECONTROL_TRANSCEIVER' },
+      Readings: { '1.SET_POINT_TEMPERATURE': '21.0', '1.ACTUAL_TEMPERATURE': '-35.0', '1.SET_POINT_MODE': '1' },
+      PossibleSets: 'desired-temp:slider,4.5,0.5,30.5 auto manu datapoint',
+    });
+    const current = characteristicOf(serviceOf(world.accessory(eTRV).getServices(), 'Thermostat'), Characteristic.CurrentTemperature);
+
+    expect(current.value).toBe(-35);
+  });
+});
+
 describe('a set command that starts with desired', () => {
   it('does not make a switch a PID20 thermostat', () => {
     const world = createWorld();

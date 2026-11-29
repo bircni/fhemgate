@@ -7,6 +7,7 @@ import { CustomUUIDs } from '../../accessory/customCharacteristics.ts';
 import type { Mapping } from '../../mapping/types.ts';
 import type { DetectionTarget } from '../detect.ts';
 import type { Jsonlist2Device } from '../types.ts';
+import { minTemperature } from './sensors.ts';
 
 /** all readings that carry the datapoint, least qualified first */
 export function hmccuReadings(s: Jsonlist2Device, datapoint: string): string[] {
@@ -424,7 +425,7 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
     };
 
     if (ACTUAL) {
-      accessory.mappings.CurrentTemperature = { reading: ACTUAL, minValue: -30 };
+      accessory.mappings.CurrentTemperature = { reading: ACTUAL, minValue: minTemperature };
     }
 
     if (HUMIDITY) {
