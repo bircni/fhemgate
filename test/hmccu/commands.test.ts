@@ -31,7 +31,7 @@ describe("the exact 'set ...' string sent to fhem when homekit changes a value",
     const a = accessoryFor(
       device({
         Internals: { NAME: 'Roll', ccutype: 'HmIP-BROLL', ccurole: 'SHUTTER_VIRTUAL_RECEIVER' },
-        Readings: { '4.LEVEL': '0.35' },
+        Readings: { '4.LEVEL': '35' },
         PossibleSets: 'pct:slider,0,1,100 up down stop datapoint',
       }),
     );
@@ -40,38 +40,51 @@ describe("the exact 'set ...' string sent to fhem when homekit changes a value",
     command(a, 'TargetPosition', 100, 'set Roll pct 100');
   });
 
-  it('blind without set pct, LEVEL is a 0.0-1.0 datapoint', () => {
+  it('blind without set pct, HMCCU takes LEVEL in percent', () => {
     const a = accessoryFor(
       device({
         Internals: { NAME: 'Roll3', ccutype: 'HmIP-BROLL', ccurole: 'SHUTTER_VIRTUAL_RECEIVER' },
+        Readings: { '4.LEVEL': '50' },
+        PossibleSets: 'datapoint config',
+      }),
+    );
+    command(a, 'TargetPosition', 50, 'set Roll3 datapoint 4.LEVEL 50');
+    command(a, 'TargetPosition', 33, 'set Roll3 datapoint 4.LEVEL 33');
+    command(a, 'TargetPosition', 100, 'set Roll3 datapoint 4.LEVEL 100');
+  });
+
+  it('blind without set pct, LEVEL is a 0.0-1.0 datapoint where ccuscaleval leaves it unscaled', () => {
+    const a = accessoryFor(
+      device({
+        Internals: { NAME: 'Roll4', ccutype: 'HmIP-BROLL', ccurole: 'SHUTTER_VIRTUAL_RECEIVER' },
+        Attributes: { ccuscaleval: 'TEMPERATURE:0:1:0:100' },
         Readings: { '4.LEVEL': '0.5' },
         PossibleSets: 'datapoint config',
       }),
     );
-    command(a, 'TargetPosition', 50, 'set Roll3 datapoint 4.LEVEL 0.5');
-    command(a, 'TargetPosition', 33, 'set Roll3 datapoint 4.LEVEL 0.33');
-    command(a, 'TargetPosition', 100, 'set Roll3 datapoint 4.LEVEL 1');
+    command(a, 'TargetPosition', 50, 'set Roll4 datapoint 4.LEVEL 0.5');
+    command(a, 'TargetPosition', 100, 'set Roll4 datapoint 4.LEVEL 1');
   });
 
   it('venetian blind slats', () => {
     const a = accessoryFor(
       device({
         Internals: { NAME: 'Slat', ccutype: 'HmIP-BBL', ccurole: 'BLIND_VIRTUAL_RECEIVER' },
-        Readings: { '4.LEVEL': '1.0', '4.LEVEL_2': '0.5' },
+        Readings: { '4.LEVEL': '100', '4.LEVEL_2': '50' },
         PossibleSets: 'pct:slider,0,1,100 up down stop datapoint',
       }),
     );
     command(a, 'TargetPosition', 60, 'set Slat pct 60');
     command(a, 'TargetHorizontalTiltAngle', -90, 'set Slat datapoint 4.LEVEL_2 0');
-    command(a, 'TargetHorizontalTiltAngle', 0, 'set Slat datapoint 4.LEVEL_2 0.5');
-    command(a, 'TargetHorizontalTiltAngle', 90, 'set Slat datapoint 4.LEVEL_2 1');
+    command(a, 'TargetHorizontalTiltAngle', 0, 'set Slat datapoint 4.LEVEL_2 50');
+    command(a, 'TargetHorizontalTiltAngle', 90, 'set Slat datapoint 4.LEVEL_2 100');
   });
 
   it('dimmer', () => {
     const a = accessoryFor(
       device({
         Internals: { NAME: 'Dim', ccutype: 'HmIP-BDT', ccurole: 'DIMMER_VIRTUAL_RECEIVER' },
-        Readings: { '4.LEVEL': '0.6' },
+        Readings: { '4.LEVEL': '60' },
         PossibleSets: 'on off pct:slider,0,1,100 datapoint',
       }),
     );
@@ -84,7 +97,7 @@ describe("the exact 'set ...' string sent to fhem when homekit changes a value",
     const a = accessoryFor(
       device({
         Internals: { NAME: 'Valve', ccutype: 'HmIP-eTRV-2', ccurole: 'HEATING_CLIMATECONTROL_TRANSCEIVER' },
-        Readings: { '1.SET_POINT_TEMPERATURE': '21.0', '1.ACTUAL_TEMPERATURE': '19.4', '1.LEVEL': '0.25', '1.SET_POINT_MODE': '0' },
+        Readings: { '1.SET_POINT_TEMPERATURE': '21.0', '1.ACTUAL_TEMPERATURE': '19.4', '1.LEVEL': '25', '1.SET_POINT_MODE': '0' },
         PossibleSets: 'desired-temp:slider,4.5,0.5,30.5 auto manu boost on off datapoint',
       }),
     );

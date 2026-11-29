@@ -23,7 +23,7 @@ describe('the mappings that survive the whole FHEMAccessory constructor, plus th
     const a = accessoryFor(
       device({
         Internals: { NAME: 'Roll', ccutype: 'HmIP-BROLL', ccurole: 'SHUTTER_VIRTUAL_RECEIVER' },
-        Readings: { '4.LEVEL': '0.35', '4.ACTIVITY_STATE': '3' },
+        Readings: { '4.LEVEL': '35', '4.ACTIVITY_STATE': '3' },
         PossibleSets: 'on:noArg off:noArg pct:slider,0,1,100 up down stop datapoint',
       }),
     );
@@ -40,7 +40,7 @@ describe('the mappings that survive the whole FHEMAccessory constructor, plus th
     const a = accessoryFor(
       device({
         Internals: { NAME: 'Dim', ccutype: 'HmIP-BDT', ccurole: 'DIMMER_VIRTUAL_RECEIVER' },
-        Readings: { '4.LEVEL': '0.6' },
+        Readings: { '4.LEVEL': '60' },
         PossibleSets: 'on:noArg off:noArg pct:slider,0,1,100 datapoint',
       }),
     );
@@ -54,7 +54,7 @@ describe('the mappings that survive the whole FHEMAccessory constructor, plus th
     const a = accessoryFor(
       device({
         Internals: { NAME: 'Valve', ccutype: 'HmIP-eTRV-2', ccurole: 'HEATING_CLIMATECONTROL_TRANSCEIVER' },
-        Readings: { '1.SET_POINT_TEMPERATURE': '21.0', '1.ACTUAL_TEMPERATURE': '19.4', '1.LEVEL': '0.25', '1.SET_POINT_MODE': '0' },
+        Readings: { '1.SET_POINT_TEMPERATURE': '21.0', '1.ACTUAL_TEMPERATURE': '19.4', '1.LEVEL': '25', '1.SET_POINT_MODE': '0' },
         PossibleSets: 'desired-temp:slider,4.5,0.5,30.5 auto manu boost on off datapoint',
       }),
     );

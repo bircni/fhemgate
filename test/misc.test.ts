@@ -54,7 +54,7 @@ describe('HMCCU datapoints', () => {
   });
 
   it.each([
-    [undefined, false],
+    [undefined, true],
     ['LEVEL:0:1:0:100', true],
     ['4.LEVEL:0:1:0:100', true],
     ['!LEVEL:0:1:0:100', true],
@@ -64,6 +64,14 @@ describe('HMCCU datapoints', () => {
     ['LEVEL', false],
   ])('ccuscaleval %s scales the level: %s', (ccuscaleval, scales) => {
     expect(hmccu.scalesLevel(hmccuDevice({ Attributes: ccuscaleval === undefined ? {} : { ccuscaleval } }))).toBe(scales);
+  });
+
+  it.each([
+    [undefined, true],
+    ['LEVEL:0:1:0:100', false],
+    ['LEVEL:0:1:0:100,4.LEVEL_2:0:1:0:100', true],
+  ])('ccuscaleval %s scales the slat level: %s', (ccuscaleval, scales) => {
+    expect(hmccu.scalesLevel(hmccuDevice({ Attributes: ccuscaleval === undefined ? {} : { ccuscaleval } }), 'LEVEL_2')).toBe(scales);
   });
 });
 

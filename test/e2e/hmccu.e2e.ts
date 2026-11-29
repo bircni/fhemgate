@@ -170,14 +170,14 @@ describe.skipIf(realFhemUrl !== undefined)('devices behind a CCU', () => {
       ['hmip_bsm_device', 'Switch', undefined, 'On', false, 'off'],
       ['hmip_rgbw_7', 'Lightbulb', undefined, 'Brightness', 30, 'pct 30'],
       ['hmip_rgbw_7', 'Lightbulb', undefined, 'On', false, 'off'],
-      // the datapoint takes the level from 0 to 1
-      ['hmip_dimmer_datapoint_only', 'Lightbulb', undefined, 'Brightness', 50, 'datapoint 4.LEVEL 0.5'],
+      // the datapoint takes the level in percent, as HMCCU scales it
+      ['hmip_dimmer_datapoint_only', 'Lightbulb', undefined, 'Brightness', 50, 'datapoint 4.LEVEL 50'],
       ['hmip_dimmer_datapoint_only', 'Lightbulb', undefined, 'On', false, 'datapoint 4.LEVEL 0'],
       ['hmip_broll_shutter', 'WindowCovering', undefined, 'TargetPosition', 70, 'pct 70'],
-      ['hmip_broll_datapoint_only', 'WindowCovering', undefined, 'TargetPosition', 20, 'datapoint 4.LEVEL 0.2'],
+      ['hmip_broll_datapoint_only', 'WindowCovering', undefined, 'TargetPosition', 20, 'datapoint 4.LEVEL 20'],
       ['hmip_broll_scaled', 'WindowCovering', undefined, 'TargetPosition', 80, 'pct 80'],
       // the slats all the way open
-      ['hmip_bbl_venetian', 'WindowCovering', undefined, 'TargetHorizontalTiltAngle', 90, 'datapoint 4.LEVEL_2 1'],
+      ['hmip_bbl_venetian', 'WindowCovering', undefined, 'TargetHorizontalTiltAngle', 90, 'datapoint 4.LEVEL_2 100'],
       ['hmip_etrv_thermostat', 'Thermostat', undefined, 'TargetTemperature', 22, 'desired-temp 22'],
       ['hmip_etrv_thermostat', 'Thermostat', undefined, 'TargetHeatingCoolingState', 1, 'manu'],
       ['hmip_etrv_thermostat', 'Thermostat', undefined, 'TargetHeatingCoolingState', 0, 'off'],
@@ -214,23 +214,23 @@ describe.skipIf(realFhemUrl !== undefined)('devices behind a CCU', () => {
       ['hmip_bsm_device', '4.STATE', '1', 'Switch', undefined, 'On', 1],
       ['hmip_bsm_device', '4.STATE', 'false', 'Switch', undefined, 'On', 0],
       ['hmip_bsm_device', '6.POWER', '7.5', 'Switch', undefined, 'Power', 7.5],
-      ['hmip_dimmer_datapoint_only', '4.LEVEL', '1.0', 'Lightbulb', undefined, 'Brightness', 100],
-      ['hmip_dimmer_datapoint_only', '4.LEVEL', '0.0', 'Lightbulb', undefined, 'On', 0],
-      ['hmip_broll_shutter', '4.LEVEL', '0.8', 'WindowCovering', undefined, 'CurrentPosition', 80],
+      ['hmip_dimmer_datapoint_only', '4.LEVEL', '100', 'Lightbulb', undefined, 'Brightness', 100],
+      ['hmip_dimmer_datapoint_only', '4.LEVEL', '0', 'Lightbulb', undefined, 'On', 0],
+      ['hmip_broll_shutter', '4.LEVEL', '80', 'WindowCovering', undefined, 'CurrentPosition', 80],
       ['hmip_broll_shutter', '4.ACTIVITY_STATE', '1', 'WindowCovering', undefined, 'PositionState', 1],
       ['hmip_broll_shutter', '4.ACTIVITY_STATE', '2', 'WindowCovering', undefined, 'PositionState', 0],
-      ['hmip_broll_datapoint_only', '4.LEVEL', '0.05', 'WindowCovering', undefined, 'CurrentPosition', 5],
+      ['hmip_broll_datapoint_only', '4.LEVEL', '5', 'WindowCovering', undefined, 'CurrentPosition', 5],
       ['hmip_broll_scaled', '4.LEVEL', '60', 'WindowCovering', undefined, 'CurrentPosition', 60],
-      ['hmip_bbl_venetian', '4.LEVEL', '0.1', 'WindowCovering', undefined, 'CurrentPosition', 10],
-      ['hmip_bbl_venetian', '4.LEVEL_2', '1.0', 'WindowCovering', undefined, 'CurrentHorizontalTiltAngle', 90],
-      ['hmip_bbl_venetian', '4.LEVEL_2', '0.0', 'WindowCovering', undefined, 'CurrentHorizontalTiltAngle', -90],
+      ['hmip_bbl_venetian', '4.LEVEL', '10', 'WindowCovering', undefined, 'CurrentPosition', 10],
+      ['hmip_bbl_venetian', '4.LEVEL_2', '100', 'WindowCovering', undefined, 'CurrentHorizontalTiltAngle', 90],
+      ['hmip_bbl_venetian', '4.LEVEL_2', '0', 'WindowCovering', undefined, 'CurrentHorizontalTiltAngle', -90],
       ['hmip_bbl_venetian', '4.DIRECTION', '1', 'WindowCovering', undefined, 'PositionState', 1],
       ['hmip_etrv_thermostat', '1.SET_POINT_TEMPERATURE', '17.5', 'Thermostat', undefined, 'TargetTemperature', 17.5],
       ['hmip_etrv_thermostat', '1.ACTUAL_TEMPERATURE', '20.2', 'Thermostat', undefined, 'CurrentTemperature', 20.2],
-      ['hmip_etrv_thermostat', '1.LEVEL', '0.4', 'Thermostat', undefined, 'Actuation', 40],
+      ['hmip_etrv_thermostat', '1.LEVEL', '40', 'Thermostat', undefined, 'Actuation', 40],
       // with its valve closed it does not heat
-      ['hmip_etrv_thermostat', '1.LEVEL', '0.0', 'Thermostat', undefined, 'CurrentHeatingCoolingState', 0],
-      ['hmip_etrv_thermostat', '1.LEVEL', '0.6', 'Thermostat', undefined, 'CurrentHeatingCoolingState', 1],
+      ['hmip_etrv_thermostat', '1.LEVEL', '0', 'Thermostat', undefined, 'CurrentHeatingCoolingState', 0],
+      ['hmip_etrv_thermostat', '1.LEVEL', '60', 'Thermostat', undefined, 'CurrentHeatingCoolingState', 1],
       ['hmip_etrv_thermostat', '1.SET_POINT_MODE', '1', 'Thermostat', undefined, 'TargetHeatingCoolingState', 1],
       ['hmip_etrv_thermostat', '1.SET_POINT_MODE', '0', 'Thermostat', undefined, 'TargetHeatingCoolingState', 3],
       ['hmip_etrv_thermostat', '0.LOW_BAT', '1', 'Thermostat', undefined, 'StatusLowBattery', 1],
@@ -271,8 +271,8 @@ describe.skipIf(realFhemUrl !== undefined)('devices behind a CCU', () => {
       await world.fhem.change('hmip_dimmer_datapoint_only', '4.LEVEL', 'unknown');
       await world.fhem.change('hmip_bbl_venetian', '4.LEVEL_2', 'unknown');
       // the events after them have arrived, so they have as well
-      await world.notifies(brightness, 40, () => world.fhem.change('hmip_dimmer_datapoint_only', '4.LEVEL', '0.4'));
-      await world.notifies(tilt, 0, () => world.fhem.change('hmip_bbl_venetian', '4.LEVEL_2', '0.5'));
+      await world.notifies(brightness, 40, () => world.fhem.change('hmip_dimmer_datapoint_only', '4.LEVEL', '40'));
+      await world.notifies(tilt, 0, () => world.fhem.change('hmip_bbl_venetian', '4.LEVEL_2', '50'));
 
       const told = (target: { aid: number; iid: number }) =>
         world.homebridge
