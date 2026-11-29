@@ -50,6 +50,26 @@ function connectionStatus(state: PluginState, url: string): ConnectionStatus {
 // who is told that FHEMWEB answered, by the status of the long poll. two connections to one fhem share it.
 const listeners = new WeakMap<ConnectionStatus, Set<() => void>>();
 
+// the states whose long polls were stopped because homebridge shuts down: none is opened again
+const stopped = new WeakSet<PluginState>();
+
+// how the long poll of each fhem is stopped, by its status: the open request is ended, or the wait before it is opened again
+const stops = new WeakMap<ConnectionStatus, () => void>();
+
+/**
+ * Homebridge shuts down: every long poll of the state is ended, and none that failed or ended is
+ * opened again. Nothing of the plugin keeps homebridge from ending then.
+ */
+export function stopLongpolls(state: PluginState): void {
+  stopped.add(state);
+  for (const status of Object.values(state.longpoll)) {
+    if (status) {
+      stops.get(status)?.();
+      stops.delete(status);
+    }
+  }
+}
+
 /**
  * Opens the long poll to the fhem of the connection, unless there is one already, and keeps it
  * open: when it ends or fails it is opened again after a pause that grows with every attempt,
@@ -61,6 +81,9 @@ const listeners = new WeakMap<ConnectionStatus, Set<() => void>>();
  *   poll was opened for another connection to the same fhem
  */
 export function startLongpoll(state: PluginState, connection: FhemConnection, onConnected: () => void): void {
+  if (stopped.has(state)) {
+    return;
+  }
   const status = connectionStatus(state, connection.base_url);
   let told = listeners.get(status);
   if (told === undefined) {
@@ -127,6 +150,16 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
 
   let silence: ReturnType<typeof setTimeout> | undefined;
 
+  /** opens the long poll again after the pause, unless homebridge shuts down before */
+  const again = (timeout: number): void => {
+    const timer = setTimeout(() => {
+      startLongpoll(state, connection, onConnected);
+    }, timeout);
+    stops.set(status, () => {
+      clearTimeout(timer);
+    });
+  };
+
   /** the long poll failed: it is tried again after a pause */
   const failed = (err: Error): void => {
     clearTimeout(unanswered);
@@ -138,9 +171,7 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
     const timeout = retryDelayAfterError(status.disconnects);
 
     connection.log.error('longpoll error: ' + describeError(err) + ', retry in: ' + timeout + 'msec');
-    setTimeout(() => {
-      startLongpoll(state, connection, onConnected);
-    }, timeout);
+    again(timeout);
   };
 
   /**
@@ -274,18 +305,14 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
           connection.log.error(
             'longpoll refused by fhem with ' + refused.statusCode + ' ' + refused.statusMessage + ': ' + reason + ' retry in: ' + timeout + 'msec',
           );
-          setTimeout(() => {
-            startLongpoll(state, connection, onConnected);
-          }, timeout);
+          again(timeout);
           return;
         }
 
         const timeout = reconnectDelayAfterEnd(status.disconnects);
 
         connection.log.error('longpoll ended, reconnect in: ' + timeout + 'msec');
-        setTimeout(() => {
-          startLongpoll(state, connection, onConnected);
-        }, timeout);
+        again(timeout);
       },
 
       onError: failed,
@@ -299,6 +326,14 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
   }, LONGPOLL_ANSWER_TIMEOUT);
   // homebridge is not kept from ending by this wait
   unanswered.unref();
+
+  stops.set(status, () => {
+    clearTimeout(unanswered);
+    clearTimeout(silence);
+    request.abort();
+    status.connected = false;
+    status.reachable = false;
+  });
 }
 
 // the request of the long poll that is open for each fhem, by the status of its connection

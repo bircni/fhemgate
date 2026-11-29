@@ -50,7 +50,7 @@ beforeEach(() => {
 });
 
 afterEach(async () => {
-  // the plugin has no way to stop its long poll. faking the timers keeps it from reconnecting.
+  // most tests leave their long poll open. faking the timers keeps it from reconnecting.
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
   await fhem.close();
   await new Promise((resolve) => setImmediate(resolve));
@@ -224,6 +224,38 @@ describe('connecting', () => {
     world.platform({ server: 'fhem.invalid' }, { on });
 
     expect(on.mock.calls.map(([event]) => event as unknown)).toEqual(['shutdown', 'didFinishLaunching']);
+  });
+
+  it('ends the long poll when homebridge shuts down, and does not open it again', async () => {
+    await connect();
+    expect(fhem.openStreams()).toBe(1);
+
+    world.shutdown();
+    await waitFor(() => fhem.openStreams() === 0, 'the long poll to end');
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    vi.advanceTimersByTime(60 * 60 * 1000);
+    await new Promise((resolve) => setImmediate(resolve));
+
+    expect(fhem.streams).toHaveLength(1);
+    expect(world.log.errors()).toEqual([]);
+    expect(world.longpoll[baseUrl()]).toMatchObject({ connected: false, reachable: false, connects: 1 });
+  });
+
+  it('does not open the long poll again that failed before homebridge shut down', async () => {
+    fhem = await startFakeFhem({ forbidden: true });
+    world = createWorld();
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    world.platform({ server: '127.0.0.1', port: fhem.port });
+    await waitFor(() => world.log.errors().length === 1, 'the refusal');
+
+    world.shutdown();
+    vi.advanceTimersByTime(60 * 60 * 1000);
+    for (let turn = 0; turn < 10; turn++) {
+      await new Promise((resolve) => setImmediate(resolve));
+    }
+
+    expect(fhem.requests).toHaveLength(1);
+    expect(world.longpoll[baseUrl()]).toMatchObject({ connected: false, connects: 1 });
   });
 });
 
