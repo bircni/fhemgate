@@ -146,7 +146,7 @@ describe.skipIf(realFhemUrl !== undefined)('one fhemgate platform with several c
   });
 
   it('tells the siri device of a fhem which version it is', async () => {
-    await first.wasTold(`{$defs{siri}->{"homebridge-fhem version"} = "${version}"}`);
+    await first.wasTold(`{$defs{"siri"}->{"homebridge-fhem version"} = "${version}"}`);
     expect(logged(homebridge, /siri device is siri/)).toHaveLength(1);
     // the other two have none
     expect(logged(homebridge, /no siri device found\. please define it\./)).toHaveLength(2);
