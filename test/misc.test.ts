@@ -38,6 +38,21 @@ describe('HMCCU datapoints', () => {
     expect(hmccu.datapoint(d, 'WINDOW_STATE', 'WINDOW_STATE')).toBe('WINDOW_STATE');
   });
 
+  it('sets the datapoint on the cd= control channel of a HMCCUDEV, not on its sd= state channel', () => {
+    const options = {
+      Internals: { TYPE: 'HMCCUDEV', DEF: '000ABC00000011 sd=9.LEVEL cd=10.LEVEL' },
+      Readings: { '9.LEVEL_2': '0.5', '10.LEVEL_2': '0.5', '9.ACTIVITY_STATE': '3' },
+    };
+    const blind = hmccuDevice(options);
+    expect(hmccu.datapoint(blind, '9.LEVEL_2', 'LEVEL_2')).toBe('10.LEVEL_2');
+    // only where the control channel has the datapoint
+    expect(hmccu.datapoint(blind, '9.ACTIVITY_STATE', 'ACTIVITY_STATE')).toBe('9.ACTIVITY_STATE');
+
+    // attr controldatapoint takes the place of cd=
+    const pinned = hmccuDevice({ ...options, Attributes: { controldatapoint: '9.LEVEL' } });
+    expect(hmccu.datapoint(pinned, '9.LEVEL_2', 'LEVEL_2')).toBe('9.LEVEL_2');
+  });
+
   it.each([
     [undefined, false],
     ['LEVEL:0:1:0:100', true],
