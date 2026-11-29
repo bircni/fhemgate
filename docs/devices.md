@@ -187,8 +187,10 @@ readings of CUL_HM, so HomeMatic IP devices are detected automatically:
   `1.STATE` and `ABC1234567:1.STATE` are all recognised.
 - On a HMCCUDEV with several channels that carry the same datapoint, select the one to use with
   `attr <device> controldatapoint <channel>.<datapoint>`.
-- `LEVEL` is a datapoint from 0.0 to 1.0 and is scaled to 0 to 100 for HomeKit. If
-  `attr <device> ccuscaleval` already scales it, that is detected and it is not scaled twice.
+- HMCCU scales `LEVEL` and `LEVEL_2` from the 0.0 to 1.0 of the CCU to 0 to 100 on its own, so
+  they are read and set in percent. Once `attr <device> ccuscaleval` is set, HMCCU scales only the
+  datapoints the attribute has a rule for; a level without one stays 0.0 to 1.0 and is scaled to
+  0 to 100 for HomeKit.
 - HMCCU puts words into `LEVEL` at the ends of its range, as the state values of the device say:
   `off` or `closed` is taken for 0, `on` or `open` for the full level.
 - A dimmer or blind that is set with `pct` and has a `pct` reading, as
@@ -209,7 +211,7 @@ readings of CUL_HM, so HomeMatic IP devices are detected automatically:
   when it also has the command `off`.
 
 At the usual log level every such device gets a line like
-`Lamp (HmIP-BDT/DIMMER_VIRTUAL_RECEIVER) mapped as HMCCU light; LEVEL=1.LEVEL x100`.
+`Lamp (HmIP-BDT/DIMMER_VIRTUAL_RECEIVER) mapped as HMCCU light; LEVEL=1.LEVEL x1`.
 
 ## Names and identity
 

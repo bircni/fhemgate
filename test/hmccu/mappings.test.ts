@@ -35,19 +35,19 @@ describe('datapoint lookup and service type detection for HMCCUCHN/HMCCUDEV devi
     check('energy scaled Wh to kWh', m[customUUIDs.Energy]?.factor === 0.001);
   });
 
-  it('HmIP-BROLL shutter, LEVEL is 0.0-1.0', () => {
+  it('HmIP-BROLL shutter, HMCCU scales LEVEL to 0-100', () => {
     const r = mappingsFor(
       device({
         Internals: { NAME: 'Roll', ccutype: 'HmIP-BROLL', ccurole: 'SHUTTER_VIRTUAL_RECEIVER' },
-        Readings: { '4.LEVEL': '0.35', '4.ACTIVITY_STATE': '3' },
+        Readings: { '4.LEVEL': '35', '4.ACTIVITY_STATE': '3' },
         PossibleSets: 'on:noArg off:noArg pct:slider,0,1,100 up down stop datapoint',
       }),
     );
     const m = r.accessory.mappings;
     check('service is blind', r.accessory.service_name === 'blind', r.accessory.service_name);
     check('no On mapping', m.On === undefined);
-    check('0.35 becomes 35', m.CurrentPosition.reading2homekit('0.35') === 35, m.CurrentPosition.reading2homekit('0.35'));
-    check('1.0 becomes 100', m.CurrentPosition.reading2homekit('1.0') === 100, m.CurrentPosition.reading2homekit('1.0'));
+    check('35 stays 35', m.CurrentPosition.reading2homekit('35') === 35, m.CurrentPosition.reading2homekit('35'));
+    check('100 stays 100', m.CurrentPosition.reading2homekit('100') === 100, m.CurrentPosition.reading2homekit('100'));
     check('0 becomes 0', m.CurrentPosition.reading2homekit('0') === 0, m.CurrentPosition.reading2homekit('0'));
     check('target uses set pct', m.TargetPosition.cmd === 'pct', m.TargetPosition.cmd);
     check('50 stays 50 for set pct', m.TargetPosition.homekit2reading(50) === 50, m.TargetPosition.homekit2reading(50));
@@ -67,38 +67,53 @@ describe('datapoint lookup and service type detection for HMCCUCHN/HMCCUDEV devi
     check('35 is not scaled twice', m.CurrentPosition.reading2homekit('35') === 35, m.CurrentPosition.reading2homekit('35'));
   });
 
+  it('blind with attr ccuscaleval for another datapoint, LEVEL stays 0.0-1.0', () => {
+    const r = mappingsFor(
+      device({
+        Internals: { NAME: 'Roll5', ccutype: 'HmIP-BROLL', ccurole: 'SHUTTER_VIRTUAL_RECEIVER' },
+        Attributes: { ccuscaleval: 'TEMPERATURE:0:1:0:100' },
+        Readings: { '4.LEVEL': '0.35' },
+        PossibleSets: 'datapoint config',
+      }),
+    );
+    const t = r.accessory.mappings.TargetPosition;
+    check('0.35 becomes 35', t.reading2homekit('0.35') === 35, t.reading2homekit('0.35'));
+    check('50 becomes 0.5', t.homekit2reading(50) === 0.5, t.homekit2reading(50));
+  });
+
   it('blind without set pct falls back to set datapoint', () => {
     const r = mappingsFor(
       device({
         Internals: { NAME: 'Roll3', ccutype: 'HmIP-BROLL', ccurole: 'SHUTTER_VIRTUAL_RECEIVER' },
-        Readings: { '4.LEVEL': '0.5' },
+        Readings: { '4.LEVEL': '50' },
         PossibleSets: 'datapoint config',
       }),
     );
     const t = r.accessory.mappings.TargetPosition;
     check('cmd is datapoint 4.LEVEL', t.cmd === 'datapoint 4.LEVEL', t.cmd);
-    check('50 becomes 0.5', t.homekit2reading(50) === 0.5, t.homekit2reading(50));
-    check('33 becomes 0.33', t.homekit2reading(33) === 0.33, t.homekit2reading(33));
+    check('50 is read as 50', t.reading2homekit('50') === 50, t.reading2homekit('50'));
+    check('50 stays 50', t.homekit2reading(50) === 50, t.homekit2reading(50));
+    check('33 stays 33', t.homekit2reading(33) === 33, t.homekit2reading(33));
   });
 
   it('HmIP-BBL venetian blind, LEVEL_2 carries the slat position', () => {
     const r = mappingsFor(
       device({
         Internals: { NAME: 'Slat', ccutype: 'HmIP-BBL', ccurole: 'BLIND_VIRTUAL_RECEIVER' },
-        Readings: { '4.LEVEL': '1.0', '4.LEVEL_2': '0.5' },
+        Readings: { '4.LEVEL': '100', '4.LEVEL_2': '50' },
         PossibleSets: 'pct:slider,0,1,100 up down stop datapoint',
       }),
     );
     const m = r.accessory.mappings;
     check('service is blind', r.accessory.service_name === 'blind', r.accessory.service_name);
     check('tilt mapped', !!m.CurrentHorizontalTiltAngle);
-    check('slats closed (0.0) is -90', m.CurrentHorizontalTiltAngle.reading2homekit('0') === -90, m.CurrentHorizontalTiltAngle.reading2homekit('0'));
-    check('slats half (0.5) is 0', m.CurrentHorizontalTiltAngle.reading2homekit('0.5') === 0, m.CurrentHorizontalTiltAngle.reading2homekit('0.5'));
-    check('slats open (1.0) is 90', m.CurrentHorizontalTiltAngle.reading2homekit('1.0') === 90, m.CurrentHorizontalTiltAngle.reading2homekit('1.0'));
+    check('slats closed (0) is -90', m.CurrentHorizontalTiltAngle.reading2homekit('0') === -90, m.CurrentHorizontalTiltAngle.reading2homekit('0'));
+    check('slats half (50) is 0', m.CurrentHorizontalTiltAngle.reading2homekit('50') === 0, m.CurrentHorizontalTiltAngle.reading2homekit('50'));
+    check('slats open (100) is 90', m.CurrentHorizontalTiltAngle.reading2homekit('100') === 90, m.CurrentHorizontalTiltAngle.reading2homekit('100'));
     check('tilt writes the datapoint', m.TargetHorizontalTiltAngle.cmd === 'datapoint 4.LEVEL_2', m.TargetHorizontalTiltAngle.cmd);
     check('-90 becomes 0', m.TargetHorizontalTiltAngle.homekit2reading(-90) === 0, m.TargetHorizontalTiltAngle.homekit2reading(-90));
-    check('0 becomes 0.5', m.TargetHorizontalTiltAngle.homekit2reading(0) === 0.5, m.TargetHorizontalTiltAngle.homekit2reading(0));
-    check('90 becomes 1', m.TargetHorizontalTiltAngle.homekit2reading(90) === 1, m.TargetHorizontalTiltAngle.homekit2reading(90));
+    check('0 becomes 50', m.TargetHorizontalTiltAngle.homekit2reading(0) === 50, m.TargetHorizontalTiltAngle.homekit2reading(0));
+    check('90 becomes 100', m.TargetHorizontalTiltAngle.homekit2reading(90) === 100, m.TargetHorizontalTiltAngle.homekit2reading(90));
     check('position is separate from tilt', m.CurrentPosition.reading === '4.LEVEL', m.CurrentPosition.reading);
   });
 
@@ -106,14 +121,14 @@ describe('datapoint lookup and service type detection for HMCCUCHN/HMCCUDEV devi
     const r = mappingsFor(
       device({
         Internals: { NAME: 'Dim', ccutype: 'HmIP-BDT', ccurole: 'DIMMER_VIRTUAL_RECEIVER' },
-        Readings: { '4.LEVEL': '0.6' },
+        Readings: { '4.LEVEL': '60' },
         PossibleSets: 'on:noArg off:noArg pct:slider,0,1,100 datapoint',
       }),
     );
     const m = r.accessory.mappings;
     check('service is light', r.accessory.service_name === 'light', r.accessory.service_name);
     check('On reads 4.LEVEL', m.On.reading === '4.LEVEL', m.On.reading);
-    check('0.6 becomes 60', m.Brightness.reading2homekit('0.6') === 60, m.Brightness.reading2homekit('0.6'));
+    check('60 stays 60', m.Brightness.reading2homekit('60') === 60, m.Brightness.reading2homekit('60'));
     check('brightness uses set pct', m.Brightness.cmd === 'pct', m.Brightness.cmd);
   });
 
@@ -121,7 +136,7 @@ describe('datapoint lookup and service type detection for HMCCUCHN/HMCCUDEV devi
     const r = mappingsFor(
       device({
         Internals: { NAME: 'Valve', ccutype: 'HmIP-eTRV-2', ccurole: 'HEATING_CLIMATECONTROL_TRANSCEIVER' },
-        Readings: { '1.SET_POINT_TEMPERATURE': '21.0', '1.ACTUAL_TEMPERATURE': '19.4', '1.LEVEL': '0.25', '1.SET_POINT_MODE': '0', '0.LOW_BAT': '0' },
+        Readings: { '1.SET_POINT_TEMPERATURE': '21.0', '1.ACTUAL_TEMPERATURE': '19.4', '1.LEVEL': '25', '1.SET_POINT_MODE': '0', '0.LOW_BAT': '0' },
         PossibleSets: 'desired-temp:slider,4.5,0.5,30.5 auto manu boost on off datapoint',
       }),
     );
@@ -136,7 +151,7 @@ describe('datapoint lookup and service type detection for HMCCUCHN/HMCCUDEV devi
     check('current reads the actual temperature', m.CurrentTemperature.reading === '1.ACTUAL_TEMPERATURE');
     check('valve drives the heating state', !!m.CurrentHeatingCoolingState);
     check('mode drives the target state', !!m.TargetHeatingCoolingState);
-    check('valve 0.25 becomes 25%', m[customUUIDs.Actuation]?.reading2homekit('0.25') === 25, m[customUUIDs.Actuation]?.reading2homekit('0.25'));
+    check('valve 25 stays 25%', m[customUUIDs.Actuation]?.reading2homekit('25') === 25, m[customUUIDs.Actuation]?.reading2homekit('25'));
   });
 
   it('HmIP-WTH-2 wall thermostat', () => {

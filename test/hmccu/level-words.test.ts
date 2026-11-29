@@ -47,7 +47,7 @@ describe('a HMCCU light whose LEVEL is a word', () => {
   });
 
   it('reads the pct reading, which stays a number', () => {
-    const { accessory, on, brightness } = rgbw({ LEVEL: '0.5', pct: '50', state: '50' });
+    const { accessory, on, brightness } = rgbw({ LEVEL: '50', pct: '50', state: '50' });
 
     expect(readingOf(accessory, 'On')).toBe('pct');
     expect(readingOf(accessory, 'Brightness')).toBe('pct');
@@ -89,8 +89,8 @@ describe('a HMCCU light whose LEVEL is a word', () => {
       expect(brightness.value).toBe(100);
     });
 
-    it('scales a LEVEL between the ends from 0 to 1', () => {
-      const { on, brightness } = rgbw({ LEVEL: '0.3', state: '30' }, withoutPct);
+    it('takes a LEVEL between the ends as the percentage HMCCU already scaled it to', () => {
+      const { on, brightness } = rgbw({ LEVEL: '30', state: '30' }, withoutPct);
 
       expect(on.value).toBe(true);
       expect(brightness.value).toBe(30);

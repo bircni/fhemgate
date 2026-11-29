@@ -97,15 +97,20 @@ export function hmccuDatapoint(s: Jsonlist2Device, reading: string | undefined, 
   return datapoint;
 }
 
-/** true if HMCCU already scales LEVEL to 0-100 by way of attr ccuscaleval */
-export function hmccuScalesLevel(s: Jsonlist2Device): boolean {
+/**
+ * true if HMCCU scales a level datapoint (LEVEL, LEVEL_2) to 0-100. it does so on its own, as it
+ * gives those datapoints the unit 100%, but attr ccuscaleval takes the place of that: once the
+ * attribute is set, only a rule of its own scales the datapoint, and without one it stays 0.0-1.0.
+ */
+export function hmccuScalesLevel(s: Jsonlist2Device, datapoint = 'LEVEL'): boolean {
   if (!s.Attributes.ccuscaleval) {
-    return false;
+    return true;
   }
 
+  const rule = new RegExp('^([0-9]{1,2}\\.)?' + datapoint + '$', 'i');
   for (const spec of s.Attributes.ccuscaleval.split(',')) {
     const parts = spec.replace(/^!/, '').split(':') as [string, ...string[]];
-    if (parts.length >= 2 && (parts[0] === '' || parts[0].match(/LEVEL$/i))) {
+    if (parts.length >= 2 && (parts[0] === '' || parts[0].match(rule))) {
       return true;
     }
   }
@@ -124,7 +129,7 @@ function levelOfWord(orig: string): number | undefined {
   return LEVEL_WORDS[orig.trim().toLowerCase()];
 }
 
-// LEVEL is a 0.0-1.0 datapoint, HomeKit wants 0-100
+// LEVEL is 0-100 as HMCCU scales it, else a 0.0-1.0 datapoint (levelFactor 100); HomeKit wants 0-100
 function level2homekit(mapping: Mapping, orig: string): number | undefined {
   const word = levelOfWord(orig);
   if (word !== undefined) {
@@ -146,7 +151,7 @@ function homekit2level(mapping: Mapping, orig: number): number {
   return Math.round((orig / (mapping.levelWriteFactor as number)) * 1000) / 1000;
 }
 
-// slat position: the datapoint runs 0.0-1.0 (closed to open), homekit wants -90..90 degrees
+// slat position: the datapoint runs 0-100 or 0.0-1.0 (closed to open), homekit wants -90..90 degrees
 function level2tilt(mapping: Mapping, orig: string): number | undefined {
   let value = parseFloat(orig);
   if (isNaN(value)) {
@@ -159,7 +164,13 @@ function level2tilt(mapping: Mapping, orig: string): number | undefined {
 }
 
 function tilt2level(mapping: Mapping, orig: number): number {
-  return Math.round(((orig + 90) / 1.8 / (mapping.levelWriteFactor as number)) * 1000) / 1000;
+  const factor = mapping.levelWriteFactor as number;
+  // a percentage goes out whole: HMCCU takes a value between 1 and 2 for the raw datapoint
+  if (factor === 1) {
+    return Math.round((orig + 90) / 1.8);
+  }
+
+  return Math.round(((orig + 90) / 1.8 / factor) * 1000) / 1000;
 }
 
 /** the level reading of a light or blind and its scale, as the log line names them */
@@ -299,19 +310,20 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
       }
 
       // venetian blinds (HmIP-BBL/FBL) expose the slat position as LEVEL_2. homekit wants a
-      // tilt angle of -90..90, so 0.0 (slats closed) maps to -90 and 1.0 (slats open) to 90.
+      // tilt angle of -90..90, so closed slats (0) map to -90 and open slats (100, or 1.0) to 90.
       // horizontal is assumed; use homebridgeMapping for blinds with vertical slats.
       const LEVEL_2 = hmccuReading(s, 'LEVEL_2');
       if (LEVEL_2) {
         const slatDatapoint = hmccuDatapoint(s, LEVEL_2, 'LEVEL_2');
 
-        const currentTilt: Mapping = { reading: LEVEL_2, levelFactor: levelFactor };
+        const tiltFactor = hmccuScalesLevel(s, 'LEVEL_2') ? 1 : 100;
+        const currentTilt: Mapping = { reading: LEVEL_2, levelFactor: tiltFactor };
         const targetTilt: Mapping = {
           reading: LEVEL_2,
           delay: true,
           cmd: 'datapoint ' + slatDatapoint,
-          levelFactor: levelFactor,
-          levelWriteFactor: levelFactor,
+          levelFactor: tiltFactor,
+          levelWriteFactor: tiltFactor,
         };
         accessory.mappings.CurrentHorizontalTiltAngle = currentTilt;
         accessory.mappings.TargetHorizontalTiltAngle = targetTilt;
