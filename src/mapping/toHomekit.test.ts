@@ -129,6 +129,20 @@ describe('reading2homekit', () => {
     expect(log.debugLines).toEqual(["    caching: Custom: 3 (as number; from 'mapping.default')"]);
   });
 
+  it('uses the default for a temperature, humidity or onoff reading that is not a number', () => {
+    for (const reading of ['temperature', 'measured-temp', 'humidity', 'onoff']) {
+      const { mapping, log } = prepared({ reading, minValue: -50, maxValue: 100, minStep: 0.5, default: 0 });
+
+      expect(reading2homekit(mapping, 'n/a')).toBe(0);
+      expect(mapping.cached).toBe(0);
+      expect(log.errors()).toEqual(['error d-r not a number: n/a']);
+
+      const { mapping: bare } = prepared({ reading });
+      expect(reading2homekit(bare, 'n/a')).toBeUndefined();
+      expect(bare.cached).toBeUndefined();
+    }
+  });
+
   it('converts a value that is not text like the text for it', () => {
     expect(reading2homekit(prepared({ reading: 'r', format: 'int' }).mapping, 5)).toBe(5);
     expect(reading2homekit(prepared({ reading: 'r', format: 'bool' }).mapping, 1)).toBe(true);

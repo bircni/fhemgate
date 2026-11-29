@@ -25,6 +25,13 @@ export function reading2homekit(mapping: PreparedMapping, reading: unknown): Hom
     }
   } else {
     value = convert(mapping, orig);
+
+    // the temperature, humidity and onoff readings are converted without the check of the
+    // format, so a reading like n/a gives NaN there. it must not be cached, the default is used.
+    if (typeof value === 'number' && isNaN(value)) {
+      mapping.log.error(mapping.informId + ' not a number: ' + String(orig));
+      value = undefined;
+    }
   }
 
   if (value !== undefined && mapping.characteristic_type === 'FirmwareRevision') {

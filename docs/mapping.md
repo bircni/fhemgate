@@ -139,7 +139,9 @@ Things to know:
 - **Readings with fixed handling.** For the readings `temperature`, `measured`, `measured-temp`,
   `desired-temp`, `desired` and `desiredTemperature` only `minValue`, `maxValue` and `minStep`
   apply; `on` reads as 31 and `off` as 4 degrees. The readings `humidity` and `onoff` are only
-  read as whole numbers. To convert such a reading in another way, use `reading2homekit`.
+  read as whole numbers. A value of these readings that is not a number, like `n/a`, is
+  reported with `not a number` and the `default` is used, or it is ignored. To convert such a
+  reading in another way, use `reading2homekit`.
 - HomeKit refuses values outside the range or the format of a characteristic and then shows the
   whole accessory as not responding. The plugin brings every value into the range before it is
   handed on, and ignores one that can not be made to fit.
