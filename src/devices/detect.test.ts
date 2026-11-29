@@ -135,6 +135,23 @@ describe('detectMappings', () => {
     });
   });
 
+  it('shows the milliampere of a HMCCU current reading in ampere, whatever the reading is called', () => {
+    const meter = {
+      Internals: { NAME: 'dev', TYPE: 'HMCCUCHN', ccutype: 'HmIP-PSM' },
+      Attributes: { ccureadingformat: 'datapointlc' },
+      Readings: { state: { Value: 'on' }, current: { Value: '190' }, power: { Value: '44.1' }, voltage: { Value: '231.0' } },
+      PossibleSets: 'on:noArg off:noArg',
+    };
+
+    expect(detect(meter).target.mappings[CustomUUIDs.Current]).toMatchObject({ reading: 'current', factor: 0.001 });
+    expect(detect({ ...meter, Readings: { state: { Value: 'on' }, '6.CURRENT': { Value: '190' } } }).target.mappings[CustomUUIDs.Current]).toMatchObject({
+      reading: '6.CURRENT',
+      factor: 0.001,
+    });
+    // a device of another type keeps its current in ampere
+    expect(detect({ ...meter, Internals: { NAME: 'dev', TYPE: 'dummy' } }).target.mappings[CustomUUIDs.Current]).toMatchObject({ factor: 1 });
+  });
+
   it('takes a blind that is set with pct for a blind, unless its type says otherwise', () => {
     const blind = { PossibleSets: 'on off pct', Readings: { pct: { Value: '40' } }, Attributes: { subType: 'blindActuator' } };
 
