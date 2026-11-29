@@ -173,6 +173,7 @@ readings of CUL_HM, so HomeMatic IP devices are detected automatically:
 | --- | --- | --- |
 | switch, outlet | `STATE` | `on` and `off`, else `datapoint <ch>.STATE` |
 | dimmer | `pct` or `LEVEL` | `pct`, else `datapoint <ch>.LEVEL` |
+| light without `LEVEL`, as `genericDeviceType light` makes a switch actuator | `STATE` | `on` and `off`, else `datapoint <ch>.STATE` |
 | blind, shutter | `pct` or `LEVEL`, `LEVEL_2`, `ACTIVITY_STATE` or `DIRECTION` | `pct`, else `datapoint <ch>.LEVEL` |
 | thermostat | `SET_POINT_TEMPERATURE`, `SET_TEMPERATURE` or `SETPOINT`, `ACTUAL_TEMPERATURE`, `HUMIDITY`, `LEVEL`, `CONTROL_MODE` or `SET_POINT_MODE` | `desired-temp`, else `datapoint <ch>.<set point datapoint>` |
 | contact | `STATE` | read only |
