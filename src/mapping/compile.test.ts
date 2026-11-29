@@ -167,6 +167,18 @@ describe('prepareMappings', () => {
     expect(environment.reading2homekit).not.toHaveBeenCalled();
   });
 
+  it('keeps the id for events of a mapping with a reading and a default while fhem does not list the reading yet', () => {
+    const missing: Mapping = { reading: 'battery', values: ['ok:BATTERY_LEVEL_NORMAL', 'low:BATTERY_LEVEL_LOW'], default: 'BATTERY_LEVEL_NORMAL' };
+    const empty: Mapping = { reading: 'battery', values: ['ok:BATTERY_LEVEL_NORMAL', 'low:BATTERY_LEVEL_LOW'], default: 'BATTERY_LEVEL_NORMAL' };
+
+    const { environment } = prepare({ StatusLowBattery: missing });
+    prepare({ StatusLowBattery: empty }, { Readings: { battery: { Value: '' } } });
+
+    expect(missing).toHaveProperty('informId', 'dev-battery');
+    expect(empty).toHaveProperty('informId', 'dev-battery');
+    expect(environment.reading2homekit).toHaveBeenCalledWith(missing, undefined);
+  });
+
   it('collects the events that mean on or off from the eventMap attribute', () => {
     const mapping: Mapping = {};
 
