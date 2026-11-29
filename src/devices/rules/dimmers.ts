@@ -1,5 +1,5 @@
 // lights that can be dimmed, recognised by the set command they dim with
-import type { Mapping } from '../../mapping/types.ts';
+import type { Mapping, PreparedMapping } from '../../mapping/types.ts';
 import type { Rule } from '../detect.ts';
 
 /** ZWave: `set dim <0-99>`, the state reads `dim <value>` */
@@ -20,10 +20,16 @@ export const zwaveDimmer: Rule = ({ s, target }) => {
   return true;
 };
 
-function zwaveBrightness(_mapping: Mapping, orig: string): number {
+/** `on` (a level of 0xff, or right after `set on`) keeps the last brightness, or is full brightness without one */
+function zwaveBrightness(mapping: Mapping, orig: string): number {
   const match = orig.match(/dim (\d+)/);
   if (match) {
     return parseInt(match[1] as string);
+  }
+
+  if (orig === 'on') {
+    const cached = (mapping as PreparedMapping).cached;
+    return typeof cached === 'number' && cached > 0 ? cached : 100;
   }
 
   return 0;

@@ -9834,8 +9834,8 @@ exports[`dimmer/fs20-dimmer > updates characteristics 1`] = `
 exports[`dimmer/zwave-dimmer > converts readings 1`] = `
 {
   "Brightness": [
-    "0 <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "50 <- "dim 50"",
+    "50 <- "on" "dim 50"",
+    "0 <- "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
   "On": [
     "true <- "on" "ON" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
@@ -10057,8 +10057,9 @@ exports[`dimmer/zwave-dimmer > sends commands 1`] = `
 exports[`dimmer/zwave-dimmer > updates characteristics 1`] = `
 {
   "zwave_dimmer-state": [
-    "On=true Brightness=0 <- "on" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
+    "On=true Brightness=50 <- "on"",
     "On=false Brightness=0 <- "off" "0"",
+    "On=true Brightness=0 <- "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
   ],
 }
 `;
@@ -10066,7 +10067,8 @@ exports[`dimmer/zwave-dimmer > updates characteristics 1`] = `
 exports[`dimmer/zwave-dimmer-off > converts readings 1`] = `
 {
   "Brightness": [
-    "0 <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "100 <- "on"",
+    "0 <- "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "50 <- "dim 50"",
   ],
   "On": [
@@ -10289,8 +10291,9 @@ exports[`dimmer/zwave-dimmer-off > sends commands 1`] = `
 exports[`dimmer/zwave-dimmer-off > updates characteristics 1`] = `
 {
   "zwave_dimmer_off-state": [
-    "On=true Brightness=0 <- "on" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
+    "On=true Brightness=100 <- "on"",
     "On=false Brightness=0 <- "off" "0"",
+    "On=true Brightness=0 <- "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
   ],
 }
 `;

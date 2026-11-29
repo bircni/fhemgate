@@ -1235,7 +1235,7 @@ describe('a zwave dimmer', () => {
     ['off', false, 0],
     ['dim 0', false, 0],
     ['0', false, 0],
-    ['on', true, 0],
+    ['on', true, 100],
     ['dim 40', true, 40],
     ['dim 99', true, 99],
   ])('with the state %j is on: %j, at %d percent', (state, on, brightness) => {
@@ -1267,6 +1267,25 @@ describe('a zwave dimmer', () => {
     world.update('dimmer-state', 'off');
 
     expect(characteristicOf(light, Characteristic.On).value).toBe(false);
+  });
+
+  it('keeps the last brightness when the state reads on', () => {
+    const world = createWorld();
+    const light = serviceOf(world.accessory(dimmer('dim 60')).getServices(), 'Lightbulb');
+
+    world.update('dimmer-state', 'on');
+
+    expect(characteristicOf(light, Characteristic.On).value).toBe(true);
+    expect(characteristicOf(light, Characteristic.Brightness).value).toBe(60);
+  });
+
+  it('is at full brightness when the state reads on after off', () => {
+    const world = createWorld();
+    const light = serviceOf(world.accessory(dimmer('off')).getServices(), 'Lightbulb');
+
+    world.update('dimmer-state', 'on');
+
+    expect(characteristicOf(light, Characteristic.Brightness).value).toBe(100);
   });
 });
 
