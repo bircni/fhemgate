@@ -209,13 +209,16 @@ On a pushed tag `v*`, `release.yml`
 
 1. fails unless the tag is `v` and the version in the `package.json` of the tagged commit
    (`scripts/release-tag.ts`),
-2. runs `bun run verify` on the tagged commit, with the end-to-end tests against the stand-in fhem,
-3. publishes with `npm publish` through trusted publishing: no token, npm signs the provenance by
+2. publishes with `npm publish` through trusted publishing: no token, npm signs the provenance by
    itself. A prerelease goes to the dist-tag `next`, so that `npm install homebridge-fhemgate`
    never installs one, and a release to `latest`. A version that is on npm already is left as it
    is,
-4. creates the GitHub release of the tag, with the message of the tag as its notes, marked as a
+3. creates the GitHub release of the tag, with the message of the tag as its notes, marked as a
    prerelease for a prerelease.
+
+It does not run `bun run verify` again: `bun run release` ran it before it tagged the commit, and
+the only change since the commit CI checked on `main` is the version. CI skips the push of the
+release commit for the same reason.
 
 To check a release: the run under Actions, `npm view homebridge-fhemgate dist-tags`, the
 provenance on the npm page of the version, and the release on GitHub. If a step after the publish
