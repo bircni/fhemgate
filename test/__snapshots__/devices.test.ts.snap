@@ -11277,19 +11277,16 @@ exports[`hmccu/captured/elv-sh-cth-2 > updates characteristics 1`] = `
 exports[`hmccu/captured/hmip-broll-1 > converts readings 1`] = `
 {
   "CurrentPosition": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "0 <- "0" "0.35" "000000" "0.4573,0.41"",
+    "100 <- "on" "ON" "100" "254" "1500" "open"",
+    "0 <- "off" "0" "-5" "0.35" "closed" "Closed" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
     "3 <- "3"",
     "20 <- "20"",
     "50 <- "50"",
     "99 <- "99"",
-    "100 <- "100"",
-    "254 <- "254"",
-    "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "undefined <- "dim 50" "dim50%" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
     "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
@@ -11381,19 +11378,16 @@ exports[`hmccu/captured/hmip-broll-1 > converts readings 1`] = `
     "undefined <- "set-on" "set_off" """,
   ],
   "TargetPosition": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "0 <- "0" "0.35" "000000" "0.4573,0.41"",
+    "100 <- "on" "ON" "100" "254" "1500" "open"",
+    "0 <- "off" "0" "-5" "0.35" "closed" "Closed" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
     "3 <- "3"",
     "20 <- "20"",
     "50 <- "50"",
     "99 <- "99"",
-    "100 <- "100"",
-    "254 <- "254"",
-    "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "undefined <- "dim 50" "dim50%" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
 }
 `;
@@ -11601,7 +11595,9 @@ exports[`hmccu/captured/hmip-broll-1 > is detected 1`] = `
       "device": "hmip_broll_1",
       "informId": "hmip_broll_1-pct",
       "last_update": 1795359801,
+      "levelFactor": 1,
       "reading": "pct",
+      "reading2homekit": "[function]",
     },
     "E863F10A-079E-48FF-8F27-9C2605A29F52": {
       "cached": 0,
@@ -11674,9 +11670,13 @@ exports[`hmccu/captured/hmip-broll-1 > is detected 1`] = `
       "cmd": "pct",
       "delay": true,
       "device": "hmip_broll_1",
+      "homekit2reading": "[function]",
       "informId": "hmip_broll_1-pct",
       "last_update": 1795359801,
+      "levelFactor": 1,
+      "levelWriteFactor": 1,
       "reading": "pct",
+      "reading2homekit": "[function]",
     },
   },
   "model": "HmIP-BROLL",
@@ -11711,10 +11711,8 @@ exports[`hmccu/captured/hmip-broll-1 > sends commands 1`] = `
     "set hmip_broll_1 undefined 1 <- 1",
   ],
   "TargetPosition": [
-    "set hmip_broll_1 pct true <- true",
-    "set hmip_broll_1 pct false <- false",
-    "set hmip_broll_1 pct 0 <- 0",
-    "set hmip_broll_1 pct 1 <- 1",
+    "set hmip_broll_1 pct 1 <- true 1",
+    "set hmip_broll_1 pct 0 <- false 0",
     "set hmip_broll_1 pct 2 <- 2",
     "set hmip_broll_1 pct 3 <- 3",
     "set hmip_broll_1 pct 10 <- 10",
@@ -11744,11 +11742,11 @@ exports[`hmccu/captured/hmip-broll-1 > updates characteristics 1`] = `
     "Firmware Revision="8000" <- "ff8000" """,
   ],
   "hmip_broll_1-pct": [
-    "Current Position=100 Target Position=100 <- "on" "off" "100"",
-    "Current Position=0 Target Position=0 <- "0"",
+    "Current Position=100 Target Position=100 <- "on" "100" "open" "ff8000" """,
+    "Current Position=0 Target Position=0 <- "off" "0" "closed"",
     "Current Position=1 Target Position=1 <- "1"",
     "Current Position=50 Target Position=50 <- "50"",
-    "Current Position=22 Target Position=22 <- "21.5" "closed" "open" "ff8000" """,
+    "Current Position=22 Target Position=22 <- "21.5"",
   ],
   "hmip_broll_1-voltage": [
     "Voltage=0 <- "on" "off" "0"",
@@ -11763,19 +11761,16 @@ exports[`hmccu/captured/hmip-broll-1 > updates characteristics 1`] = `
 exports[`hmccu/captured/hmip-broll-2-1 > converts readings 1`] = `
 {
   "CurrentPosition": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "0 <- "0" "0.35" "000000" "0.4573,0.41"",
+    "100 <- "on" "ON" "100" "254" "1500" "open"",
+    "0 <- "off" "0" "-5" "0.35" "closed" "Closed" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
     "3 <- "3"",
     "20 <- "20"",
     "50 <- "50"",
     "99 <- "99"",
-    "100 <- "100"",
-    "254 <- "254"",
-    "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "undefined <- "dim 50" "dim50%" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
     "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
@@ -11867,19 +11862,16 @@ exports[`hmccu/captured/hmip-broll-2-1 > converts readings 1`] = `
     "undefined <- "set-on" "set_off" """,
   ],
   "TargetPosition": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "0 <- "0" "0.35" "000000" "0.4573,0.41"",
+    "100 <- "on" "ON" "100" "254" "1500" "open"",
+    "0 <- "off" "0" "-5" "0.35" "closed" "Closed" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
     "3 <- "3"",
     "20 <- "20"",
     "50 <- "50"",
     "99 <- "99"",
-    "100 <- "100"",
-    "254 <- "254"",
-    "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "undefined <- "dim 50" "dim50%" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
 }
 `;
@@ -12087,7 +12079,9 @@ exports[`hmccu/captured/hmip-broll-2-1 > is detected 1`] = `
       "device": "hmip_broll_2_1",
       "informId": "hmip_broll_2_1-pct",
       "last_update": 1795361324,
+      "levelFactor": 1,
       "reading": "pct",
+      "reading2homekit": "[function]",
     },
     "E863F10A-079E-48FF-8F27-9C2605A29F52": {
       "cached": 0,
@@ -12159,9 +12153,13 @@ exports[`hmccu/captured/hmip-broll-2-1 > is detected 1`] = `
       "cmd": "pct",
       "delay": true,
       "device": "hmip_broll_2_1",
+      "homekit2reading": "[function]",
       "informId": "hmip_broll_2_1-pct",
       "last_update": 1795361324,
+      "levelFactor": 1,
+      "levelWriteFactor": 1,
       "reading": "pct",
+      "reading2homekit": "[function]",
     },
   },
   "model": "HmIP-BROLL-2",
@@ -12196,10 +12194,8 @@ exports[`hmccu/captured/hmip-broll-2-1 > sends commands 1`] = `
     "set hmip_broll_2_1 undefined 1 <- 1",
   ],
   "TargetPosition": [
-    "set hmip_broll_2_1 pct true <- true",
-    "set hmip_broll_2_1 pct false <- false",
-    "set hmip_broll_2_1 pct 0 <- 0",
-    "set hmip_broll_2_1 pct 1 <- 1",
+    "set hmip_broll_2_1 pct 1 <- true 1",
+    "set hmip_broll_2_1 pct 0 <- false 0",
     "set hmip_broll_2_1 pct 2 <- 2",
     "set hmip_broll_2_1 pct 3 <- 3",
     "set hmip_broll_2_1 pct 10 <- 10",
@@ -12229,11 +12225,11 @@ exports[`hmccu/captured/hmip-broll-2-1 > updates characteristics 1`] = `
     "Firmware Revision="8000" <- "ff8000" """,
   ],
   "hmip_broll_2_1-pct": [
-    "Current Position=100 Target Position=100 <- "on" "off" "100"",
-    "Current Position=0 Target Position=0 <- "0"",
+    "Current Position=100 Target Position=100 <- "on" "100" "open" "ff8000" """,
+    "Current Position=0 Target Position=0 <- "off" "0" "closed"",
     "Current Position=1 Target Position=1 <- "1"",
     "Current Position=50 Target Position=50 <- "50"",
-    "Current Position=22 Target Position=22 <- "21.5" "closed" "open" "ff8000" """,
+    "Current Position=22 Target Position=22 <- "21.5"",
   ],
   "hmip_broll_2_1-voltage": [
     "Voltage=0 <- "on" "off" "0"",
@@ -12248,19 +12244,16 @@ exports[`hmccu/captured/hmip-broll-2-1 > updates characteristics 1`] = `
 exports[`hmccu/captured/hmip-broll-2-2 > converts readings 1`] = `
 {
   "CurrentPosition": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "0 <- "0" "0.35" "000000" "0.4573,0.41"",
+    "100 <- "on" "ON" "100" "254" "1500" "open"",
+    "0 <- "off" "0" "-5" "0.35" "closed" "Closed" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
     "3 <- "3"",
     "20 <- "20"",
     "50 <- "50"",
     "99 <- "99"",
-    "100 <- "100"",
-    "254 <- "254"",
-    "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "undefined <- "dim 50" "dim50%" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
     "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
@@ -12332,19 +12325,16 @@ exports[`hmccu/captured/hmip-broll-2-2 > converts readings 1`] = `
     "undefined <- "set-on" "set_off" """,
   ],
   "TargetPosition": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "0 <- "0" "0.35" "000000" "0.4573,0.41"",
+    "100 <- "on" "ON" "100" "254" "1500" "open"",
+    "0 <- "off" "0" "-5" "0.35" "closed" "Closed" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
     "3 <- "3"",
     "20 <- "20"",
     "50 <- "50"",
     "99 <- "99"",
-    "100 <- "100"",
-    "254 <- "254"",
-    "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "undefined <- "dim 50" "dim50%" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
 }
 `;
@@ -12551,7 +12541,9 @@ exports[`hmccu/captured/hmip-broll-2-2 > is detected 1`] = `
       "device": "hmip_broll_2_2",
       "informId": "hmip_broll_2_2-pct",
       "last_update": 1795362816,
+      "levelFactor": 1,
       "reading": "pct",
+      "reading2homekit": "[function]",
     },
     "E863F10A-079E-48FF-8F27-9C2605A29F52": {
       "cached": 0,
@@ -12614,9 +12606,13 @@ exports[`hmccu/captured/hmip-broll-2-2 > is detected 1`] = `
       "cmd": "pct",
       "delay": true,
       "device": "hmip_broll_2_2",
+      "homekit2reading": "[function]",
       "informId": "hmip_broll_2_2-pct",
       "last_update": 1795362816,
+      "levelFactor": 1,
+      "levelWriteFactor": 1,
       "reading": "pct",
+      "reading2homekit": "[function]",
     },
   },
   "model": "HmIP-BROLL-2",
@@ -12648,10 +12644,8 @@ exports[`hmccu/captured/hmip-broll-2-2 > sends commands 1`] = `
     "set hmip_broll_2_2 undefined 1 <- 1",
   ],
   "TargetPosition": [
-    "set hmip_broll_2_2 pct true <- true",
-    "set hmip_broll_2_2 pct false <- false",
-    "set hmip_broll_2_2 pct 0 <- 0",
-    "set hmip_broll_2_2 pct 1 <- 1",
+    "set hmip_broll_2_2 pct 1 <- true 1",
+    "set hmip_broll_2_2 pct 0 <- false 0",
     "set hmip_broll_2_2 pct 2 <- 2",
     "set hmip_broll_2_2 pct 3 <- 3",
     "set hmip_broll_2_2 pct 10 <- 10",
@@ -12672,11 +12666,11 @@ exports[`hmccu/captured/hmip-broll-2-2 > updates characteristics 1`] = `
     "Position State=1 <- "1"",
   ],
   "hmip_broll_2_2-pct": [
-    "Current Position=100 Target Position=100 <- "on" "off" "100"",
-    "Current Position=0 Target Position=0 <- "0"",
+    "Current Position=100 Target Position=100 <- "on" "100" "open" "ff8000" """,
+    "Current Position=0 Target Position=0 <- "off" "0" "closed"",
     "Current Position=1 Target Position=1 <- "1"",
     "Current Position=50 Target Position=50 <- "50"",
-    "Current Position=22 Target Position=22 <- "21.5" "closed" "open" "ff8000" """,
+    "Current Position=22 Target Position=22 <- "21.5"",
   ],
   "hmip_broll_2_2-voltage": [
     "Voltage=0 <- "on" "off" "0"",
@@ -12691,19 +12685,16 @@ exports[`hmccu/captured/hmip-broll-2-2 > updates characteristics 1`] = `
 exports[`hmccu/captured/hmip-broll-2-3 > converts readings 1`] = `
 {
   "CurrentPosition": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "0 <- "0" "0.35" "000000" "0.4573,0.41"",
+    "100 <- "on" "ON" "100" "254" "1500" "open"",
+    "0 <- "off" "0" "-5" "0.35" "closed" "Closed" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
     "3 <- "3"",
     "20 <- "20"",
     "50 <- "50"",
     "99 <- "99"",
-    "100 <- "100"",
-    "254 <- "254"",
-    "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "undefined <- "dim 50" "dim50%" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
     "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
@@ -12775,19 +12766,16 @@ exports[`hmccu/captured/hmip-broll-2-3 > converts readings 1`] = `
     "undefined <- "set-on" "set_off" """,
   ],
   "TargetPosition": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "0 <- "0" "0.35" "000000" "0.4573,0.41"",
+    "100 <- "on" "ON" "100" "254" "1500" "open"",
+    "0 <- "off" "0" "-5" "0.35" "closed" "Closed" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
     "3 <- "3"",
     "20 <- "20"",
     "50 <- "50"",
     "99 <- "99"",
-    "100 <- "100"",
-    "254 <- "254"",
-    "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "undefined <- "dim 50" "dim50%" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
 }
 `;
@@ -12994,7 +12982,9 @@ exports[`hmccu/captured/hmip-broll-2-3 > is detected 1`] = `
       "device": "hmip_broll_2_3",
       "informId": "hmip_broll_2_3-pct",
       "last_update": 1795360026,
+      "levelFactor": 1,
       "reading": "pct",
+      "reading2homekit": "[function]",
     },
     "E863F10A-079E-48FF-8F27-9C2605A29F52": {
       "cached": 0,
@@ -13057,9 +13047,13 @@ exports[`hmccu/captured/hmip-broll-2-3 > is detected 1`] = `
       "cmd": "pct",
       "delay": true,
       "device": "hmip_broll_2_3",
+      "homekit2reading": "[function]",
       "informId": "hmip_broll_2_3-pct",
       "last_update": 1795360026,
+      "levelFactor": 1,
+      "levelWriteFactor": 1,
       "reading": "pct",
+      "reading2homekit": "[function]",
     },
   },
   "model": "HmIP-BROLL-2",
@@ -13091,10 +13085,8 @@ exports[`hmccu/captured/hmip-broll-2-3 > sends commands 1`] = `
     "set hmip_broll_2_3 undefined 1 <- 1",
   ],
   "TargetPosition": [
-    "set hmip_broll_2_3 pct true <- true",
-    "set hmip_broll_2_3 pct false <- false",
-    "set hmip_broll_2_3 pct 0 <- 0",
-    "set hmip_broll_2_3 pct 1 <- 1",
+    "set hmip_broll_2_3 pct 1 <- true 1",
+    "set hmip_broll_2_3 pct 0 <- false 0",
     "set hmip_broll_2_3 pct 2 <- 2",
     "set hmip_broll_2_3 pct 3 <- 3",
     "set hmip_broll_2_3 pct 10 <- 10",
@@ -13115,11 +13107,11 @@ exports[`hmccu/captured/hmip-broll-2-3 > updates characteristics 1`] = `
     "Position State=1 <- "1"",
   ],
   "hmip_broll_2_3-pct": [
-    "Current Position=100 Target Position=100 <- "on" "off" "100"",
-    "Current Position=0 Target Position=0 <- "0"",
+    "Current Position=100 Target Position=100 <- "on" "100" "open" "ff8000" """,
+    "Current Position=0 Target Position=0 <- "off" "0" "closed"",
     "Current Position=1 Target Position=1 <- "1"",
     "Current Position=50 Target Position=50 <- "50"",
-    "Current Position=22 Target Position=22 <- "21.5" "closed" "open" "ff8000" """,
+    "Current Position=22 Target Position=22 <- "21.5"",
   ],
   "hmip_broll_2_3-voltage": [
     "Voltage=0 <- "on" "off" "0"",
@@ -13141,19 +13133,16 @@ exports[`hmccu/captured/hmip-drbli4-1 > converts readings 1`] = `
     "-8 <- "0.4573,0.41"",
   ],
   "CurrentPosition": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "0 <- "0" "0.35" "000000" "0.4573,0.41"",
+    "100 <- "on" "ON" "100" "254" "1500" "open"",
+    "0 <- "off" "0" "-5" "0.35" "closed" "Closed" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
     "3 <- "3"",
     "20 <- "20"",
     "50 <- "50"",
     "99 <- "99"",
-    "100 <- "100"",
-    "254 <- "254"",
-    "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "undefined <- "dim 50" "dim50%" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
     "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
@@ -13232,19 +13221,16 @@ exports[`hmccu/captured/hmip-drbli4-1 > converts readings 1`] = `
     "-8 <- "0.4573,0.41"",
   ],
   "TargetPosition": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "0 <- "0" "0.35" "000000" "0.4573,0.41"",
+    "100 <- "on" "ON" "100" "254" "1500" "open"",
+    "0 <- "off" "0" "-5" "0.35" "closed" "Closed" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
     "3 <- "3"",
     "20 <- "20"",
     "50 <- "50"",
     "99 <- "99"",
-    "100 <- "100"",
-    "254 <- "254"",
-    "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "undefined <- "dim 50" "dim50%" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
 }
 `;
@@ -13495,7 +13481,9 @@ exports[`hmccu/captured/hmip-drbli4-1 > is detected 1`] = `
       "device": "hmip_drbli4_1",
       "informId": "hmip_drbli4_1-pct",
       "last_update": 1795360905,
+      "levelFactor": 1,
       "reading": "pct",
+      "reading2homekit": "[function]",
     },
     "E863F10A-079E-48FF-8F27-9C2605A29F52": {
       "cached": 0,
@@ -13572,9 +13560,13 @@ exports[`hmccu/captured/hmip-drbli4-1 > is detected 1`] = `
       "cmd": "pct",
       "delay": true,
       "device": "hmip_drbli4_1",
+      "homekit2reading": "[function]",
       "informId": "hmip_drbli4_1-pct",
       "last_update": 1795360905,
+      "levelFactor": 1,
+      "levelWriteFactor": 1,
       "reading": "pct",
+      "reading2homekit": "[function]",
     },
   },
   "model": "HmIP-DRBLI4",
@@ -13622,10 +13614,8 @@ exports[`hmccu/captured/hmip-drbli4-1 > sends commands 1`] = `
     "set hmip_drbli4_1 datapoint 9.LEVEL_2 2.494 <- 359",
   ],
   "TargetPosition": [
-    "set hmip_drbli4_1 pct true <- true",
-    "set hmip_drbli4_1 pct false <- false",
-    "set hmip_drbli4_1 pct 0 <- 0",
-    "set hmip_drbli4_1 pct 1 <- 1",
+    "set hmip_drbli4_1 pct 1 <- true 1",
+    "set hmip_drbli4_1 pct 0 <- false 0",
     "set hmip_drbli4_1 pct 2 <- 2",
     "set hmip_drbli4_1 pct 3 <- 3",
     "set hmip_drbli4_1 pct 10 <- 10",
@@ -13650,11 +13640,11 @@ exports[`hmccu/captured/hmip-drbli4-1 > updates characteristics 1`] = `
     "Current Horizontal Tilt Angle=90 Target Horizontal Tilt Angle=90 <- "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
   ],
   "hmip_drbli4_1-pct": [
-    "Current Position=100 Target Position=100 <- "on" "off" "100"",
-    "Current Position=0 Target Position=0 <- "0"",
+    "Current Position=100 Target Position=100 <- "on" "100" "open" "ff8000" """,
+    "Current Position=0 Target Position=0 <- "off" "0" "closed"",
     "Current Position=1 Target Position=1 <- "1"",
     "Current Position=50 Target Position=50 <- "50"",
-    "Current Position=22 Target Position=22 <- "21.5" "closed" "open" "ff8000" """,
+    "Current Position=22 Target Position=22 <- "21.5"",
   ],
   "hmip_drbli4_1-voltage": [
     "Voltage=0 <- "on" "off" "0"",
@@ -13676,19 +13666,16 @@ exports[`hmccu/captured/hmip-drbli4-2 > converts readings 1`] = `
     "-8 <- "0.4573,0.41"",
   ],
   "CurrentPosition": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "0 <- "0" "0.35" "000000" "0.4573,0.41"",
+    "100 <- "on" "ON" "100" "254" "1500" "open"",
+    "0 <- "off" "0" "-5" "0.35" "closed" "Closed" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
     "3 <- "3"",
     "20 <- "20"",
     "50 <- "50"",
     "99 <- "99"",
-    "100 <- "100"",
-    "254 <- "254"",
-    "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "undefined <- "dim 50" "dim50%" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
     "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
@@ -13767,19 +13754,16 @@ exports[`hmccu/captured/hmip-drbli4-2 > converts readings 1`] = `
     "-8 <- "0.4573,0.41"",
   ],
   "TargetPosition": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "0 <- "0" "0.35" "000000" "0.4573,0.41"",
+    "100 <- "on" "ON" "100" "254" "1500" "open"",
+    "0 <- "off" "0" "-5" "0.35" "closed" "Closed" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
     "3 <- "3"",
     "20 <- "20"",
     "50 <- "50"",
     "99 <- "99"",
-    "100 <- "100"",
-    "254 <- "254"",
-    "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "undefined <- "dim 50" "dim50%" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
 }
 `;
@@ -14030,7 +14014,9 @@ exports[`hmccu/captured/hmip-drbli4-2 > is detected 1`] = `
       "device": "hmip_drbli4_2",
       "informId": "hmip_drbli4_2-pct",
       "last_update": 1795360905,
+      "levelFactor": 1,
       "reading": "pct",
+      "reading2homekit": "[function]",
     },
     "E863F10A-079E-48FF-8F27-9C2605A29F52": {
       "cached": 0,
@@ -14107,9 +14093,13 @@ exports[`hmccu/captured/hmip-drbli4-2 > is detected 1`] = `
       "cmd": "pct",
       "delay": true,
       "device": "hmip_drbli4_2",
+      "homekit2reading": "[function]",
       "informId": "hmip_drbli4_2-pct",
       "last_update": 1795360905,
+      "levelFactor": 1,
+      "levelWriteFactor": 1,
       "reading": "pct",
+      "reading2homekit": "[function]",
     },
   },
   "model": "HmIP-DRBLI4",
@@ -14157,10 +14147,8 @@ exports[`hmccu/captured/hmip-drbli4-2 > sends commands 1`] = `
     "set hmip_drbli4_2 datapoint 17.LEVEL_2 2.494 <- 359",
   ],
   "TargetPosition": [
-    "set hmip_drbli4_2 pct true <- true",
-    "set hmip_drbli4_2 pct false <- false",
-    "set hmip_drbli4_2 pct 0 <- 0",
-    "set hmip_drbli4_2 pct 1 <- 1",
+    "set hmip_drbli4_2 pct 1 <- true 1",
+    "set hmip_drbli4_2 pct 0 <- false 0",
     "set hmip_drbli4_2 pct 2 <- 2",
     "set hmip_drbli4_2 pct 3 <- 3",
     "set hmip_drbli4_2 pct 10 <- 10",
@@ -14185,11 +14173,11 @@ exports[`hmccu/captured/hmip-drbli4-2 > updates characteristics 1`] = `
     "Current Horizontal Tilt Angle=90 Target Horizontal Tilt Angle=90 <- "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
   ],
   "hmip_drbli4_2-pct": [
-    "Current Position=100 Target Position=100 <- "on" "off" "100"",
-    "Current Position=0 Target Position=0 <- "0"",
+    "Current Position=100 Target Position=100 <- "on" "100" "open" "ff8000" """,
+    "Current Position=0 Target Position=0 <- "off" "0" "closed"",
     "Current Position=1 Target Position=1 <- "1"",
     "Current Position=50 Target Position=50 <- "50"",
-    "Current Position=22 Target Position=22 <- "21.5" "closed" "open" "ff8000" """,
+    "Current Position=22 Target Position=22 <- "21.5"",
   ],
   "hmip_drbli4_2-voltage": [
     "Voltage=0 <- "on" "off" "0"",
@@ -14211,19 +14199,16 @@ exports[`hmccu/captured/hmip-drbli4-3 > converts readings 1`] = `
     "-8 <- "0.4573,0.41"",
   ],
   "CurrentPosition": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "0 <- "0" "0.35" "000000" "0.4573,0.41"",
+    "100 <- "on" "ON" "100" "254" "1500" "open"",
+    "0 <- "off" "0" "-5" "0.35" "closed" "Closed" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
     "3 <- "3"",
     "20 <- "20"",
     "50 <- "50"",
     "99 <- "99"",
-    "100 <- "100"",
-    "254 <- "254"",
-    "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "undefined <- "dim 50" "dim50%" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
     "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
@@ -14302,19 +14287,16 @@ exports[`hmccu/captured/hmip-drbli4-3 > converts readings 1`] = `
     "-8 <- "0.4573,0.41"",
   ],
   "TargetPosition": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "0 <- "0" "0.35" "000000" "0.4573,0.41"",
+    "100 <- "on" "ON" "100" "254" "1500" "open"",
+    "0 <- "off" "0" "-5" "0.35" "closed" "Closed" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
     "3 <- "3"",
     "20 <- "20"",
     "50 <- "50"",
     "99 <- "99"",
-    "100 <- "100"",
-    "254 <- "254"",
-    "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "undefined <- "dim 50" "dim50%" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
 }
 `;
@@ -14565,7 +14547,9 @@ exports[`hmccu/captured/hmip-drbli4-3 > is detected 1`] = `
       "device": "hmip_drbli4_3",
       "informId": "hmip_drbli4_3-pct",
       "last_update": 1795360905,
+      "levelFactor": 1,
       "reading": "pct",
+      "reading2homekit": "[function]",
     },
     "E863F10A-079E-48FF-8F27-9C2605A29F52": {
       "cached": 0,
@@ -14642,9 +14626,13 @@ exports[`hmccu/captured/hmip-drbli4-3 > is detected 1`] = `
       "cmd": "pct",
       "delay": true,
       "device": "hmip_drbli4_3",
+      "homekit2reading": "[function]",
       "informId": "hmip_drbli4_3-pct",
       "last_update": 1795360905,
+      "levelFactor": 1,
+      "levelWriteFactor": 1,
       "reading": "pct",
+      "reading2homekit": "[function]",
     },
   },
   "model": "HmIP-DRBLI4",
@@ -14692,10 +14680,8 @@ exports[`hmccu/captured/hmip-drbli4-3 > sends commands 1`] = `
     "set hmip_drbli4_3 datapoint 13.LEVEL_2 2.494 <- 359",
   ],
   "TargetPosition": [
-    "set hmip_drbli4_3 pct true <- true",
-    "set hmip_drbli4_3 pct false <- false",
-    "set hmip_drbli4_3 pct 0 <- 0",
-    "set hmip_drbli4_3 pct 1 <- 1",
+    "set hmip_drbli4_3 pct 1 <- true 1",
+    "set hmip_drbli4_3 pct 0 <- false 0",
     "set hmip_drbli4_3 pct 2 <- 2",
     "set hmip_drbli4_3 pct 3 <- 3",
     "set hmip_drbli4_3 pct 10 <- 10",
@@ -14720,11 +14706,11 @@ exports[`hmccu/captured/hmip-drbli4-3 > updates characteristics 1`] = `
     "Current Horizontal Tilt Angle=90 Target Horizontal Tilt Angle=90 <- "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
   ],
   "hmip_drbli4_3-pct": [
-    "Current Position=100 Target Position=100 <- "on" "off" "100"",
-    "Current Position=0 Target Position=0 <- "0"",
+    "Current Position=100 Target Position=100 <- "on" "100" "open" "ff8000" """,
+    "Current Position=0 Target Position=0 <- "off" "0" "closed"",
     "Current Position=1 Target Position=1 <- "1"",
     "Current Position=50 Target Position=50 <- "50"",
-    "Current Position=22 Target Position=22 <- "21.5" "closed" "open" "ff8000" """,
+    "Current Position=22 Target Position=22 <- "21.5"",
   ],
   "hmip_drbli4_3-voltage": [
     "Voltage=0 <- "on" "off" "0"",
@@ -21892,6 +21878,265 @@ exports[`hmccu/hmip-broll-datapoint-only > updates characteristics 1`] = `
 }
 `;
 
+exports[`hmccu/hmip-broll-datapoint-only-generic… > converts readings 1`] = `
+{
+  "CurrentPosition": [
+    "100 <- "on" "ON" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "open"",
+    "0 <- "off" "0" "-5" "closed" "Closed" "000000"",
+    "35 <- "0.35"",
+    "undefined <- "dim 50" "dim50%" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "46 <- "0.4573,0.41"",
+  ],
+  "TargetPosition": [
+    "100 <- "on" "ON" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "open"",
+    "0 <- "off" "0" "-5" "closed" "Closed" "000000"",
+    "35 <- "0.35"",
+    "undefined <- "dim 50" "dim50%" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "46 <- "0.4573,0.41"",
+  ],
+}
+`;
+
+exports[`hmccu/hmip-broll-datapoint-only-generic… > gets its services 1`] = `
+{
+  "displayName": "5c1d7e09-f33f-41b2-9a7e-0d3c2b8f61a4",
+  "log": [],
+  "services": [
+    {
+      "characteristics": [
+        {
+          "name": "Identify",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "pw",
+            ],
+          },
+          "uuid": "00000014-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+        {
+          "name": "Manufacturer",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000020-0000-1000-8000-0026BB765291",
+          "value": "FHEM:HMCCUCHN",
+        },
+        {
+          "name": "Model",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000021-0000-1000-8000-0026BB765291",
+          "value": "FHEM:HmIP-BROLL",
+        },
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "Unnamed Service",
+        },
+        {
+          "name": "Serial Number",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000030-0000-1000-8000-0026BB765291",
+          "value": "CCU 000ABC00000004:4",
+        },
+        {
+          "name": "Firmware Revision",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000052-0000-1000-8000-0026BB765291",
+          "value": "0.0.0",
+        },
+      ],
+      "linked": [],
+      "name": "",
+      "type": "AccessoryInformation",
+      "uuid": "0000003E-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "hmip_broll_datapoint_only_generic_blind",
+        },
+        {
+          "name": "Current Position",
+          "props": {
+            "format": "uint8",
+            "maxValue": 100,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "unit": "percentage",
+          },
+          "uuid": "0000006D-0000-1000-8000-0026BB765291",
+          "value": 50,
+        },
+        {
+          "name": "Position State",
+          "props": {
+            "format": "uint8",
+            "maxValue": 2,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+              2,
+            ],
+          },
+          "uuid": "00000072-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+        {
+          "name": "Target Position",
+          "props": {
+            "format": "uint8",
+            "maxValue": 100,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+              "pw",
+            ],
+            "unit": "percentage",
+          },
+          "uuid": "0000007C-0000-1000-8000-0026BB765291",
+          "value": 50,
+        },
+      ],
+      "linked": [],
+      "name": "hmip_broll_datapoint_only_generic_blind",
+      "type": "WindowCovering",
+      "uuid": "0000008C-0000-1000-8000-0026BB765291",
+    },
+  ],
+  "subscriptions": {
+    "hmip_broll_datapoint_only_generic_blind-4.LEVEL": 2,
+  },
+}
+`;
+
+exports[`hmccu/hmip-broll-datapoint-only-generic… > is detected 1`] = `
+{
+  "alias": "hmip_broll_datapoint_only_generic_blind",
+  "category": undefined,
+  "device": "hmip_broll_datapoint_only_generic_blind",
+  "fuuid": "5c1d7e09-f33f-41b2-9a7e-0d3c2b8f61a4",
+  "homekit_uuid": "fa30c934-6188-4d1c-bca1-064cd0ae676c",
+  "log": [
+    "info hmip_broll_datapoint_only_generic_blind (HmIP-BROLL/SHUTTER_VIRTUAL_RECEIVER) mapped as HMCCU blind; LEVEL=4.LEVEL x100",
+    "log hmip_broll_datapoint_only_generic_blind is blind",
+  ],
+  "mappings": {
+    "CurrentPosition": {
+      "cached": 50,
+      "characteristic": "class CurrentPosition",
+      "characteristic_type": "CurrentPosition",
+      "device": "hmip_broll_datapoint_only_generic_blind",
+      "informId": "hmip_broll_datapoint_only_generic_blind-4.LEVEL",
+      "last_update": 1786881600,
+      "levelFactor": 100,
+      "reading": "4.LEVEL",
+      "reading2homekit": "[function]",
+    },
+    "TargetPosition": {
+      "cached": 50,
+      "characteristic": "class TargetPosition",
+      "characteristic_type": "TargetPosition",
+      "cmd": "datapoint 4.LEVEL",
+      "delay": true,
+      "device": "hmip_broll_datapoint_only_generic_blind",
+      "homekit2reading": "[function]",
+      "informId": "hmip_broll_datapoint_only_generic_blind-4.LEVEL",
+      "last_update": 1786881600,
+      "levelFactor": 100,
+      "levelWriteFactor": 100,
+      "reading": "4.LEVEL",
+      "reading2homekit": "[function]",
+    },
+  },
+  "model": "HmIP-BROLL",
+  "name": "hmip-broll-datapoint-only-generic-blind",
+  "published": true,
+  "room": undefined,
+  "sent": [],
+  "serial": "CCU 000ABC00000004:4",
+  "service_name": "blind",
+  "siriName": "hmip_broll_datapoint_only_generic_blind",
+  "type": "HMCCUCHN",
+  "uuid_base": "CCU 000ABC00000004:4",
+}
+`;
+
+exports[`hmccu/hmip-broll-datapoint-only-generic… > sends commands 1`] = `
+{
+  "CurrentPosition": [
+    "set hmip_broll_datapoint_only_generic_blind undefined 1 <- 1",
+  ],
+  "TargetPosition": [
+    "set hmip_broll_datapoint_only_generic_blind datapoint 4.LEVEL 0.01 <- true 1",
+    "set hmip_broll_datapoint_only_generic_blind datapoint 4.LEVEL 0 <- false 0",
+    "set hmip_broll_datapoint_only_generic_blind datapoint 4.LEVEL 0.02 <- 2",
+    "set hmip_broll_datapoint_only_generic_blind datapoint 4.LEVEL 0.03 <- 3",
+    "set hmip_broll_datapoint_only_generic_blind datapoint 4.LEVEL 0.1 <- 10",
+    "set hmip_broll_datapoint_only_generic_blind datapoint 4.LEVEL 0.5 <- 50",
+    "set hmip_broll_datapoint_only_generic_blind datapoint 4.LEVEL 1 <- 100",
+    "set hmip_broll_datapoint_only_generic_blind datapoint 4.LEVEL 0.215 <- 21.5",
+    "set hmip_broll_datapoint_only_generic_blind datapoint 4.LEVEL -0.9 <- -90",
+    "set hmip_broll_datapoint_only_generic_blind datapoint 4.LEVEL 0.9 <- 90",
+    "set hmip_broll_datapoint_only_generic_blind datapoint 4.LEVEL 3.59 <- 359",
+  ],
+}
+`;
+
+exports[`hmccu/hmip-broll-datapoint-only-generic… > updates characteristics 1`] = `
+{
+  "hmip_broll_datapoint_only_generic_blind-4.LEVEL": [
+    "Current Position=100 Target Position=100 <- "on" "1" "50" "100" "21.5" "open" "ff8000" """,
+    "Current Position=0 Target Position=0 <- "off" "0" "closed"",
+  ],
+}
+`;
+
 exports[`hmccu/hmip-broll-not-controllable > converts readings 1`] = `
 {
   "CurrentPosition": [
@@ -23299,34 +23544,18 @@ exports[`hmccu/hmip-dimmer-datapoint-only > updates characteristics 1`] = `
 exports[`hmccu/hmip-dimmer-forced-blind > converts readings 1`] = `
 {
   "CurrentPosition": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "0 <- "0" "0.35" "000000" "0.4573,0.41"",
-    "1 <- "1"",
-    "2 <- "2"",
-    "3 <- "3"",
-    "20 <- "20"",
-    "50 <- "50"",
-    "99 <- "99"",
-    "100 <- "100"",
-    "254 <- "254"",
-    "1500 <- "1500"",
-    "22 <- "21.5"",
-    "-4 <- "-5"",
+    "100 <- "on" "ON" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "open"",
+    "0 <- "off" "0" "-5" "closed" "Closed" "000000"",
+    "35 <- "0.35"",
+    "undefined <- "dim 50" "dim50%" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "46 <- "0.4573,0.41"",
   ],
   "TargetPosition": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "0 <- "0" "0.35" "000000" "0.4573,0.41"",
-    "1 <- "1"",
-    "2 <- "2"",
-    "3 <- "3"",
-    "20 <- "20"",
-    "50 <- "50"",
-    "99 <- "99"",
-    "100 <- "100"",
-    "254 <- "254"",
-    "1500 <- "1500"",
-    "22 <- "21.5"",
-    "-4 <- "-5"",
+    "100 <- "on" "ON" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "open"",
+    "0 <- "off" "0" "-5" "closed" "Closed" "000000"",
+    "35 <- "0.35"",
+    "undefined <- "dim 50" "dim50%" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "46 <- "0.4573,0.41"",
   ],
 }
 `;
@@ -23437,7 +23666,7 @@ exports[`hmccu/hmip-dimmer-forced-blind > gets its services 1`] = `
             "unit": "percentage",
           },
           "uuid": "0000006D-0000-1000-8000-0026BB765291",
-          "value": 0,
+          "value": 50,
         },
         {
           "name": "Position State",
@@ -23474,7 +23703,7 @@ exports[`hmccu/hmip-dimmer-forced-blind > gets its services 1`] = `
             "unit": "percentage",
           },
           "uuid": "0000007C-0000-1000-8000-0026BB765291",
-          "value": 0,
+          "value": 50,
         },
       ],
       "linked": [],
@@ -23484,7 +23713,7 @@ exports[`hmccu/hmip-dimmer-forced-blind > gets its services 1`] = `
     },
   ],
   "subscriptions": {
-    "hmip_dimmer_forced_blind-pct": 2,
+    "hmip_dimmer_forced_blind-4.LEVEL": 2,
   },
 }
 `;
@@ -23502,20 +23731,30 @@ exports[`hmccu/hmip-dimmer-forced-blind > is detected 1`] = `
   ],
   "mappings": {
     "CurrentPosition": {
+      "cached": 50,
       "characteristic": "class CurrentPosition",
       "characteristic_type": "CurrentPosition",
       "device": "hmip_dimmer_forced_blind",
-      "informId": "hmip_dimmer_forced_blind-pct",
-      "reading": "pct",
+      "informId": "hmip_dimmer_forced_blind-4.LEVEL",
+      "last_update": 1786881600,
+      "levelFactor": 100,
+      "reading": "4.LEVEL",
+      "reading2homekit": "[function]",
     },
     "TargetPosition": {
+      "cached": 50,
       "characteristic": "class TargetPosition",
       "characteristic_type": "TargetPosition",
       "cmd": "pct",
       "delay": true,
       "device": "hmip_dimmer_forced_blind",
-      "informId": "hmip_dimmer_forced_blind-pct",
-      "reading": "pct",
+      "homekit2reading": "[function]",
+      "informId": "hmip_dimmer_forced_blind-4.LEVEL",
+      "last_update": 1786881600,
+      "levelFactor": 100,
+      "levelWriteFactor": 1,
+      "reading": "4.LEVEL",
+      "reading2homekit": "[function]",
     },
   },
   "model": "HmIP-BDT",
@@ -23537,10 +23776,8 @@ exports[`hmccu/hmip-dimmer-forced-blind > sends commands 1`] = `
     "set hmip_dimmer_forced_blind undefined 1 <- 1",
   ],
   "TargetPosition": [
-    "set hmip_dimmer_forced_blind pct true <- true",
-    "set hmip_dimmer_forced_blind pct false <- false",
-    "set hmip_dimmer_forced_blind pct 0 <- 0",
-    "set hmip_dimmer_forced_blind pct 1 <- 1",
+    "set hmip_dimmer_forced_blind pct 1 <- true 1",
+    "set hmip_dimmer_forced_blind pct 0 <- false 0",
     "set hmip_dimmer_forced_blind pct 2 <- 2",
     "set hmip_dimmer_forced_blind pct 3 <- 3",
     "set hmip_dimmer_forced_blind pct 10 <- 10",
@@ -23556,12 +23793,9 @@ exports[`hmccu/hmip-dimmer-forced-blind > sends commands 1`] = `
 
 exports[`hmccu/hmip-dimmer-forced-blind > updates characteristics 1`] = `
 {
-  "hmip_dimmer_forced_blind-pct": [
-    "Current Position=0 Target Position=0 <- "on" "off" "0"",
-    "Current Position=1 Target Position=1 <- "1"",
-    "Current Position=50 Target Position=50 <- "50"",
-    "Current Position=100 Target Position=100 <- "100"",
-    "Current Position=22 Target Position=22 <- "21.5" "closed" "open" "ff8000" """,
+  "hmip_dimmer_forced_blind-4.LEVEL": [
+    "Current Position=100 Target Position=100 <- "on" "1" "50" "100" "21.5" "open" "ff8000" """,
+    "Current Position=0 Target Position=0 <- "off" "0" "closed"",
   ],
 }
 `;

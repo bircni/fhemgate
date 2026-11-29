@@ -82,6 +82,20 @@ describe('detectMappings', () => {
     expect(target.service_name).toBe('thermometer');
   });
 
+  it('leaves the position of a HMCCU blind to the HMCCU rule, also with genericDeviceType blind', () => {
+    const { target } = detect({
+      Internals: { NAME: 'dev', TYPE: 'HMCCUCHN', ccutype: 'HmIP-BROLL', ccurole: 'SHUTTER_VIRTUAL_RECEIVER' },
+      Readings: { '4.LEVEL': { Value: '0.5' } },
+      Attributes: { genericDeviceType: 'blind' },
+      PossibleSets: 'datapoint stop',
+    });
+
+    expect(target.service_name).toBe('blind');
+    expect(target.mappings.CurrentPosition).toMatchObject({ reading: '4.LEVEL' });
+    expect(target.mappings.TargetPosition).toMatchObject({ reading: '4.LEVEL', cmd: 'datapoint 4.LEVEL' });
+    expect(target.mappings).toHaveProperty('HoldPosition');
+  });
+
   it('takes a blind that is set with pct for a blind, unless its type says otherwise', () => {
     const blind = { PossibleSets: 'on off pct', Readings: { pct: { Value: '40' } }, Attributes: { subType: 'blindActuator' } };
 

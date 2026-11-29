@@ -98,7 +98,7 @@ The `eventMap` attribute of a device is honoured for entries that map to `on` or
 | Device has | Becomes | Details |
 | --- | --- | --- |
 | type `DUOFERN` or `SOMFY` with `set position` | blind | position inverted; SOMFY is set with `set pos`, and not inverted with `attr positionInverse 1` |
-| `genericDeviceType blind`, or attribute `subType` `blind` or `blindActuator` (HomeMatic), or internal `type` `blind` | blind | `position` and `set position` if the command exists, else `pct` and `set pct`; inverted for a `param` attribute with `levelInverse` |
+| `genericDeviceType blind`, or attribute `subType` `blind` or `blindActuator` (HomeMatic), or internal `type` `blind` | blind | `position` and `set position` if the command exists, else `pct` and `set pct`; inverted for a `param` attribute with `levelInverse`. A HMCCU blind keeps its position from [its datapoints](#homematic-ip-and-homematic-by-way-of-hmccu) |
 | a blind with `set stop` | | can be stopped from HomeKit |
 | reading `motor`, `moving` or `direction` | | which way the blind is moving |
 | attribute `model` is `HM-SEC-WIN` | window | position from `state`, 0 for `locked`; position 0 sends `set lock` |
