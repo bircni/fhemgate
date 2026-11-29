@@ -5,7 +5,7 @@ import util from 'node:util';
 import type { Logging } from 'homebridge';
 import type { Jsonlist2Device } from '../devices/types.ts';
 import { looselyEqual, toInt } from '../util/loose.ts';
-import { isNocache, settleSwitches, type CharacteristicClass, type HomekitValue, type Mappings, type PreparedMapping } from './types.ts';
+import { isNocache, settleNumbers, settleSwitches, type CharacteristicClass, type HomekitValue, type Mappings, type PreparedMapping } from './types.ts';
 import { resolveConverter } from './userFunctions.ts';
 
 /** the accessory the mappings belong to */
@@ -62,6 +62,7 @@ export function prepareMappings(owner: MappingOwner, s: Jsonlist2Device, environ
 
     for (const mapping of mappings) {
       settleSwitches(mapping);
+      settleNumbers(mapping);
 
       let device = owner.device;
       if (mapping.device === undefined) {

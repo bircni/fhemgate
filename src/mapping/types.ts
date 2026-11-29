@@ -4,7 +4,8 @@
 //
 // The types say what a property is meant to hold. A property that was read from an attribute is
 // text at run time, also where a number is declared here, and the conversions rely on JavaScript
-// turning such text into a number where it is used as one.
+// turning such text into a number where it is used as one. The numbers the conversions add and
+// subtract are made numbers when the accessory is created, see settleNumbers.
 import type { Characteristic, WithUUID } from '@homebridge/hap-nodejs';
 import type { Logging } from 'homebridge';
 
@@ -158,6 +159,25 @@ export function settleSwitches(mapping: Mapping): void {
         mapping[name] = true;
       } else {
         delete mapping[name];
+      }
+    }
+  }
+}
+
+/** the parameters of a mapping the conversions add and subtract */
+const NUMBERS = ['minValue', 'maxValue', 'minStep', 'max', 'factor'] as const;
+
+/**
+ * Makes the numbers of a mapping that are given as text, as the JSON form of the attribute allows,
+ * numbers. `+` joins text instead of adding it. Text that is no number is kept as it is.
+ */
+export function settleNumbers(mapping: Mapping): void {
+  for (const name of NUMBERS) {
+    const value = mapping[name] as unknown;
+    if (typeof value === 'string') {
+      const number = parseFloat(value);
+      if (!isNaN(number)) {
+        mapping[name] = number;
       }
     }
   }
