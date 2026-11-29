@@ -45,6 +45,22 @@ it('writes names and values of fhem into the page as text', () => {
   expect(page('/subscriptions', state)).not.toContain('<b>');
 });
 
+it('lists the subscriptions without the user and password of the connection', () => {
+  const state = new PluginState(hap);
+  const accessory = { device: 'lamp', mappings: {}, connection: { base_url: 'http://fhem:8083/fhem', auth: { user: 'admin', pass: 's3cret' } } };
+  const characteristic = Object.assign(new hap.Characteristic.On(), { FHEM_mapping: { characteristic_type: 'On', reading: 'state', cached: true } });
+  state.subscriptions.subscribe(accessory, 'lamp-state', characteristic);
+
+  const text = page('/subscriptions', state);
+
+  expect(text).not.toContain('s3cret');
+  expect(text).not.toContain('admin');
+  expect(text).toContain('lamp-state');
+  expect(text).toContain('characteristic_type: &#39;On&#39;');
+  expect(text).toContain('reading: &#39;state&#39;');
+  expect(text).toContain('cached: true');
+});
+
 it('escapes what a browser takes for markup', () => {
   expect(escapeHtml('<a href="x" title=\'y\'>&</a>')).toBe('&#60;a href=&#34;x&#34; title=&#39;y&#39;&#62;&#38;&#60;/a&#62;');
   expect(escapeHtml(undefined)).toBe('undefined');

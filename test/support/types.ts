@@ -98,7 +98,7 @@ export interface PlatformConfig {
 
 /** one fhem of a platform */
 export interface Server {
-  connection?: { base_url: string; rejectUnauthorized?: boolean };
+  connection?: { base_url: string; auth?: { user: string; pass: string }; rejectUnauthorized?: boolean };
   filter?: string;
   scope?: unknown;
   jsFunctions?: unknown;
