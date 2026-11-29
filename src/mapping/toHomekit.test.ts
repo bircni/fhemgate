@@ -126,6 +126,16 @@ describe('reading2homekit', () => {
     expect(reading2homekit(prepared({ reading: 'r', format: 'int', value2homekit: { 1: 3 }, value2homekit_re: [] }).mapping, 1)).toBe(3);
   });
 
+  it('reads a fraction other than 0 as on for a bool mapping without valueOn and valueOff', () => {
+    const { mapping } = prepared({ reading: 'power', format: 'bool' });
+
+    expect(reading2homekit(mapping, '0.4')).toBe(true);
+    expect(reading2homekit(mapping, '-0.5')).toBe(true);
+    expect(reading2homekit(mapping, '12.5')).toBe(true);
+    expect(reading2homekit(mapping, '0')).toBe(false);
+    expect(reading2homekit(mapping, '0.0')).toBe(false);
+  });
+
   it('has no value for a reading that is null', () => {
     expect(reading2homekit(prepared({ reading: 'r', format: 'int' }).mapping, null)).toBeUndefined();
   });
