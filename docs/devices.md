@@ -132,7 +132,8 @@ HomeKit counts how far a blind is open: 100 is open. See
 - HomeKit only offers the modes the device has commands for. See
   [thermostat modes](troubleshooting.md#a-thermostat-offers-modes-it-does-not-have).
 - A device that is a thermostat but has no command for the target temperature is reported with
-  `is NOT a thermostat`.
+  `is NOT a thermostat`. A command given in the `homebridgeMapping` attribute is taken as it is,
+  also when the device does not list it, like a reading of the `readingList` of a dummy.
 
 ### Sensors
 

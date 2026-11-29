@@ -88,6 +88,39 @@ describe('FhemAccessory', () => {
     expect(target?.value).toBe(55);
   });
 
+  it('keeps a target temperature the attribute maps on a dummy that lists no set command', () => {
+    // a dummy with a readingList and no setList lists no command, and still sets the reading
+    const heating: Jsonlist2Device = {
+      Internals: { NAME: 'Heating', TYPE: 'dummy', FUUID: 'f-3' },
+      Readings: { target: { Value: '21' } },
+      Attributes: {
+        genericDeviceType: 'thermostat',
+        readingList: 'target',
+        homebridgeMapping: 'TargetTemperature=target::target,minValue=18,maxValue=25,minStep=0.5 CurrentTemperature=RoomSensor:temperature',
+      },
+      PossibleSets: '',
+      PossibleAttrs: '',
+    };
+    const { accessory, execute, log, connection } = create(heating);
+
+    expect(accessory.mappings).toHaveProperty('TargetTemperature');
+    accessory.command(accessory.mappings.TargetTemperature as PreparedMapping, 22);
+    expect(execute).toHaveBeenCalledWith(log, connection, 'set Heating target 22', undefined);
+  });
+
+  it('takes the target temperature away from a thermostat the attribute maps no command for', () => {
+    const heating: Jsonlist2Device = {
+      Internals: { NAME: 'Heating', TYPE: 'dummy', FUUID: 'f-4' },
+      Readings: { target: { Value: '21' } },
+      Attributes: { genericDeviceType: 'thermostat', homebridgeMapping: 'TargetTemperature=target' },
+      PossibleSets: '',
+      PossibleAttrs: '',
+    };
+    const { accessory } = create(heating);
+
+    expect(accessory.mappings).not.toHaveProperty('TargetTemperature');
+  });
+
   it('adds a detected custom characteristic once when a mapping calls it by its name', () => {
     const plug: Jsonlist2Device = {
       ...lamp,
