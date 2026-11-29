@@ -872,8 +872,22 @@ describe('rooms, types and scopes', () => {
     expect(accessory.isInScope('siri')).toBe(true);
     expect(accessory.isInScope('google')).toBe(false);
 
-    accessory.fhem = { scope: [] };
+    accessory.fhem = { scope: ['alexa'] };
     expect(accessory.isInScope('siri')).toBe(false);
+  });
+
+  it('reads the scopes of the platform without blanks and case, and an empty scope as none', () => {
+    const accessory = inRooms();
+
+    for (const scope of ['alexa, siri', ' Siri ', 'alexa,SIRI', ['alexa', ' siri'], '', ' , ', [], ['']]) {
+      accessory.fhem = { scope };
+      expect(accessory.isInScope('siri'), JSON.stringify(scope)).toBe(true);
+    }
+
+    for (const scope of ['alexa, google', ['alexa ', ' google'], 'siri2']) {
+      accessory.fhem = { scope };
+      expect(accessory.isInScope('siri'), JSON.stringify(scope)).toBe(false);
+    }
   });
 });
 

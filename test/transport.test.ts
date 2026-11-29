@@ -456,6 +456,13 @@ describe('devices', () => {
     expect(world.log.lines.at(-1)).toBe('info ignoring lamp for siri');
   });
 
+  it('publishes the devices of a scope that is neither text nor a list, and says the scope is wrong', async () => {
+    const platform = await connect({ devices: [{ Name: 'lamp', ...lamp() }] }, { scope: true });
+
+    expect((await accessoriesOf(platform)).length).toBe(1);
+    expect(world.log.errors()).toContain('error config: scope has to be text or a list. publishing every device.');
+  });
+
   it('asks again, with a growing pause, until fhem lists the devices, and hands over no empty list meanwhile', async () => {
     let refuse = true;
     const platform = await connect({

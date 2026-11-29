@@ -50,6 +50,7 @@ export class FhemServer {
   readonly filter: string | undefined;
   /** the functions of the jsFunctions file, or its name while it is not loaded */
   jsFunctions?: unknown;
+  /** the scopes this platform serves, as text separated by commas or as a list */
   readonly scope: unknown;
   /** false if mappings must not carry JavaScript */
   readonly allowInlineFunctions: boolean;
@@ -79,6 +80,10 @@ export class FhemServer {
     this.filter = config.filter;
     this.jsFunctions = config.jsFunctions;
     this.scope = config.scope;
+    if (config.scope !== undefined && typeof config.scope !== 'string' && !Array.isArray(config.scope)) {
+      log.error('config: scope has to be text or a list. publishing every device.');
+      this.scope = undefined;
+    }
     this.allowInlineFunctions = !isSwitchedOff(config.allowInlineFunctions);
 
     if (config.server === undefined) {
