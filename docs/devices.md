@@ -76,7 +76,7 @@ is a switch that also shows a temperature.
 | type `WifiLight` with `set HSV` | light | hue, saturation and brightness, sent together as `set HSV h,s,v` |
 | `set rgb` or `set RGB`, and no `set hue` | light | hue, saturation and brightness worked out from the `rgb` or `RGB` reading |
 | type `SWAP_0000002200000003` with `set rgb` | light | as above, from the reading `0B-RGBlevel` |
-| `set ct` and a `ct` reading | light with colour temperature | in mired, range from the widget of the command within the 140 to 500 HomeKit allows |
+| `set ct` and a `ct` reading | light with colour temperature | in mired, range from the widget of the command within the 140 to 500 HomeKit allows; a widget in kelvin, with numbers above 1000, converts the values to mired and back |
 
 A light that reports the readings `colormode` and `xy` or `ct`, like a HUEDevice, also shows the
 right colour in HomeKit after it was set as xy colour or as colour temperature.
@@ -85,7 +85,7 @@ right colour in HomeKit after it was set as xy colour or as colour temperature.
 
 | Device has | Becomes | Details |
 | --- | --- | --- |
-| `set on` and `set off` | switch | off when `state` matches `off`, `A0` or `000000`, on otherwise |
+| `set on` and `set off` | switch | off when `state` matches `off` in any case, `A0` or `000000`, on otherwise |
 | attribute `setList` with exactly two commands | switch | the first command switches on, the second off; on when `state` is the first |
 | type `SONOSPLAYER` | switch | on while `transportState` is `PLAYING`; `set play` and `set pause` |
 | type `harmony`, the hub | one switch per activity | on while `activity` is that activity; `set activity <name>` and `set off` |

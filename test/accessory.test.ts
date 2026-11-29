@@ -1176,6 +1176,23 @@ describe('a zwave dimmer', () => {
   });
 });
 
+describe('a switch', () => {
+  const plug = (state: string) =>
+    device({ Internals: { NAME: 'plug', TYPE: 'MQTT2_DEVICE' }, Readings: { state }, PossibleSets: 'on:noArg off:noArg toggle:noArg' });
+
+  it.each([
+    ['off', false],
+    ['OFF', false],
+    ['Off', false],
+    ['on', true],
+    ['ON', true],
+  ])('with the state %j is on: %j', (state, on) => {
+    const outlet = serviceOf(createWorld().accessory(plug(state)).getServices(), 'Switch');
+
+    expect(characteristicOf(outlet, Characteristic.On).value).toBe(on);
+  });
+});
+
 describe('delayed commands of one accessory', () => {
   const venetian = () =>
     device({
@@ -1403,6 +1420,31 @@ describe('the colour temperature of a light', () => {
 
   it('keeps to what HomeKit allows when the set command allows more', () => {
     const { light } = temperature('ct:slider,100,1,650');
+
+    expect(characteristicOf(light, Characteristic.ColorTemperature).props).toMatchObject({ minValue: 140, maxValue: 500 });
+  });
+
+  it('is shown in mired for a light that counts in kelvin, within the range of the set command', () => {
+    const { world, light } = temperature('ct:colorpicker,CT,2000,10,6500', { ct: '2700' });
+    const ct = characteristicOf(light, Characteristic.ColorTemperature);
+
+    expect(world.log.errors()).toEqual([]);
+    expect(ct.value).toBe(370);
+    expect(ct.props).toMatchObject({ minValue: 154, maxValue: 500 });
+  });
+
+  it('is set in kelvin for a light that counts in kelvin', () => {
+    vi.useFakeTimers();
+    const { world, light } = temperature('ct:colorpicker,CT,2000,10,6500', { ct: '2700' });
+
+    write(characteristicOf(light, Characteristic.ColorTemperature), 250);
+    vi.advanceTimersByTime(1000);
+
+    expect(world.sent).toEqual(['set bulb ct 4000']);
+  });
+
+  it('keeps the range HomeKit has when the set command gives none it can take', () => {
+    const { light } = temperature('ct:slider,600,1,900');
 
     expect(characteristicOf(light, Characteristic.ColorTemperature).props).toMatchObject({ minValue: 140, maxValue: 500 });
   });

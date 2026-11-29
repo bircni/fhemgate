@@ -1,0 +1,18 @@
+{
+  "Name": "mqtt2_zigbee_plug",
+  "PossibleSets": "on:noArg off:noArg toggle:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "mqtt2_zigbee_plug",
+    "TYPE": "MQTT2_DEVICE",
+    "FUUID": "7b2e4d3f-f33f-4c8b-ae32-6f9d1c8b5024",
+    "STATE": "OFF"
+  },
+  "Readings": {
+    "state": {
+      "Value": "OFF",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {}
+}

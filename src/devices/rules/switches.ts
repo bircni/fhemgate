@@ -11,7 +11,7 @@ export const onOff: Rule = ({ s, target, isHMCCU }) => {
   if (!target.service_name) {
     target.service_name = 'switch';
   }
-  const on: Mapping = { reading: 'state', valueOff: '/off|A0|000000/', cmdOn: 'on', cmdOff: 'off' };
+  const on: Mapping = { reading: 'state', valueOff: '/[oO][fF][fF]|A0|000000/', cmdOn: 'on', cmdOff: 'off' };
   target.mappings.On = on;
   if (!s.Readings.state) {
     delete on.reading;

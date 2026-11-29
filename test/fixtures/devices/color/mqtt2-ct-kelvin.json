@@ -1,0 +1,28 @@
+{
+  "Name": "mqtt2_ct_kelvin",
+  "PossibleSets": "on:noArg off:noArg toggle:noArg brightness:colorpicker,BRI,0,1,255 ct:colorpicker,CT,2000,10,6500",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "mqtt2_ct_kelvin",
+    "TYPE": "MQTT2_DEVICE",
+    "FUUID": "6a1f3c2e-f33f-4b7a-9d21-5e8c0b7a4f13",
+    "STATE": "on"
+  },
+  "Readings": {
+    "state": {
+      "Value": "on",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "brightness": {
+      "Value": "200",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "ct": {
+      "Value": "2700",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "genericDeviceType": "light"
+  }
+}
