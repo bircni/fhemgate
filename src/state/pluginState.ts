@@ -124,36 +124,41 @@ export class PluginState {
           return;
         }
 
-        const characteristic = typeof mapping.characteristic === 'object' ? mapping.characteristic : undefined;
-        const eventOnly = characteristic !== undefined && this.#isEventOnly(characteristic);
-        if ((repeated && !eventOnly && !isNocache(mapping)) || (answered && eventOnly)) {
-          return;
-        }
-
-        mapping.last_update = now;
-
-        const value = reading2homekit(mapping, orig);
-        if (value === undefined) {
-          return;
-        }
-
-        const accessory = subscription.accessory;
-        if (accessory.historyService) {
-          recordHistory(accessory, accessory.historyService, mapping, value, this);
-        }
-
-        if ((source === 'event' || source === 'answer') && characteristic) {
-          const accepted = acceptableValue(characteristic, value);
-          if (accepted === undefined) {
-            mapping.log.debug(informId + ': ' + String(value) + ' is no value for ' + characteristic.displayName + ', which keeps the one it has');
-          } else if (eventOnly) {
-            // announced also when the value is the one before: two presses in a row are two events
-            characteristic.sendEventNotification(accepted);
-          } else {
-            // updateValue tells the HomeKit controllers that are subscribed to the characteristic, and
-            // does not run its set handler: the value is not sent back to fhem
-            characteristic.updateValue(accepted);
+        // a mapping that fails is logged, and the characteristics after it are still told
+        try {
+          const characteristic = typeof mapping.characteristic === 'object' ? mapping.characteristic : undefined;
+          const eventOnly = characteristic !== undefined && this.#isEventOnly(characteristic);
+          if ((repeated && !eventOnly && !isNocache(mapping)) || (answered && eventOnly)) {
+            return;
           }
+
+          mapping.last_update = now;
+
+          const value = reading2homekit(mapping, orig);
+          if (value === undefined) {
+            return;
+          }
+
+          const accessory = subscription.accessory;
+          if (accessory.historyService) {
+            recordHistory(accessory, accessory.historyService, mapping, value, this);
+          }
+
+          if ((source === 'event' || source === 'answer') && characteristic) {
+            const accepted = acceptableValue(characteristic, value);
+            if (accepted === undefined) {
+              mapping.log.debug(informId + ': ' + String(value) + ' is no value for ' + characteristic.displayName + ', which keeps the one it has');
+            } else if (eventOnly) {
+              // announced also when the value is the one before: two presses in a row are two events
+              characteristic.sendEventNotification(accepted);
+            } else {
+              // updateValue tells the HomeKit controllers that are subscribed to the characteristic, and
+              // does not run its set handler: the value is not sent back to fhem
+              characteristic.updateValue(accepted);
+            }
+          }
+        } catch (err) {
+          mapping.log.error(informId + ': ' + String(err));
         }
       });
     }

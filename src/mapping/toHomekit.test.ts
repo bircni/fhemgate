@@ -34,6 +34,22 @@ describe('reading2homekit', () => {
     expect(reading2homekit(mapping, '17')).toBe(0);
   });
 
+  it('matches the patterns of the values against what the threshold made of the reading', () => {
+    const { mapping } = prepared({
+      reading: 'r',
+      format: 'int',
+      threshold: 20,
+      value2homekit: {},
+      value2homekit_re: [
+        { re: '^1$', to: 5 },
+        { re: '^0$', to: 6 },
+      ],
+    });
+
+    expect(reading2homekit(mapping, '30')).toBe(5);
+    expect(reading2homekit(mapping, '10')).toBe(6);
+  });
+
   it('has no value for a reading that is not in the values of the mapping', () => {
     const { mapping, log } = prepared({ reading: 'r', format: 'float', value2homekit: { low: '10' }, value2homekit_re: [] });
 
