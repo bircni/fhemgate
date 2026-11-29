@@ -46764,11 +46764,11 @@ exports[`presence/residents > is detected 1`] = `
       "value2homekit": {},
       "value2homekit_re": [
         {
-          "re": "^home",
+          "re": "^(home|awoken|none)",
           "to": 3,
         },
         {
-          "re": "^gotosleep",
+          "re": "^(gotosleep|asleep)",
           "to": 2,
         },
         {
@@ -46781,8 +46781,8 @@ exports[`presence/residents > is detected 1`] = `
         },
       ],
       "values": [
-        "/^home/:DISARMED",
-        "/^gotosleep/:NIGHT_ARM",
+        "/^(home|awoken|none)/:DISARMED",
+        "/^(gotosleep|asleep)/:NIGHT_ARM",
         "/^absent/:STAY_ARM",
         "/^gone/:AWAY_ARM",
       ],
@@ -46818,11 +46818,11 @@ exports[`presence/residents > is detected 1`] = `
       "value2homekit": {},
       "value2homekit_re": [
         {
-          "re": "^home",
+          "re": "^(home|awoken|none)",
           "to": 3,
         },
         {
-          "re": "^gotosleep",
+          "re": "^(gotosleep|asleep)",
           "to": 2,
         },
         {
@@ -46835,8 +46835,8 @@ exports[`presence/residents > is detected 1`] = `
         },
       ],
       "values": [
-        "/^home/:DISARM",
-        "/^gotosleep/:NIGHT_ARM",
+        "/^(home|awoken|none)/:DISARM",
+        "/^(gotosleep|asleep)/:NIGHT_ARM",
         "/^absent/:STAY_ARM",
         "/^gone/:AWAY_ARM",
       ],
