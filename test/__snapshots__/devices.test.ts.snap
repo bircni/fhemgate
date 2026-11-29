@@ -28113,8 +28113,8 @@ exports[`hmccu/hmip-smi-motion > updates characteristics 1`] = `
 exports[`hmccu/hmip-smoke-by-reading > converts readings 1`] = `
 {
   "SmokeDetected": [
-    "1 <- "on" "off" "ON" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
-    "0 <- "0"",
+    "1 <- "on" "off" "ON" "1" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
+    "0 <- "0" "2"",
     "undefined <- "set-on" "set_off" """,
   ],
 }
@@ -28271,7 +28271,7 @@ exports[`hmccu/hmip-smoke-by-reading > is detected 1`] = `
       "value2homekit": {},
       "value2homekit_re": [
         {
-          "re": "^(0|IDLE_OFF|idle_off)$",
+          "re": "^(0|IDLE_OFF|idle_off|2|INTRUSION_ALARM|intrusion_alarm)$",
           "to": 0,
         },
         {
@@ -28280,7 +28280,7 @@ exports[`hmccu/hmip-smoke-by-reading > is detected 1`] = `
         },
       ],
       "values": [
-        "/^(0|IDLE_OFF|idle_off)$/:SMOKE_NOT_DETECTED",
+        "/^(0|IDLE_OFF|idle_off|2|INTRUSION_ALARM|intrusion_alarm)$/:SMOKE_NOT_DETECTED",
         "/.*/:SMOKE_DETECTED",
       ],
     },
@@ -29630,8 +29630,8 @@ exports[`hmccu/hmip-switch-without-state > is detected 1`] = `
 exports[`hmccu/hmip-swsd-smoke > converts readings 1`] = `
 {
   "SmokeDetected": [
-    "1 <- "on" "off" "ON" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
-    "0 <- "0"",
+    "1 <- "on" "off" "ON" "1" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
+    "0 <- "0" "2"",
     "undefined <- "set-on" "set_off" """,
   ],
 }
@@ -29788,7 +29788,7 @@ exports[`hmccu/hmip-swsd-smoke > is detected 1`] = `
       "value2homekit": {},
       "value2homekit_re": [
         {
-          "re": "^(0|IDLE_OFF|idle_off)$",
+          "re": "^(0|IDLE_OFF|idle_off|2|INTRUSION_ALARM|intrusion_alarm)$",
           "to": 0,
         },
         {
@@ -29797,7 +29797,7 @@ exports[`hmccu/hmip-swsd-smoke > is detected 1`] = `
         },
       ],
       "values": [
-        "/^(0|IDLE_OFF|idle_off)$/:SMOKE_NOT_DETECTED",
+        "/^(0|IDLE_OFF|idle_off|2|INTRUSION_ALARM|intrusion_alarm)$/:SMOKE_NOT_DETECTED",
         "/.*/:SMOKE_DETECTED",
       ],
     },
