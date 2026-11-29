@@ -125,7 +125,7 @@ The conversions are applied in this order:
    is a number other than 0.
 6. `factor`
 7. `max`
-8. `minValue`, `maxValue`, `minStep`
+8. `minStep`, then `minValue` and `maxValue`
 9. `invert`
 
 Things to know:

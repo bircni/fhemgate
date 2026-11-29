@@ -63,6 +63,17 @@ describe('reading2homekit', () => {
     expect(reading2homekit(mapping, '17')).toBe(0);
   });
 
+  it('rounds to a step finer than 0.1 and steps before it clips to the limits', () => {
+    for (const reading of ['r', 'temperature']) {
+      const { mapping } = prepared({ reading, format: 'float', minValue: 5, maxValue: 30, minStep: 0.05 });
+      expect(reading2homekit(mapping, '21.53')).toBe(21.55);
+
+      // 10 rounds up to 12, the next multiple of 4, which lies past maxValue
+      const { mapping: coarse } = prepared({ reading, format: 'float', minValue: 0, maxValue: 10, minStep: 4 });
+      expect(reading2homekit(coarse, '10')).toBe(10);
+    }
+  });
+
   it('matches the patterns of the values against what the threshold made of the reading', () => {
     const { mapping } = prepared({
       reading: 'r',

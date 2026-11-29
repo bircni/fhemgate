@@ -146,20 +146,17 @@ function convert(mapping: PreparedMapping, orig: unknown): unknown {
       value = toFloat(value);
     }
 
+    // stepped before it is clipped, so a step can not land past maxValue. toPrecision only drops
+    // the float noise of the arithmetic, a step finer than 0.1 keeps its decimals
+    if (mapping.minStep) {
+      const base = mapping.minValue ?? 0;
+      value = parseFloat((Math.round((value - base) / mapping.minStep) * mapping.minStep + base).toPrecision(12));
+    }
+
     if (mapping.minValue !== undefined && value < mapping.minValue) {
       value = mapping.minValue;
     } else if (mapping.maxValue !== undefined && value > mapping.maxValue) {
       value = mapping.maxValue;
-    }
-
-    if (mapping.minStep) {
-      if (mapping.minValue) {
-        value -= mapping.minValue;
-      }
-      value = parseFloat((Math.round(value / mapping.minStep) * mapping.minStep).toFixed(1));
-      if (mapping.minValue) {
-        value += mapping.minValue;
-      }
     }
   } else if (reading === 'humidity') {
     value = toInt(value);
@@ -356,22 +353,19 @@ function convert(mapping: PreparedMapping, orig: unknown): unknown {
       value = Math.round(value);
     }
 
+    // stepped before it is clipped, so a step can not land past maxValue. toPrecision only drops
+    // the float noise of the arithmetic, a step finer than 0.1 keeps its decimals
+    if (mapping.minStep) {
+      const base = mapping.minValue ?? 0;
+      value = parseFloat((Math.round((value - base) / mapping.minStep) * mapping.minStep + base).toPrecision(12));
+    }
+
     if (mapping.minValue !== undefined && value < mapping.minValue) {
       mapping.log.debug(mapping.informId + ' value ' + value + ' clipped to minValue: ' + mapping.minValue);
       value = mapping.minValue;
     } else if (mapping.maxValue !== undefined && value > mapping.maxValue) {
       mapping.log.debug(mapping.informId + ' value ' + value + ' clipped to maxValue: ' + mapping.maxValue);
       value = mapping.maxValue;
-    }
-
-    if (mapping.minStep) {
-      if (mapping.minValue) {
-        value -= mapping.minValue;
-      }
-      value = parseFloat((Math.round(value / mapping.minStep) * mapping.minStep).toFixed(1));
-      if (mapping.minValue) {
-        value += mapping.minValue;
-      }
     }
 
     if (format && format.match(/int/i)) {
