@@ -228,11 +228,15 @@ function hsvComponent2rgb(state: PluginState, mapping: Mapping, orig: number): s
 // what HomeKit allows for a colour temperature, in mired
 const homekitMinMired = 140;
 const homekitMaxMired = 500;
+// a colour temperature above this is in kelvin, below it in mired, as ct2rgb takes it
+const kelvinAbove = 1000;
 
 /**
- * A light with a `ct` reading that is set with `set ct <mired>`, like a HUEDevice: HomeKit counts
- * the colour temperature in mired as well. The range comes from the widget of the set command,
+ * A light with a `ct` reading that is set with `set ct <value>`, like a HUEDevice. HomeKit counts
+ * the colour temperature in mired. The range comes from the widget of the set command,
  * `colorpicker,CT,<min>,<step>,<max>` or `slider,<min>,<step>,<max>`, as far as HomeKit allows it.
+ * A widget with numbers above 1000 counts in kelvin, like `ct:colorpicker,CT,2000,10,6500`: the
+ * values are then converted to mired and back, and the ends of the range swap.
  */
 export const colorTemperature: Rule = ({ s, target }) => {
   const match = s.PossibleSets.match(/(^| )ct(:(colorpicker,CT|slider),(\d+),\d+,(\d+))?( |$)/);
@@ -245,12 +249,42 @@ export const colorTemperature: Rule = ({ s, target }) => {
   }
   const mapping: Mapping = { reading: 'ct', cmd: 'ct', delay: true };
   if (match[4] !== undefined && match[5] !== undefined) {
-    mapping.minValue = Math.max(parseInt(match[4]), homekitMinMired);
-    mapping.maxValue = Math.min(parseInt(match[5]), homekitMaxMired);
+    let min = parseInt(match[4]);
+    let max = parseInt(match[5]);
+    if (min > kelvinAbove && max > kelvinAbove) {
+      [min, max] = [Math.round(1000000 / max), Math.round(1000000 / min)];
+      mapping.reading2homekit = kelvin2mired.bind(null, mapping);
+      mapping.homekit2reading = mired2kelvin.bind(null, mapping);
+    }
+    min = Math.max(min, homekitMinMired);
+    max = Math.min(max, homekitMaxMired);
+    // HomeKit refuses the characteristic, and with it the device, if the range is empty
+    if (min <= max) {
+      mapping.minValue = min;
+      mapping.maxValue = max;
+    }
   }
   target.mappings.ColorTemperature = mapping;
   return true;
 };
+
+// a reading in kelvin as mired. a reading of 1000 or less is taken as mired already, as ct2rgb does
+function kelvin2mired(mapping: Mapping, orig: string): number {
+  let mired = parseFloat(orig);
+  if (mired > kelvinAbove) {
+    mired = Math.round(1000000 / mired);
+  }
+  return withinRange(mapping, mired);
+}
+
+// a value from HomeKit as kelvin, kept within the range so that it stays a number fhem takes
+function mired2kelvin(mapping: Mapping, mired: number): number {
+  return Math.round(1000000 / withinRange(mapping, mired));
+}
+
+function withinRange(mapping: Mapping, mired: number): number {
+  return Math.min(Math.max(mired, mapping.minValue ?? homekitMinMired), mapping.maxValue ?? homekitMaxMired);
+}
 
 /** the colour mode and the xy colour of a light are kept, to follow colours that are set as xy or colour temperature */
 export const colorMode: Rule = ({ s, target }) => {

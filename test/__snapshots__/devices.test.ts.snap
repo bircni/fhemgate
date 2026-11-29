@@ -6777,6 +6777,244 @@ exports[`color/milight-white > updates characteristics 1`] = `
 }
 `;
 
+exports[`color/mqtt2-ct-kelvin > converts readings 1`] = `
+{
+  "ColorTemperature": [
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "154 <- "0" "1" "2" "3" "20" "50" "99" "100" "21.5" "-5" "0.35" "000000" "0.4573,0.41"",
+    "254 <- "254"",
+    "500 <- "1500"",
+  ],
+  "On": [
+    "true <- "on" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "false <- "off" "A0" "000000"",
+    "undefined <- "set-on" "set_off"",
+  ],
+}
+`;
+
+exports[`color/mqtt2-ct-kelvin > gets its services 1`] = `
+{
+  "displayName": "6a1f3c2e-f33f-4b7a-9d21-5e8c0b7a4f13",
+  "log": [],
+  "services": [
+    {
+      "characteristics": [
+        {
+          "name": "Identify",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "pw",
+            ],
+          },
+          "uuid": "00000014-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+        {
+          "name": "Manufacturer",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000020-0000-1000-8000-0026BB765291",
+          "value": "FHEM:MQTT2_DEVICE",
+        },
+        {
+          "name": "Model",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000021-0000-1000-8000-0026BB765291",
+          "value": "FHEM:<unknown>",
+        },
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "Unnamed Service",
+        },
+        {
+          "name": "Serial Number",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000030-0000-1000-8000-0026BB765291",
+          "value": "6a1f3c2e-f33f-4b7a-9d21-5e8c0b7a4f13",
+        },
+        {
+          "name": "Firmware Revision",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000052-0000-1000-8000-0026BB765291",
+          "value": "0.0.0",
+        },
+      ],
+      "linked": [],
+      "name": "",
+      "type": "AccessoryInformation",
+      "uuid": "0000003E-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "mqtt2_ct_kelvin",
+        },
+        {
+          "name": "On",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "ev",
+              "pr",
+              "pw",
+            ],
+          },
+          "uuid": "00000025-0000-1000-8000-0026BB765291",
+          "value": true,
+        },
+        {
+          "name": "Color Temperature",
+          "props": {
+            "format": "int",
+            "maxValue": 500,
+            "minStep": 1,
+            "minValue": 154,
+            "perms": [
+              "ev",
+              "pr",
+              "pw",
+            ],
+          },
+          "uuid": "000000CE-0000-1000-8000-0026BB765291",
+          "value": 370,
+        },
+      ],
+      "linked": [],
+      "name": "mqtt2_ct_kelvin",
+      "type": "Lightbulb",
+      "uuid": "00000043-0000-1000-8000-0026BB765291",
+    },
+  ],
+  "subscriptions": {
+    "mqtt2_ct_kelvin-ct": 1,
+    "mqtt2_ct_kelvin-state": 1,
+  },
+}
+`;
+
+exports[`color/mqtt2-ct-kelvin > is detected 1`] = `
+{
+  "alias": "mqtt2_ct_kelvin",
+  "category": undefined,
+  "device": "mqtt2_ct_kelvin",
+  "fuuid": "6a1f3c2e-f33f-4b7a-9d21-5e8c0b7a4f13",
+  "homekit_uuid": "07aa3381-7aad-4c6b-bf65-38d2af53c0f2",
+  "log": [
+    "log mqtt2_ct_kelvin is light",
+  ],
+  "mappings": {
+    "ColorTemperature": {
+      "cached": 370,
+      "characteristic": "class ColorTemperature",
+      "characteristic_type": "ColorTemperature",
+      "cmd": "ct",
+      "delay": true,
+      "device": "mqtt2_ct_kelvin",
+      "homekit2reading": "[function]",
+      "informId": "mqtt2_ct_kelvin-ct",
+      "last_update": 1786881600,
+      "maxValue": 500,
+      "minValue": 154,
+      "reading": "ct",
+      "reading2homekit": "[function]",
+    },
+    "On": {
+      "cached": true,
+      "characteristic": "class On",
+      "characteristic_type": "On",
+      "cmdOff": "off",
+      "cmdOn": "on",
+      "device": "mqtt2_ct_kelvin",
+      "informId": "mqtt2_ct_kelvin-state",
+      "last_update": 1786881600,
+      "reading": "state",
+      "valueOff": "/off|A0|000000/",
+    },
+  },
+  "model": "<unknown>",
+  "name": "mqtt2-ct-kelvin",
+  "published": true,
+  "room": undefined,
+  "sent": [],
+  "serial": "6a1f3c2e-f33f-4b7a-9d21-5e8c0b7a4f13",
+  "service_name": "light",
+  "siriName": "mqtt2_ct_kelvin",
+  "type": "MQTT2_DEVICE",
+  "uuid_base": "6a1f3c2e-f33f-4b7a-9d21-5e8c0b7a4f13",
+}
+`;
+
+exports[`color/mqtt2-ct-kelvin > sends commands 1`] = `
+{
+  "ColorTemperature": [
+    "set mqtt2_ct_kelvin ct 6494 <- true false 0 1 2 3 10 50 100 21.5 -90 90",
+    "set mqtt2_ct_kelvin ct 2786 <- 359",
+  ],
+  "On": [
+    "set mqtt2_ct_kelvin on <- true 1",
+    "set mqtt2_ct_kelvin off <- false 0",
+    "set mqtt2_ct_kelvin undefined 2 <- 2",
+    "set mqtt2_ct_kelvin undefined 3 <- 3",
+    "set mqtt2_ct_kelvin undefined 10 <- 10",
+    "set mqtt2_ct_kelvin undefined 50 <- 50",
+    "set mqtt2_ct_kelvin undefined 100 <- 100",
+    "set mqtt2_ct_kelvin undefined 21.5 <- 21.5",
+    "set mqtt2_ct_kelvin undefined -90 <- -90",
+    "set mqtt2_ct_kelvin undefined 90 <- 90",
+    "set mqtt2_ct_kelvin undefined 359 <- 359",
+  ],
+}
+`;
+
+exports[`color/mqtt2-ct-kelvin > updates characteristics 1`] = `
+{
+  "mqtt2_ct_kelvin-ct": [
+    "Color Temperature=370 <- "on" "off"",
+    "Color Temperature=154 <- "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
+  ],
+  "mqtt2_ct_kelvin-state": [
+    "On=true <- "on" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
+    "On=false <- "off"",
+  ],
+}
+`;
+
 exports[`color/rgb-lowercase > converts readings 1`] = `
 {
   "Brightness": [
