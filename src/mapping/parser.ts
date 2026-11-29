@@ -143,9 +143,9 @@ export function parseHomebridgeMapping(
           const delay = parseInt(value);
           mapping.delay = isNaN(delay) ? true : delay;
         } else if (name === 'minValue' || name === 'maxValue' || name === 'minStep' || name === 'min' || name === 'max' || name === 'default') {
-          const number = parseFloat(value);
-          // text that is no number is kept as it is
-          (mapping as Record<string, unknown>)[name] = isNaN(number) ? value : number;
+          // only text that is a number as a whole becomes one, so 1Live or 00ff00 is kept as it is
+          const number = Number(value);
+          (mapping as Record<string, unknown>)[name] = value.trim() !== '' && Number.isFinite(number) ? number : value;
         } else {
           mapping[name] = value.replace(/\+/g, ' ');
         }

@@ -20,6 +20,17 @@ describe('parseHomebridgeMapping', () => {
     });
   });
 
+  it('keeps a default or limit that only starts with a number as text', () => {
+    const { target } = parse('ConfiguredName=default=1Live Name=default=3D+Blu-ray Foo=default=00ff00 Bar=state,min=-1.5,max=12,default=');
+
+    expect(target.mappings).toEqual({
+      ConfiguredName: { default: '1Live' },
+      Name: { default: '3D+Blu-ray' },
+      Foo: { default: '00ff00' },
+      Bar: { reading: 'state', min: -1.5, max: 12, default: '' },
+    });
+  });
+
   it('sets the category when it is given the categories of HomeKit', () => {
     const { target, log } = parse('AccessoryCategory=FAN On=state', {}, { FAN: 3 });
 
