@@ -305,7 +305,8 @@ function convert(mapping: PreparedMapping, orig: unknown): unknown {
         } else if (typeof value === 'string' && value.toLowerCase() === 'off') {
           mapped = 0;
         } else {
-          mapped = toInt(value) ? 1 : 0;
+          // parseFloat, so a reading like 0.4 is a number other than 0 and counts as on
+          mapped = toFloat(value) ? 1 : 0;
         }
       }
       if (mapped !== undefined) {
@@ -391,7 +392,7 @@ function convert(mapping: PreparedMapping, orig: unknown): unknown {
     }
 
     if (format && format.match(/bool/i)) {
-      value = Boolean(toInt(value));
+      value = Boolean(toFloat(value));
     }
   }
 
