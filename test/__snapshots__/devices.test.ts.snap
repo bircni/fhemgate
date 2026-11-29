@@ -31493,7 +31493,7 @@ exports[`lock/generic-lock > is detected 1`] = `
           "to": 3,
         },
         {
-          "re": "^locked",
+          "re": "^(lock )?locked",
           "to": 1,
         },
         {
@@ -31503,7 +31503,7 @@ exports[`lock/generic-lock > is detected 1`] = `
       ],
       "values": [
         "/uncertain/:UNKNOWN",
-        "/^locked/:SECURED",
+        "/^(lock )?locked/:SECURED",
         "/.*/:UNSECURED",
       ],
     },
@@ -31531,7 +31531,7 @@ exports[`lock/generic-lock > is detected 1`] = `
       "value2homekit": {},
       "value2homekit_re": [
         {
-          "re": "^locked",
+          "re": "^(lock )?locked",
           "to": 1,
         },
         {
@@ -31540,7 +31540,7 @@ exports[`lock/generic-lock > is detected 1`] = `
         },
       ],
       "values": [
-        "/^locked/:SECURED",
+        "/^(lock )?locked/:SECURED",
         "/.*/:UNSECURED",
       ],
     },

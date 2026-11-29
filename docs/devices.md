@@ -114,7 +114,7 @@ HomeKit counts how far a blind is open: 100 is open. See
 | Device has | Becomes | Details |
 | --- | --- | --- |
 | attribute `model` starts with `HM-SEC-KEY` | lock | state from the `lock` reading; `set lock`, `set unlock`, and `set open` as a push button |
-| `genericDeviceType lock` | lock | state from `state` (`locked`); `set lock locked`, `set lock unlocked`, `set open` |
+| `genericDeviceType lock` | lock | state from `state` (`locked`, or `lock locked` as a dummy shows it after locking); `set lock locked`, `set lock unlocked`, `set open` |
 
 ### Thermostats
 
