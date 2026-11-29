@@ -54,6 +54,16 @@ describe('commandFor', () => {
     expect(commandFor(source(), mapping, 4)).toBe('set dev x 4');
   });
 
+  it('sends nothing for a value no command is known for, without a cmd', () => {
+    const blind = prepared({ homekit2cmd: { 0: 'down', 50: 'go-my', 100: 'up' } });
+
+    expect(commandFor(source(), blind, 50)).toBe('set dev go-my');
+    expect(commandFor(source(), blind, 37)).toBeUndefined();
+    expect(commandFor(source(), prepared({ cmdOn: 'press' }), false)).toBeUndefined();
+    expect(commandFor(source(), prepared({ cmd: '', cmdOff: 'off' }), 1)).toBeUndefined();
+    expect(commandFor(source(), prepared({ homekit2cmd: { 0: 'open' } }), 1)).toBeUndefined();
+  });
+
   it('sends to the device of the mapping and appends its suffix', () => {
     expect(commandFor(source(), prepared({ device: 'other', cmd: 'x', cmdSuffix: '5', commandSuffix: '6' }), 1)).toBe('set other x 1 5');
     expect(commandFor(source(), prepared({ cmd: 'x', commandSuffix: '6' }), 1)).toBe('set dev x 1 6');

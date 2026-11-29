@@ -124,7 +124,7 @@ export function commandFor(source: CommandSource, target: PreparedMapping | stri
       }
     }
 
-    let cmd: string = mapping.cmd + ' ' + value;
+    let cmd: string | undefined = mapping.cmd ? mapping.cmd + ' ' + value : undefined;
 
     if (mapping.cmdOn !== undefined && looselyEqual(value, 1)) {
       cmd = mapping.cmdOn;
@@ -139,6 +139,12 @@ export function commandFor(source: CommandSource, target: PreparedMapping | stri
           break;
         }
       }
+    }
+
+    if (cmd === undefined) {
+      // without a cmd, a value none of cmdOn, cmdOff and cmds knows has no command
+      mapping.log.info('  value ' + value + ' not handled, nothing is sent');
+      return undefined;
     }
 
     command = 'set ' + mapping.device + ' ' + cmd;
