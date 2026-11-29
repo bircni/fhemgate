@@ -106,6 +106,17 @@ describe("the exact 'set ...' string sent to fhem when homekit changes a value",
     command(a, 'TargetTemperature', 22, 'set Valve2 datapoint 1.SET_POINT_TEMPERATURE 22');
   });
 
+  it('classic thermostat without set desired-temp names SET_TEMPERATURE', () => {
+    const a = accessoryFor(
+      device({
+        Internals: { NAME: 'Tc', ccutype: 'HM-TC-IT-WM-W-EU', ccurole: 'CLIMATECONTROL_RT_TRANSCEIVER' },
+        Readings: { '2.SET_TEMPERATURE': '18.0', '1.ACTUAL_TEMPERATURE': '17.0' },
+        PossibleSets: 'datapoint config values',
+      }),
+    );
+    command(a, 'TargetTemperature', 21, 'set Tc datapoint 2.SET_TEMPERATURE 21');
+  });
+
   it('CUL_HM devices still produce the same commands', () => {
     const sw = accessoryFor(
       device({
