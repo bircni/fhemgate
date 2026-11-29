@@ -179,7 +179,7 @@ readings of CUL_HM, so HomeMatic IP devices are detected automatically:
 | contact | `STATE` | read only |
 | motion | `MOTION`, `ILLUMINATION` | read only |
 | presence | `PRESENCE_DETECTION_STATE`, `ILLUMINATION` | read only |
-| smoke | `SMOKE_DETECTOR_ALARM_STATUS` | read only |
+| smoke | `SMOKE_DETECTOR_ALARM_STATUS`, where `INTRUSION_ALARM` (the detector as siren of the burglar alarm) is no smoke | read only |
 | leak | `WATERLEVEL_DETECTED`, `MOISTURE_DETECTED` | read only |
 
 `LOW_BAT` and the datapoints `POWER`, `CURRENT`, `VOLTAGE` and `ENERGY_COUNTER` are mapped as well.

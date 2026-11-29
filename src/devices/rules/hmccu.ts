@@ -479,10 +479,11 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
 
     accessory.service_name = 'SmokeSensor';
 
-    // 0 = IDLE_OFF, 1 = PRIMARY_ALARM, 2 = INTRUSION_ALARM, 3 = SECONDARY_ALARM
+    // 0 = IDLE_OFF, 1 = PRIMARY_ALARM, 2 = INTRUSION_ALARM, 3 = SECONDARY_ALARM. the intrusion alarm is
+    // the detector sounding as the siren of the burglar alarm, without smoke, so it is not smoke detected.
     accessory.mappings.SmokeDetected = {
       reading: SMOKE,
-      values: ['/^(0|IDLE_OFF|idle_off)$/:SMOKE_NOT_DETECTED', '/.*/:SMOKE_DETECTED'],
+      values: ['/^(0|IDLE_OFF|idle_off|2|INTRUSION_ALARM|intrusion_alarm)$/:SMOKE_NOT_DETECTED', '/.*/:SMOKE_DETECTED'],
     };
   } else {
     if (!WATER) {

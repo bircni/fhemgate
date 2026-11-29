@@ -165,6 +165,23 @@ describe('the mappings that survive the whole FHEMAccessory constructor, plus th
     check('primary alarm is SMOKE_DETECTED', alarm.mappings.SmokeDetected.cached === 1, alarm.mappings.SmokeDetected.cached);
   });
 
+  it.each([
+    ['2', 0],
+    ['INTRUSION_ALARM', 0],
+    ['3', 1],
+    ['SECONDARY_ALARM', 1],
+  ])('HmIP-SWSD smoke detector alarm status %s is SmokeDetected %d', (status, expected) => {
+    // the intrusion alarm is the detector sounding as the siren of the burglar alarm, not smoke
+    const a = accessoryFor(
+      device({
+        Internals: { NAME: 'Smoke', ccutype: 'HmIP-SWSD', ccurole: 'SMOKE_DETECTOR' },
+        Readings: { '1.SMOKE_DETECTOR_ALARM_STATUS': status },
+        PossibleSets: 'datapoint',
+      }),
+    );
+    expect(a.mappings.SmokeDetected.cached).toBe(expected);
+  });
+
   it('CUL_HM devices are unaffected', () => {
     const sw = accessoryFor(
       device({
