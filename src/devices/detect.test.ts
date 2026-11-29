@@ -82,6 +82,20 @@ describe('detectMappings', () => {
     expect(target.service_name).toBe('thermometer');
   });
 
+  it('leaves the position of a HMCCU blind to the HMCCU rule, also with genericDeviceType blind', () => {
+    const { target } = detect({
+      Internals: { NAME: 'dev', TYPE: 'HMCCUCHN', ccutype: 'HmIP-BROLL', ccurole: 'SHUTTER_VIRTUAL_RECEIVER' },
+      Readings: { '4.LEVEL': { Value: '0.5' } },
+      Attributes: { genericDeviceType: 'blind' },
+      PossibleSets: 'datapoint stop',
+    });
+
+    expect(target.service_name).toBe('blind');
+    expect(target.mappings.CurrentPosition).toMatchObject({ reading: '4.LEVEL' });
+    expect(target.mappings.TargetPosition).toMatchObject({ reading: '4.LEVEL', cmd: 'datapoint 4.LEVEL' });
+    expect(target.mappings).toHaveProperty('HoldPosition');
+  });
+
   it('takes a blind that is set with pct for a blind, unless its type says otherwise', () => {
     const blind = { PossibleSets: 'on off pct', Readings: { pct: { Value: '40' } }, Attributes: { subType: 'blindActuator' } };
 
@@ -109,6 +123,46 @@ describe('a window', () => {
 
   it('leaves the brightness of what is no window alone', () => {
     expect(detect({ ...skylight, Attributes: {} }).target.mappings).toHaveProperty('Brightness');
+  });
+});
+
+describe('a garage door', () => {
+  const door = (device: Parameters<typeof detect>[0]) => {
+    const { target, s } = detect({ ...device, Attributes: { genericDeviceType: 'garage', ...device.Attributes } });
+    reviseMappings(target, s);
+    return target;
+  };
+
+  it('without a setList follows its state and is set on and off', () => {
+    const target = door({ TYPE: 'CUL_HM', PossibleSets: 'on off toggle:noArg', Readings: { state: { Value: 'off' } } });
+
+    expect(target.service_name).toBe('garage');
+    expect(Object.keys(target.mappings)).toEqual(['CurrentDoorState', 'TargetDoorState']);
+    expect(target.mappings.CurrentDoorState).toMatchObject({ reading: 'state' });
+    expect(target.mappings.TargetDoorState).toEqual({ reading: 'state', values: ['/^(open|on)/:OPEN', '/.*/:CLOSED'], cmds: ['OPEN:on', 'CLOSED:off'] });
+  });
+
+  it('with a setList of more than two commands is set with open and close', () => {
+    const target = door({ PossibleSets: 'open close stop', Attributes: { setList: 'open close stop' }, Readings: { state: { Value: 'close' } } });
+
+    expect(target.mappings.TargetDoorState).toMatchObject({ reading: 'state', cmds: ['OPEN:open', 'CLOSED:close'] });
+  });
+
+  it('follows its doorState reading where it has one', () => {
+    const target = door({ PossibleSets: 'open close', Readings: { doorState: { Value: 'closed' } } });
+
+    expect(target.mappings.CurrentDoorState).toMatchObject({ reading: 'doorState' });
+    expect(target.mappings.TargetDoorState).toMatchObject({ reading: 'doorState', cmds: ['OPEN:open', 'CLOSED:close'] });
+  });
+
+  it('that the device has no command for only follows it, and keeps its switch', () => {
+    const { target, s } = detect({ Attributes: { genericDeviceType: 'garage' }, Readings: { doorState: { Value: 'closed' } } });
+    target.mappings.On = { reading: 'relay', cmdOn: 'relay on', cmdOff: 'relay off' };
+
+    reviseMappings(target, s);
+
+    expect(target.mappings.TargetDoorState).toMatchObject({ reading: 'doorState', readOnly: true });
+    expect(target.mappings).toHaveProperty('On');
   });
 });
 

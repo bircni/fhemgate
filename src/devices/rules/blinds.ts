@@ -1,7 +1,8 @@
 // blinds, windows and garage doors: things that open and close
 import type { Mapping } from '../../mapping/types.ts';
 import { looselyEqual } from '../../util/loose.ts';
-import type { Rule } from '../detect.ts';
+import type { DetectionTarget, Rule } from '../detect.ts';
+import type { Jsonlist2Device } from '../types.ts';
 
 /** which way a blind is moving, from the reading its module reports that in */
 export const positionState: Rule = ({ s, target }) => {
@@ -31,7 +32,11 @@ export const doorState: Rule = ({ s, target }) => {
   return true;
 };
 
-/** genericDeviceType garage: the two commands of the setList open and close the door */
+/**
+ * genericDeviceType garage: the two commands of the setList open and close the door. A door
+ * without such a setList follows the reading of its door state, and is moved with `set open` and
+ * `set close` where the device has them, else with `set on` and `set off`, else not at all.
+ */
 export const garage: Rule = ({ s, target, genericType }) => {
   if (genericType !== 'garage') {
     return false;
@@ -42,18 +47,36 @@ export const garage: Rule = ({ s, target, genericType }) => {
   if (s.PossibleAttrs.match(/(^| )setList\b/) && !s.Attributes.setList) {
     s.Attributes.setList = 'on off';
   }
-  if (s.Attributes.setList) {
-    const parts = s.Attributes.setList.split(' ');
-    if (parts.length === 2) {
-      const [open, closed] = parts as [string, string];
-      target.mappings.CurrentDoorState = { reading: 'state', values: [open + ':OPEN', closed + ':CLOSED'] };
-      target.mappings.TargetDoorState = {
-        reading: 'state',
-        values: [open + ':OPEN', closed + ':CLOSED'],
-        cmds: ['OPEN:' + open, 'CLOSED:' + closed],
-      };
-    }
+  const parts = s.Attributes.setList?.split(' ');
+  if (parts?.length === 2) {
+    const [open, closed] = parts as [string, string];
+    target.mappings.CurrentDoorState = { reading: 'state', values: [open + ':OPEN', closed + ':CLOSED'] };
+    target.mappings.TargetDoorState = {
+      reading: 'state',
+      values: [open + ':OPEN', closed + ':CLOSED'],
+      cmds: ['OPEN:' + open, 'CLOSED:' + closed],
+    };
+    return true;
   }
+
+  // without a doorState reading the state says where the door is, in the words it is set with
+  if (!target.mappings.CurrentDoorState) {
+    target.mappings.CurrentDoorState = {
+      reading: 'state',
+      values: ['/^opening/:OPENING', '/^closing/:CLOSING', '/^(open|on)/:OPEN', '/^(clos|off)/:CLOSED', '/.*/:STOPPED'],
+    };
+  }
+  // the door is on its way to where it is going: a door that is not open or opening is to be closed
+  const targetDoorState: Mapping = { reading: (target.mappings.CurrentDoorState as Mapping).reading, values: ['/^(open|on)/:OPEN', '/.*/:CLOSED'] };
+  if (s.PossibleSets.match(/(^| )open\b/) && s.PossibleSets.match(/(^| )close\b/)) {
+    targetDoorState.cmds = ['OPEN:open', 'CLOSED:close'];
+  } else if (s.PossibleSets.match(/(^| )on\b/) && s.PossibleSets.match(/(^| )off\b/)) {
+    targetDoorState.cmds = ['OPEN:on', 'CLOSED:off'];
+  } else {
+    // a door the device has no command for only follows it
+    targetDoorState.readOnly = true;
+  }
+  target.mappings.TargetDoorState = targetDoorState;
   return true;
 };
 
@@ -65,13 +88,29 @@ function holdPosition2stop(_mapping: Mapping, hold: unknown): number | undefined
   return hold ? 1 : undefined;
 }
 
-export const blind: Rule = ({ s, target, genericType }) => {
+export const blind: Rule = ({ s, target, genericType, isHMCCU }) => {
   // a DUOFERN or SOMFY device that is set to a position is a blind without being told so, unless the user says what else it is
   const shutter = genericType === undefined && shutterModules.has(s.Internals.TYPE) && /(^| )position\b/.test(s.PossibleSets);
   if (!shutter && genericType !== 'blind' && s.Internals.type !== 'blind' && s.Attributes.subType !== 'blind' && s.Attributes.subType !== 'blindActuator') {
     return false;
   }
 
+  // the HMCCU rule has mapped the position from the LEVEL datapoint already, a HMCCU blind only gets its stop here
+  if (!isHMCCU) {
+    mapPosition(s, target, genericType);
+  }
+
+  // HomeKit sets HoldPosition to stop a blind where it is. it has no reading to follow.
+  if (s.PossibleSets.match(/(^| )stop\b/)) {
+    const holdPosition: Mapping = { cmdOn: 'stop', default: false };
+    holdPosition.homekit2reading = holdPosition2stop.bind(null, holdPosition);
+    target.mappings.HoldPosition = holdPosition;
+  }
+  return true;
+};
+
+/** the position of a blind, from `position` where it is set with that, else from `pct` */
+function mapPosition(s: Jsonlist2Device, target: DetectionTarget, genericType: string | undefined): void {
   // the 'set pct' rule already claimed the service as a light. that guess only wins when
   // the user did not ask for a specific type, otherwise a blindActuator ends up exposed as
   // a Lightbulb instead of a WindowCovering.
@@ -105,15 +144,7 @@ export const blind: Rule = ({ s, target, genericType }) => {
   }
   target.mappings.CurrentPosition = currentPosition;
   target.mappings.TargetPosition = targetPosition;
-
-  // HomeKit sets HoldPosition to stop a blind where it is. it has no reading to follow.
-  if (s.PossibleSets.match(/(^| )stop\b/)) {
-    const holdPosition: Mapping = { cmdOn: 'stop', default: false };
-    holdPosition.homekit2reading = holdPosition2stop.bind(null, holdPosition);
-    target.mappings.HoldPosition = holdPosition;
-  }
-  return true;
-};
+}
 
 /**
  * genericDeviceType window. A window has no brightness, whatever the command it is set with made

@@ -1,0 +1,22 @@
+{
+  "Name": "generic_garage_relay",
+  "PossibleSets": "on off toggle:noArg on-for-timer off-for-timer",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr model subType",
+  "Internals": {
+    "NAME": "generic_garage_relay",
+    "TYPE": "CUL_HM",
+    "FUUID": "a41f6c2e-f33f-4d07-8b19-3e5f0c7d92b1",
+    "STATE": "off"
+  },
+  "Readings": {
+    "state": {
+      "Value": "off",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "genericDeviceType": "garage",
+    "model": "HM-LC-Sw1-Pl-DN-R1",
+    "subType": "switch"
+  }
+}
