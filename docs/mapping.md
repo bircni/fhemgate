@@ -101,7 +101,7 @@ An entry the plugin can not read is reported in the log with `wrong syntax:` and
 | `max` | the largest value of the reading in FHEM, if it differs from `maxValue`: the reading is scaled from `0..max` to `0..maxValue`, so `max=1,maxValue=100` turns 0.25 into 25. Without `maxValue` it is the largest value of the characteristic: `Brightness=level::level,max=255` turns 127 into 50 |
 | `minValue`, `maxValue`, `minStep` | the range and the step HomeKit is told for a number. The value is brought into the range and rounded to the step. |
 | `invert` | inverts the value within `minValue` and `maxValue`, within 0 and 100 if they are not given, and on and off for an on/off characteristic |
-| `default` | the value if the reading does not exist or none of the `values` matches. A literal value or the name of a HomeKit value. A mapping with only a `default` and no reading is a constant. |
+| `default` | the value if the reading does not exist, has no word for `part` or none of the `values` matches. A literal value or the name of a HomeKit value. A mapping with only a `default` and no reading is a constant. |
 | `valid` | a `;` separated list of the values HomeKit may offer for this characteristic, as numbers or HomeKit names |
 | `timeout` | milliseconds after which the characteristic falls back to its `default` after HomeKit has set it. Makes a push button. |
 | `nocache` | FHEM is asked on every read from HomeKit instead of answering with the last value. For readings that create no events. Slower. |
