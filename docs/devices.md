@@ -149,7 +149,7 @@ HomeKit counts how far a blind is open: 100 is open. See
 | attribute `subType` is `threeStateSensor` (HomeMatic) | contact sensor | from the `contact` reading; tilted counts as open |
 | type `PRESENCE` | occupancy sensor | `state` is `present` |
 | type `ROOMMATE` or `GUEST` | occupancy sensor | `presence` is `present` |
-| type `RESIDENTS` | security system | `home` disarmed, `gotosleep` night, `absent` stay, `gone` away; can be set from HomeKit |
+| type `RESIDENTS` | security system | `home`, `awoken` and `none` disarmed, `gotosleep` and `asleep` night, `absent` stay, `gone` away; can be set from HomeKit |
 
 ### Added to any device
 

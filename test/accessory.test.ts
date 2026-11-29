@@ -1007,11 +1007,29 @@ describe('the residents as a security system', () => {
     expect(world.log.lines.filter((line) => !line.startsWith('info '))).toEqual([]);
   });
 
+  it('follows the residents through the night: asleep is night, awoken is disarmed', async () => {
+    const world = createWorld();
+    const system = serviceOf(world.accessory(residents('home')).getServices(), 'SecuritySystem');
+    const current = characteristicOf(system, Current);
+    const seen: unknown[] = [];
+    for (const state of ['asleep', 'awoken', 'gotosleep', 'asleep', 'awoken', 'home']) {
+      world.update('rr-state', state);
+      await settle();
+      seen.push(current.value);
+    }
+
+    expect(seen).toEqual([Current.NIGHT_ARM, Current.DISARMED, Current.NIGHT_ARM, Current.NIGHT_ARM, Current.DISARMED, Current.DISARMED]);
+    expect(world.log.lines.filter((line) => line.includes('not handled'))).toEqual([]);
+  });
+
   it.each([
     ['home', Current.DISARMED, Target.DISARM],
     ['gotosleep', Current.NIGHT_ARM, Target.NIGHT_ARM],
+    ['asleep', Current.NIGHT_ARM, Target.NIGHT_ARM],
+    ['awoken', Current.DISARMED, Target.DISARM],
     ['absent', Current.STAY_ARM, Target.STAY_ARM],
     ['gone', Current.AWAY_ARM, Target.AWAY_ARM],
+    ['none', Current.DISARMED, Target.DISARM],
   ])('shows the state %s as %i and %i', (state, current, target) => {
     const world = createWorld();
     const accessory = world.accessory(residents(state));
