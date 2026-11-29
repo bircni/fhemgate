@@ -110,7 +110,8 @@ export function commandFor(source: CommandSource, target: PreparedMapping | stri
         }
 
         if (mapping.factor) {
-          mapped /= mapping.factor;
+          // without the noise of binary fractions: 0.3 / 0.1 is 2.9999999999999996, and fhem is sent 3
+          mapped = parseFloat((mapped / mapping.factor).toPrecision(12));
           mapping.log.debug('  value: ' + value + ' mapped to ' + mapped);
           value = mapped;
         }
