@@ -1361,6 +1361,23 @@ describe('the modes a thermostat offers', () => {
   });
 });
 
+describe('the range of the target temperature of a thermostat', () => {
+  const range = (sets: string, reading: string) => {
+    const world = createWorld();
+    const heating = device({ Internals: { NAME: 'heating' }, Readings: { [reading]: '21', temperature: '19.5' }, PossibleSets: sets });
+    const service = serviceOf(world.accessory(heating).getServices(), 'Thermostat');
+    return characteristicOf(service, Characteristic.TargetTemperature).props;
+  };
+
+  it('comes from the slider of a desiredTemperature command, as a dummy offers it', () => {
+    expect(range('desiredTemperature:slider,5,0.5,30', 'desiredTemperature')).toMatchObject({ minValue: 5, maxValue: 30, minStep: 0.5 });
+  });
+
+  it('comes from the numbers of a desired-temp list that has words at its ends', () => {
+    expect(range('desired-temp:off,6.0,6.5,7.0,29.5,30.0,on', 'desired-temp')).toMatchObject({ minValue: 6, maxValue: 30, minStep: 0.5 });
+  });
+});
+
 describe('the colour temperature of a light', () => {
   const bulb = (sets: string, readings: Record<string, string> = { ct: '366 (2732K)' }) =>
     device({
