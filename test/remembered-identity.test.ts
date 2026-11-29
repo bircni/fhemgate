@@ -120,14 +120,15 @@ describe('the identity of a device', () => {
 });
 
 describe('the file with the identities', () => {
-  it('is started anew, with a warning, when it is damaged', async () => {
-    writeFileSync(join(storage, file), '{"version":1,"identities":{"5f0d');
+  it('is left as it is, with a warning, when it is damaged', async () => {
+    const damaged = '{"version":1,"identities":{"5f0d';
+    writeFileSync(join(storage, file), damaged);
 
     expect(identityOf(await start([bulb(uniqueid)]))).toEqual({ uuid_base: uniqueid, serial: uniqueid });
 
     expect(world.log.lines.filter((line) => line.startsWith('warn ') && line.includes(file))).toHaveLength(1);
     expect(world.log.errors()).toEqual([]);
-    expect(stored()).toEqual({ version: 1, identities: { [fuuid]: uniqueid } });
+    expect(readFileSync(join(storage, file), 'utf8')).toBe(damaged);
   });
 
   it.each(['null', '[]', '{"identities":7}', '{"identities":{"' + fuuid + '":5}}'])('is taken for empty when it holds %s', async (content) => {

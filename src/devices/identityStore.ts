@@ -1,6 +1,7 @@
 // remembers what each device was first published as, so that it stays the same accessory for
 // HomeKit when what the plugin works its identity out from changes
-import { readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
+import { readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Logging } from 'homebridge';
 
@@ -26,7 +27,10 @@ interface Stored {
 export class IdentityStore {
   readonly #file: string;
   #identities: Record<string, string> | undefined;
-  #changed = false;
+  // the identities this process worked out and remembers from now on, which the file does not have yet
+  readonly #added = new Set<string>();
+  // the file is there but can not be read. it is left as it is rather than replaced by what this process knows.
+  #unreadable = false;
 
   constructor(storagePath: string) {
     this.#file = join(storagePath, IDENTITIES_FILE);
@@ -38,6 +42,17 @@ export class IdentityStore {
       return this.#identities;
     }
 
+    const read = this.#read();
+    if ('error' in read) {
+      this.#unreadable = true;
+      this.#cannotRead(log, read.error);
+    }
+    this.#identities = 'identities' in read ? read.identities : {};
+    return this.#identities;
+  }
+
+  /** the identities in the file now, empty if there is none, or why it can not be read */
+  #read(): { identities: Record<string, string> } | { error: unknown } {
     const identities: Record<string, string> = {};
     try {
       const stored = JSON.parse(readFileSync(this.#file, 'utf8')) as Partial<Stored> | null;
@@ -48,12 +63,14 @@ export class IdentityStore {
       }
     } catch (error) {
       if ((error as { code?: string }).code !== 'ENOENT') {
-        log.warn(this.#file + ' can not be read and is started anew (' + String(error) + ')');
+        return { error };
       }
     }
+    return { identities };
+  }
 
-    this.#identities = identities;
-    return identities;
+  #cannotRead(log: Logging, error: unknown): void {
+    log.warn(this.#file + ' can not be read and is left as it is. devices may change their identity for HomeKit on a later start (' + String(error) + ')');
   }
 
   /**
@@ -71,23 +88,43 @@ export class IdentityStore {
     }
 
     identities[key] = computed;
-    this.#changed = true;
+    this.#added.add(key);
     return computed;
   }
 
-  /** writes the file if something was added. the old file stays whole if writing fails halfway. */
+  /**
+   * Writes the file if something was added. The old file stays whole if writing fails halfway.
+   *
+   * Every child bridge of homebridge runs the plugin in a process of its own, with the same
+   * file. So the file is read again right before it is written, and what this process added is
+   * put into what is there now: what another process wrote meanwhile is kept. A file that can
+   * not be read is not written at all.
+   */
   save(log: Logging): void {
-    if (!this.#changed || !this.#identities) {
+    if (!this.#added.size || !this.#identities || this.#unreadable) {
       return;
     }
 
-    const stored: Stored = { version: 1, identities: this.#identities };
-    const temporary = this.#file + '.tmp';
+    const read = this.#read();
+    if ('error' in read) {
+      this.#cannotRead(log, read.error);
+      return;
+    }
+    const now = read.identities;
+    for (const key of this.#added) {
+      now[key] = this.#identities[key] as string;
+    }
+
+    const stored: Stored = { version: 1, identities: now };
+    // a name of its own, so that two processes do not write into the same temporary file
+    const temporary = this.#file + '.' + process.pid + '.' + randomBytes(4).toString('hex') + '.tmp';
     try {
       writeFileSync(temporary, JSON.stringify(stored, null, 2) + '\n');
       renameSync(temporary, this.#file);
-      this.#changed = false;
+      this.#identities = { ...now, ...this.#identities };
+      this.#added.clear();
     } catch (error) {
+      rmSync(temporary, { force: true });
       log.warn(this.#file + ' can not be written. devices may change their identity for HomeKit on a later start (' + String(error) + ')');
     }
   }

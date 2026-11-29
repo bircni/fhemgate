@@ -24,6 +24,8 @@ export interface FakeFhemOptions {
   forbidden?: boolean;
   /** takes commands and never answers them, as a fhem that hangs. the event streams stay as they are. */
   hangs?: boolean;
+  /** takes the request of the long poll and never answers it, as a fhem or a proxy that hangs */
+  streamsHang?: boolean;
   /** the commands whose answer is held back until `release` is called, as a fhem that is busy. the event streams stay as they are. */
   holds?: (cmd: string) => boolean;
   /** answers a command before any of the built in answers are tried */
@@ -139,6 +141,9 @@ export async function startFakeFhem(options: FakeFhemOptions = {}): Promise<Fake
     const query = url.slice(url.indexOf('?') + 1);
     if (query.includes('inform=')) {
       fhem.streams.push(url);
+      if (fhem.options.streamsHang) {
+        return;
+      }
       response.writeHead(200, { 'Content-Type': 'application/octet-stream' });
       response.flushHeaders();
       open.add(response);

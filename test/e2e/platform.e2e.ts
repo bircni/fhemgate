@@ -552,30 +552,30 @@ describe.skipIf(realFhemUrl !== undefined)('a platform', () => {
     await says(homebridge, new RegExp(`debug server listening on http://127\\.0\\.0\\.1:${debugPort}`));
   });
 
-  it('starts the file of the identities it remembers anew when it can not read it, and says so', async () => {
+  it('leaves the file of the identities it remembers as it is when it can not read it, and says so', async () => {
     const fhem = await startStandIn([lamp('e2e_p_lamp', 'a')]);
     const homebridge = await startHomebridge(fhem.platformConfig, { 'fhemgate-identities.json': 'not what the plugin wrote' });
     started.push({ stop: () => homebridge.stop() }, { stop: () => fhem.close() });
 
     expect(names(await published(homebridge))).toEqual(['e2e_p_lamp']);
-    expect(logged(homebridge, /fhemgate-identities\.json can not be read and is started anew \(SyntaxError: /)).toHaveLength(1);
-    expect(JSON.parse(readFileSync(join(homebridge.storage, 'fhemgate-identities.json'), 'utf8'))).toEqual({
-      version: 1,
-      identities: { 'e2e-e2e_p_lamp': 'e2e-e2e_p_lamp' },
-    });
+    expect(logged(homebridge, /fhemgate-identities\.json can not be read and is left as it is\. .* \(SyntaxError: /)).toHaveLength(1);
+    expect(readFileSync(join(homebridge.storage, 'fhemgate-identities.json'), 'utf8')).toBe('not what the plugin wrote');
   });
 
-  it('publishes the devices also when it can not write the file of the identities it remembers, and says what that means', async () => {
+  it('publishes the devices also when the file of the identities it remembers can be neither read nor written, and says what that means', async () => {
     const storage = mkdtempSync(join(inject('e2eDirectory'), 'homebridge-'));
-    // the plugin writes the file under this name first, which now is a directory
-    mkdirSync(join(storage, 'fhemgate-identities.json.tmp'));
+    // a directory where the file should be
+    mkdirSync(join(storage, 'fhemgate-identities.json'));
     const fhem = await startStandIn([lamp('e2e_p_lamp', 'a')]);
     const homebridge = await startHomebridge(fhem.platformConfig, {}, storage);
     started.push({ stop: () => homebridge.stop() }, { stop: () => fhem.close() });
 
     expect(names(await published(homebridge))).toEqual(['e2e_p_lamp']);
     expect(
-      logged(homebridge, /fhemgate-identities\.json can not be written\. devices may change their identity for HomeKit on a later start \(Error: EISDIR/),
+      logged(
+        homebridge,
+        /fhemgate-identities\.json can not be read and is left as it is\. devices may change their identity for HomeKit on a later start \(Error: EISDIR/,
+      ),
     ).toHaveLength(1);
   });
 

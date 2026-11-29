@@ -78,13 +78,36 @@ export const DEVICE_LIST_TIMEOUT = 60_000;
  * Runs a command in fhem. The callback gets the answer without line breaks. It is not called
  * when fhem can not be reached, refuses the command or does not answer within COMMAND_TIMEOUT,
  * which is only logged.
+ *
+ * A fhem that was restarted has a new csrf token, and refuses a command with the old one with
+ * 400. FHEMWEB hands out its token with that answer too, so the command is sent once more with
+ * it, instead of failing until the long poll is open again and has the new token.
  */
 export function execute(state: PluginState, log: Logging, connection: FhemConnection, cmd: string, callback?: (result: string) => void): void {
-  const url = commandUrl(connection.base_url, cmd, state.csrfToken[connection.base_url]);
+  send(state, log, connection, cmd, callback, true);
+}
+
+function send(
+  state: PluginState,
+  log: Logging,
+  connection: FhemConnection,
+  cmd: string,
+  callback: ((result: string) => void) | undefined,
+  retry: boolean,
+): void {
+  const sent = state.csrfToken[connection.base_url];
+  const url = commandUrl(connection.base_url, cmd, sent);
   const shown = withoutToken(url);
   log.debug('  executing: ' + shown);
 
   getText(url, { ...requestOptions(connection), gzip: true, timeout: COMMAND_TIMEOUT }, (err, response, result) => {
+    const token = response && rememberCsrfToken(state, connection.base_url, response);
+    if (retry && response?.statusCode === 400 && token && token !== sent) {
+      log.debug('  fhem has a new csrf token, sending the command again');
+      send(state, log, connection, cmd, callback, false);
+      return;
+    }
+
     if (!err && response?.statusCode === 200) {
       if (callback) {
         callback((result as string).replace(/[\r\n]/g, ''));
@@ -117,6 +140,9 @@ export function fetchDevices(
   log.info('fetching: ' + withoutToken(url));
 
   getText(url, { ...requestOptions(connection), gzip: true, timeout: DEVICE_LIST_TIMEOUT }, (err, response, body) => {
+    if (response) {
+      rememberCsrfToken(state, connection.base_url, response);
+    }
     callback(err, response, deviceList(body));
   });
 }
@@ -135,6 +161,23 @@ export function deviceList(body: string | undefined): DeviceList | undefined {
 export function csrfTokenOf(response: HttpResponse): string {
   const token = response.headers['x-fhem-csrftoken'];
   return token ? String(token) : '';
+}
+
+/**
+ * Takes the csrf token from any answer of FHEMWEB that carries one, so that the next request is
+ * sent with the token fhem has now. FHEMWEB sends it with every answer, also with the one that
+ * refuses a command for a wrong token. An answer without the header leaves the token as it is:
+ * whether fhem has none is for the answer to the long poll to say.
+ *
+ * @returns the token of the answer, if it has one
+ */
+export function rememberCsrfToken(state: PluginState, baseUrl: string, response: HttpResponse): string | undefined {
+  const token = csrfTokenOf(response);
+  if (token) {
+    state.csrfToken[baseUrl] = token;
+    return token;
+  }
+  return undefined;
 }
 
 // the reasons Node gives for a certificate it does not accept

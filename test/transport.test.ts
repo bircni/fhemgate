@@ -1003,6 +1003,28 @@ describe('reconnecting', () => {
     );
   });
 
+  it('gives up on a long poll FHEMWEB takes and does not answer within 30 seconds, and tries again like after any failure', async () => {
+    fhem = await startFakeFhem({ streamsHang: true });
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    world = createWorld();
+
+    world.platform({ server: '127.0.0.1', port: fhem.port });
+    await waitFor(() => fhem.streams.length === 1, 'the long poll');
+    vi.advanceTimersByTime(29_999);
+    expect(world.log.errors()).toEqual([]);
+    expect(world.longpoll[baseUrl()]).toMatchObject({ connected: true, reachable: false });
+
+    vi.advanceTimersByTime(1);
+    await waitFor(() => world.log.errors().length === 1, 'the failure to be reported');
+    expect(world.log.errors()).toEqual(['error longpoll error: Error: no answer within 30 seconds, retry in: 3000msec']);
+    expect(world.longpoll[baseUrl()]).toMatchObject({ connected: false, disconnects: 1 });
+
+    fhem.options.streamsHang = false;
+    vi.advanceTimersByTime(3000);
+    await waitFor(() => fhem.commands.includes('jsonlist2 TYPE=siri'), 'the platform to connect');
+    expect(world.longpoll[baseUrl()]).toMatchObject({ connected: true, reachable: true });
+  });
+
   it('waits half a minute at most between two attempts', async () => {
     fhem = await startFakeFhem();
     const port = fhem.port;
@@ -1161,6 +1183,39 @@ describe('commands', () => {
       'log   500: Internal Server Error',
     ]);
     expect(answered).not.toHaveBeenCalled();
+  });
+
+  it('sends a command fhem refuses for an old csrf token once more with the new one, which it answered with', async () => {
+    const platform = await connect({ csrfToken: 'csrf_old' });
+    // fhem restarted, and the long poll has not been opened again yet
+    fhem.options.csrfToken = 'csrf_new';
+    world.log.clear();
+
+    const result = await new Promise((resolve) => {
+      platform.servers[0]?.execute('set lamp off', resolve);
+    });
+
+    expect(result).toBe('');
+    expect(fhem.requests.slice(-2).map((request) => request.url)).toEqual([
+      '/fhem?cmd=set%20lamp%20off&fwcsrf=csrf_old&XHR=1',
+      '/fhem?cmd=set%20lamp%20off&fwcsrf=csrf_new&XHR=1',
+    ]);
+    expect(world.csrfToken[baseUrl()]).toBe('csrf_new');
+    expect(world.log.lines).toEqual([]);
+  });
+
+  it('sends a command fhem refuses with 400 only once when the token is not what is wrong', async () => {
+    const platform = await connect({ answer: (cmd) => (cmd === 'boom' ? { status: 400, body: 'no' } : undefined) });
+    world.log.clear();
+
+    platform.servers[0]?.execute('boom');
+    await waitFor(() => world.log.lines.length === 2, 'the report');
+
+    expect(fhem.commands.filter((cmd) => cmd === 'boom')).toHaveLength(1);
+    expect(world.log.lines.map(withoutPort)).toEqual([
+      'log There was a problem connecting to FHEM (http://127.0.0.1:PORT/fhem?cmd=boom&fwcsrf=***&XHR=1).',
+      'log   400: Bad Request',
+    ]);
   });
 
   it('reports a command fhem takes and never answers after 30 seconds, and does not answer the caller', async () => {

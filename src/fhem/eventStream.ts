@@ -1,7 +1,7 @@
 // the long poll: one request to fhem that stays open and carries every event as a line
 import type { PluginState } from '../state/pluginState.ts';
 import { ct2rgb, rgb2hsv, xyY2rgb, type Hsv } from '../util/color.ts';
-import { csrfTokenOf, describeError, requestOptions, type ConnectionStatus, type FhemConnection } from './client.ts';
+import { COMMAND_TIMEOUT, csrfTokenOf, describeError, rememberCsrfToken, requestOptions, type ConnectionStatus, type FhemConnection } from './client.ts';
 import { get, getText, type GetRequest, type HttpResponse } from './http.ts';
 import { commandUrl, longpollUrl, parseEventLine, reconnectDelayAfterEnd, retryDelayAfterError } from './protocol.ts';
 
@@ -22,6 +22,14 @@ export const LONGPOLL_IDLE_TIMEOUT_MAX = 4 * 60 * 60 * 1000;
 
 /** milliseconds fhem has to answer the check of a silent long poll */
 export const LONGPOLL_PROBE_TIMEOUT = 10 * 1000;
+
+/**
+ * Milliseconds FHEMWEB has to answer the request of the long poll. FHEMWEB answers it at once
+ * and sends the events after that, so the wait is the one a command has. A peer that takes the
+ * connection and never answers, as a fhem or a proxy that hangs, would otherwise keep the long
+ * poll open for ever, with no event and no attempt to open it again.
+ */
+export const LONGPOLL_ANSWER_TIMEOUT = COMMAND_TIMEOUT;
 
 /**
  * Milliseconds of silence after which the operating system starts to probe the connection of the
@@ -122,6 +130,7 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
 
   /** the long poll failed: it is tried again after a pause */
   const failed = (err: Error): void => {
+    clearTimeout(unanswered);
     clearTimeout(silence);
     status.connected = false;
     status.reachable = false;
@@ -151,6 +160,9 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
 
       const probe = commandUrl(connection.base_url, '{1}', state.csrfToken[connection.base_url]);
       getText(probe, { ...requestOptions(connection), timeout: LONGPOLL_PROBE_TIMEOUT }, (err, response) => {
+        if (response) {
+          rememberCsrfToken(state, connection.base_url, response);
+        }
         if (!status.connected || request !== current.get(status)) {
           // the long poll ended or was replaced while fhem was asked
           return;
@@ -225,6 +237,7 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
       },
 
       onResponse: (response) => {
+        clearTimeout(unanswered);
         if (response.statusCode === 401 || response.statusCode === 403) {
           refused = response;
           return;
@@ -278,6 +291,13 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
     },
   );
   current.set(status, request);
+
+  const unanswered = setTimeout(() => {
+    request.abort();
+    failed(new Error('no answer within ' + LONGPOLL_ANSWER_TIMEOUT / 1000 + ' seconds'));
+  }, LONGPOLL_ANSWER_TIMEOUT);
+  // homebridge is not kept from ending by this wait
+  unanswered.unref();
 }
 
 // the request of the long poll that is open for each fhem, by the status of its connection
