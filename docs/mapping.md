@@ -275,7 +275,9 @@ attr Plug homebridgeMapping E863F10D-079E-48FF-8F27-9C2605A29F52=watt,name=Power
 HomeKit can write such a characteristic if its mapping has a `cmd`, `cmdOn`, `cmdOff` or `cmds` and
 is not `readOnly`.
 
-For these the plugin knows the uuid, so the name can be used in its place. `name` is still needed:
+For these the plugin knows the uuid, so the name can be used in its place. `name` is still needed.
+The name stands for the uuid, so an entry by name changes a characteristic the plugin found by
+itself, like the power of a plug, instead of adding a second one:
 
 | Name | Is |
 | --- | --- |

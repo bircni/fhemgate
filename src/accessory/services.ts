@@ -216,7 +216,10 @@ export function createServices(accessory: FhemAccessory, state: PluginState): Se
         }
       }
 
-      if (seen[service_name + '#' + characteristic_type]) {
+      // a custom characteristic is seen by its uuid, which it is added with below, so its name
+      // and its uuid do not add two characteristics with the same uuid
+      const custom = each.characteristic ? undefined : (CustomUUIDs as Record<string, string | undefined>)[characteristic_type];
+      if (seen[service_name + '#' + (custom ?? characteristic_type)]) {
         if (each.subtype === undefined) {
           log.error(accessory.name + ': ' + characteristic_type + ' characteristic already defined for service ' + accessory.name + ' and no subtype given');
           continue;
@@ -277,9 +280,8 @@ export function createServices(accessory: FhemAccessory, state: PluginState): Se
         if (!each.name) {
           each.name = characteristic_type;
         }
-        const customUuid = (CustomUUIDs as Record<string, string | undefined>)[characteristic_type];
-        if (customUuid) {
-          characteristic_type = customUuid;
+        if (custom) {
+          characteristic_type = custom;
         }
         if (!characteristic_type.match(uuidFormat)) {
           log.error(accessory.name + ': ' + (each.name ? each.name : each.characteristic_type) + ' invalid uuid format: ' + characteristic_type);
