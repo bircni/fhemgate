@@ -59,8 +59,31 @@ export function hmccuReading(s: Jsonlist2Device, datapoint: string): string | un
   return readings[0];
 }
 
+/**
+ * the control channel of an HMCCUDEV, from the cd= of its definition. attr controldatapoint
+ * takes its place in HMCCU, so there is none while that attribute is set.
+ */
+export function hmccuControlChannel(s: Jsonlist2Device): string | undefined {
+  if (s.Attributes.controldatapoint) {
+    return undefined;
+  }
+
+  const match = (s.Internals.DEF ?? '').match(/(?:^|\s)cd=(?:\S*:)?(\d+)\./);
+  return match ? match[1] : undefined;
+}
+
 /** the [<channel>.]<datapoint> argument for 'set <device> datapoint ...' */
 export function hmccuDatapoint(s: Jsonlist2Device, reading: string | undefined, datapoint: string): string {
+  // a venetian blind reads LEVEL_2 on its state channel (sd=) but only takes it on its control
+  // channel (cd=), so the datapoint goes to the control channel where the device has it there
+  const control = hmccuControlChannel(s);
+  if (control !== undefined && hmccuChannel(s, datapoint) === undefined) {
+    const re = new RegExp('(^|[.:])' + control + '\\.' + datapoint + '$', 'i');
+    if (hmccuReadings(s, datapoint).some((r) => r.match(re))) {
+      return control + '.' + datapoint;
+    }
+  }
+
   const match = reading ? reading.match(/(?:^|[.:])(\d+)\.[^.:]+$/) : null;
   if (match) {
     return match[1] + '.' + datapoint;

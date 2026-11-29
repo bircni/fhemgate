@@ -195,8 +195,9 @@ readings of CUL_HM, so HomeMatic IP devices are detected automatically:
   `attr <device> ccureadingname LEVEL:+pct` makes one, is read from `pct` instead of `LEVEL`. It is
   the level in percent and stays a number.
 - Venetian blinds report the slat position as `LEVEL_2`. It is shown as a horizontal tilt angle
-  from -90 (slats closed) to 90 (slats open). Use `homebridgeMapping` for blinds with vertical
-  slats.
+  from -90 (slats closed) to 90 (slats open). It is read from the state channel and set on the
+  control channel (`cd=` in the definition of a HMCCUDEV, as HmIP-DRBLI4 has). Use
+  `homebridgeMapping` for blinds with vertical slats.
 - The type is taken from the internal or attribute `ccurole`, then from `ccutype`, then from the
   datapoints that are there. Set `genericDeviceType` if the result is wrong. Besides the usual
   values, `motion`, `presence`, `smoke` and `leak` are understood for these devices.
