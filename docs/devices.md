@@ -100,7 +100,7 @@ The `eventMap` attribute of a device is honoured for entries that map to `on` or
 | type `DUOFERN` or `SOMFY` with `set position` | blind | position inverted; SOMFY is set with `set pos`, and not inverted with `attr positionInverse 1` |
 | `genericDeviceType blind`, or attribute `subType` `blind` or `blindActuator` (HomeMatic), or internal `type` `blind` | blind | `position` and `set position` if the command exists, else `pct` and `set pct`; inverted for a `param` attribute with `levelInverse`. A HMCCU blind keeps its position from [its datapoints](#homematic-ip-and-homematic-by-way-of-hmccu) |
 | a blind with `set stop` | | can be stopped from HomeKit |
-| reading `motor`, `moving` or `direction` | | which way the blind is moving |
+| reading `motor`, `moving` or `direction` | | which way the blind is moving. A blind or window without one of them stands still in HomeKit |
 | attribute `model` is `HM-SEC-WIN` | window | position from `state`, 0 for `locked`; position 0 sends `set lock` |
 | `genericDeviceType window` with `set pct` | window | position from `pct` |
 | `genericDeviceType garage` | garage door | the two commands of the `setList` attribute open and close, without their FHEMWEB widget (`open:noArg`); `on off` for a device that can have a `setList` and has none. Any other door follows its `doorState`, else its `state`, and is set with `open` and `close` if the commands exist, else with `on` and `off`; a door without them only follows the device |
