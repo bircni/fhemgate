@@ -230,7 +230,8 @@ attr Plug homebridgeMapping On=state,cmdOn=on,cmdOff=off Battery#BatteryLevel=ba
 
 - **Entries without a service belong to the service named last.** Put the entries for the main
   service first: an `On=...` after `Battery#BatteryLevel=...` would be looked for in the battery
-  service.
+  service. The entries of the accessory itself (`AccessoryCategory`, `Manufacturer`, `Model`,
+  `SerialNumber`, `FirmwareRevision` and `history`) belong to no service and can stand anywhere.
 - Two services of the same type need a subtype each, which is also shown as their name:
   `TemperatureSensor(inside)#CurrentTemperature=...`. For the main service use the parameter
   instead: `CurrentTemperature=temperature1,subtype=inside`.

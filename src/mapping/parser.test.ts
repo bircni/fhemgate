@@ -35,6 +35,25 @@ describe('parseHomebridgeMapping', () => {
     expect(log).toEqual(['error unknown category: NOPE']);
   });
 
+  it('keeps the entries of the accessory out of the service named last', () => {
+    const { target, log } = parse(
+      'On=state Battery#BatteryLevel=battery AccessoryCategory=FAN SerialNumber=serial=ABC Model=value=M history=type=weather StatusLowBattery=battery',
+      {},
+      { FAN: 3 },
+    );
+
+    expect(target.category).toBe(3);
+    expect(target.mappings).toEqual({
+      On: { reading: 'state' },
+      'Battery#BatteryLevel': { reading: 'battery' },
+      SerialNumber: { serial: 'ABC' },
+      Model: { value: 'M' },
+      history: { type: 'weather' },
+      'Battery#StatusLowBattery': { reading: 'battery' },
+    });
+    expect(log).toEqual(['info using category: 3 (FAN)']);
+  });
+
   it('changes a list of mappings as if it was one mapping', () => {
     const list = [{ reading: 'a' }, { reading: 'b' }];
 
