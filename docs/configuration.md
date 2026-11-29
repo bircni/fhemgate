@@ -179,8 +179,8 @@ An empty `scope` (`""` or `[]`) counts as no `scope`.
 
 A mapping can convert a value with a JavaScript function of yours, see
 [reading2homekit and homekit2reading](mapping.md#functions). `jsFunctions` names the file that
-holds them. A path that does not start with `/` is relative to the storage directory of Homebridge,
-the one `config.json` is in.
+holds them. A path that is not absolute (on Windows, one without a drive letter like `C:\` or a
+`\\server\share`) is relative to the storage directory of Homebridge, the one `config.json` is in.
 
 ```json
 "jsFunctions": "fhem-functions.cjs"

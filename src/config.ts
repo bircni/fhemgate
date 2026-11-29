@@ -1,5 +1,6 @@
 // the configuration of a FHEM platform in the config.json of homebridge
 import { createRequire } from 'node:module';
+import { isAbsolute, join } from 'node:path';
 import type { Logging, PlatformConfig } from 'homebridge';
 import type { HttpAuth } from './fhem/http.ts';
 
@@ -127,11 +128,8 @@ export function baseUrl(config: ConnectionConfig, log: Logging): string {
 /** loads the jsFunctions file. answers undefined, after logging why, if it can not be loaded. */
 export function loadJsFunctions(file: string, storagePath: string, log: Logging): unknown {
   try {
-    let path = file;
-    if (!path.startsWith('/')) {
-      path = storagePath + '/' + file;
-    }
-    return require(path);
+    // isAbsolute knows the drive letters and unc paths of windows as well
+    return require(isAbsolute(file) ? file : join(storagePath, file));
   } catch (err) {
     log.error('  jsFunctions: ' + String(err));
     return undefined;

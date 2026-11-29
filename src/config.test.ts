@@ -7,6 +7,17 @@ import { createLog } from '../test/support/log.ts';
 import { baseUrl, connectionConfigs, isSwitchedOff, loadJsFunctions, optionalSwitch, type ConnectionConfig, type FhemPlatformConfig } from './config.ts';
 import { PLATFORM_NAME } from './settings.ts';
 
+// node:path as on windows, for a test that turns it on
+const onWindows = vi.hoisted(() => ({ on: false }));
+vi.mock('node:path', async (original) => {
+  const path = await original<typeof import('node:path')>();
+  return {
+    ...path,
+    isAbsolute: (p: string) => (onWindows.on ? path.win32 : path.posix).isAbsolute(p),
+    join: (...parts: string[]) => (onWindows.on ? path.win32 : path.posix).join(...parts),
+  };
+});
+
 const logging = () => {
   const log = createLog();
   return { log, logging: log as unknown as Logging };
@@ -14,6 +25,7 @@ const logging = () => {
 
 afterEach(() => {
   vi.restoreAllMocks();
+  onWindows.on = false;
 });
 
 describe('connectionConfigs', () => {
@@ -118,6 +130,16 @@ describe('loadJsFunctions', () => {
 
     expect(loadJsFunctions('missing.cjs', '/nonexistent', target)).toBeUndefined();
     expect(log.lines[0]).toMatch(/^error {3}jsFunctions: Error: Cannot find module/);
+  });
+
+  it('takes a windows path with a drive letter or a share as it is', () => {
+    onWindows.on = true;
+    for (const file of ['C:\\homebridge\\functions.js', '\\\\server\\share\\functions.js']) {
+      const { log, logging: target } = logging();
+
+      expect(loadJsFunctions(file, 'C:\\Users\\me\\.homebridge', target)).toBeUndefined();
+      expect(log.lines[0]).toContain(`Cannot find module '${file}'`);
+    }
   });
 });
 
