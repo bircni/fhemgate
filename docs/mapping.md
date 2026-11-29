@@ -353,7 +353,7 @@ FHEM every `;` in it has to be doubled.
 
 ```
 attr Sensor genericDeviceType thermometer
-attr Sensor homebridgeMapping CurrentTemperature=temperature1,minValue=-30
+attr Sensor homebridgeMapping CurrentTemperature=temperature1
 ```
 
 If the reading is called `temperature` no mapping is needed.
@@ -376,7 +376,7 @@ attr Heating homebridgeMapping TargetTemperature=target::target,minValue=18,maxV
 
 ```
 attr Dual genericDeviceType thermometer
-attr Dual homebridgeMapping CurrentTemperature=temperature1,minValue=-30,subtype=inside CurrentTemperature=temperature2,minValue=-30,subtype=outside
+attr Dual homebridgeMapping CurrentTemperature=temperature1,subtype=inside CurrentTemperature=temperature2,subtype=outside
 ```
 
 ### One switch per activity of a harmony hub
