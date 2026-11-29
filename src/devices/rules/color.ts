@@ -3,7 +3,6 @@
 import { numberAsText, type Mapping } from '../../mapping/types.ts';
 import type { PluginState } from '../../state/pluginState.ts';
 import { hsv2rgb, rgb2hsv, type Hsv } from '../../util/color.ts';
-import { toInt } from '../../util/loose.ts';
 import type { Rule } from '../detect.ts';
 
 /** `set hue`, with the largest value of the device taken from the widget of the command */
@@ -202,13 +201,15 @@ function rgb2component(state: PluginState, mapping: Mapping, index: 0 | 1 | 2, s
 /**
  * A fraction in the range of the characteristic. Hue goes round the circle in 360 degrees, as
  * hsvComponent2rgb divides it, so the hue HomeKit set comes back as it was, rounded, with 360 as 0.
+ * Saturation and brightness are rounded too: an rgb byte is close enough to tell every whole
+ * percentage apart, but a little below it as often as above.
  */
 function fraction2component(mapping: Mapping, fraction: number): number {
   if (mapping.characteristic_type === 'Hue') {
     return Math.round(fraction * 360) % 360;
   }
 
-  return toInt(fraction * (mapping.maxValue as number));
+  return Math.round(fraction * (mapping.maxValue as number));
 }
 
 /** the rgb colour after one of hue, saturation and brightness changed, or undefined if it stays the same */
