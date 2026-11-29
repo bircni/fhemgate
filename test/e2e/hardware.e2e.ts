@@ -202,7 +202,7 @@ describe.skipIf(realFhemUrl !== undefined)('devices of other fhem modules', () =
 
   describe('a value HomeKit writes', () => {
     it.each<[string, TypeName, string | undefined, TypeName, number | boolean, string]>([
-      ['residents', 'SecuritySystem', undefined, 'SecuritySystemTargetState', 1, 'absent'],
+      ['residents', 'SecuritySystem', undefined, 'SecuritySystemTargetState', 1, 'gone'],
       ['residents', 'SecuritySystem', undefined, 'SecuritySystemTargetState', 3, 'home'],
       ['sonosplayer', 'Switch', undefined, 'On', false, 'pause'],
       ['sonosplayer', 'Switch', undefined, 'On', true, 'play'],
