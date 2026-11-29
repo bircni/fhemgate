@@ -19,9 +19,14 @@ export const onOff: Rule = ({ s, target, isHMCCU }) => {
   return true;
 };
 
+// the services a setList of two commands switches. a sensor, like a dummy that stands for a
+// contact with `setList open closed`, only shows its reading and gets no switch
+const switchedServices = new Set(['switch', 'Switch', 'light', 'Lightbulb', 'outlet', 'Outlet']);
+
 /** a setList of exactly two commands: the first switches on, the second off */
 export const setList: Rule = ({ s, target }) => {
-  if ((target.service_name && target.service_name !== 'switch') || !s.Attributes.setList) {
+  // the genericDeviceType only picks the service, a light or an outlet is switched all the same
+  if (target.mappings.On || !s.Attributes.setList || (target.service_name !== undefined && !switchedServices.has(target.service_name))) {
     return false;
   }
 
