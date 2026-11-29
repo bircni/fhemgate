@@ -1021,6 +1021,25 @@ describe('the residents as a security system', () => {
     expect(world.log.errors()).toEqual([]);
   });
 
+  it.each([
+    [Target.STAY_ARM, 'absent'],
+    [Target.AWAY_ARM, 'gone'],
+    [Target.NIGHT_ARM, 'gotosleep'],
+    [Target.DISARM, 'home'],
+  ])('sends the target %i as the state %s, which reads back as the same target', (value, state) => {
+    vi.useFakeTimers();
+    const world = createWorld();
+    const accessory = world.accessory(residents('home'));
+    const target = characteristicOf(serviceOf(accessory.getServices(), 'SecuritySystem'), Target);
+
+    write(target, value);
+    vi.advanceTimersByTime(5000);
+    expect(world.sent).toEqual([`set rr ${state}`]);
+
+    world.update('rr-state', state);
+    expect((accessory.mappings.SecuritySystemTargetState as Mapping).cached).toBe(value);
+  });
+
   it('only names values and commands its two characteristics have', () => {
     const accessory = createWorld().accessory(residents('home'));
 

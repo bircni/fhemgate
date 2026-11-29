@@ -42,7 +42,7 @@ export const residents: Rule = ({ s, target }) => {
   target.mappings.SecuritySystemTargetState = {
     reading: 'state',
     values: ['/^home/:DISARM', '/^gotosleep/:NIGHT_ARM', '/^absent/:STAY_ARM', '/^gone/:AWAY_ARM'],
-    cmds: ['STAY_ARM:home', 'AWAY_ARM:absent', 'NIGHT_ARM:gotosleep', 'DISARM:home'],
+    cmds: ['STAY_ARM:absent', 'AWAY_ARM:gone', 'NIGHT_ARM:gotosleep', 'DISARM:home'],
     delay: true,
   };
   return true;
