@@ -346,14 +346,14 @@ exports[`blind/cul_hm-blindactuator > is detected 1`] = `
 exports[`blind/cul_hm-blindactuator > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set cul_hm_blindactuator undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "HoldPosition": [
     "set cul_hm_blindactuator stop <- true 1 2 3 10 50 100 21.5 -90 90 359",
     "(nothing) <- false 0",
   ],
   "PositionState": [
-    "set cul_hm_blindactuator undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set cul_hm_blindactuator pct true <- true",
@@ -623,7 +623,7 @@ exports[`blind/cul_hm-blindactuator-as-light > is detected 1`] = `
 exports[`blind/cul_hm-blindactuator-as-light > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set cul_hm_blindactuator_as_light undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set cul_hm_blindactuator_as_light pct true <- true",
@@ -1004,14 +1004,14 @@ exports[`blind/cul_hm-blindactuator-inverse > is detected 1`] = `
 exports[`blind/cul_hm-blindactuator-inverse > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set cul_hm_blindactuator_inverse undefined 99 <- 1",
+    "(nothing) <- 1",
   ],
   "HoldPosition": [
     "set cul_hm_blindactuator_inverse stop <- true 1 2 3 10 50 100 21.5 -90 90 359",
     "(nothing) <- false 0",
   ],
   "PositionState": [
-    "set cul_hm_blindactuator_inverse undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set cul_hm_blindactuator_inverse pct false <- true",
@@ -1395,14 +1395,14 @@ exports[`blind/duofern > is detected 1`] = `
 exports[`blind/duofern > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set duofern undefined 99 <- 1",
+    "(nothing) <- 1",
   ],
   "HoldPosition": [
     "set duofern stop <- true 1 2 3 10 50 100 21.5 -90 90 359",
     "(nothing) <- false 0",
   ],
   "PositionState": [
-    "set duofern undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set duofern position false <- true",
@@ -1679,7 +1679,7 @@ exports[`blind/generic-blind-pct > is detected 1`] = `
 exports[`blind/generic-blind-pct > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set generic_blind_pct undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set generic_blind_pct pct true <- true",
@@ -2140,7 +2140,7 @@ exports[`blind/generic-window-pct > is detected 1`] = `
 exports[`blind/generic-window-pct > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set generic_window_pct undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set generic_window_pct pct true <- true",
@@ -2453,10 +2453,10 @@ exports[`blind/hm-sec-win > is detected 1`] = `
 exports[`blind/hm-sec-win > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set hm_sec_win undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "PositionState": [
-    "set hm_sec_win undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set hm_sec_win   true <- true",
@@ -2730,7 +2730,7 @@ exports[`blind/hm-sec-win-locked > is detected 1`] = `
 exports[`blind/hm-sec-win-locked > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set hm_sec_win_locked undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set hm_sec_win_locked   true <- true",
@@ -3107,14 +3107,14 @@ exports[`blind/internals-type-blind > is detected 1`] = `
 exports[`blind/internals-type-blind > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set internals_type_blind undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "HoldPosition": [
     "set internals_type_blind stop <- true 1 2 3 10 50 100 21.5 -90 90 359",
     "(nothing) <- false 0",
   ],
   "PositionState": [
-    "set internals_type_blind undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set internals_type_blind pct true <- true",
@@ -3457,7 +3457,7 @@ exports[`blind/somfy > is detected 1`] = `
 exports[`blind/somfy > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set somfy undefined 99 <- 1",
+    "(nothing) <- 1",
   ],
   "HoldPosition": [
     "set somfy stop <- true 1 2 3 10 50 100 21.5 -90 90 359",
@@ -3799,7 +3799,7 @@ exports[`blind/somfy-inverse > is detected 1`] = `
 exports[`blind/somfy-inverse > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set somfy_inverse undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "HoldPosition": [
     "set somfy_inverse stop <- true 1 2 3 10 50 100 21.5 -90 90 359",
@@ -4334,18 +4334,10 @@ exports[`color/hue-color-ct > sends commands 1`] = `
   "On": [
     "set hue_color_ct on <- true 1",
     "set hue_color_ct off <- false 0",
-    "set hue_color_ct undefined 2 <- 2",
-    "set hue_color_ct undefined 3 <- 3",
-    "set hue_color_ct undefined 10 <- 10",
-    "set hue_color_ct undefined 50 <- 50",
-    "set hue_color_ct undefined 100 <- 100",
-    "set hue_color_ct undefined 21.5 <- 21.5",
-    "set hue_color_ct undefined -90 <- -90",
-    "set hue_color_ct undefined 90 <- 90",
-    "set hue_color_ct undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "Reachable": [
-    "set hue_color_ct undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "Saturation": [
     "set hue_color_ct sat true <- true",
@@ -4363,10 +4355,10 @@ exports[`color/hue-color-ct > sends commands 1`] = `
     "set hue_color_ct sat 912 <- 359",
   ],
   "colormode": [
-    "set hue_color_ct undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "xy": [
-    "set hue_color_ct undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -4805,18 +4797,10 @@ exports[`color/hue-color-hs-off > sends commands 1`] = `
   "On": [
     "set hue_color_hs_off on <- true 1",
     "set hue_color_hs_off off <- false 0",
-    "set hue_color_hs_off undefined 2 <- 2",
-    "set hue_color_hs_off undefined 3 <- 3",
-    "set hue_color_hs_off undefined 10 <- 10",
-    "set hue_color_hs_off undefined 50 <- 50",
-    "set hue_color_hs_off undefined 100 <- 100",
-    "set hue_color_hs_off undefined 21.5 <- 21.5",
-    "set hue_color_hs_off undefined -90 <- -90",
-    "set hue_color_hs_off undefined 90 <- 90",
-    "set hue_color_hs_off undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "Reachable": [
-    "set hue_color_hs_off undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "Saturation": [
     "set hue_color_hs_off sat true <- true",
@@ -4834,7 +4818,7 @@ exports[`color/hue-color-hs-off > sends commands 1`] = `
     "set hue_color_hs_off sat 912 <- 359",
   ],
   "colormode": [
-    "set hue_color_hs_off undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -5368,18 +5352,10 @@ exports[`color/hue-color-xy > sends commands 1`] = `
   "On": [
     "set hue_color_xy on <- true 1",
     "set hue_color_xy off <- false 0",
-    "set hue_color_xy undefined 2 <- 2",
-    "set hue_color_xy undefined 3 <- 3",
-    "set hue_color_xy undefined 10 <- 10",
-    "set hue_color_xy undefined 50 <- 50",
-    "set hue_color_xy undefined 100 <- 100",
-    "set hue_color_xy undefined 21.5 <- 21.5",
-    "set hue_color_xy undefined -90 <- -90",
-    "set hue_color_xy undefined 90 <- 90",
-    "set hue_color_xy undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "Reachable": [
-    "set hue_color_xy undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "Saturation": [
     "set hue_color_xy sat true <- true",
@@ -5397,10 +5373,10 @@ exports[`color/hue-color-xy > sends commands 1`] = `
     "set hue_color_xy sat 912 <- 359",
   ],
   "colormode": [
-    "set hue_color_xy undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "xy": [
-    "set hue_color_xy undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -5785,15 +5761,7 @@ exports[`color/hue-group > sends commands 1`] = `
   "On": [
     "set hue_group on <- true 1",
     "set hue_group off <- false 0",
-    "set hue_group undefined 2 <- 2",
-    "set hue_group undefined 3 <- 3",
-    "set hue_group undefined 10 <- 10",
-    "set hue_group undefined 50 <- 50",
-    "set hue_group undefined 100 <- 100",
-    "set hue_group undefined 21.5 <- 21.5",
-    "set hue_group undefined -90 <- -90",
-    "set hue_group undefined 90 <- 90",
-    "set hue_group undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "Saturation": [
     "set hue_group sat true <- true",
@@ -6092,18 +6060,10 @@ exports[`color/hue-white > sends commands 1`] = `
   "On": [
     "set hue_white on <- true 1",
     "set hue_white off <- false 0",
-    "set hue_white undefined 2 <- 2",
-    "set hue_white undefined 3 <- 3",
-    "set hue_white undefined 10 <- 10",
-    "set hue_white undefined 50 <- 50",
-    "set hue_white undefined 100 <- 100",
-    "set hue_white undefined 21.5 <- 21.5",
-    "set hue_white undefined -90 <- -90",
-    "set hue_white undefined 90 <- 90",
-    "set hue_white undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "Reachable": [
-    "set hue_white undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -6459,15 +6419,7 @@ exports[`color/milight-rgbw > sends commands 1`] = `
   "On": [
     "set milight_rgbw on <- true 1",
     "set milight_rgbw off <- false 0",
-    "set milight_rgbw undefined 2 <- 2",
-    "set milight_rgbw undefined 3 <- 3",
-    "set milight_rgbw undefined 10 <- 10",
-    "set milight_rgbw undefined 50 <- 50",
-    "set milight_rgbw undefined 100 <- 100",
-    "set milight_rgbw undefined 21.5 <- 21.5",
-    "set milight_rgbw undefined -90 <- -90",
-    "set milight_rgbw undefined 90 <- 90",
-    "set milight_rgbw undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "Saturation": [
     "set milight_rgbw saturation true <- true",
@@ -6747,15 +6699,7 @@ exports[`color/milight-white > sends commands 1`] = `
   "On": [
     "set milight_white on <- true 1",
     "set milight_white off <- false 0",
-    "set milight_white undefined 2 <- 2",
-    "set milight_white undefined 3 <- 3",
-    "set milight_white undefined 10 <- 10",
-    "set milight_white undefined 50 <- 50",
-    "set milight_white undefined 100 <- 100",
-    "set milight_white undefined 21.5 <- 21.5",
-    "set milight_white undefined -90 <- -90",
-    "set milight_white undefined 90 <- 90",
-    "set milight_white undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -6989,15 +6933,7 @@ exports[`color/mqtt2-ct-kelvin > sends commands 1`] = `
   "On": [
     "set mqtt2_ct_kelvin on <- true 1",
     "set mqtt2_ct_kelvin off <- false 0",
-    "set mqtt2_ct_kelvin undefined 2 <- 2",
-    "set mqtt2_ct_kelvin undefined 3 <- 3",
-    "set mqtt2_ct_kelvin undefined 10 <- 10",
-    "set mqtt2_ct_kelvin undefined 50 <- 50",
-    "set mqtt2_ct_kelvin undefined 100 <- 100",
-    "set mqtt2_ct_kelvin undefined 21.5 <- 21.5",
-    "set mqtt2_ct_kelvin undefined -90 <- -90",
-    "set mqtt2_ct_kelvin undefined 90 <- 90",
-    "set mqtt2_ct_kelvin undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -7322,15 +7258,7 @@ exports[`color/rgb-lowercase > sends commands 1`] = `
   "On": [
     "set rgb_lowercase on <- true 1",
     "set rgb_lowercase off <- false 0",
-    "set rgb_lowercase undefined 2 <- 2",
-    "set rgb_lowercase undefined 3 <- 3",
-    "set rgb_lowercase undefined 10 <- 10",
-    "set rgb_lowercase undefined 50 <- 50",
-    "set rgb_lowercase undefined 100 <- 100",
-    "set rgb_lowercase undefined 21.5 <- 21.5",
-    "set rgb_lowercase undefined -90 <- -90",
-    "set rgb_lowercase undefined 90 <- 90",
-    "set rgb_lowercase undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "Saturation": [
     "(nothing) <- true false 0 1 2 3 10 50 100 21.5 -90 90 359",
@@ -7657,15 +7585,7 @@ exports[`color/rgb-uppercase > sends commands 1`] = `
   "On": [
     "set rgb_uppercase on <- true 1",
     "set rgb_uppercase off <- false 0",
-    "set rgb_uppercase undefined 2 <- 2",
-    "set rgb_uppercase undefined 3 <- 3",
-    "set rgb_uppercase undefined 10 <- 10",
-    "set rgb_uppercase undefined 50 <- 50",
-    "set rgb_uppercase undefined 100 <- 100",
-    "set rgb_uppercase undefined 21.5 <- 21.5",
-    "set rgb_uppercase undefined -90 <- -90",
-    "set rgb_uppercase undefined 90 <- 90",
-    "set rgb_uppercase undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "Saturation": [
     "(nothing) <- true false 0 1 2 3 10 50 100 21.5 -90 90 359",
@@ -7993,15 +7913,7 @@ exports[`color/swap-rgb > sends commands 1`] = `
   "On": [
     "set swap_rgb on <- true 1",
     "set swap_rgb off <- false 0",
-    "set swap_rgb undefined 2 <- 2",
-    "set swap_rgb undefined 3 <- 3",
-    "set swap_rgb undefined 10 <- 10",
-    "set swap_rgb undefined 50 <- 50",
-    "set swap_rgb undefined 100 <- 100",
-    "set swap_rgb undefined 21.5 <- 21.5",
-    "set swap_rgb undefined -90 <- -90",
-    "set swap_rgb undefined 90 <- 90",
-    "set swap_rgb undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "Saturation": [
     "(nothing) <- true false 0 1 2 3 10 50 100 21.5 -90 90 359",
@@ -8357,15 +8269,7 @@ exports[`color/wifilight-hsv > sends commands 1`] = `
   "On": [
     "set wifilight_hsv on <- true 1",
     "set wifilight_hsv off <- false 0",
-    "set wifilight_hsv undefined 2 <- 2",
-    "set wifilight_hsv undefined 3 <- 3",
-    "set wifilight_hsv undefined 10 <- 10",
-    "set wifilight_hsv undefined 50 <- 50",
-    "set wifilight_hsv undefined 100 <- 100",
-    "set wifilight_hsv undefined 21.5 <- 21.5",
-    "set wifilight_hsv undefined -90 <- -90",
-    "set wifilight_hsv undefined 90 <- 90",
-    "set wifilight_hsv undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "Saturation": [
     "set wifilight_hsv HSV 359,true,60 <- true",
@@ -8725,15 +8629,7 @@ exports[`color/wifilight-no-hsv-readings > sends commands 1`] = `
   "On": [
     "set wifilight_no_hsv_readings on <- true 1",
     "set wifilight_no_hsv_readings off <- false 0",
-    "set wifilight_no_hsv_readings undefined 2 <- 2",
-    "set wifilight_no_hsv_readings undefined 3 <- 3",
-    "set wifilight_no_hsv_readings undefined 10 <- 10",
-    "set wifilight_no_hsv_readings undefined 50 <- 50",
-    "set wifilight_no_hsv_readings undefined 100 <- 100",
-    "set wifilight_no_hsv_readings undefined 21.5 <- 21.5",
-    "set wifilight_no_hsv_readings undefined -90 <- -90",
-    "set wifilight_no_hsv_readings undefined 90 <- 90",
-    "set wifilight_no_hsv_readings undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "Saturation": [
     "(nothing) <- true false 0 1 2 3 10 50 100 21.5 -90 90 359",
@@ -9011,20 +8907,12 @@ exports[`dimmer/cul_hm-dimmer > sends commands 1`] = `
     "set cul_hm_dimmer pct 359 <- 359",
   ],
   "FirmwareRevision": [
-    "set cul_hm_dimmer undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set cul_hm_dimmer on <- true 1",
     "set cul_hm_dimmer off <- false 0",
-    "set cul_hm_dimmer undefined 2 <- 2",
-    "set cul_hm_dimmer undefined 3 <- 3",
-    "set cul_hm_dimmer undefined 10 <- 10",
-    "set cul_hm_dimmer undefined 50 <- 50",
-    "set cul_hm_dimmer undefined 100 <- 100",
-    "set cul_hm_dimmer undefined 21.5 <- 21.5",
-    "set cul_hm_dimmer undefined -90 <- -90",
-    "set cul_hm_dimmer undefined 90 <- 90",
-    "set cul_hm_dimmer undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -9221,15 +9109,7 @@ exports[`dimmer/fs20-di > sends commands 1`] = `
   "On": [
     "set fs20_di on <- true 1",
     "set fs20_di off <- false 0",
-    "set fs20_di undefined 2 <- 2",
-    "set fs20_di undefined 3 <- 3",
-    "set fs20_di undefined 10 <- 10",
-    "set fs20_di undefined 50 <- 50",
-    "set fs20_di undefined 100 <- 100",
-    "set fs20_di undefined 21.5 <- 21.5",
-    "set fs20_di undefined -90 <- -90",
-    "set fs20_di undefined 90 <- 90",
-    "set fs20_di undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -9457,15 +9337,7 @@ exports[`dimmer/fs20-dimmer > sends commands 1`] = `
   "On": [
     "set fs20_dimmer on <- true 1",
     "set fs20_dimmer off <- false 0",
-    "set fs20_dimmer undefined 2 <- 2",
-    "set fs20_dimmer undefined 3 <- 3",
-    "set fs20_dimmer undefined 10 <- 10",
-    "set fs20_dimmer undefined 50 <- 50",
-    "set fs20_dimmer undefined 100 <- 100",
-    "set fs20_dimmer undefined 21.5 <- 21.5",
-    "set fs20_dimmer undefined -90 <- -90",
-    "set fs20_dimmer undefined 90 <- 90",
-    "set fs20_dimmer undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -9697,15 +9569,7 @@ exports[`dimmer/zwave-dimmer > sends commands 1`] = `
   "On": [
     "set zwave_dimmer on <- true 1",
     "set zwave_dimmer off <- false 0",
-    "set zwave_dimmer undefined 2 <- 2",
-    "set zwave_dimmer undefined 3 <- 3",
-    "set zwave_dimmer undefined 10 <- 10",
-    "set zwave_dimmer undefined 50 <- 50",
-    "set zwave_dimmer undefined 100 <- 100",
-    "set zwave_dimmer undefined 21.5 <- 21.5",
-    "set zwave_dimmer undefined -90 <- -90",
-    "set zwave_dimmer undefined 90 <- 90",
-    "set zwave_dimmer undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -9937,15 +9801,7 @@ exports[`dimmer/zwave-dimmer-off > sends commands 1`] = `
   "On": [
     "set zwave_dimmer_off on <- true 1",
     "set zwave_dimmer_off off <- false 0",
-    "set zwave_dimmer_off undefined 2 <- 2",
-    "set zwave_dimmer_off undefined 3 <- 3",
-    "set zwave_dimmer_off undefined 10 <- 10",
-    "set zwave_dimmer_off undefined 50 <- 50",
-    "set zwave_dimmer_off undefined 100 <- 100",
-    "set zwave_dimmer_off undefined 21.5 <- 21.5",
-    "set zwave_dimmer_off undefined -90 <- -90",
-    "set zwave_dimmer_off undefined 90 <- 90",
-    "set zwave_dimmer_off undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -10214,22 +10070,12 @@ exports[`garage/generic-garage-default-setlist > is detected 1`] = `
 exports[`garage/generic-garage-default-setlist > sends commands 1`] = `
 {
   "CurrentDoorState": [
-    "set generic_garage_default_setlist undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetDoorState": [
-    "set generic_garage_default_setlist undefined true <- true",
-    "set generic_garage_default_setlist undefined false <- false",
+    "(nothing) <- true false 2 3 10 50 100 21.5 -90 90 359",
     "set generic_garage_default_setlist on <- 0",
     "set generic_garage_default_setlist off <- 1",
-    "set generic_garage_default_setlist undefined 2 <- 2",
-    "set generic_garage_default_setlist undefined 3 <- 3",
-    "set generic_garage_default_setlist undefined 10 <- 10",
-    "set generic_garage_default_setlist undefined 50 <- 50",
-    "set generic_garage_default_setlist undefined 100 <- 100",
-    "set generic_garage_default_setlist undefined 21.5 <- 21.5",
-    "set generic_garage_default_setlist undefined -90 <- -90",
-    "set generic_garage_default_setlist undefined 90 <- 90",
-    "set generic_garage_default_setlist undefined 359 <- 359",
   ],
 }
 `;
@@ -10521,7 +10367,7 @@ exports[`garage/generic-garage-no-setlist > is detected 1`] = `
 exports[`garage/generic-garage-no-setlist > sends commands 1`] = `
 {
   "CurrentDoorState": [
-    "set generic_garage_no_setlist undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetDoorState": [
     "(nothing) <- 1",
@@ -10827,22 +10673,12 @@ exports[`garage/generic-garage-open-close-stop > is detected 1`] = `
 exports[`garage/generic-garage-open-close-stop > sends commands 1`] = `
 {
   "CurrentDoorState": [
-    "set generic_garage_open_close_stop undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetDoorState": [
-    "set generic_garage_open_close_stop undefined true <- true",
-    "set generic_garage_open_close_stop undefined false <- false",
+    "(nothing) <- true false 2 3 10 50 100 21.5 -90 90 359",
     "set generic_garage_open_close_stop open <- 0",
     "set generic_garage_open_close_stop close <- 1",
-    "set generic_garage_open_close_stop undefined 2 <- 2",
-    "set generic_garage_open_close_stop undefined 3 <- 3",
-    "set generic_garage_open_close_stop undefined 10 <- 10",
-    "set generic_garage_open_close_stop undefined 50 <- 50",
-    "set generic_garage_open_close_stop undefined 100 <- 100",
-    "set generic_garage_open_close_stop undefined 21.5 <- 21.5",
-    "set generic_garage_open_close_stop undefined -90 <- -90",
-    "set generic_garage_open_close_stop undefined 90 <- 90",
-    "set generic_garage_open_close_stop undefined 359 <- 359",
   ],
 }
 `;
@@ -11144,22 +10980,12 @@ exports[`garage/generic-garage-relay > is detected 1`] = `
 exports[`garage/generic-garage-relay > sends commands 1`] = `
 {
   "CurrentDoorState": [
-    "set generic_garage_relay undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetDoorState": [
-    "set generic_garage_relay undefined true <- true",
-    "set generic_garage_relay undefined false <- false",
+    "(nothing) <- true false 2 3 10 50 100 21.5 -90 90 359",
     "set generic_garage_relay on <- 0",
     "set generic_garage_relay off <- 1",
-    "set generic_garage_relay undefined 2 <- 2",
-    "set generic_garage_relay undefined 3 <- 3",
-    "set generic_garage_relay undefined 10 <- 10",
-    "set generic_garage_relay undefined 50 <- 50",
-    "set generic_garage_relay undefined 100 <- 100",
-    "set generic_garage_relay undefined 21.5 <- 21.5",
-    "set generic_garage_relay undefined -90 <- -90",
-    "set generic_garage_relay undefined 90 <- 90",
-    "set generic_garage_relay undefined 359 <- 359",
   ],
 }
 `;
@@ -11425,22 +11251,12 @@ exports[`garage/generic-garage-setlist > is detected 1`] = `
 exports[`garage/generic-garage-setlist > sends commands 1`] = `
 {
   "CurrentDoorState": [
-    "set generic_garage_setlist undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetDoorState": [
-    "set generic_garage_setlist undefined true <- true",
-    "set generic_garage_setlist undefined false <- false",
+    "(nothing) <- true false 2 3 10 50 100 21.5 -90 90 359",
     "set generic_garage_setlist auf <- 0",
     "set generic_garage_setlist zu <- 1",
-    "set generic_garage_setlist undefined 2 <- 2",
-    "set generic_garage_setlist undefined 3 <- 3",
-    "set generic_garage_setlist undefined 10 <- 10",
-    "set generic_garage_setlist undefined 50 <- 50",
-    "set generic_garage_setlist undefined 100 <- 100",
-    "set generic_garage_setlist undefined 21.5 <- 21.5",
-    "set generic_garage_setlist undefined -90 <- -90",
-    "set generic_garage_setlist undefined 90 <- 90",
-    "set generic_garage_setlist undefined 359 <- 359",
   ],
 }
 `;
@@ -11771,16 +11587,16 @@ exports[`hmccu/captured/elv-sh-cth-1 > is detected 1`] = `
 exports[`hmccu/captured/elv-sh-cth-1 > sends commands 1`] = `
 {
   "CurrentRelativeHumidity": [
-    "set elv_sh_cth_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set elv_sh_cth_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set elv_sh_cth_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "StatusLowBattery": [
-    "set elv_sh_cth_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -12136,16 +11952,16 @@ exports[`hmccu/captured/elv-sh-cth-2 > is detected 1`] = `
 exports[`hmccu/captured/elv-sh-cth-2 > sends commands 1`] = `
 {
   "CurrentRelativeHumidity": [
-    "set elv_sh_cth_2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set elv_sh_cth_2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set elv_sh_cth_2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "StatusLowBattery": [
-    "set elv_sh_cth_2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -12604,20 +12420,20 @@ exports[`hmccu/captured/hmip-broll-1 > is detected 1`] = `
 exports[`hmccu/captured/hmip-broll-1 > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set hmip_broll_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_broll_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "FirmwareRevision": [
-    "set hmip_broll_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "HoldPosition": [
     "set hmip_broll_1 stop <- true 1 2 3 10 50 100 21.5 -90 90 359",
     "(nothing) <- false 0",
   ],
   "PositionState": [
-    "set hmip_broll_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set hmip_broll_1 pct 1 <- true 1",
@@ -13087,20 +12903,20 @@ exports[`hmccu/captured/hmip-broll-2-1 > is detected 1`] = `
 exports[`hmccu/captured/hmip-broll-2-1 > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set hmip_broll_2_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_broll_2_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "FirmwareRevision": [
-    "set hmip_broll_2_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "HoldPosition": [
     "set hmip_broll_2_1 stop <- true 1 2 3 10 50 100 21.5 -90 90 359",
     "(nothing) <- false 0",
   ],
   "PositionState": [
-    "set hmip_broll_2_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set hmip_broll_2_1 pct 1 <- true 1",
@@ -13540,17 +13356,17 @@ exports[`hmccu/captured/hmip-broll-2-2 > is detected 1`] = `
 exports[`hmccu/captured/hmip-broll-2-2 > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set hmip_broll_2_2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_broll_2_2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "HoldPosition": [
     "set hmip_broll_2_2 stop <- true 1 2 3 10 50 100 21.5 -90 90 359",
     "(nothing) <- false 0",
   ],
   "PositionState": [
-    "set hmip_broll_2_2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set hmip_broll_2_2 pct 1 <- true 1",
@@ -13981,17 +13797,17 @@ exports[`hmccu/captured/hmip-broll-2-3 > is detected 1`] = `
 exports[`hmccu/captured/hmip-broll-2-3 > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set hmip_broll_2_3 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_broll_2_3 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "HoldPosition": [
     "set hmip_broll_2_3 stop <- true 1 2 3 10 50 100 21.5 -90 90 359",
     "(nothing) <- false 0",
   ],
   "PositionState": [
-    "set hmip_broll_2_3 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set hmip_broll_2_3 pct 1 <- true 1",
@@ -14506,20 +14322,20 @@ exports[`hmccu/captured/hmip-drbli4-1 > is detected 1`] = `
 exports[`hmccu/captured/hmip-drbli4-1 > sends commands 1`] = `
 {
   "CurrentHorizontalTiltAngle": [
-    "set hmip_drbli4_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentPosition": [
-    "set hmip_drbli4_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_drbli4_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "HoldPosition": [
     "set hmip_drbli4_1 stop <- true 1 2 3 10 50 100 21.5 -90 90 359",
     "(nothing) <- false 0",
   ],
   "PositionState": [
-    "set hmip_drbli4_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHorizontalTiltAngle": [
     "set hmip_drbli4_1 datapoint 10.LEVEL_2 51 <- true 1 2",
@@ -15053,20 +14869,20 @@ exports[`hmccu/captured/hmip-drbli4-2 > is detected 1`] = `
 exports[`hmccu/captured/hmip-drbli4-2 > sends commands 1`] = `
 {
   "CurrentHorizontalTiltAngle": [
-    "set hmip_drbli4_2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentPosition": [
-    "set hmip_drbli4_2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_drbli4_2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "HoldPosition": [
     "set hmip_drbli4_2 stop <- true 1 2 3 10 50 100 21.5 -90 90 359",
     "(nothing) <- false 0",
   ],
   "PositionState": [
-    "set hmip_drbli4_2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHorizontalTiltAngle": [
     "set hmip_drbli4_2 datapoint 18.LEVEL_2 51 <- true 1 2",
@@ -15600,20 +15416,20 @@ exports[`hmccu/captured/hmip-drbli4-3 > is detected 1`] = `
 exports[`hmccu/captured/hmip-drbli4-3 > sends commands 1`] = `
 {
   "CurrentHorizontalTiltAngle": [
-    "set hmip_drbli4_3 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentPosition": [
-    "set hmip_drbli4_3 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_drbli4_3 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "HoldPosition": [
     "set hmip_drbli4_3 stop <- true 1 2 3 10 50 100 21.5 -90 90 359",
     "(nothing) <- false 0",
   ],
   "PositionState": [
-    "set hmip_drbli4_3 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHorizontalTiltAngle": [
     "set hmip_drbli4_3 datapoint 14.LEVEL_2 51 <- true 1 2",
@@ -15884,20 +15700,12 @@ exports[`hmccu/captured/hmip-drsi4-1 > is detected 1`] = `
 exports[`hmccu/captured/hmip-drsi4-1 > sends commands 1`] = `
 {
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_drsi4_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set hmip_drsi4_1 on <- true 1",
     "set hmip_drsi4_1 off <- false 0",
-    "set hmip_drsi4_1 undefined 2 <- 2",
-    "set hmip_drsi4_1 undefined 3 <- 3",
-    "set hmip_drsi4_1 undefined 10 <- 10",
-    "set hmip_drsi4_1 undefined 50 <- 50",
-    "set hmip_drsi4_1 undefined 100 <- 100",
-    "set hmip_drsi4_1 undefined 21.5 <- 21.5",
-    "set hmip_drsi4_1 undefined -90 <- -90",
-    "set hmip_drsi4_1 undefined 90 <- 90",
-    "set hmip_drsi4_1 undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -16245,16 +16053,16 @@ exports[`hmccu/captured/hmip-fci6-1 > is detected 1`] = `
 exports[`hmccu/captured/hmip-fci6-1 > sends commands 1`] = `
 {
   "ContactSensorState": [
-    "set hmip_fci6_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentDoorState": [
-    "set hmip_fci6_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_fci6_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "StatusLowBattery": [
-    "set hmip_fci6_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -16606,16 +16414,16 @@ exports[`hmccu/captured/hmip-fci6-2 > is detected 1`] = `
 exports[`hmccu/captured/hmip-fci6-2 > sends commands 1`] = `
 {
   "ContactSensorState": [
-    "set hmip_fci6_2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentDoorState": [
-    "set hmip_fci6_2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_fci6_2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "StatusLowBattery": [
-    "set hmip_fci6_2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -16939,23 +16747,15 @@ exports[`hmccu/captured/hmip-fdt-1 > sends commands 1`] = `
     "set hmip_fdt_1 pct 359 <- 359",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_fdt_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "FirmwareRevision": [
-    "set hmip_fdt_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set hmip_fdt_1 on <- true 1",
     "set hmip_fdt_1 off <- false 0",
-    "set hmip_fdt_1 undefined 2 <- 2",
-    "set hmip_fdt_1 undefined 3 <- 3",
-    "set hmip_fdt_1 undefined 10 <- 10",
-    "set hmip_fdt_1 undefined 50 <- 50",
-    "set hmip_fdt_1 undefined 100 <- 100",
-    "set hmip_fdt_1 undefined 21.5 <- 21.5",
-    "set hmip_fdt_1 undefined -90 <- -90",
-    "set hmip_fdt_1 undefined 90 <- 90",
-    "set hmip_fdt_1 undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -17326,29 +17126,21 @@ exports[`hmccu/captured/hmip-fsm-1 > is detected 1`] = `
 exports[`hmccu/captured/hmip-fsm-1 > sends commands 1`] = `
 {
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_fsm_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10C-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_fsm_1 undefined 1000 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10D-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_fsm_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F126-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_fsm_1 undefined 1000 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set hmip_fsm_1 on <- true 1",
     "set hmip_fsm_1 off <- false 0",
-    "set hmip_fsm_1 undefined 2 <- 2",
-    "set hmip_fsm_1 undefined 3 <- 3",
-    "set hmip_fsm_1 undefined 10 <- 10",
-    "set hmip_fsm_1 undefined 50 <- 50",
-    "set hmip_fsm_1 undefined 100 <- 100",
-    "set hmip_fsm_1 undefined 21.5 <- 21.5",
-    "set hmip_fsm_1 undefined -90 <- -90",
-    "set hmip_fsm_1 undefined 90 <- 90",
-    "set hmip_fsm_1 undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -17688,25 +17480,15 @@ exports[`hmccu/captured/hmip-mod-ho-1 > is detected 1`] = `
 exports[`hmccu/captured/hmip-mod-ho-1 > sends commands 1`] = `
 {
   "CurrentDoorState": [
-    "set hmip_mod_ho_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_mod_ho_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetDoorState": [
-    "set hmip_mod_ho_1 undefined true <- true",
-    "set hmip_mod_ho_1 undefined false <- false",
+    "(nothing) <- true false 2 3 10 50 100 21.5 -90 90 359",
     "set hmip_mod_ho_1 open <- 0",
     "set hmip_mod_ho_1 close <- 1",
-    "set hmip_mod_ho_1 undefined 2 <- 2",
-    "set hmip_mod_ho_1 undefined 3 <- 3",
-    "set hmip_mod_ho_1 undefined 10 <- 10",
-    "set hmip_mod_ho_1 undefined 50 <- 50",
-    "set hmip_mod_ho_1 undefined 100 <- 100",
-    "set hmip_mod_ho_1 undefined 21.5 <- 21.5",
-    "set hmip_mod_ho_1 undefined -90 <- -90",
-    "set hmip_mod_ho_1 undefined 90 <- 90",
-    "set hmip_mod_ho_1 undefined 359 <- 359",
   ],
 }
 `;
@@ -17994,20 +17776,12 @@ exports[`hmccu/captured/hmip-rgbw-1 > sends commands 1`] = `
     "set hmip_rgbw_1 pct 359 <- 359",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_rgbw_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set hmip_rgbw_1 on <- true 1",
     "set hmip_rgbw_1 off <- false 0",
-    "set hmip_rgbw_1 undefined 2 <- 2",
-    "set hmip_rgbw_1 undefined 3 <- 3",
-    "set hmip_rgbw_1 undefined 10 <- 10",
-    "set hmip_rgbw_1 undefined 50 <- 50",
-    "set hmip_rgbw_1 undefined 100 <- 100",
-    "set hmip_rgbw_1 undefined 21.5 <- 21.5",
-    "set hmip_rgbw_1 undefined -90 <- -90",
-    "set hmip_rgbw_1 undefined 90 <- 90",
-    "set hmip_rgbw_1 undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -18300,20 +18074,12 @@ exports[`hmccu/captured/hmip-rgbw-2 > sends commands 1`] = `
     "set hmip_rgbw_2 pct 359 <- 359",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_rgbw_2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set hmip_rgbw_2 on <- true 1",
     "set hmip_rgbw_2 off <- false 0",
-    "set hmip_rgbw_2 undefined 2 <- 2",
-    "set hmip_rgbw_2 undefined 3 <- 3",
-    "set hmip_rgbw_2 undefined 10 <- 10",
-    "set hmip_rgbw_2 undefined 50 <- 50",
-    "set hmip_rgbw_2 undefined 100 <- 100",
-    "set hmip_rgbw_2 undefined 21.5 <- 21.5",
-    "set hmip_rgbw_2 undefined -90 <- -90",
-    "set hmip_rgbw_2 undefined 90 <- 90",
-    "set hmip_rgbw_2 undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -18606,20 +18372,12 @@ exports[`hmccu/captured/hmip-rgbw-3 > sends commands 1`] = `
     "set hmip_rgbw_3 pct 359 <- 359",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_rgbw_3 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set hmip_rgbw_3 on <- true 1",
     "set hmip_rgbw_3 off <- false 0",
-    "set hmip_rgbw_3 undefined 2 <- 2",
-    "set hmip_rgbw_3 undefined 3 <- 3",
-    "set hmip_rgbw_3 undefined 10 <- 10",
-    "set hmip_rgbw_3 undefined 50 <- 50",
-    "set hmip_rgbw_3 undefined 100 <- 100",
-    "set hmip_rgbw_3 undefined 21.5 <- 21.5",
-    "set hmip_rgbw_3 undefined -90 <- -90",
-    "set hmip_rgbw_3 undefined 90 <- 90",
-    "set hmip_rgbw_3 undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -18912,20 +18670,12 @@ exports[`hmccu/captured/hmip-rgbw-4 > sends commands 1`] = `
     "set hmip_rgbw_4 pct 359 <- 359",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_rgbw_4 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set hmip_rgbw_4 on <- true 1",
     "set hmip_rgbw_4 off <- false 0",
-    "set hmip_rgbw_4 undefined 2 <- 2",
-    "set hmip_rgbw_4 undefined 3 <- 3",
-    "set hmip_rgbw_4 undefined 10 <- 10",
-    "set hmip_rgbw_4 undefined 50 <- 50",
-    "set hmip_rgbw_4 undefined 100 <- 100",
-    "set hmip_rgbw_4 undefined 21.5 <- 21.5",
-    "set hmip_rgbw_4 undefined -90 <- -90",
-    "set hmip_rgbw_4 undefined 90 <- 90",
-    "set hmip_rgbw_4 undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -19218,20 +18968,12 @@ exports[`hmccu/captured/hmip-rgbw-5 > sends commands 1`] = `
     "set hmip_rgbw_5 pct 359 <- 359",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_rgbw_5 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set hmip_rgbw_5 on <- true 1",
     "set hmip_rgbw_5 off <- false 0",
-    "set hmip_rgbw_5 undefined 2 <- 2",
-    "set hmip_rgbw_5 undefined 3 <- 3",
-    "set hmip_rgbw_5 undefined 10 <- 10",
-    "set hmip_rgbw_5 undefined 50 <- 50",
-    "set hmip_rgbw_5 undefined 100 <- 100",
-    "set hmip_rgbw_5 undefined 21.5 <- 21.5",
-    "set hmip_rgbw_5 undefined -90 <- -90",
-    "set hmip_rgbw_5 undefined 90 <- 90",
-    "set hmip_rgbw_5 undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -19524,20 +19266,12 @@ exports[`hmccu/captured/hmip-rgbw-6 > sends commands 1`] = `
     "set hmip_rgbw_6 pct 359 <- 359",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_rgbw_6 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set hmip_rgbw_6 on <- true 1",
     "set hmip_rgbw_6 off <- false 0",
-    "set hmip_rgbw_6 undefined 2 <- 2",
-    "set hmip_rgbw_6 undefined 3 <- 3",
-    "set hmip_rgbw_6 undefined 10 <- 10",
-    "set hmip_rgbw_6 undefined 50 <- 50",
-    "set hmip_rgbw_6 undefined 100 <- 100",
-    "set hmip_rgbw_6 undefined 21.5 <- 21.5",
-    "set hmip_rgbw_6 undefined -90 <- -90",
-    "set hmip_rgbw_6 undefined 90 <- 90",
-    "set hmip_rgbw_6 undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -19830,20 +19564,12 @@ exports[`hmccu/captured/hmip-rgbw-7 > sends commands 1`] = `
     "set hmip_rgbw_7 pct 359 <- 359",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_rgbw_7 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set hmip_rgbw_7 on <- true 1",
     "set hmip_rgbw_7 off <- false 0",
-    "set hmip_rgbw_7 undefined 2 <- 2",
-    "set hmip_rgbw_7 undefined 3 <- 3",
-    "set hmip_rgbw_7 undefined 10 <- 10",
-    "set hmip_rgbw_7 undefined 50 <- 50",
-    "set hmip_rgbw_7 undefined 100 <- 100",
-    "set hmip_rgbw_7 undefined 21.5 <- 21.5",
-    "set hmip_rgbw_7 undefined -90 <- -90",
-    "set hmip_rgbw_7 undefined 90 <- 90",
-    "set hmip_rgbw_7 undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -20136,20 +19862,12 @@ exports[`hmccu/captured/hmip-rgbw-8 > sends commands 1`] = `
     "set hmip_rgbw_8 pct 359 <- 359",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_rgbw_8 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set hmip_rgbw_8 on <- true 1",
     "set hmip_rgbw_8 off <- false 0",
-    "set hmip_rgbw_8 undefined 2 <- 2",
-    "set hmip_rgbw_8 undefined 3 <- 3",
-    "set hmip_rgbw_8 undefined 10 <- 10",
-    "set hmip_rgbw_8 undefined 50 <- 50",
-    "set hmip_rgbw_8 undefined 100 <- 100",
-    "set hmip_rgbw_8 undefined 21.5 <- 21.5",
-    "set hmip_rgbw_8 undefined -90 <- -90",
-    "set hmip_rgbw_8 undefined 90 <- 90",
-    "set hmip_rgbw_8 undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -20442,20 +20160,12 @@ exports[`hmccu/captured/hmip-rgbw-9 > sends commands 1`] = `
     "set hmip_rgbw_9 pct 359 <- 359",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_rgbw_9 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set hmip_rgbw_9 on <- true 1",
     "set hmip_rgbw_9 off <- false 0",
-    "set hmip_rgbw_9 undefined 2 <- 2",
-    "set hmip_rgbw_9 undefined 3 <- 3",
-    "set hmip_rgbw_9 undefined 10 <- 10",
-    "set hmip_rgbw_9 undefined 50 <- 50",
-    "set hmip_rgbw_9 undefined 100 <- 100",
-    "set hmip_rgbw_9 undefined 21.5 <- 21.5",
-    "set hmip_rgbw_9 undefined -90 <- -90",
-    "set hmip_rgbw_9 undefined 90 <- 90",
-    "set hmip_rgbw_9 undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -20849,19 +20559,19 @@ exports[`hmccu/captured/hmip-swdo-1 > is detected 1`] = `
 exports[`hmccu/captured/hmip-swdo-1 > sends commands 1`] = `
 {
   "ContactSensorState": [
-    "set hmip_swdo_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentDoorState": [
-    "set hmip_swdo_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_swdo_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "FirmwareRevision": [
-    "set hmip_swdo_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "StatusLowBattery": [
-    "set hmip_swdo_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -21234,16 +20944,16 @@ exports[`hmccu/captured/hmip-swdo-2 > is detected 1`] = `
 exports[`hmccu/captured/hmip-swdo-2 > sends commands 1`] = `
 {
   "ContactSensorState": [
-    "set hmip_swdo_2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentDoorState": [
-    "set hmip_swdo_2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_swdo_2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "StatusLowBattery": [
-    "set hmip_swdo_2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -21544,13 +21254,13 @@ exports[`hmccu/captured/hmip-swo-pr-1 > is detected 1`] = `
 exports[`hmccu/captured/hmip-swo-pr-1 > sends commands 1`] = `
 {
   "CurrentRelativeHumidity": [
-    "set hmip_swo_pr_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set hmip_swo_pr_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "StatusLowBattery": [
-    "set hmip_swo_pr_1 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -21751,15 +21461,7 @@ exports[`hmccu/hmip-address-reading-format > sends commands 1`] = `
   "On": [
     "set hmip_address_reading_format on <- true 1",
     "set hmip_address_reading_format off <- false 0",
-    "set hmip_address_reading_format undefined 2 <- 2",
-    "set hmip_address_reading_format undefined 3 <- 3",
-    "set hmip_address_reading_format undefined 10 <- 10",
-    "set hmip_address_reading_format undefined 50 <- 50",
-    "set hmip_address_reading_format undefined 100 <- 100",
-    "set hmip_address_reading_format undefined 21.5 <- 21.5",
-    "set hmip_address_reading_format undefined -90 <- -90",
-    "set hmip_address_reading_format undefined 90 <- 90",
-    "set hmip_address_reading_format undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -22232,17 +21934,17 @@ exports[`hmccu/hmip-bbl-venetian > is detected 1`] = `
 exports[`hmccu/hmip-bbl-venetian > sends commands 1`] = `
 {
   "CurrentHorizontalTiltAngle": [
-    "set hmip_bbl_venetian undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentPosition": [
-    "set hmip_bbl_venetian undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "HoldPosition": [
     "set hmip_bbl_venetian stop <- true 1 2 3 10 50 100 21.5 -90 90 359",
     "(nothing) <- false 0",
   ],
   "PositionState": [
-    "set hmip_bbl_venetian undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHorizontalTiltAngle": [
     "set hmip_bbl_venetian datapoint 4.LEVEL_2 51 <- true 1 2",
@@ -22523,15 +22225,7 @@ exports[`hmccu/hmip-bdt-by-type > sends commands 1`] = `
   "On": [
     "set hmip_bdt_by_type datapoint 4.LEVEL 100 <- true 1",
     "set hmip_bdt_by_type datapoint 4.LEVEL 0 <- false 0",
-    "set hmip_bdt_by_type undefined 2 <- 2",
-    "set hmip_bdt_by_type undefined 3 <- 3",
-    "set hmip_bdt_by_type undefined 10 <- 10",
-    "set hmip_bdt_by_type undefined 50 <- 50",
-    "set hmip_bdt_by_type undefined 100 <- 100",
-    "set hmip_bdt_by_type undefined 21.5 <- 21.5",
-    "set hmip_bdt_by_type undefined -90 <- -90",
-    "set hmip_bdt_by_type undefined 90 <- 90",
-    "set hmip_bdt_by_type undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -22816,7 +22510,7 @@ exports[`hmccu/hmip-broll-by-type > is detected 1`] = `
 exports[`hmccu/hmip-broll-by-type > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set hmip_broll_by_type undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set hmip_broll_by_type pct 1 <- true 1",
@@ -23088,7 +22782,7 @@ exports[`hmccu/hmip-broll-datapoint-only > is detected 1`] = `
 exports[`hmccu/hmip-broll-datapoint-only > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set hmip_broll_datapoint_only undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set hmip_broll_datapoint_only datapoint 4.LEVEL 1 <- true 1",
@@ -23360,7 +23054,7 @@ exports[`hmccu/hmip-broll-datapoint-only-generic… > is detected 1`] = `
 exports[`hmccu/hmip-broll-datapoint-only-generic… > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set hmip_broll_datapoint_only_generic_blind undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set hmip_broll_datapoint_only_generic_blind datapoint 4.LEVEL 1 <- true 1",
@@ -23633,7 +23327,7 @@ exports[`hmccu/hmip-broll-not-controllable > is detected 1`] = `
 exports[`hmccu/hmip-broll-not-controllable > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set hmip_broll_not_controllable undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set hmip_broll_not_controllable datapoint 4.LEVEL 1 <- true 1",
@@ -24011,14 +23705,14 @@ exports[`hmccu/hmip-broll-scaled > is detected 1`] = `
 exports[`hmccu/hmip-broll-scaled > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set hmip_broll_scaled undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "HoldPosition": [
     "set hmip_broll_scaled stop <- true 1 2 3 10 50 100 21.5 -90 90 359",
     "(nothing) <- false 0",
   ],
   "PositionState": [
-    "set hmip_broll_scaled undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set hmip_broll_scaled pct 1 <- true 1",
@@ -24400,14 +24094,14 @@ exports[`hmccu/hmip-broll-shutter > is detected 1`] = `
 exports[`hmccu/hmip-broll-shutter > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set hmip_broll_shutter undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "HoldPosition": [
     "set hmip_broll_shutter stop <- true 1 2 3 10 50 100 21.5 -90 90 359",
     "(nothing) <- false 0",
   ],
   "PositionState": [
-    "set hmip_broll_shutter undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set hmip_broll_shutter pct 1 <- true 1",
@@ -24652,20 +24346,12 @@ exports[`hmccu/hmip-bsm-device > is detected 1`] = `
 exports[`hmccu/hmip-bsm-device > sends commands 1`] = `
 {
   "E863F10D-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_bsm_device undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set hmip_bsm_device on <- true 1",
     "set hmip_bsm_device off <- false 0",
-    "set hmip_bsm_device undefined 2 <- 2",
-    "set hmip_bsm_device undefined 3 <- 3",
-    "set hmip_bsm_device undefined 10 <- 10",
-    "set hmip_bsm_device undefined 50 <- 50",
-    "set hmip_bsm_device undefined 100 <- 100",
-    "set hmip_bsm_device undefined 21.5 <- 21.5",
-    "set hmip_bsm_device undefined -90 <- -90",
-    "set hmip_bsm_device undefined 90 <- 90",
-    "set hmip_bsm_device undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -24940,15 +24626,7 @@ exports[`hmccu/hmip-dimmer-datapoint-only > sends commands 1`] = `
   "On": [
     "set hmip_dimmer_datapoint_only datapoint 4.LEVEL 100 <- true 1",
     "set hmip_dimmer_datapoint_only datapoint 4.LEVEL 0 <- false 0",
-    "set hmip_dimmer_datapoint_only undefined 2 <- 2",
-    "set hmip_dimmer_datapoint_only undefined 3 <- 3",
-    "set hmip_dimmer_datapoint_only undefined 10 <- 10",
-    "set hmip_dimmer_datapoint_only undefined 50 <- 50",
-    "set hmip_dimmer_datapoint_only undefined 100 <- 100",
-    "set hmip_dimmer_datapoint_only undefined 21.5 <- 21.5",
-    "set hmip_dimmer_datapoint_only undefined -90 <- -90",
-    "set hmip_dimmer_datapoint_only undefined 90 <- 90",
-    "set hmip_dimmer_datapoint_only undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -25208,7 +24886,7 @@ exports[`hmccu/hmip-dimmer-forced-blind > is detected 1`] = `
 exports[`hmccu/hmip-dimmer-forced-blind > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set hmip_dimmer_forced_blind undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set hmip_dimmer_forced_blind pct 1 <- true 1",
@@ -25631,10 +25309,10 @@ exports[`hmccu/hmip-etrv-datapoint-only > is detected 1`] = `
 exports[`hmccu/hmip-etrv-datapoint-only > sends commands 1`] = `
 {
   "CurrentHeatingCoolingState": [
-    "set hmip_etrv_datapoint_only undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set hmip_etrv_datapoint_only undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHeatingCoolingState": [
     "(nothing) <- 1",
@@ -26143,30 +25821,22 @@ exports[`hmccu/hmip-etrv-thermostat > is detected 1`] = `
 exports[`hmccu/hmip-etrv-thermostat > sends commands 1`] = `
 {
   "CurrentHeatingCoolingState": [
-    "set hmip_etrv_thermostat undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set hmip_etrv_thermostat undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F12E-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_etrv_thermostat undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "StatusLowBattery": [
-    "set hmip_etrv_thermostat undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHeatingCoolingState": [
-    "set hmip_etrv_thermostat undefined true <- true",
-    "set hmip_etrv_thermostat undefined false <- false",
+    "(nothing) <- true false 10 50 100 21.5 -90 90 359",
     "set hmip_etrv_thermostat off <- 0",
     "set hmip_etrv_thermostat manu <- 1 2",
     "set hmip_etrv_thermostat auto <- 3",
-    "set hmip_etrv_thermostat undefined 10 <- 10",
-    "set hmip_etrv_thermostat undefined 50 <- 50",
-    "set hmip_etrv_thermostat undefined 100 <- 100",
-    "set hmip_etrv_thermostat undefined 21.5 <- 21.5",
-    "set hmip_etrv_thermostat undefined -90 <- -90",
-    "set hmip_etrv_thermostat undefined 90 <- 90",
-    "set hmip_etrv_thermostat undefined 359 <- 359",
   ],
   "TargetTemperature": [
     "set hmip_etrv_thermostat desired-temp true <- true",
@@ -26412,7 +26082,7 @@ exports[`hmccu/hmip-leak-by-reading > is detected 1`] = `
 exports[`hmccu/hmip-leak-by-reading > sends commands 1`] = `
 {
   "LeakDetected": [
-    "set hmip_leak_by_reading undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -26679,15 +26349,7 @@ exports[`hmccu/hmip-light-by-level-and-pct > sends commands 1`] = `
   "On": [
     "set hmip_light_by_level_and_pct datapoint 1.LEVEL 100 <- true 1",
     "set hmip_light_by_level_and_pct datapoint 1.LEVEL 0 <- false 0",
-    "set hmip_light_by_level_and_pct undefined 2 <- 2",
-    "set hmip_light_by_level_and_pct undefined 3 <- 3",
-    "set hmip_light_by_level_and_pct undefined 10 <- 10",
-    "set hmip_light_by_level_and_pct undefined 50 <- 50",
-    "set hmip_light_by_level_and_pct undefined 100 <- 100",
-    "set hmip_light_by_level_and_pct undefined 21.5 <- 21.5",
-    "set hmip_light_by_level_and_pct undefined -90 <- -90",
-    "set hmip_light_by_level_and_pct undefined 90 <- 90",
-    "set hmip_light_by_level_and_pct undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -26933,10 +26595,10 @@ exports[`hmccu/hmip-motion-by-reading > is detected 1`] = `
 exports[`hmccu/hmip-motion-by-reading > sends commands 1`] = `
 {
   "LightSensor#CurrentAmbientLightLevel": [
-    "set hmip_motion_by_reading undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "MotionDetected": [
-    "set hmip_motion_by_reading undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -27174,7 +26836,7 @@ exports[`hmccu/hmip-presence-by-reading > is detected 1`] = `
 exports[`hmccu/hmip-presence-by-reading > sends commands 1`] = `
 {
   "OccupancyDetected": [
-    "set hmip_presence_by_reading undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -27437,18 +27099,10 @@ exports[`hmccu/hmip-ps-switch > sends commands 1`] = `
   "On": [
     "set hmip_ps_switch on <- true 1",
     "set hmip_ps_switch off <- false 0",
-    "set hmip_ps_switch undefined 2 <- 2",
-    "set hmip_ps_switch undefined 3 <- 3",
-    "set hmip_ps_switch undefined 10 <- 10",
-    "set hmip_ps_switch undefined 50 <- 50",
-    "set hmip_ps_switch undefined 100 <- 100",
-    "set hmip_ps_switch undefined 21.5 <- 21.5",
-    "set hmip_ps_switch undefined -90 <- -90",
-    "set hmip_ps_switch undefined 90 <- 90",
-    "set hmip_ps_switch undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "StatusLowBattery": [
-    "set hmip_ps_switch undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -27637,15 +27291,7 @@ exports[`hmccu/hmip-ps-switch-datapoint-only > sends commands 1`] = `
   "On": [
     "set hmip_ps_switch_datapoint_only datapoint 3.STATE true <- true 1",
     "set hmip_ps_switch_datapoint_only datapoint 3.STATE false <- false 0",
-    "set hmip_ps_switch_datapoint_only undefined 2 <- 2",
-    "set hmip_ps_switch_datapoint_only undefined 3 <- 3",
-    "set hmip_ps_switch_datapoint_only undefined 10 <- 10",
-    "set hmip_ps_switch_datapoint_only undefined 50 <- 50",
-    "set hmip_ps_switch_datapoint_only undefined 100 <- 100",
-    "set hmip_ps_switch_datapoint_only undefined 21.5 <- 21.5",
-    "set hmip_ps_switch_datapoint_only undefined -90 <- -90",
-    "set hmip_ps_switch_datapoint_only undefined 90 <- 90",
-    "set hmip_ps_switch_datapoint_only undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -27996,29 +27642,21 @@ exports[`hmccu/hmip-psm-power > is detected 1`] = `
 exports[`hmccu/hmip-psm-power > sends commands 1`] = `
 {
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_psm_power undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10C-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_psm_power undefined 1000 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10D-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_psm_power undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F126-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_psm_power undefined 1000 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set hmip_psm_power on <- true 1",
     "set hmip_psm_power off <- false 0",
-    "set hmip_psm_power undefined 2 <- 2",
-    "set hmip_psm_power undefined 3 <- 3",
-    "set hmip_psm_power undefined 10 <- 10",
-    "set hmip_psm_power undefined 50 <- 50",
-    "set hmip_psm_power undefined 100 <- 100",
-    "set hmip_psm_power undefined 21.5 <- 21.5",
-    "set hmip_psm_power undefined -90 <- -90",
-    "set hmip_psm_power undefined 90 <- 90",
-    "set hmip_psm_power undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -28292,10 +27930,10 @@ exports[`hmccu/hmip-smi-motion > is detected 1`] = `
 exports[`hmccu/hmip-smi-motion > sends commands 1`] = `
 {
   "LightSensor#CurrentAmbientLightLevel": [
-    "set hmip_smi_motion undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "MotionDetected": [
-    "set hmip_smi_motion undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -28508,7 +28146,7 @@ exports[`hmccu/hmip-smoke-by-reading > is detected 1`] = `
 exports[`hmccu/hmip-smoke-by-reading > sends commands 1`] = `
 {
   "SmokeDetected": [
-    "set hmip_smoke_by_reading undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -28800,10 +28438,10 @@ exports[`hmccu/hmip-spi-presence > is detected 1`] = `
 exports[`hmccu/hmip-spi-presence > sends commands 1`] = `
 {
   "LightSensor#CurrentAmbientLightLevel": [
-    "set hmip_spi_presence undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "OccupancyDetected": [
-    "set hmip_spi_presence undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -29071,10 +28709,10 @@ exports[`hmccu/hmip-srh-handle > is detected 1`] = `
 exports[`hmccu/hmip-srh-handle > sends commands 1`] = `
 {
   "ContactSensorState": [
-    "set hmip_srh_handle undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentDoorState": [
-    "set hmip_srh_handle undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -29332,10 +28970,10 @@ exports[`hmccu/hmip-swd-leak > is detected 1`] = `
 exports[`hmccu/hmip-swd-leak > sends commands 1`] = `
 {
   "LeakDetected": [
-    "set hmip_swd_leak undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "StatusLowBattery": [
-    "set hmip_swd_leak undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -29599,10 +29237,10 @@ exports[`hmccu/hmip-swdo-by-type > is detected 1`] = `
 exports[`hmccu/hmip-swdo-by-type > sends commands 1`] = `
 {
   "ContactSensorState": [
-    "set hmip_swdo_by_type undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentDoorState": [
-    "set hmip_swdo_by_type undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -29787,15 +29425,7 @@ exports[`hmccu/hmip-switch-by-state-and-on-off > sends commands 1`] = `
   "On": [
     "set hmip_switch_by_state_and_on_off on <- true 1",
     "set hmip_switch_by_state_and_on_off off <- false 0",
-    "set hmip_switch_by_state_and_on_off undefined 2 <- 2",
-    "set hmip_switch_by_state_and_on_off undefined 3 <- 3",
-    "set hmip_switch_by_state_and_on_off undefined 10 <- 10",
-    "set hmip_switch_by_state_and_on_off undefined 50 <- 50",
-    "set hmip_switch_by_state_and_on_off undefined 100 <- 100",
-    "set hmip_switch_by_state_and_on_off undefined 21.5 <- 21.5",
-    "set hmip_switch_by_state_and_on_off undefined -90 <- -90",
-    "set hmip_switch_by_state_and_on_off undefined 90 <- 90",
-    "set hmip_switch_by_state_and_on_off undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -30025,7 +29655,7 @@ exports[`hmccu/hmip-swsd-smoke > is detected 1`] = `
 exports[`hmccu/hmip-swsd-smoke > sends commands 1`] = `
 {
   "SmokeDetected": [
-    "set hmip_swsd_smoke undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -30432,10 +30062,10 @@ exports[`hmccu/hmip-thermostat-by-reading > is detected 1`] = `
 exports[`hmccu/hmip-thermostat-by-reading > sends commands 1`] = `
 {
   "CurrentHeatingCoolingState": [
-    "set hmip_thermostat_by_reading undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set hmip_thermostat_by_reading undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHeatingCoolingState": [
     "(nothing) <- 1",
@@ -30863,24 +30493,16 @@ exports[`hmccu/hmip-thermostat-with-off > is detected 1`] = `
 exports[`hmccu/hmip-thermostat-with-off > sends commands 1`] = `
 {
   "CurrentHeatingCoolingState": [
-    "set hmip_thermostat_with_off undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F12E-079E-48FF-8F27-9C2605A29F52": [
-    "set hmip_thermostat_with_off undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHeatingCoolingState": [
-    "set hmip_thermostat_with_off undefined true <- true",
-    "set hmip_thermostat_with_off undefined false <- false",
+    "(nothing) <- true false 10 50 100 21.5 -90 90 359",
     "set hmip_thermostat_with_off off <- 0",
     "set hmip_thermostat_with_off manu <- 1 2",
     "set hmip_thermostat_with_off auto <- 3",
-    "set hmip_thermostat_with_off undefined 10 <- 10",
-    "set hmip_thermostat_with_off undefined 50 <- 50",
-    "set hmip_thermostat_with_off undefined 100 <- 100",
-    "set hmip_thermostat_with_off undefined 21.5 <- 21.5",
-    "set hmip_thermostat_with_off undefined -90 <- -90",
-    "set hmip_thermostat_with_off undefined 90 <- 90",
-    "set hmip_thermostat_with_off undefined 359 <- 359",
   ],
   "TargetTemperature": [
     "set hmip_thermostat_with_off desired-temp true <- true",
@@ -31379,26 +31001,18 @@ exports[`hmccu/hmip-wth-wall-thermostat > is detected 1`] = `
 exports[`hmccu/hmip-wth-wall-thermostat > sends commands 1`] = `
 {
   "CurrentHeatingCoolingState": [
-    "set hmip_wth_wall_thermostat undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentRelativeHumidity": [
-    "set hmip_wth_wall_thermostat undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set hmip_wth_wall_thermostat undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHeatingCoolingState": [
-    "set hmip_wth_wall_thermostat undefined true <- true",
-    "set hmip_wth_wall_thermostat undefined false <- false",
+    "(nothing) <- true false 10 50 100 21.5 -90 90 359",
     "set hmip_wth_wall_thermostat manu <- 0 1 2",
     "set hmip_wth_wall_thermostat auto <- 3",
-    "set hmip_wth_wall_thermostat undefined 10 <- 10",
-    "set hmip_wth_wall_thermostat undefined 50 <- 50",
-    "set hmip_wth_wall_thermostat undefined 100 <- 100",
-    "set hmip_wth_wall_thermostat undefined 21.5 <- 21.5",
-    "set hmip_wth_wall_thermostat undefined -90 <- -90",
-    "set hmip_wth_wall_thermostat undefined 90 <- 90",
-    "set hmip_wth_wall_thermostat undefined 359 <- 359",
   ],
   "TargetTemperature": [
     "set hmip_wth_wall_thermostat desired-temp true <- true",
@@ -31691,15 +31305,7 @@ exports[`ignored/structure-with-type > sends commands 1`] = `
   "On": [
     "set structure_with_type on <- true 1",
     "set structure_with_type off <- false 0",
-    "set structure_with_type undefined 2 <- 2",
-    "set structure_with_type undefined 3 <- 3",
-    "set structure_with_type undefined 10 <- 10",
-    "set structure_with_type undefined 50 <- 50",
-    "set structure_with_type undefined 100 <- 100",
-    "set structure_with_type undefined 21.5 <- 21.5",
-    "set structure_with_type undefined -90 <- -90",
-    "set structure_with_type undefined 90 <- 90",
-    "set structure_with_type undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -32121,37 +31727,16 @@ exports[`lock/generic-lock > is detected 1`] = `
 exports[`lock/generic-lock > sends commands 1`] = `
 {
   "LockCurrentState": [
-    "set generic_lock undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "LockTargetState": [
-    "set generic_lock undefined true <- true",
-    "set generic_lock undefined false <- false",
+    "(nothing) <- true false 2 3 10 50 100 21.5 -90 90 359",
     "set generic_lock lock unlocked <- 0",
     "set generic_lock lock locked <- 1",
-    "set generic_lock undefined 2 <- 2",
-    "set generic_lock undefined 3 <- 3",
-    "set generic_lock undefined 10 <- 10",
-    "set generic_lock undefined 50 <- 50",
-    "set generic_lock undefined 100 <- 100",
-    "set generic_lock undefined 21.5 <- 21.5",
-    "set generic_lock undefined -90 <- -90",
-    "set generic_lock undefined 90 <- 90",
-    "set generic_lock undefined 359 <- 359",
   ],
   "TargetDoorState": [
-    "set generic_lock undefined true <- true",
-    "set generic_lock undefined false <- false",
+    "(nothing) <- true false 1 2 3 10 50 100 21.5 -90 90 359",
     "set generic_lock open <- 0",
-    "set generic_lock undefined 1 <- 1",
-    "set generic_lock undefined 2 <- 2",
-    "set generic_lock undefined 3 <- 3",
-    "set generic_lock undefined 10 <- 10",
-    "set generic_lock undefined 50 <- 50",
-    "set generic_lock undefined 100 <- 100",
-    "set generic_lock undefined 21.5 <- 21.5",
-    "set generic_lock undefined -90 <- -90",
-    "set generic_lock undefined 90 <- 90",
-    "set generic_lock undefined 359 <- 359",
   ],
 }
 `;
@@ -32527,40 +32112,19 @@ exports[`lock/hm-sec-key > is detected 1`] = `
 exports[`lock/hm-sec-key > sends commands 1`] = `
 {
   "LockCurrentState": [
-    "set hm_sec_key undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "LockTargetState": [
-    "set hm_sec_key undefined true <- true",
-    "set hm_sec_key undefined false <- false",
+    "(nothing) <- true false 2 3 10 50 100 21.5 -90 90 359",
     "set hm_sec_key unlock <- 0",
     "set hm_sec_key lock <- 1",
-    "set hm_sec_key undefined 2 <- 2",
-    "set hm_sec_key undefined 3 <- 3",
-    "set hm_sec_key undefined 10 <- 10",
-    "set hm_sec_key undefined 50 <- 50",
-    "set hm_sec_key undefined 100 <- 100",
-    "set hm_sec_key undefined 21.5 <- 21.5",
-    "set hm_sec_key undefined -90 <- -90",
-    "set hm_sec_key undefined 90 <- 90",
-    "set hm_sec_key undefined 359 <- 359",
   ],
   "StatusLowBattery": [
-    "set hm_sec_key undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetDoorState": [
-    "set hm_sec_key undefined true <- true",
-    "set hm_sec_key undefined false <- false",
+    "(nothing) <- true false 1 2 3 10 50 100 21.5 -90 90 359",
     "set hm_sec_key open <- 0",
-    "set hm_sec_key undefined 1 <- 1",
-    "set hm_sec_key undefined 2 <- 2",
-    "set hm_sec_key undefined 3 <- 3",
-    "set hm_sec_key undefined 10 <- 10",
-    "set hm_sec_key undefined 50 <- 50",
-    "set hm_sec_key undefined 100 <- 100",
-    "set hm_sec_key undefined 21.5 <- 21.5",
-    "set hm_sec_key undefined -90 <- -90",
-    "set hm_sec_key undefined 90 <- 90",
-    "set hm_sec_key undefined 359 <- 359",
   ],
 }
 `;
@@ -32888,37 +32452,16 @@ exports[`lock/hm-sec-key-uncertain > is detected 1`] = `
 exports[`lock/hm-sec-key-uncertain > sends commands 1`] = `
 {
   "LockCurrentState": [
-    "set hm_sec_key_uncertain undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "LockTargetState": [
-    "set hm_sec_key_uncertain undefined true <- true",
-    "set hm_sec_key_uncertain undefined false <- false",
+    "(nothing) <- true false 2 3 10 50 100 21.5 -90 90 359",
     "set hm_sec_key_uncertain unlock <- 0",
     "set hm_sec_key_uncertain lock <- 1",
-    "set hm_sec_key_uncertain undefined 2 <- 2",
-    "set hm_sec_key_uncertain undefined 3 <- 3",
-    "set hm_sec_key_uncertain undefined 10 <- 10",
-    "set hm_sec_key_uncertain undefined 50 <- 50",
-    "set hm_sec_key_uncertain undefined 100 <- 100",
-    "set hm_sec_key_uncertain undefined 21.5 <- 21.5",
-    "set hm_sec_key_uncertain undefined -90 <- -90",
-    "set hm_sec_key_uncertain undefined 90 <- 90",
-    "set hm_sec_key_uncertain undefined 359 <- 359",
   ],
   "TargetDoorState": [
-    "set hm_sec_key_uncertain undefined true <- true",
-    "set hm_sec_key_uncertain undefined false <- false",
+    "(nothing) <- true false 1 2 3 10 50 100 21.5 -90 90 359",
     "set hm_sec_key_uncertain open <- 0",
-    "set hm_sec_key_uncertain undefined 1 <- 1",
-    "set hm_sec_key_uncertain undefined 2 <- 2",
-    "set hm_sec_key_uncertain undefined 3 <- 3",
-    "set hm_sec_key_uncertain undefined 10 <- 10",
-    "set hm_sec_key_uncertain undefined 50 <- 50",
-    "set hm_sec_key_uncertain undefined 100 <- 100",
-    "set hm_sec_key_uncertain undefined 21.5 <- 21.5",
-    "set hm_sec_key_uncertain undefined -90 <- -90",
-    "set hm_sec_key_uncertain undefined 90 <- 90",
-    "set hm_sec_key_uncertain undefined 359 <- 359",
   ],
 }
 `;
@@ -33160,23 +32703,15 @@ exports[`mapping/bool-factor-and-invert > is detected 1`] = `
 exports[`mapping/bool-factor-and-invert > sends commands 1`] = `
 {
   "MotionDetected": [
-    "set bool_factor_and_invert undefined 0 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set bool_factor_and_invert on <- true 2",
     "set bool_factor_and_invert off <- false 0",
-    "set bool_factor_and_invert undefined 0.5 <- 1",
-    "set bool_factor_and_invert undefined 1.5 <- 3",
-    "set bool_factor_and_invert undefined 5 <- 10",
-    "set bool_factor_and_invert undefined 25 <- 50",
-    "set bool_factor_and_invert undefined 50 <- 100",
-    "set bool_factor_and_invert undefined 10.75 <- 21.5",
-    "set bool_factor_and_invert undefined -45 <- -90",
-    "set bool_factor_and_invert undefined 45 <- 90",
-    "set bool_factor_and_invert undefined 179.5 <- 359",
+    "(nothing) <- 1 3 10 50 100 21.5 -90 90 359",
   ],
   "StatusActive": [
-    "set bool_factor_and_invert undefined 0 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -33380,7 +32915,7 @@ exports[`mapping/clear-one-characteristic > is detected 1`] = `
 exports[`mapping/clear-one-characteristic > sends commands 1`] = `
 {
   "CurrentTemperature": [
-    "set clear_one_characteristic undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -33569,15 +33104,7 @@ exports[`mapping/clear-then-define > sends commands 1`] = `
   "On": [
     "set clear_then_define relay 1 <- true 1",
     "set clear_then_define relay 0 <- false 0",
-    "set clear_then_define undefined 2 <- 2",
-    "set clear_then_define undefined 3 <- 3",
-    "set clear_then_define undefined 10 <- 10",
-    "set clear_then_define undefined 50 <- 50",
-    "set clear_then_define undefined 100 <- 100",
-    "set clear_then_define undefined 21.5 <- 21.5",
-    "set clear_then_define undefined -90 <- -90",
-    "set clear_then_define undefined 90 <- 90",
-    "set clear_then_define undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -33832,7 +33359,7 @@ exports[`mapping/copy-characteristic > is detected 1`] = `
 exports[`mapping/copy-characteristic > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set copy_characteristic undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set copy_characteristic pos true <- true",
@@ -34140,20 +33667,12 @@ exports[`mapping/custom-by-known-name > sends commands 1`] = `
     "set custom_by_known_name kwh 359 <- 359",
   ],
   "E863F10D-079E-48FF-8F27-9C2605A29F52": [
-    "set custom_by_known_name undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set custom_by_known_name on <- true 1",
     "set custom_by_known_name off <- false 0",
-    "set custom_by_known_name undefined 2 <- 2",
-    "set custom_by_known_name undefined 3 <- 3",
-    "set custom_by_known_name undefined 10 <- 10",
-    "set custom_by_known_name undefined 50 <- 50",
-    "set custom_by_known_name undefined 100 <- 100",
-    "set custom_by_known_name undefined 21.5 <- 21.5",
-    "set custom_by_known_name undefined -90 <- -90",
-    "set custom_by_known_name undefined 90 <- 90",
-    "set custom_by_known_name undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -34536,26 +34055,18 @@ exports[`mapping/custom-characteristics > sends commands 1`] = `
     "set custom_characteristics vol 359 <- 359",
   ],
   "Bogus": [
-    "set custom_characteristics undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set custom_characteristics undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10D-079E-48FF-8F27-9C2605A29F52": [
-    "set custom_characteristics undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set custom_characteristics on <- true 1",
     "set custom_characteristics off <- false 0",
-    "set custom_characteristics undefined 2 <- 2",
-    "set custom_characteristics undefined 3 <- 3",
-    "set custom_characteristics undefined 10 <- 10",
-    "set custom_characteristics undefined 50 <- 50",
-    "set custom_characteristics undefined 100 <- 100",
-    "set custom_characteristics undefined 21.5 <- 21.5",
-    "set custom_characteristics undefined -90 <- -90",
-    "set custom_characteristics undefined 90 <- 90",
-    "set custom_characteristics undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -34770,7 +34281,7 @@ exports[`mapping/default-and-timeout > is detected 1`] = `
 exports[`mapping/default-and-timeout > sends commands 1`] = `
 {
   "ProgrammableSwitchEvent": [
-    "set default_and_timeout undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -35017,18 +34528,10 @@ exports[`mapping/default-only > sends commands 1`] = `
   "On": [
     "set default_only on <- true 1",
     "set default_only off <- false 0",
-    "set default_only undefined 2 <- 2",
-    "set default_only undefined 3 <- 3",
-    "set default_only undefined 10 <- 10",
-    "set default_only undefined 50 <- 50",
-    "set default_only undefined 100 <- 100",
-    "set default_only undefined 21.5 <- 21.5",
-    "set default_only undefined -90 <- -90",
-    "set default_only undefined 90 <- 90",
-    "set default_only undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "StatusActive": [
-    "set default_only undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -35249,20 +34752,12 @@ exports[`mapping/empty-reading-and-format > is detected 1`] = `
 exports[`mapping/empty-reading-and-format > sends commands 1`] = `
 {
   "00000000-0000-1000-8000-0026BB765299": [
-    "set empty_reading_and_format undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set empty_reading_and_format on <- true 1",
     "set empty_reading_and_format off <- false 0",
-    "set empty_reading_and_format undefined 2 <- 2",
-    "set empty_reading_and_format undefined 3 <- 3",
-    "set empty_reading_and_format undefined 10 <- 10",
-    "set empty_reading_and_format undefined 50 <- 50",
-    "set empty_reading_and_format undefined 100 <- 100",
-    "set empty_reading_and_format undefined 21.5 <- 21.5",
-    "set empty_reading_and_format undefined -90 <- -90",
-    "set empty_reading_and_format undefined 90 <- 90",
-    "set empty_reading_and_format undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -35549,20 +35044,12 @@ exports[`mapping/factor-and-limits > sends commands 1`] = `
     "set factor_and_limits level 915 <- 359",
   ],
   "CurrentTemperature": [
-    "set factor_and_limits undefined 10 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set factor_and_limits on <- true 1",
     "set factor_and_limits off <- false 0",
-    "set factor_and_limits undefined 2 <- 2",
-    "set factor_and_limits undefined 3 <- 3",
-    "set factor_and_limits undefined 10 <- 10",
-    "set factor_and_limits undefined 50 <- 50",
-    "set factor_and_limits undefined 100 <- 100",
-    "set factor_and_limits undefined 21.5 <- 21.5",
-    "set factor_and_limits undefined -90 <- -90",
-    "set factor_and_limits undefined 90 <- 90",
-    "set factor_and_limits undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -35801,7 +35288,7 @@ exports[`mapping/history > is detected 1`] = `
 exports[`mapping/history > sends commands 1`] = `
 {
   "history": [
-    "set history undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -36118,26 +35605,18 @@ exports[`mapping/information-and-category > is detected 1`] = `
 exports[`mapping/information-and-category > sends commands 1`] = `
 {
   "FirmwareRevision": [
-    "set information_and_category undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "Manufacturer": [
-    "set information_and_category undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set information_and_category on <- true 1",
     "set information_and_category off <- false 0",
-    "set information_and_category undefined 2 <- 2",
-    "set information_and_category undefined 3 <- 3",
-    "set information_and_category undefined 10 <- 10",
-    "set information_and_category undefined 50 <- 50",
-    "set information_and_category undefined 100 <- 100",
-    "set information_and_category undefined 21.5 <- 21.5",
-    "set information_and_category undefined -90 <- -90",
-    "set information_and_category undefined 90 <- 90",
-    "set information_and_category undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "SerialNumber": [
-    "set information_and_category undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -36398,7 +35877,7 @@ exports[`mapping/invert > is detected 1`] = `
 exports[`mapping/invert > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set invert undefined 99 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set invert position false <- true",
@@ -36673,7 +36152,7 @@ exports[`mapping/invert-bare-word > is detected 1`] = `
 exports[`mapping/invert-bare-word > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set invert_bare_word undefined 99 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set invert_bare_word position true <- true",
@@ -36945,7 +36424,7 @@ exports[`mapping/invert-with-max-only > is detected 1`] = `
 exports[`mapping/invert-with-max-only > sends commands 1`] = `
 {
   "CurrentPosition": [
-    "set invert_with_max_only undefined 79 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetPosition": [
     "set invert_with_max_only position false <- true",
@@ -37311,26 +36790,18 @@ exports[`mapping/js-functions-by-name > sends commands 1`] = `
     "set js_functions_by_name level 915 <- 359",
   ],
   "CurrentRelativeHumidity": [
-    "set js_functions_by_name undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set js_functions_by_name undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set js_functions_by_name on <- true 1",
     "set js_functions_by_name off <- false 0",
-    "set js_functions_by_name undefined 2 <- 2",
-    "set js_functions_by_name undefined 3 <- 3",
-    "set js_functions_by_name undefined 10 <- 10",
-    "set js_functions_by_name undefined 50 <- 50",
-    "set js_functions_by_name undefined 100 <- 100",
-    "set js_functions_by_name undefined 21.5 <- 21.5",
-    "set js_functions_by_name undefined -90 <- -90",
-    "set js_functions_by_name undefined 90 <- 90",
-    "set js_functions_by_name undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "Saturation": [
-    "set js_functions_by_name undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -37588,15 +37059,7 @@ exports[`mapping/json > sends commands 1`] = `
   "On": [
     "set json ein <- true 1",
     "set json aus <- false 0",
-    "set json undefined 2 <- 2",
-    "set json undefined 3 <- 3",
-    "set json undefined 10 <- 10",
-    "set json undefined 50 <- 50",
-    "set json undefined 100 <- 100",
-    "set json undefined 21.5 <- 21.5",
-    "set json undefined -90 <- -90",
-    "set json undefined 90 <- 90",
-    "set json undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -37794,15 +37257,7 @@ exports[`mapping/json-broken-functions > sends commands 1`] = `
   "On": [
     "set json_broken_functions on <- true 1",
     "set json_broken_functions off <- false 0",
-    "set json_broken_functions undefined 2 <- 2",
-    "set json_broken_functions undefined 3 <- 3",
-    "set json_broken_functions undefined 10 <- 10",
-    "set json_broken_functions undefined 50 <- 50",
-    "set json_broken_functions undefined 100 <- 100",
-    "set json_broken_functions undefined 21.5 <- 21.5",
-    "set json_broken_functions undefined -90 <- -90",
-    "set json_broken_functions undefined 90 <- 90",
-    "set json_broken_functions undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -38041,15 +37496,7 @@ exports[`mapping/json-broken-write-function > sends commands 1`] = `
   "On": [
     "set json_broken_write_function on <- true 1",
     "set json_broken_write_function off <- false 0",
-    "set json_broken_write_function undefined 2 <- 2",
-    "set json_broken_write_function undefined 3 <- 3",
-    "set json_broken_write_function undefined 10 <- 10",
-    "set json_broken_write_function undefined 50 <- 50",
-    "set json_broken_write_function undefined 100 <- 100",
-    "set json_broken_write_function undefined 21.5 <- 21.5",
-    "set json_broken_write_function undefined -90 <- -90",
-    "set json_broken_write_function undefined 90 <- 90",
-    "set json_broken_write_function undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -38241,15 +37688,7 @@ exports[`mapping/json-invalid > sends commands 1`] = `
   "On": [
     "set json_invalid on <- true 1",
     "set json_invalid off <- false 0",
-    "set json_invalid undefined 2 <- 2",
-    "set json_invalid undefined 3 <- 3",
-    "set json_invalid undefined 10 <- 10",
-    "set json_invalid undefined 50 <- 50",
-    "set json_invalid undefined 100 <- 100",
-    "set json_invalid undefined 21.5 <- 21.5",
-    "set json_invalid undefined -90 <- -90",
-    "set json_invalid undefined 90 <- 90",
-    "set json_invalid undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -39132,50 +38571,32 @@ exports[`mapping/linked-services > is detected 1`] = `
 exports[`mapping/linked-services > sends commands 1`] = `
 {
   "InputSource(hdmi1)#Identifier": [
-    "set linked_services undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "InputSource(hdmi1)#linkedTo": [
-    "set linked_services undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "InputSource(hdmi2)#Identifier": [
-    "set linked_services undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "InputSource(hdmi2)#linkedTo[0]": [
-    "set linked_services undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "InputSource(hdmi2)#linkedTo[1]": [
-    "set linked_services undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "Speaker#linkedTo": [
-    "set linked_services undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "Television#Active": [
     "set linked_services on <- true 1",
     "set linked_services off <- false 0",
-    "set linked_services undefined 2 <- 2",
-    "set linked_services undefined 3 <- 3",
-    "set linked_services undefined 10 <- 10",
-    "set linked_services undefined 50 <- 50",
-    "set linked_services undefined 100 <- 100",
-    "set linked_services undefined 21.5 <- 21.5",
-    "set linked_services undefined -90 <- -90",
-    "set linked_services undefined 90 <- 90",
-    "set linked_services undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "Television#ActiveIdentifier": [
-    "set linked_services undefined true <- true",
-    "set linked_services undefined false <- false",
-    "set linked_services undefined 0 <- 0",
+    "(nothing) <- true false 0 3 10 50 100 21.5 -90 90 359",
     "set linked_services input hdmi1 <- 1",
     "set linked_services input hdmi2 <- 2",
-    "set linked_services undefined 3 <- 3",
-    "set linked_services undefined 10 <- 10",
-    "set linked_services undefined 50 <- 50",
-    "set linked_services undefined 100 <- 100",
-    "set linked_services undefined 21.5 <- 21.5",
-    "set linked_services undefined -90 <- -90",
-    "set linked_services undefined 90 <- 90",
-    "set linked_services undefined 359 <- 359",
   ],
 }
 `;
@@ -39494,41 +38915,17 @@ exports[`mapping/multiple-services > sends commands 1`] = `
   "Outlet#On": [
     "set multiple_services dose on <- true 1",
     "set multiple_services dose off <- false 0",
-    "set multiple_services undefined 2 <- 2",
-    "set multiple_services undefined 3 <- 3",
-    "set multiple_services undefined 10 <- 10",
-    "set multiple_services undefined 50 <- 50",
-    "set multiple_services undefined 100 <- 100",
-    "set multiple_services undefined 21.5 <- 21.5",
-    "set multiple_services undefined -90 <- -90",
-    "set multiple_services undefined 90 <- 90",
-    "set multiple_services undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "Switch(Links)#On": [
     "set multiple_services links on <- true 1",
     "set multiple_services links off <- false 0",
-    "set multiple_services undefined 2 <- 2",
-    "set multiple_services undefined 3 <- 3",
-    "set multiple_services undefined 10 <- 10",
-    "set multiple_services undefined 50 <- 50",
-    "set multiple_services undefined 100 <- 100",
-    "set multiple_services undefined 21.5 <- 21.5",
-    "set multiple_services undefined -90 <- -90",
-    "set multiple_services undefined 90 <- 90",
-    "set multiple_services undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "Switch(Rechts)#On": [
     "set multiple_services rechts on <- true 1",
     "set multiple_services rechts off <- false 0",
-    "set multiple_services undefined 2 <- 2",
-    "set multiple_services undefined 3 <- 3",
-    "set multiple_services undefined 10 <- 10",
-    "set multiple_services undefined 50 <- 50",
-    "set multiple_services undefined 100 <- 100",
-    "set multiple_services undefined 21.5 <- 21.5",
-    "set multiple_services undefined -90 <- -90",
-    "set multiple_services undefined 90 <- 90",
-    "set multiple_services undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -39721,15 +39118,7 @@ exports[`mapping/nocache > sends commands 1`] = `
   "On": [
     "set nocache on <- true 1",
     "set nocache off <- false 0",
-    "set nocache undefined 2 <- 2",
-    "set nocache undefined 3 <- 3",
-    "set nocache undefined 10 <- 10",
-    "set nocache undefined 50 <- 50",
-    "set nocache undefined 100 <- 100",
-    "set nocache undefined 21.5 <- 21.5",
-    "set nocache undefined -90 <- -90",
-    "set nocache undefined 90 <- 90",
-    "set nocache undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -39956,7 +39345,7 @@ exports[`mapping/other-device > is detected 1`] = `
 exports[`mapping/other-device > sends commands 1`] = `
 {
   "CurrentTemperature": [
-    "set aussen undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set lampe on <- true 1",
@@ -40202,20 +39591,12 @@ exports[`mapping/reading-and-commands > is detected 1`] = `
 exports[`mapping/reading-and-commands > sends commands 1`] = `
 {
   "E863F10D-079E-48FF-8F27-9C2605A29F52": [
-    "set reading_and_commands undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set reading_and_commands an <- true 1",
     "set reading_and_commands aus <- false 0",
-    "set reading_and_commands undefined 2 <- 2",
-    "set reading_and_commands undefined 3 <- 3",
-    "set reading_and_commands undefined 10 <- 10",
-    "set reading_and_commands undefined 50 <- 50",
-    "set reading_and_commands undefined 100 <- 100",
-    "set reading_and_commands undefined 21.5 <- 21.5",
-    "set reading_and_commands undefined -90 <- -90",
-    "set reading_and_commands undefined 90 <- 90",
-    "set reading_and_commands undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -40496,15 +39877,7 @@ exports[`mapping/readonly-and-suffix > sends commands 1`] = `
   "On": [
     "set readonly_and_suffix an 1 <- true 1",
     "set readonly_and_suffix aus 1 <- false 0",
-    "set readonly_and_suffix undefined 2 1 <- 2",
-    "set readonly_and_suffix undefined 3 1 <- 3",
-    "set readonly_and_suffix undefined 10 1 <- 10",
-    "set readonly_and_suffix undefined 50 1 <- 50",
-    "set readonly_and_suffix undefined 100 1 <- 100",
-    "set readonly_and_suffix undefined 21.5 1 <- 21.5",
-    "set readonly_and_suffix undefined -90 1 <- -90",
-    "set readonly_and_suffix undefined 90 1 <- 90",
-    "set readonly_and_suffix undefined 359 1 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "Saturation": [
     "set readonly_and_suffix sat true 30 <- true",
@@ -40773,18 +40146,10 @@ exports[`mapping/serial-from-value > sends commands 1`] = `
   "On": [
     "set serial_from_value on <- true 1",
     "set serial_from_value off <- false 0",
-    "set serial_from_value undefined 2 <- 2",
-    "set serial_from_value undefined 3 <- 3",
-    "set serial_from_value undefined 10 <- 10",
-    "set serial_from_value undefined 50 <- 50",
-    "set serial_from_value undefined 100 <- 100",
-    "set serial_from_value undefined 21.5 <- 21.5",
-    "set serial_from_value undefined -90 <- -90",
-    "set serial_from_value undefined 90 <- 90",
-    "set serial_from_value undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "SerialNumber": [
-    "set serial_from_value undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -41039,42 +40404,16 @@ exports[`mapping/subtype-parameter > sends commands 1`] = `
   "On[0]": [
     "set subtype_parameter links on <- true 1",
     "set subtype_parameter links off <- false 0",
-    "set subtype_parameter undefined 2 <- 2",
-    "set subtype_parameter undefined 3 <- 3",
-    "set subtype_parameter undefined 10 <- 10",
-    "set subtype_parameter undefined 50 <- 50",
-    "set subtype_parameter undefined 100 <- 100",
-    "set subtype_parameter undefined 21.5 <- 21.5",
-    "set subtype_parameter undefined -90 <- -90",
-    "set subtype_parameter undefined 90 <- 90",
-    "set subtype_parameter undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "On[1]": [
     "set subtype_parameter rechts on <- true 1",
     "set subtype_parameter rechts off <- false 0",
-    "set subtype_parameter undefined 2 <- 2",
-    "set subtype_parameter undefined 3 <- 3",
-    "set subtype_parameter undefined 10 <- 10",
-    "set subtype_parameter undefined 50 <- 50",
-    "set subtype_parameter undefined 100 <- 100",
-    "set subtype_parameter undefined 21.5 <- 21.5",
-    "set subtype_parameter undefined -90 <- -90",
-    "set subtype_parameter undefined 90 <- 90",
-    "set subtype_parameter undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "On[2]": [
     "set subtype_parameter mitte on <- true 1",
-    "set subtype_parameter undefined false <- false",
-    "set subtype_parameter undefined 0 <- 0",
-    "set subtype_parameter undefined 2 <- 2",
-    "set subtype_parameter undefined 3 <- 3",
-    "set subtype_parameter undefined 10 <- 10",
-    "set subtype_parameter undefined 50 <- 50",
-    "set subtype_parameter undefined 100 <- 100",
-    "set subtype_parameter undefined 21.5 <- 21.5",
-    "set subtype_parameter undefined -90 <- -90",
-    "set subtype_parameter undefined 90 <- 90",
-    "set subtype_parameter undefined 359 <- 359",
+    "(nothing) <- false 0 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -41400,26 +40739,18 @@ exports[`mapping/syntax-errors-and-comments > is detected 1`] = `
 exports[`mapping/syntax-errors-and-comments > sends commands 1`] = `
 {
   "": [
-    "set syntax_errors_and_comments undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "Brightness": [
-    "set syntax_errors_and_comments undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set syntax_errors_and_comments undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set syntax_errors_and_comments on <- true 1",
     "set syntax_errors_and_comments off <- false 0",
-    "set syntax_errors_and_comments undefined 2 <- 2",
-    "set syntax_errors_and_comments undefined 3 <- 3",
-    "set syntax_errors_and_comments undefined 10 <- 10",
-    "set syntax_errors_and_comments undefined 50 <- 50",
-    "set syntax_errors_and_comments undefined 100 <- 100",
-    "set syntax_errors_and_comments undefined 21.5 <- 21.5",
-    "set syntax_errors_and_comments undefined -90 <- -90",
-    "set syntax_errors_and_comments undefined 90 <- 90",
-    "set syntax_errors_and_comments undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -41828,25 +41159,15 @@ exports[`mapping/thermostat-states > is detected 1`] = `
 exports[`mapping/thermostat-states > sends commands 1`] = `
 {
   "CurrentHeatingCoolingState": [
-    "set thermostat_states undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set thermostat_states undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHeatingCoolingState": [
-    "set thermostat_states undefined true <- true",
-    "set thermostat_states undefined false <- false",
+    "(nothing) <- true false 2 3 10 50 100 21.5 -90 90 359",
     "set thermostat_states off <- 0",
     "set thermostat_states mode manual <- 1",
-    "set thermostat_states undefined 2 <- 2",
-    "set thermostat_states undefined 3 <- 3",
-    "set thermostat_states undefined 10 <- 10",
-    "set thermostat_states undefined 50 <- 50",
-    "set thermostat_states undefined 100 <- 100",
-    "set thermostat_states undefined 21.5 <- 21.5",
-    "set thermostat_states undefined -90 <- -90",
-    "set thermostat_states undefined 90 <- 90",
-    "set thermostat_states undefined 359 <- 359",
   ],
   "TargetTemperature": [
     "set thermostat_states desired-temp true <- true",
@@ -42164,10 +41485,10 @@ exports[`mapping/threshold-and-part > is detected 1`] = `
 exports[`mapping/threshold-and-part > sends commands 1`] = `
 {
   "CurrentTemperature": [
-    "set threshold_and_part undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "MotionDetected": [
-    "set threshold_and_part undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -42552,21 +41873,13 @@ exports[`mapping/valid-numbers > is detected 1`] = `
 exports[`mapping/valid-numbers > sends commands 1`] = `
 {
   "CurrentHeatingCoolingState": [
-    "set valid_numbers undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHeatingCoolingState": [
-    "set valid_numbers undefined true <- true",
-    "set valid_numbers undefined false <- false",
+    "(nothing) <- true false 10 50 100 21.5 -90 90 359",
     "set valid_numbers mode holiday_short <- 0",
     "set valid_numbers mode manual <- 1 2",
     "set valid_numbers mode auto <- 3",
-    "set valid_numbers undefined 10 <- 10",
-    "set valid_numbers undefined 50 <- 50",
-    "set valid_numbers undefined 100 <- 100",
-    "set valid_numbers undefined 21.5 <- 21.5",
-    "set valid_numbers undefined -90 <- -90",
-    "set valid_numbers undefined 90 <- 90",
-    "set valid_numbers undefined 359 <- 359",
   ],
   "TargetTemperature": [
     "set valid_numbers desired-temp true <- true",
@@ -42965,22 +42278,13 @@ exports[`mapping/valid-values > is detected 1`] = `
 exports[`mapping/valid-values > sends commands 1`] = `
 {
   "CurrentHeatingCoolingState": [
-    "set valid_values undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHeatingCoolingState": [
-    "set valid_values undefined true <- true",
-    "set valid_values undefined false <- false",
+    "(nothing) <- true false 2 10 50 100 21.5 -90 90 359",
     "set valid_values mode off <- 0",
     "set valid_values mode manual <- 1",
-    "set valid_values undefined 2 <- 2",
     "set valid_values mode auto <- 3",
-    "set valid_values undefined 10 <- 10",
-    "set valid_values undefined 50 <- 50",
-    "set valid_values undefined 100 <- 100",
-    "set valid_values undefined 21.5 <- 21.5",
-    "set valid_values undefined -90 <- -90",
-    "set valid_values undefined 90 <- 90",
-    "set valid_values undefined 359 <- 359",
   ],
   "TargetTemperature": [
     "set valid_values desired-temp true <- true",
@@ -43257,23 +42561,15 @@ exports[`mapping/value-on-off-regex > is detected 1`] = `
 exports[`mapping/value-on-off-regex > sends commands 1`] = `
 {
   "ContactSensorState": [
-    "set value_on_off_regex undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "MotionDetected": [
-    "set value_on_off_regex undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set value_on_off_regex on <- true 1",
     "set value_on_off_regex off <- false 0",
-    "set value_on_off_regex undefined 2 <- 2",
-    "set value_on_off_regex undefined 3 <- 3",
-    "set value_on_off_regex undefined 10 <- 10",
-    "set value_on_off_regex undefined 50 <- 50",
-    "set value_on_off_regex undefined 100 <- 100",
-    "set value_on_off_regex undefined 21.5 <- 21.5",
-    "set value_on_off_regex undefined -90 <- -90",
-    "set value_on_off_regex undefined 90 <- 90",
-    "set value_on_off_regex undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -43670,25 +42966,16 @@ exports[`mapping/values-and-cmds > is detected 1`] = `
 exports[`mapping/values-and-cmds > sends commands 1`] = `
 {
   "CurrentHeatingCoolingState": [
-    "set values_and_cmds undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set values_and_cmds undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHeatingCoolingState": [
-    "set values_and_cmds undefined true <- true",
-    "set values_and_cmds undefined false <- false",
+    "(nothing) <- true false 2 10 50 100 21.5 -90 90 359",
     "set values_and_cmds mode off <- 0",
     "set values_and_cmds mode manual <- 1",
-    "set values_and_cmds undefined 2 <- 2",
     "set values_and_cmds mode auto <- 3",
-    "set values_and_cmds undefined 10 <- 10",
-    "set values_and_cmds undefined 50 <- 50",
-    "set values_and_cmds undefined 100 <- 100",
-    "set values_and_cmds undefined 21.5 <- 21.5",
-    "set values_and_cmds undefined -90 <- -90",
-    "set values_and_cmds undefined 90 <- 90",
-    "set values_and_cmds undefined 359 <- 359",
   ],
   "TargetTemperature": [
     "set values_and_cmds desired-temp true <- true",
@@ -44072,22 +43359,12 @@ exports[`mapping/values-as-numbers > is detected 1`] = `
 exports[`mapping/values-as-numbers > sends commands 1`] = `
 {
   "CurrentHeatingCoolingState": [
-    "set values_as_numbers undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHeatingCoolingState": [
-    "set values_as_numbers undefined true <- true",
-    "set values_as_numbers undefined false <- false",
-    "set values_as_numbers undefined 0 <- 0",
+    "(nothing) <- true false 0 2 10 50 100 21.5 -90 90 359",
     "set values_as_numbers mode manual <- 1",
-    "set values_as_numbers undefined 2 <- 2",
     "set values_as_numbers mode auto <- 3",
-    "set values_as_numbers undefined 10 <- 10",
-    "set values_as_numbers undefined 50 <- 50",
-    "set values_as_numbers undefined 100 <- 100",
-    "set values_as_numbers undefined 21.5 <- 21.5",
-    "set values_as_numbers undefined -90 <- -90",
-    "set values_as_numbers undefined 90 <- 90",
-    "set values_as_numbers undefined 359 <- 359",
   ],
   "TargetTemperature": [
     "set values_as_numbers desired-temp true <- true",
@@ -44372,15 +43649,7 @@ exports[`mapping/values-numeric-and-hash > sends commands 1`] = `
   "On": [
     "set values_numeric_and_hash on <- true 1",
     "set values_numeric_and_hash off <- false 0",
-    "set values_numeric_and_hash undefined 2 <- 2",
-    "set values_numeric_and_hash undefined 3 <- 3",
-    "set values_numeric_and_hash undefined 10 <- 10",
-    "set values_numeric_and_hash undefined 50 <- 50",
-    "set values_numeric_and_hash undefined 100 <- 100",
-    "set values_numeric_and_hash undefined 21.5 <- 21.5",
-    "set values_numeric_and_hash undefined -90 <- -90",
-    "set values_numeric_and_hash undefined 90 <- 90",
-    "set values_numeric_and_hash undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "RotationSpeed": [
     "set values_numeric_and_hash speed high <- true false 0 1 2 3 10 100 21.5 -90 90 359",
@@ -44637,15 +43906,7 @@ exports[`media/avr-volume > sends commands 1`] = `
   "On": [
     "set avr_volume on <- true 1",
     "set avr_volume off <- false 0",
-    "set avr_volume undefined 2 <- 2",
-    "set avr_volume undefined 3 <- 3",
-    "set avr_volume undefined 10 <- 10",
-    "set avr_volume undefined 50 <- 50",
-    "set avr_volume undefined 100 <- 100",
-    "set avr_volume undefined 21.5 <- 21.5",
-    "set avr_volume undefined -90 <- -90",
-    "set avr_volume undefined 90 <- 90",
-    "set avr_volume undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -44875,20 +44136,12 @@ exports[`media/harmony-device > is detected 1`] = `
 exports[`media/harmony-device > sends commands 1`] = `
 {
   "E863F10D-079E-48FF-8F27-9C2605A29F52": [
-    "set harmony_device undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set harmony_device on <- true 1",
     "set harmony_device off <- false 0",
-    "set harmony_device undefined 2 <- 2",
-    "set harmony_device undefined 3 <- 3",
-    "set harmony_device undefined 10 <- 10",
-    "set harmony_device undefined 50 <- 50",
-    "set harmony_device undefined 100 <- 100",
-    "set harmony_device undefined 21.5 <- 21.5",
-    "set harmony_device undefined -90 <- -90",
-    "set harmony_device undefined 90 <- 90",
-    "set harmony_device undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -45204,41 +44457,17 @@ exports[`media/harmony-hub > sends commands 1`] = `
   "On[0]": [
     "set harmony_hub activity+TV <- true 1",
     "set harmony_hub off <- false 0",
-    "set harmony_hub undefined 2 <- 2",
-    "set harmony_hub undefined 3 <- 3",
-    "set harmony_hub undefined 10 <- 10",
-    "set harmony_hub undefined 50 <- 50",
-    "set harmony_hub undefined 100 <- 100",
-    "set harmony_hub undefined 21.5 <- 21.5",
-    "set harmony_hub undefined -90 <- -90",
-    "set harmony_hub undefined 90 <- 90",
-    "set harmony_hub undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "On[1]": [
     "set harmony_hub activity+Musik <- true 1",
     "set harmony_hub off <- false 0",
-    "set harmony_hub undefined 2 <- 2",
-    "set harmony_hub undefined 3 <- 3",
-    "set harmony_hub undefined 10 <- 10",
-    "set harmony_hub undefined 50 <- 50",
-    "set harmony_hub undefined 100 <- 100",
-    "set harmony_hub undefined 21.5 <- 21.5",
-    "set harmony_hub undefined -90 <- -90",
-    "set harmony_hub undefined 90 <- 90",
-    "set harmony_hub undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "On[2]": [
     "set harmony_hub activity+PowerOff <- true 1",
     "set harmony_hub off <- false 0",
-    "set harmony_hub undefined 2 <- 2",
-    "set harmony_hub undefined 3 <- 3",
-    "set harmony_hub undefined 10 <- 10",
-    "set harmony_hub undefined 50 <- 50",
-    "set harmony_hub undefined 100 <- 100",
-    "set harmony_hub undefined 21.5 <- 21.5",
-    "set harmony_hub undefined -90 <- -90",
-    "set harmony_hub undefined 90 <- 90",
-    "set harmony_hub undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -45423,15 +44652,7 @@ exports[`media/harmony-hub-with-mapping > sends commands 1`] = `
   "On": [
     "set harmony_hub_with_mapping activity TV <- true 1",
     "set harmony_hub_with_mapping off <- false 0",
-    "set harmony_hub_with_mapping undefined 2 <- 2",
-    "set harmony_hub_with_mapping undefined 3 <- 3",
-    "set harmony_hub_with_mapping undefined 10 <- 10",
-    "set harmony_hub_with_mapping undefined 50 <- 50",
-    "set harmony_hub_with_mapping undefined 100 <- 100",
-    "set harmony_hub_with_mapping undefined 21.5 <- 21.5",
-    "set harmony_hub_with_mapping undefined -90 <- -90",
-    "set harmony_hub_with_mapping undefined 90 <- 90",
-    "set harmony_hub_with_mapping undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -45677,15 +44898,7 @@ exports[`media/sonosplayer > sends commands 1`] = `
   "On": [
     "set sonosplayer play <- true 1",
     "set sonosplayer pause <- false 0",
-    "set sonosplayer undefined 2 <- 2",
-    "set sonosplayer undefined 3 <- 3",
-    "set sonosplayer undefined 10 <- 10",
-    "set sonosplayer undefined 50 <- 50",
-    "set sonosplayer undefined 100 <- 100",
-    "set sonosplayer undefined 21.5 <- 21.5",
-    "set sonosplayer undefined -90 <- -90",
-    "set sonosplayer undefined 90 <- 90",
-    "set sonosplayer undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -45938,15 +45151,7 @@ exports[`media/sonosplayer-volume-events > sends commands 1`] = `
   "On": [
     "set sonosplayer_volume_events play <- true 1",
     "set sonosplayer_volume_events pause <- false 0",
-    "set sonosplayer_volume_events undefined 2 <- 2",
-    "set sonosplayer_volume_events undefined 3 <- 3",
-    "set sonosplayer_volume_events undefined 10 <- 10",
-    "set sonosplayer_volume_events undefined 50 <- 50",
-    "set sonosplayer_volume_events undefined 100 <- 100",
-    "set sonosplayer_volume_events undefined 21.5 <- 21.5",
-    "set sonosplayer_volume_events undefined -90 <- -90",
-    "set sonosplayer_volume_events undefined 90 <- 90",
-    "set sonosplayer_volume_events undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -46155,7 +45360,7 @@ exports[`presence/guest > is detected 1`] = `
 exports[`presence/guest > sends commands 1`] = `
 {
   "OccupancyDetected": [
-    "set guest undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -46352,7 +45557,7 @@ exports[`presence/presence > is detected 1`] = `
 exports[`presence/presence > sends commands 1`] = `
 {
   "OccupancyDetected": [
-    "set presence undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -46651,22 +45856,14 @@ exports[`presence/residents > is detected 1`] = `
 exports[`presence/residents > sends commands 1`] = `
 {
   "SecuritySystemCurrentState": [
-    "set residents undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "SecuritySystemTargetState": [
-    "set residents undefined true <- true",
-    "set residents undefined false <- false",
+    "(nothing) <- true false 10 50 100 21.5 -90 90 359",
     "set residents absent <- 0",
     "set residents gone <- 1",
     "set residents gotosleep <- 2",
     "set residents home <- 3",
-    "set residents undefined 10 <- 10",
-    "set residents undefined 50 <- 50",
-    "set residents undefined 100 <- 100",
-    "set residents undefined 21.5 <- 21.5",
-    "set residents undefined -90 <- -90",
-    "set residents undefined 90 <- 90",
-    "set residents undefined 359 <- 359",
   ],
 }
 `;
@@ -46867,7 +46064,7 @@ exports[`presence/roommate > is detected 1`] = `
 exports[`presence/roommate > sends commands 1`] = `
 {
   "OccupancyDetected": [
-    "set roommate undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -47056,7 +46253,7 @@ exports[`sensor/co20-voc > is detected 1`] = `
 exports[`sensor/co20-voc > sends commands 1`] = `
 {
   "AirQuality": [
-    "set co20_voc undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -47315,10 +46512,10 @@ exports[`sensor/cul_fhttk > is detected 1`] = `
 exports[`sensor/cul_fhttk > sends commands 1`] = `
 {
   "ContactSensorState": [
-    "set cul_fhttk undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentDoorState": [
-    "set cul_fhttk undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -47565,10 +46762,10 @@ exports[`sensor/cul_hm-measured-temp > is detected 1`] = `
 exports[`sensor/cul_hm-measured-temp > sends commands 1`] = `
 {
   "CurrentTemperature": [
-    "set cul_hm_measured_temp undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "StatusLowBattery": [
-    "set cul_hm_measured_temp undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -47886,13 +47083,13 @@ exports[`sensor/cul_hm-threestate > is detected 1`] = `
 exports[`sensor/cul_hm-threestate > sends commands 1`] = `
 {
   "ContactSensorState": [
-    "set cul_hm_threestate undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentDoorState": [
-    "set cul_hm_threestate undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "StatusLowBattery": [
-    "set cul_hm_threestate undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -48133,10 +47330,10 @@ exports[`sensor/cul_ws-temp-humidity > is detected 1`] = `
 exports[`sensor/cul_ws-temp-humidity > sends commands 1`] = `
 {
   "CurrentRelativeHumidity": [
-    "set cul_ws_temp_humidity undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set cul_ws_temp_humidity undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -48395,7 +47592,7 @@ exports[`sensor/doorstate > is detected 1`] = `
 exports[`sensor/doorstate > sends commands 1`] = `
 {
   "CurrentDoorState": [
-    "set doorstate undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -48746,29 +47943,21 @@ exports[`sensor/energy-wh > is detected 1`] = `
 exports[`sensor/energy-wh > sends commands 1`] = `
 {
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set energy_wh undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10C-079E-48FF-8F27-9C2605A29F52": [
-    "set energy_wh undefined 1000 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10D-079E-48FF-8F27-9C2605A29F52": [
-    "set energy_wh undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F126-079E-48FF-8F27-9C2605A29F52": [
-    "set energy_wh undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set energy_wh on <- true 1",
     "set energy_wh off <- false 0",
-    "set energy_wh undefined 2 <- 2",
-    "set energy_wh undefined 3 <- 3",
-    "set energy_wh undefined 10 <- 10",
-    "set energy_wh undefined 50 <- 50",
-    "set energy_wh undefined 100 <- 100",
-    "set energy_wh undefined 21.5 <- 21.5",
-    "set energy_wh undefined -90 <- -90",
-    "set energy_wh undefined 90 <- 90",
-    "set energy_wh undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -49194,10 +48383,10 @@ exports[`sensor/hm-sen-li-o > is detected 1`] = `
 exports[`sensor/hm-sen-li-o > sends commands 1`] = `
 {
   "CurrentAmbientLightLevel": [
-    "set hm_sen_li_o undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "StatusLowBattery": [
-    "set hm_sen_li_o undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -49396,7 +48585,7 @@ exports[`sensor/humidity-only > is detected 1`] = `
 exports[`sensor/humidity-only > sends commands 1`] = `
 {
   "CurrentRelativeHumidity": [
-    "set humidity_only undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -49681,13 +48870,13 @@ exports[`sensor/illuminance > is detected 1`] = `
 exports[`sensor/illuminance > sends commands 1`] = `
 {
   "BatteryLevel": [
-    "set illuminance undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentAmbientLightLevel": [
-    "set illuminance undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "StatusLowBattery": [
-    "set illuminance undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -49894,7 +49083,7 @@ exports[`sensor/luminosity > is detected 1`] = `
 exports[`sensor/luminosity > sends commands 1`] = `
 {
   "CurrentAmbientLightLevel": [
-    "set luminosity undefined 0.265 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -50204,13 +49393,13 @@ exports[`sensor/max-shuttercontact > is detected 1`] = `
 exports[`sensor/max-shuttercontact > sends commands 1`] = `
 {
   "ContactSensorState": [
-    "set max_shuttercontact undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentDoorState": [
-    "set max_shuttercontact undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "StatusLowBattery": [
-    "set max_shuttercontact undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -50571,19 +49760,19 @@ exports[`sensor/netatmo-co2 > is detected 1`] = `
 exports[`sensor/netatmo-co2 > sends commands 1`] = `
 {
   "AirQuality": [
-    "set netatmo_co2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CarbonDioxideLevel": [
-    "set netatmo_co2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentRelativeHumidity": [
-    "set netatmo_co2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set netatmo_co2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10F-079E-48FF-8F27-9C2605A29F52": [
-    "set netatmo_co2 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -50963,29 +50152,21 @@ exports[`sensor/power-meter > is detected 1`] = `
 exports[`sensor/power-meter > sends commands 1`] = `
 {
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
-    "set power_meter undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10C-079E-48FF-8F27-9C2605A29F52": [
-    "set power_meter undefined 1000 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F10D-079E-48FF-8F27-9C2605A29F52": [
-    "set power_meter undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F126-079E-48FF-8F27-9C2605A29F52": [
-    "set power_meter undefined 1000 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set power_meter on <- true 1",
     "set power_meter off <- false 0",
-    "set power_meter undefined 2 <- 2",
-    "set power_meter undefined 3 <- 3",
-    "set power_meter undefined 10 <- 10",
-    "set power_meter undefined 50 <- 50",
-    "set power_meter undefined 100 <- 100",
-    "set power_meter undefined 21.5 <- 21.5",
-    "set power_meter undefined -90 <- -90",
-    "set power_meter undefined 90 <- 90",
-    "set power_meter undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -51416,22 +50597,22 @@ exports[`sensor/zwave-multisensor > is detected 1`] = `
 exports[`sensor/zwave-multisensor > sends commands 1`] = `
 {
   "BatteryLevel": [
-    "set zwave_multisensor undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentAmbientLightLevel": [
-    "set zwave_multisensor undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentRelativeHumidity": [
-    "set zwave_multisensor undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set zwave_multisensor undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "FirmwareRevision": [
-    "set zwave_multisensor undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "StatusLowBattery": [
-    "set zwave_multisensor undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -51655,15 +50836,7 @@ exports[`switch/disabled > sends commands 1`] = `
   "On": [
     "set disabled on <- true 1",
     "set disabled off <- false 0",
-    "set disabled undefined 2 <- 2",
-    "set disabled undefined 3 <- 3",
-    "set disabled undefined 10 <- 10",
-    "set disabled undefined 50 <- 50",
-    "set disabled undefined 100 <- 100",
-    "set disabled undefined 21.5 <- 21.5",
-    "set disabled undefined -90 <- -90",
-    "set disabled undefined 90 <- 90",
-    "set disabled undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -51845,15 +51018,7 @@ exports[`switch/dummy-no-state-reading > sends commands 1`] = `
   "On": [
     "set dummy_no_state_reading on <- true 1",
     "set dummy_no_state_reading off <- false 0",
-    "set dummy_no_state_reading undefined 2 <- 2",
-    "set dummy_no_state_reading undefined 3 <- 3",
-    "set dummy_no_state_reading undefined 10 <- 10",
-    "set dummy_no_state_reading undefined 50 <- 50",
-    "set dummy_no_state_reading undefined 100 <- 100",
-    "set dummy_no_state_reading undefined 21.5 <- 21.5",
-    "set dummy_no_state_reading undefined -90 <- -90",
-    "set dummy_no_state_reading undefined 90 <- 90",
-    "set dummy_no_state_reading undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -52037,15 +51202,7 @@ exports[`switch/dummy-on-off > sends commands 1`] = `
   "On": [
     "set dummy_on_off on <- true 1",
     "set dummy_on_off off <- false 0",
-    "set dummy_on_off undefined 2 <- 2",
-    "set dummy_on_off undefined 3 <- 3",
-    "set dummy_on_off undefined 10 <- 10",
-    "set dummy_on_off undefined 50 <- 50",
-    "set dummy_on_off undefined 100 <- 100",
-    "set dummy_on_off undefined 21.5 <- 21.5",
-    "set dummy_on_off undefined -90 <- -90",
-    "set dummy_on_off undefined 90 <- 90",
-    "set dummy_on_off undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -52228,15 +51385,7 @@ exports[`switch/dummy-setlist > sends commands 1`] = `
   "On": [
     "set dummy_setlist an <- true 1",
     "set dummy_setlist aus <- false 0",
-    "set dummy_setlist undefined 2 <- 2",
-    "set dummy_setlist undefined 3 <- 3",
-    "set dummy_setlist undefined 10 <- 10",
-    "set dummy_setlist undefined 50 <- 50",
-    "set dummy_setlist undefined 100 <- 100",
-    "set dummy_setlist undefined 21.5 <- 21.5",
-    "set dummy_setlist undefined -90 <- -90",
-    "set dummy_setlist undefined 90 <- 90",
-    "set dummy_setlist undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -52443,15 +51592,7 @@ exports[`switch/enocean > sends commands 1`] = `
   "On": [
     "set enocean on <- true 1",
     "set enocean off <- false 0",
-    "set enocean undefined 2 <- 2",
-    "set enocean undefined 3 <- 3",
-    "set enocean undefined 10 <- 10",
-    "set enocean undefined 50 <- 50",
-    "set enocean undefined 100 <- 100",
-    "set enocean undefined 21.5 <- 21.5",
-    "set enocean undefined -90 <- -90",
-    "set enocean undefined 90 <- 90",
-    "set enocean undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -52635,15 +51776,7 @@ exports[`switch/fs20-code-a0 > sends commands 1`] = `
   "On": [
     "set fs20_code_a0 on <- true 1",
     "set fs20_code_a0 off <- false 0",
-    "set fs20_code_a0 undefined 2 <- 2",
-    "set fs20_code_a0 undefined 3 <- 3",
-    "set fs20_code_a0 undefined 10 <- 10",
-    "set fs20_code_a0 undefined 50 <- 50",
-    "set fs20_code_a0 undefined 100 <- 100",
-    "set fs20_code_a0 undefined 21.5 <- 21.5",
-    "set fs20_code_a0 undefined -90 <- -90",
-    "set fs20_code_a0 undefined 90 <- 90",
-    "set fs20_code_a0 undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -52831,15 +51964,7 @@ exports[`switch/fs20-eventmap > sends commands 1`] = `
   "On": [
     "set fs20_eventmap on <- true 1",
     "set fs20_eventmap off <- false 0",
-    "set fs20_eventmap undefined 2 <- 2",
-    "set fs20_eventmap undefined 3 <- 3",
-    "set fs20_eventmap undefined 10 <- 10",
-    "set fs20_eventmap undefined 50 <- 50",
-    "set fs20_eventmap undefined 100 <- 100",
-    "set fs20_eventmap undefined 21.5 <- 21.5",
-    "set fs20_eventmap undefined -90 <- -90",
-    "set fs20_eventmap undefined 90 <- 90",
-    "set fs20_eventmap undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -53023,15 +52148,7 @@ exports[`switch/generic-display-type > sends commands 1`] = `
   "On": [
     "set generic_display_type on <- true 1",
     "set generic_display_type off <- false 0",
-    "set generic_display_type undefined 2 <- 2",
-    "set generic_display_type undefined 3 <- 3",
-    "set generic_display_type undefined 10 <- 10",
-    "set generic_display_type undefined 50 <- 50",
-    "set generic_display_type undefined 100 <- 100",
-    "set generic_display_type undefined 21.5 <- 21.5",
-    "set generic_display_type undefined -90 <- -90",
-    "set generic_display_type undefined 90 <- 90",
-    "set generic_display_type undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -53215,15 +52332,7 @@ exports[`switch/generic-hap-service-name > sends commands 1`] = `
   "On": [
     "set generic_hap_service_name on <- true 1",
     "set generic_hap_service_name off <- false 0",
-    "set generic_hap_service_name undefined 2 <- 2",
-    "set generic_hap_service_name undefined 3 <- 3",
-    "set generic_hap_service_name undefined 10 <- 10",
-    "set generic_hap_service_name undefined 50 <- 50",
-    "set generic_hap_service_name undefined 100 <- 100",
-    "set generic_hap_service_name undefined 21.5 <- 21.5",
-    "set generic_hap_service_name undefined -90 <- -90",
-    "set generic_hap_service_name undefined 90 <- 90",
-    "set generic_hap_service_name undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -53407,15 +52516,7 @@ exports[`switch/generic-light > sends commands 1`] = `
   "On": [
     "set generic_light on <- true 1",
     "set generic_light off <- false 0",
-    "set generic_light undefined 2 <- 2",
-    "set generic_light undefined 3 <- 3",
-    "set generic_light undefined 10 <- 10",
-    "set generic_light undefined 50 <- 50",
-    "set generic_light undefined 100 <- 100",
-    "set generic_light undefined 21.5 <- 21.5",
-    "set generic_light undefined -90 <- -90",
-    "set generic_light undefined 90 <- 90",
-    "set generic_light undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -53599,15 +52700,7 @@ exports[`switch/generic-outlet > sends commands 1`] = `
   "On": [
     "set generic_outlet on <- true 1",
     "set generic_outlet off <- false 0",
-    "set generic_outlet undefined 2 <- 2",
-    "set generic_outlet undefined 3 <- 3",
-    "set generic_outlet undefined 10 <- 10",
-    "set generic_outlet undefined 50 <- 50",
-    "set generic_outlet undefined 100 <- 100",
-    "set generic_outlet undefined 21.5 <- 21.5",
-    "set generic_outlet undefined -90 <- -90",
-    "set generic_outlet undefined 90 <- 90",
-    "set generic_outlet undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -53835,15 +52928,7 @@ exports[`switch/generic-security > sends commands 1`] = `
   "On": [
     "set generic_security on <- true 1",
     "set generic_security off <- false 0",
-    "set generic_security undefined 2 <- 2",
-    "set generic_security undefined 3 <- 3",
-    "set generic_security undefined 10 <- 10",
-    "set generic_security undefined 50 <- 50",
-    "set generic_security undefined 100 <- 100",
-    "set generic_security undefined 21.5 <- 21.5",
-    "set generic_security undefined -90 <- -90",
-    "set generic_security undefined 90 <- 90",
-    "set generic_security undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -54029,15 +53114,7 @@ exports[`switch/generic-unknown-service-name > sends commands 1`] = `
   "On": [
     "set generic_unknown_service_name on <- true 1",
     "set generic_unknown_service_name off <- false 0",
-    "set generic_unknown_service_name undefined 2 <- 2",
-    "set generic_unknown_service_name undefined 3 <- 3",
-    "set generic_unknown_service_name undefined 10 <- 10",
-    "set generic_unknown_service_name undefined 50 <- 50",
-    "set generic_unknown_service_name undefined 100 <- 100",
-    "set generic_unknown_service_name undefined 21.5 <- 21.5",
-    "set generic_unknown_service_name undefined -90 <- -90",
-    "set generic_unknown_service_name undefined 90 <- 90",
-    "set generic_unknown_service_name undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -54221,15 +53298,7 @@ exports[`switch/it-switch > sends commands 1`] = `
   "On": [
     "set it_switch on <- true 1",
     "set it_switch off <- false 0",
-    "set it_switch undefined 2 <- 2",
-    "set it_switch undefined 3 <- 3",
-    "set it_switch undefined 10 <- 10",
-    "set it_switch undefined 50 <- 50",
-    "set it_switch undefined 100 <- 100",
-    "set it_switch undefined 21.5 <- 21.5",
-    "set it_switch undefined -90 <- -90",
-    "set it_switch undefined 90 <- 90",
-    "set it_switch undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -54413,15 +53482,7 @@ exports[`switch/model-from-internals > sends commands 1`] = `
   "On": [
     "set model_from_internals on <- true 1",
     "set model_from_internals off <- false 0",
-    "set model_from_internals undefined 2 <- 2",
-    "set model_from_internals undefined 3 <- 3",
-    "set model_from_internals undefined 10 <- 10",
-    "set model_from_internals undefined 50 <- 50",
-    "set model_from_internals undefined 100 <- 100",
-    "set model_from_internals undefined 21.5 <- 21.5",
-    "set model_from_internals undefined -90 <- -90",
-    "set model_from_internals undefined 90 <- 90",
-    "set model_from_internals undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -54605,15 +53666,7 @@ exports[`switch/mqtt2-zigbee-uppercase > sends commands 1`] = `
   "On": [
     "set mqtt2_zigbee_plug on <- true 1",
     "set mqtt2_zigbee_plug off <- false 0",
-    "set mqtt2_zigbee_plug undefined 2 <- 2",
-    "set mqtt2_zigbee_plug undefined 3 <- 3",
-    "set mqtt2_zigbee_plug undefined 10 <- 10",
-    "set mqtt2_zigbee_plug undefined 50 <- 50",
-    "set mqtt2_zigbee_plug undefined 100 <- 100",
-    "set mqtt2_zigbee_plug undefined 21.5 <- 21.5",
-    "set mqtt2_zigbee_plug undefined -90 <- -90",
-    "set mqtt2_zigbee_plug undefined 90 <- 90",
-    "set mqtt2_zigbee_plug undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -54797,15 +53850,7 @@ exports[`switch/name-with-underscores-and-umlauts > sends commands 1`] = `
   "On": [
     "set EG_Kueche_Licht_1 on <- true 1",
     "set EG_Kueche_Licht_1 off <- false 0",
-    "set EG_Kueche_Licht_1 undefined 2 <- 2",
-    "set EG_Kueche_Licht_1 undefined 3 <- 3",
-    "set EG_Kueche_Licht_1 undefined 10 <- 10",
-    "set EG_Kueche_Licht_1 undefined 50 <- 50",
-    "set EG_Kueche_Licht_1 undefined 100 <- 100",
-    "set EG_Kueche_Licht_1 undefined 21.5 <- 21.5",
-    "set EG_Kueche_Licht_1 undefined -90 <- -90",
-    "set EG_Kueche_Licht_1 undefined 90 <- 90",
-    "set EG_Kueche_Licht_1 undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -55002,18 +54047,10 @@ exports[`switch/reachable > sends commands 1`] = `
   "On": [
     "set reachable on <- true 1",
     "set reachable off <- false 0",
-    "set reachable undefined 2 <- 2",
-    "set reachable undefined 3 <- 3",
-    "set reachable undefined 10 <- 10",
-    "set reachable undefined 50 <- 50",
-    "set reachable undefined 100 <- 100",
-    "set reachable undefined 21.5 <- 21.5",
-    "set reachable undefined -90 <- -90",
-    "set reachable undefined 90 <- 90",
-    "set reachable undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
   "Reachable": [
-    "set reachable undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
 }
 `;
@@ -55200,15 +54237,7 @@ exports[`switch/siro > sends commands 1`] = `
   "On": [
     "set siro on <- true 1",
     "set siro off <- false 0",
-    "set siro undefined 2 <- 2",
-    "set siro undefined 3 <- 3",
-    "set siro undefined 10 <- 10",
-    "set siro undefined 50 <- 50",
-    "set siro undefined 100 <- 100",
-    "set siro undefined 21.5 <- 21.5",
-    "set siro undefined -90 <- -90",
-    "set siro undefined 90 <- 90",
-    "set siro undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -55392,15 +54421,7 @@ exports[`switch/wol > sends commands 1`] = `
   "On": [
     "set wol on <- true 1",
     "set wol off <- false 0",
-    "set wol undefined 2 <- 2",
-    "set wol undefined 3 <- 3",
-    "set wol undefined 10 <- 10",
-    "set wol undefined 50 <- 50",
-    "set wol undefined 100 <- 100",
-    "set wol undefined 21.5 <- 21.5",
-    "set wol undefined -90 <- -90",
-    "set wol undefined 90 <- 90",
-    "set wol undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -55613,20 +54634,12 @@ exports[`switch/zwave-firmware > is detected 1`] = `
 exports[`switch/zwave-firmware > sends commands 1`] = `
 {
   "FirmwareRevision": [
-    "set zwave_firmware undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "On": [
     "set zwave_firmware on <- true 1",
     "set zwave_firmware off <- false 0",
-    "set zwave_firmware undefined 2 <- 2",
-    "set zwave_firmware undefined 3 <- 3",
-    "set zwave_firmware undefined 10 <- 10",
-    "set zwave_firmware undefined 50 <- 50",
-    "set zwave_firmware undefined 100 <- 100",
-    "set zwave_firmware undefined 21.5 <- 21.5",
-    "set zwave_firmware undefined -90 <- -90",
-    "set zwave_firmware undefined 90 <- 90",
-    "set zwave_firmware undefined 359 <- 359",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
 }
 `;
@@ -56130,16 +55143,16 @@ exports[`thermostat/comet-dect > is detected 1`] = `
 exports[`thermostat/comet-dect > sends commands 1`] = `
 {
   "BatteryLevel": [
-    "set comet_dect undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentHeatingCoolingState": [
-    "set comet_dect undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set comet_dect undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "StatusLowBattery": [
-    "set comet_dect undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHeatingCoolingState": [
     "(nothing) <- 1",
@@ -56652,16 +55665,16 @@ exports[`thermostat/cul_hm-rt > is detected 1`] = `
 exports[`thermostat/cul_hm-rt > sends commands 1`] = `
 {
   "CurrentHeatingCoolingState": [
-    "set cul_hm_rt undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set cul_hm_rt undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F12E-079E-48FF-8F27-9C2605A29F52": [
-    "set cul_hm_rt undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "StatusLowBattery": [
-    "set cul_hm_rt undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHeatingCoolingState": [
     "(nothing) <- 1",
@@ -57130,13 +56143,13 @@ exports[`thermostat/cul_hm-rt-valve-closed > is detected 1`] = `
 exports[`thermostat/cul_hm-rt-valve-closed > sends commands 1`] = `
 {
   "CurrentHeatingCoolingState": [
-    "set cul_hm_rt_valve_closed undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set cul_hm_rt_valve_closed undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F12E-079E-48FF-8F27-9C2605A29F52": [
-    "set cul_hm_rt_valve_closed undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHeatingCoolingState": [
     "(nothing) <- 1",
@@ -57696,33 +56709,25 @@ exports[`thermostat/cul_hm-tc > is detected 1`] = `
 exports[`thermostat/cul_hm-tc > sends commands 1`] = `
 {
   "CurrentHeatingCoolingState": [
-    "set cul_hm_tc undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentRelativeHumidity": [
-    "set cul_hm_tc undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set cul_hm_tc undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F12E-079E-48FF-8F27-9C2605A29F52": [
-    "set cul_hm_tc undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "StatusLowBattery": [
-    "set cul_hm_tc undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHeatingCoolingState": [
-    "set cul_hm_tc undefined true <- true",
-    "set cul_hm_tc undefined false <- false",
+    "(nothing) <- true false 10 50 100 21.5 -90 90 359",
     "set cul_hm_tc mode holiday_short <- 0",
     "set cul_hm_tc mode manual <- 1 2",
     "set cul_hm_tc mode auto <- 3",
-    "set cul_hm_tc undefined 10 <- 10",
-    "set cul_hm_tc undefined 50 <- 50",
-    "set cul_hm_tc undefined 100 <- 100",
-    "set cul_hm_tc undefined 21.5 <- 21.5",
-    "set cul_hm_tc undefined -90 <- -90",
-    "set cul_hm_tc undefined 90 <- 90",
-    "set cul_hm_tc undefined 359 <- 359",
   ],
   "TargetTemperature": [
     "set cul_hm_tc desired-temp true <- true",
@@ -58156,10 +57161,10 @@ exports[`thermostat/generic-without-set > is detected 1`] = `
 exports[`thermostat/generic-without-set > sends commands 1`] = `
 {
   "CurrentHeatingCoolingState": [
-    "set generic_without_set undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set generic_without_set undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHeatingCoolingState": [
     "(nothing) <- 1",
@@ -58648,16 +57653,16 @@ exports[`thermostat/max-heating > is detected 1`] = `
 exports[`thermostat/max-heating > sends commands 1`] = `
 {
   "CurrentHeatingCoolingState": [
-    "set max_heating undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set max_heating undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F12E-079E-48FF-8F27-9C2605A29F52": [
-    "set max_heating undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "StatusLowBattery": [
-    "set max_heating undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHeatingCoolingState": [
     "(nothing) <- 1",
@@ -59134,13 +58139,13 @@ exports[`thermostat/pid20 > is detected 1`] = `
 exports[`thermostat/pid20 > sends commands 1`] = `
 {
   "CurrentHeatingCoolingState": [
-    "set pid20 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set pid20 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "E863F12E-079E-48FF-8F27-9C2605A29F52": [
-    "set pid20 undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHeatingCoolingState": [
     "(nothing) <- 1",
@@ -59564,10 +58569,10 @@ exports[`thermostat/subtype-with-measured > is detected 1`] = `
 exports[`thermostat/subtype-with-measured > sends commands 1`] = `
 {
   "CurrentHeatingCoolingState": [
-    "set subtype_with_measured undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "CurrentTemperature": [
-    "set subtype_with_measured undefined 1 <- 1",
+    "(nothing) <- 1",
   ],
   "TargetHeatingCoolingState": [
     "(nothing) <- 1",

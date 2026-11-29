@@ -172,6 +172,8 @@ inverted. The command is then the first of these that applies:
 2. the entry of `cmds` for the value
 3. `<cmd> <value>`
 
+Without a `cmd`, a value that none of `cmdOn`, `cmdOff` and `cmds` knows sends nothing.
+
 Things to know:
 
 - A device named in the mapping (`<device>:<reading>`) also receives the command.
