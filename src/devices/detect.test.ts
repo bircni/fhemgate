@@ -97,6 +97,18 @@ describe('detectMappings', () => {
     expect(target.mappings).toHaveProperty('HoldPosition');
   });
 
+  it('stops a HMCCU blind it knows from its ccurole without genericDeviceType', () => {
+    const { target } = detect({
+      Internals: { NAME: 'dev', TYPE: 'HMCCUCHN', ccutype: 'HmIP-BROLL', ccurole: 'SHUTTER_VIRTUAL_RECEIVER' },
+      Readings: { '4.LEVEL': { Value: '0.5' } },
+      PossibleSets: 'up down stop datapoint',
+    });
+
+    expect(target.service_name).toBe('blind');
+    expect(target.mappings.TargetPosition).toMatchObject({ reading: '4.LEVEL', cmd: 'datapoint 4.LEVEL' });
+    expect(target.mappings.HoldPosition).toMatchObject({ cmdOn: 'stop' });
+  });
+
   it('shows the measured VOLTAGE of a HMCCU power meter, not the operating voltage hmccu calls voltage', () => {
     const meter = {
       Internals: { NAME: 'dev', TYPE: 'HMCCUDEV', ccutype: 'HmIP-FSM' },

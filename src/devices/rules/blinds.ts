@@ -92,7 +92,16 @@ function holdPosition2stop(_mapping: Mapping, hold: unknown): number | undefined
 export const blind: Rule = ({ s, target, genericType, isHMCCU }) => {
   // a DUOFERN or SOMFY device that is set to a position is a blind without being told so, unless the user says what else it is
   const shutter = genericType === undefined && shutterModules.has(s.Internals.TYPE) && /(^| )position\b/.test(s.PossibleSets);
-  if (!shutter && genericType !== 'blind' && s.Internals.type !== 'blind' && s.Attributes.subType !== 'blind' && s.Attributes.subType !== 'blindActuator') {
+  // the HMCCU rule recognises a blind from its ccurole or ccutype and does not need the user to say so
+  const hmccuBlind = isHMCCU && target.service_name === 'blind';
+  if (
+    !shutter &&
+    !hmccuBlind &&
+    genericType !== 'blind' &&
+    s.Internals.type !== 'blind' &&
+    s.Attributes.subType !== 'blind' &&
+    s.Attributes.subType !== 'blindActuator'
+  ) {
     return false;
   }
 
