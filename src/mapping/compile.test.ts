@@ -199,6 +199,19 @@ describe('prepareMappings', () => {
     expect(commandFor({ device: 'dev', mappings: {}, log: inverted.log as PreparedMapping['log'] }, inverted as PreparedMapping, 30)).toBe('set dev level 70');
   });
 
+  it('scales a reading with only max to the largest value of the characteristic, in both directions', () => {
+    const mapping: Mapping = { reading: 'level', cmd: 'level', max: 255 };
+    const own: Mapping = { reading: 'level', cmd: 'level', max: 1, maxValue: 50 };
+
+    prepare({ Brightness: mapping, 'Lightbulb#Brightness': own });
+
+    expect(mapping.maxValue).toBe(100);
+    expect(reading2homekit(mapping as PreparedMapping, '127')).toBe(50);
+    expect(reading2homekit(mapping as PreparedMapping, '255')).toBe(100);
+    expect(commandFor({ device: 'dev', mappings: {}, log: mapping.log as PreparedMapping['log'] }, mapping as PreparedMapping, 100)).toBe('set dev level 255');
+    expect(own.maxValue).toBe(50);
+  });
+
   it('turns a value for on or off that the JSON form gives as a number into text', () => {
     const on: Mapping = { reading: 'state', valueOn: 1, cmdOn: '1', cmdOff: '0' } as unknown as Mapping;
     const off: Mapping = { reading: 'state', valueOff: 0, cmdOn: '1', cmdOff: '0' } as unknown as Mapping;
