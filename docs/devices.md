@@ -198,9 +198,10 @@ readings of CUL_HM, so HomeMatic IP devices are detected automatically:
   from -90 (slats closed) to 90 (slats open). It is read from the state channel and set on the
   control channel (`cd=` in the definition of a HMCCUDEV, as HmIP-DRBLI4 has). Use
   `homebridgeMapping` for blinds with vertical slats.
-- The type is taken from the internal or attribute `ccurole`, then from `ccutype`, then from the
-  datapoints that are there. Set `genericDeviceType` if the result is wrong. Besides the usual
-  values, `motion`, `presence`, `smoke` and `leak` are understood for these devices.
+- The type is taken from the channel roles in the internals `ccurolectrl` and `ccurolestate`
+  (or the internal or attribute `ccurole`), then from `ccutype`, then from the datapoints that
+  are there. Set `genericDeviceType` if the result is wrong. Besides the usual values,
+  `motion`, `presence`, `smoke` and `leak` are understood for these devices.
 - A bare `STATE` or `LEVEL` datapoint is only taken for an actuator if the device also has a
   command to set it, so sensors do not become switches.
 - The target temperature of a thermostat ranges from 4.5 to 30.5 degrees in steps of 0.5. The

@@ -177,7 +177,12 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
   const sets = s.PossibleSets || '';
 
   const ccutype = s.Internals.ccutype || '';
-  const ccurole = (s.Internals.ccurole || s.Attributes.ccurole || '').toUpperCase();
+  // hmccu 5 sets the roles of the state and control channel as ccurolestate and ccurolectrl.
+  // ccurole is kept for older versions and for setting the role by hand
+  const ccurole = [s.Internals.ccurole || s.Attributes.ccurole, s.Internals.ccurolectrl, s.Internals.ccurolestate]
+    .filter((role, i, roles): role is string => Boolean(role) && roles.indexOf(role) === i)
+    .join(',')
+    .toUpperCase();
 
   const hasOnOff = Boolean(sets.match(/(^| )on\b/) && sets.match(/(^| )off\b/));
 

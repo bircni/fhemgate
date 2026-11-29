@@ -1,5 +1,6 @@
 // datapoint lookup and service type detection for HMCCUCHN/HMCCUDEV devices
 import { describe, it } from 'vitest';
+import { fixtureDevice } from '../support/devices.ts';
 import { check, device, mappingsFor } from '../support/ported.ts';
 import { customUUIDs, hmccu } from '../support/subject.ts';
 
@@ -251,6 +252,36 @@ describe('datapoint lookup and service type detection for HMCCUCHN/HMCCUDEV devi
     );
     check('an explicit switch role wins without on/off', role.handled === true);
     check('  and writes the datapoint', role.accessory.mappings.On.cmdOn === 'datapoint 3.STATE true', role.accessory.mappings.On.cmdOn);
+  });
+
+  it('takes the type from the ccurolectrl and ccurolestate roles that hmccu 5 sets', () => {
+    // captured devices without genericDeviceType and with a ccutype the type rules do not know:
+    // only the channel roles tell what they are
+    const blind = mappingsFor(
+      fixtureDevice('hmccu/captured/hmip-drbli4-1', (d) => {
+        delete d.Attributes.genericDeviceType;
+        d.Internals.ccutype = 'HmIPW-DRBL4';
+      }),
+    );
+    check('wired blind actuator is a blind', blind.handled === true && blind.accessory.service_name === 'blind', blind.accessory.service_name);
+    check('  with a target position', !!blind.accessory.mappings.TargetPosition);
+    check('  and no brightness', !blind.accessory.mappings.Brightness);
+
+    const contact = mappingsFor(
+      fixtureDevice('hmccu/captured/hmip-swdo-2', (d) => {
+        d.Internals.ccutype = 'HM-Sec-SC-2';
+      }),
+    );
+    check('classic window contact is a contact', contact.handled === true && contact.accessory.service_name === 'contact', contact.accessory.service_name);
+
+    const plug = mappingsFor(
+      device({
+        Internals: { NAME: 'CtrlSw', ccutype: 'HmIP-XYZ', ccurolectrl: 'SWITCH_VIRTUAL_RECEIVER', ccurolestate: 'SWITCH_TRANSMITTER' },
+        Readings: { '3.STATE': 'false' },
+        PossibleSets: 'datapoint',
+      }),
+    );
+    check('switch role from ccurolectrl', plug.handled === true && plug.accessory.service_name === 'switch', plug.accessory.service_name);
   });
 
   it('reading lookup is independent of ccureadingformat', () => {
