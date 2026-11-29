@@ -158,6 +158,8 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
       const minutes = Math.round(milliseconds / 60000);
       connection.log.debug('longpoll: nothing arrived for ' + minutes + ' minutes, asking fhem if it is there');
 
+      // what arrived until fhem is asked. when more arrives before it answers, the long poll is alive.
+      const receivedBefore = status.received_total;
       const probe = commandUrl(connection.base_url, '{1}', state.csrfToken[connection.base_url]);
       getText(probe, { ...requestOptions(connection), timeout: LONGPOLL_PROBE_TIMEOUT }, (err, response) => {
         if (response) {
@@ -165,6 +167,10 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
         }
         if (!status.connected || request !== current.get(status)) {
           // the long poll ended or was replaced while fhem was asked
+          return;
+        }
+        if (status.received_total !== receivedBefore) {
+          connection.log.debug('longpoll: something arrived while fhem was asked, the long poll stays open');
           return;
         }
 
