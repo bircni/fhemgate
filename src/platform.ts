@@ -28,8 +28,8 @@ export interface Plugin {
   debugServers: Map<number, Server>;
   /** what each device was first published as */
   identities?: IdentityStore;
-  /** whether a platform was created already. homebridge runs a dynamic platform once per bridge. */
-  platformCreated?: boolean;
+  /** the platform that publishes, the one created first. homebridge runs a dynamic platform once per bridge. */
+  platform?: FhemPlatform;
 }
 
 /**
@@ -123,10 +123,10 @@ export class FhemPlatform implements DynamicPlatformPlugin {
 
     this.#uuidPrefix = uuidPrefixOf(config.migrateFrom);
 
-    // homebridge 2 refuses a second entry itself. homebridge 1 would hand all accessories it kept
-    // to the last one, and the others would publish theirs again.
-    const second = plugin.platformCreated === true;
-    plugin.platformCreated = true;
+    // homebridge 2 refuses a second entry itself. homebridge 1 creates each, and hands all
+    // accessories it kept to the last one: they are passed on to the first, which publishes.
+    const second = plugin.platform !== undefined;
+    plugin.platform ??= this;
     if (second) {
       log.error(
         'there is another fhemgate platform on this bridge. this one publishes nothing: merge them into one entry with connections, see docs/configuration.md.',
@@ -206,6 +206,11 @@ export class FhemPlatform implements DynamicPlatformPlugin {
 
   /** homebridge restored an accessory it kept from the start before */
   configureAccessory(accessory: PlatformAccessory<AccessoryContext>): void {
+    const publishing = this.#plugin.platform;
+    if (publishing !== undefined && publishing !== this) {
+      publishing.configureAccessory(accessory);
+      return;
+    }
     this.#cached.set(accessory.UUID, accessory);
     answerNotResponding(accessory, this.api.hap);
   }
