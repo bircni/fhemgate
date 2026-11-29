@@ -86,7 +86,7 @@ right colour in HomeKit after it was set as xy colour or as colour temperature.
 | Device has | Becomes | Details |
 | --- | --- | --- |
 | `set on` and `set off` | switch | off when `state` matches `off` in any case, `A0` or `000000`, on otherwise |
-| attribute `setList` with exactly two commands | switch | the first command switches on, the second off; on when `state` is the first. A FHEMWEB widget on a command (`on:noArg`) is left out |
+| attribute `setList` with exactly two commands | switch | the first command switches on, the second off; on when `state` is the first. A FHEMWEB widget on a command (`on:noArg`) is left out. Also a light or an outlet by `genericDeviceType`, but no sensor |
 | type `SONOSPLAYER` | switch | on while `transportState` is `PLAYING`; `set play` and `set pause` |
 | type `harmony`, the hub | one switch per activity | on while `activity` is that activity; `set activity <name>` and `set off` |
 | type `harmony`, a device of the hub | not published | with a `genericDeviceType`: on from `power`, `set on` and `set off` |

@@ -172,6 +172,26 @@ describe('a switch with a setList of two commands', () => {
     expect(target.service_name).toBe('switch');
     expect(target.mappings.On).toEqual({ reading: 'state', valueOn: 'auf', cmdOn: 'auf', cmdOff: 'zu' });
   });
+
+  it.each(['light', 'outlet'])('is switched with them when its genericDeviceType is %s', (genericDeviceType) => {
+    const { target, s } = detect({ PossibleSets: 'ein aus', Attributes: { setList: 'ein aus', genericDeviceType }, Readings: { state: { Value: 'ein' } } });
+    reviseMappings(target, s);
+
+    expect(target.service_name).toBe(genericDeviceType);
+    expect(target.mappings.On).toEqual({ reading: 'state', valueOn: 'ein', cmdOn: 'ein', cmdOff: 'aus' });
+  });
+
+  it.each(['contact', 'thermometer', 'security'])('gives no switch to a %s', (genericDeviceType) => {
+    const { target, s } = detect({
+      PossibleSets: 'open closed',
+      Attributes: { setList: 'open closed', genericDeviceType },
+      Readings: { state: { Value: 'open' } },
+    });
+    reviseMappings(target, s);
+
+    expect(target.service_name).toBe(genericDeviceType);
+    expect(target.mappings).not.toHaveProperty('On');
+  });
 });
 
 describe('a garage door', () => {
