@@ -182,8 +182,9 @@ export class FhemServer {
         if (d.totalResultsReturned === 1) {
           this.siri_device = (d.Results[0] as { Name: string }).Name;
           this.log.info('siri device is ' + this.siri_device);
-          // the name of this internal is what the siri module of fhem looks for
-          this.execute('{$defs{' + this.siri_device + '}->{"homebridge-fhem version"} = "' + version + '"}');
+          // the name of this internal is what the siri module of fhem looks for. the name is quoted,
+          // as perl reads an unquoted one with a dot in it as two words put together.
+          this.execute('{$defs{"' + this.siri_device + '"}->{"homebridge-fhem version"} = "' + version + '"}');
         } else {
           this.log.warn('no siri device found. please define it.');
         }

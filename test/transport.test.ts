@@ -135,10 +135,22 @@ describe('connecting', () => {
     });
     world = createWorld();
     const platform = world.platform({ server: '127.0.0.1', port: fhem.port });
-    await waitFor(() => fhem.commands.some((cmd) => cmd.startsWith('{$defs{siri}')), 'the version to be noted');
+    await waitFor(() => fhem.commands.some((cmd) => cmd.startsWith('{$defs{"siri"}')), 'the version to be noted');
 
     expect(platform.servers[0]?.siri_device).toBe('siri');
-    expect(fhem.commands.at(-1)).toMatch(/^\{\$defs\{siri\}->\{"homebridge-fhem version"\} = "\d+\.\d+\.\d+.*"\}$/);
+    expect(fhem.commands.at(-1)).toMatch(/^\{\$defs\{"siri"\}->\{"homebridge-fhem version"\} = "\d+\.\d+\.\d+.*"\}$/);
+  });
+
+  it('quotes the name of a siri device with a dot in it', async () => {
+    fhem = await startFakeFhem({
+      answer: (cmd) => (cmd === 'jsonlist2 TYPE=siri' ? { body: JSON.stringify({ Results: [{ Name: 'siri.dev' }], totalResultsReturned: 1 }) } : undefined),
+    });
+    world = createWorld();
+    const platform = world.platform({ server: '127.0.0.1', port: fhem.port });
+    await waitFor(() => fhem.commands.some((cmd) => cmd.startsWith('{$defs{')), 'the version to be noted');
+
+    expect(platform.servers[0]?.siri_device).toBe('siri.dev');
+    expect(fhem.commands.at(-1)).toMatch(/^\{\$defs\{"siri\.dev"\}->\{"homebridge-fhem version"\} = "[^"]+"\}$/);
   });
 
   it('uses the webname, and https when ssl is set', () => {
@@ -950,7 +962,7 @@ describe('reconnecting', () => {
       answer: (cmd) => (cmd === 'jsonlist2 TYPE=siri' ? { body: JSON.stringify({ Results: [{ Name: 'siri' }], totalResultsReturned: 1 }) } : undefined),
     });
     expect(platform.servers[0]?.siri_device).toBe('siri');
-    await waitFor(() => fhem.commands.some((cmd) => cmd.startsWith('{$defs{siri}')), 'the version to be noted');
+    await waitFor(() => fhem.commands.some((cmd) => cmd.startsWith('{$defs{"siri"}')), 'the version to be noted');
 
     fhem.endStreams();
     await waitFor(() => fhem.commands.filter((cmd) => cmd.startsWith('{AttrVal')).length === 2, 'the second check');
@@ -958,7 +970,7 @@ describe('reconnecting', () => {
     await new Promise((resolve) => setTimeout(resolve, 50));
 
     expect(fhem.commands.filter((cmd) => cmd === 'jsonlist2 TYPE=siri')).toHaveLength(1);
-    expect(fhem.commands.filter((cmd) => cmd.startsWith('{$defs{siri}'))).toHaveLength(1);
+    expect(fhem.commands.filter((cmd) => cmd.startsWith('{$defs{"siri"}'))).toHaveLength(1);
   });
 
   it('keeps trying to reach a fhem it never reached', async () => {
