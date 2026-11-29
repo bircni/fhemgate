@@ -16,30 +16,57 @@ const actuation = (reading: string): Mapping => ({
 
 /**
  * the range of the target temperature from the widget of its set command, as the regular
- * expressions below match it: the widget's name in the second group, its values in the third.
- * a slider is `slider,<min>,<step>,<max>`, anything else a list of all values. a list may hold
- * words, like `off` and `on` at its ends, and only its numbers give the range.
+ * expressions below match it: the whole widget in the second group, its values in the third.
+ * a slider is `slider,<min>,<step>,<max>` and selectnumbers `selectnumbers,<min>,<step>,<max>,...`,
+ * a knob names them as `min:<min>,max:<max>,step:<step>`, anything else is a list of all values.
+ * a list may hold words, like `off` and `on` at its ends, and only its numbers give the range.
+ * its step is the smallest gap between them, so the order of the list does not matter.
  */
 function temperatureRange(targetTemperature: Mapping, match: RegExpMatchArray): void {
   if (!match[3]) {
     return;
   }
 
+  const widget = match[2] as string;
   const values = match[3].split(',');
-  if ((match[2] as string).match(/slider/)) {
+  if (/slider|selectnumbers/.test(widget)) {
     targetTemperature.minValue = parseFloat(values[0] as string);
     targetTemperature.maxValue = parseFloat(values[2] as string);
     targetTemperature.minStep = parseFloat(values[1] as string);
     return;
   }
 
-  const numbers = values.filter((value) => /^-?\d+(\.\d+)?$/.test(value)).map((value) => parseFloat(value));
-  if (numbers.length) {
-    targetTemperature.minValue = Math.min(...numbers);
-    targetTemperature.maxValue = Math.max(...numbers);
+  if (/knob/.test(widget)) {
+    const option = (name: string) => {
+      const value = widget.match(new RegExp(`[:,]${name}:(-?\\d+(\\.\\d+)?)`));
+      return value ? parseFloat(value[1] as string) : undefined;
+    };
+    const [minValue, maxValue, minStep] = [option('min'), option('max'), option('step')];
+    if (minValue !== undefined) {
+      targetTemperature.minValue = minValue;
+    }
+    if (maxValue !== undefined) {
+      targetTemperature.maxValue = maxValue;
+    }
+    if (minStep !== undefined && minStep > 0) {
+      targetTemperature.minStep = minStep;
+    }
+    return;
   }
-  if (numbers.length > 1) {
-    targetTemperature.minStep = (numbers[1] as number) - (numbers[0] as number);
+
+  const numbers = values
+    .filter((value) => /^-?\d+(\.\d+)?$/.test(value))
+    .map((value) => parseFloat(value))
+    .sort((a, b) => a - b);
+  if (numbers.length) {
+    targetTemperature.minValue = numbers[0] as number;
+    targetTemperature.maxValue = numbers[numbers.length - 1] as number;
+  }
+  // rounded, so 20.1 - 20.0 gives 0.1 and not 0.10000000000000142
+  const gaps = numbers.slice(1).map((value, index) => Math.round((value - (numbers[index] as number)) * 1e6) / 1e6);
+  const minStep = Math.min(...gaps.filter((gap) => gap > 0));
+  if (Number.isFinite(minStep)) {
+    targetTemperature.minStep = minStep;
   }
 }
 

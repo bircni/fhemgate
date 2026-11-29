@@ -1483,6 +1483,29 @@ describe('the range of the target temperature of a thermostat', () => {
   it('comes from the numbers of a desired-temp list that has words at its ends', () => {
     expect(range('desired-temp:off,6.0,6.5,7.0,29.5,30.0,on', 'desired-temp')).toMatchObject({ minValue: 6, maxValue: 30, minStep: 0.5 });
   });
+
+  it('comes from min, step and max of a selectnumbers widget', () => {
+    expect(range('desired-temp:selectnumbers,4.5,0.5,30.5,1,lin', 'desired-temp')).toMatchObject({ minValue: 4.5, maxValue: 30.5, minStep: 0.5 });
+  });
+
+  it('comes from the options of a knob widget', () => {
+    expect(range('desired-temp:knob,min:5,max:30,step:0.5,linecap:round', 'desired-temp')).toMatchObject({ minValue: 5, maxValue: 30, minStep: 0.5 });
+  });
+
+  it('has a positive step for a list in descending order', () => {
+    expect(range('desired-temp:30.0,29.5,29.0,5.0', 'desired-temp')).toMatchObject({ minValue: 5, maxValue: 30, minStep: 0.5 });
+  });
+
+  it('keeps the target temperature of a selectnumbers widget on its half degrees', () => {
+    const world = createWorld();
+    const heating = device({
+      Internals: { NAME: 'heating' },
+      Readings: { 'desired-temp': '22', temperature: '19.5' },
+      PossibleSets: 'desired-temp:selectnumbers,4.5,0.5,30.5,1,lin',
+    });
+    const service = serviceOf(world.accessory(heating).getServices(), 'Thermostat');
+    expect(characteristicOf(service, Characteristic.TargetTemperature).value).toBe(22);
+  });
 });
 
 describe('a set command that starts with desired', () => {
