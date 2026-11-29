@@ -4293,7 +4293,7 @@ exports[`color/hue-color-ct > converts readings 1`] = `
     "8 <- "1500"",
   ],
   "On": [
-    "null <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0 <- "0" "0.35" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
@@ -4817,7 +4817,8 @@ exports[`color/hue-color-ct > updates characteristics 1`] = `
     "Hue=1 <- "100"",
   ],
   "hue_color_ct-onoff": [
-    "On=false <- "on" "off" "0" "50" "100" "21.5" "closed" "open" "ff8000" """,
+    "On=1 <- "on" "off"",
+    "On=false <- "0" "50" "100" "21.5" "closed" "open" "ff8000" """,
     "On=true <- "1"",
   ],
   "hue_color_ct-reachable": [
@@ -4856,7 +4857,7 @@ exports[`color/hue-color-hs-off > converts readings 1`] = `
     "8 <- "1500"",
   ],
   "On": [
-    "null <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0 <- "0" "0.35" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
@@ -5269,7 +5270,8 @@ exports[`color/hue-color-hs-off > updates characteristics 1`] = `
     "Hue=1 <- "100"",
   ],
   "hue_color_hs_off-onoff": [
-    "On=false <- "on" "off" "0" "50" "100" "21.5" "closed" "open" "ff8000" """,
+    "On=0 <- "on" "off"",
+    "On=false <- "0" "50" "100" "21.5" "closed" "open" "ff8000" """,
     "On=true <- "1"",
   ],
   "hue_color_hs_off-reachable": [
@@ -5311,7 +5313,7 @@ exports[`color/hue-color-xy > converts readings 1`] = `
     "8 <- "1500"",
   ],
   "On": [
-    "null <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0 <- "0" "0.35" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
@@ -5835,7 +5837,8 @@ exports[`color/hue-color-xy > updates characteristics 1`] = `
     "Hue=1 <- "100"",
   ],
   "hue_color_xy-onoff": [
-    "On=false <- "on" "off" "0" "50" "100" "21.5" "closed" "open" "ff8000" """,
+    "On=1 <- "on" "off"",
+    "On=false <- "0" "50" "100" "21.5" "closed" "open" "ff8000" """,
     "On=true <- "1"",
   ],
   "hue_color_xy-reachable": [
@@ -5883,7 +5886,7 @@ exports[`color/hue-group > converts readings 1`] = `
     "-5 <- "-5"",
   ],
   "On": [
-    "null <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0 <- "0" "0.35" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
@@ -6230,7 +6233,8 @@ exports[`color/hue-group > updates characteristics 1`] = `
     "Hue=22 <- "21.5" "closed" "open" "ff8000" """,
   ],
   "hue_group-onoff": [
-    "On=false <- "on" "off" "0" "50" "100" "21.5" "closed" "open" "ff8000" """,
+    "On=1 <- "on" "off"",
+    "On=false <- "0" "50" "100" "21.5" "closed" "open" "ff8000" """,
     "On=true <- "1"",
   ],
   "hue_group-sat": [
@@ -6257,7 +6261,7 @@ exports[`color/hue-white > converts readings 1`] = `
     "-2 <- "-5"",
   ],
   "On": [
-    "null <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0 <- "0" "0.35" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
@@ -6510,7 +6514,8 @@ exports[`color/hue-white > updates characteristics 1`] = `
     "Brightness=8 <- "21.5" "closed" "open" "ff8000"",
   ],
   "hue_white-onoff": [
-    "On=false <- "on" "off" "0" "50" "100" "21.5" "closed" "open" "ff8000" """,
+    "On=1 <- "on" "off"",
+    "On=false <- "0" "50" "100" "21.5" "closed" "open" "ff8000" """,
     "On=true <- "1"",
   ],
   "hue_white-reachable": [
@@ -11755,7 +11760,7 @@ exports[`garage/generic-garage-setlist > updates characteristics 1`] = `
 exports[`hmccu/captured/elv-sh-cth-1 > converts readings 1`] = `
 {
   "CurrentRelativeHumidity": [
-    "null <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0 <- "0" "0.35" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
@@ -11785,7 +11790,7 @@ exports[`hmccu/captured/elv-sh-cth-1 > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
@@ -12120,7 +12125,7 @@ exports[`hmccu/captured/elv-sh-cth-1 > updates characteristics 1`] = `
 exports[`hmccu/captured/elv-sh-cth-2 > converts readings 1`] = `
 {
   "CurrentRelativeHumidity": [
-    "null <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0 <- "0" "0.35" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
@@ -12150,7 +12155,7 @@ exports[`hmccu/captured/elv-sh-cth-2 > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
@@ -21464,7 +21469,7 @@ exports[`hmccu/captured/hmip-swdo-2 > updates characteristics 1`] = `
 exports[`hmccu/captured/hmip-swo-pr-1 > converts readings 1`] = `
 {
   "CurrentRelativeHumidity": [
-    "null <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0 <- "0" "0.35" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
@@ -21494,7 +21499,7 @@ exports[`hmccu/captured/hmip-swo-pr-1 > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
   "StatusLowBattery": [
@@ -33523,7 +33528,7 @@ exports[`mapping/clear-one-characteristic > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
 }
@@ -40155,7 +40160,7 @@ exports[`mapping/other-device > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
   "On": [
@@ -41849,7 +41854,7 @@ exports[`mapping/thermostat-states > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
   "TargetHeatingCoolingState": [
@@ -41861,7 +41866,7 @@ exports[`mapping/thermostat-states > converts readings 1`] = `
     "4.5 <- "off" "0" "1" "2" "3" "-5" "0.35" "000000" "0.4573,0.41"",
     "20 <- "20"",
     "21.5 <- "21.5"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
 }
 `;
@@ -42495,7 +42500,7 @@ exports[`mapping/valid-numbers > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
 }
@@ -42903,7 +42908,7 @@ exports[`mapping/valid-values > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
 }
@@ -43532,7 +43537,7 @@ exports[`mapping/values-and-cmds > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
   "TargetHeatingCoolingState": [
@@ -43557,7 +43562,7 @@ exports[`mapping/values-and-cmds > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
 }
@@ -43970,7 +43975,7 @@ exports[`mapping/values-as-numbers > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
 }
@@ -47466,7 +47471,7 @@ exports[`sensor/cul_hm-measured-temp > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
   "StatusLowBattery": [
@@ -48029,7 +48034,7 @@ exports[`sensor/cul_hm-threestate > updates characteristics 1`] = `
 exports[`sensor/cul_ws-temp-humidity > converts readings 1`] = `
 {
   "CurrentRelativeHumidity": [
-    "null <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0 <- "0" "0.35" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
@@ -48059,7 +48064,7 @@ exports[`sensor/cul_ws-temp-humidity > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
 }
@@ -49330,7 +49335,7 @@ exports[`sensor/hm-sen-li-o > updates characteristics 1`] = `
 exports[`sensor/humidity-only > converts readings 1`] = `
 {
   "CurrentRelativeHumidity": [
-    "null <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0 <- "0" "0.35" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
@@ -50361,7 +50366,7 @@ exports[`sensor/netatmo-co2 > converts readings 1`] = `
     "0.4573 <- "0.4573,0.41"",
   ],
   "CurrentRelativeHumidity": [
-    "null <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0 <- "0" "0.35" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
@@ -50391,7 +50396,7 @@ exports[`sensor/netatmo-co2 > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
   "E863F10F-079E-48FF-8F27-9C2605A29F52": [
@@ -51166,7 +51171,7 @@ exports[`sensor/zwave-multisensor > converts readings 1`] = `
     "0.4573 <- "0.4573,0.41"",
   ],
   "CurrentRelativeHumidity": [
-    "null <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0 <- "0" "0.35" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
@@ -51196,7 +51201,7 @@ exports[`sensor/zwave-multisensor > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
   "FirmwareRevision": [
@@ -55661,7 +55666,7 @@ exports[`thermostat/comet-dect > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
   "StatusLowBattery": [
@@ -55720,7 +55725,7 @@ exports[`thermostat/comet-dect > converts readings 1`] = `
     "8 <- "off" "0" "1" "2" "3" "-5" "0.35" "000000" "0.4573,0.41"",
     "20 <- "20"",
     "21.5 <- "21.5"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
 }
 `;
@@ -56140,7 +56145,7 @@ exports[`thermostat/cul_hm-rt > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
   "E863F12E-079E-48FF-8F27-9C2605A29F52": [
@@ -56211,7 +56216,7 @@ exports[`thermostat/cul_hm-rt > converts readings 1`] = `
     "4.5 <- "off" "0" "1" "2" "3" "-5" "0.35" "000000" "0.4573,0.41"",
     "20 <- "20"",
     "21.5 <- "21.5"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
 }
 `;
@@ -56669,7 +56674,7 @@ exports[`thermostat/cul_hm-rt-valve-closed > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
   "E863F12E-079E-48FF-8F27-9C2605A29F52": [
@@ -56735,7 +56740,7 @@ exports[`thermostat/cul_hm-rt-valve-closed > converts readings 1`] = `
     "4.5 <- "off" "0" "1" "2" "3" "-5" "0.35" "000000" "0.4573,0.41"",
     "20 <- "20"",
     "21.5 <- "21.5"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
 }
 `;
@@ -57126,7 +57131,7 @@ exports[`thermostat/cul_hm-tc > converts readings 1`] = `
     "0 <- "0" "000000"",
   ],
   "CurrentRelativeHumidity": [
-    "null <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0 <- "0" "0.35" "000000" "0.4573,0.41"",
     "1 <- "1"",
     "2 <- "2"",
@@ -57156,7 +57161,7 @@ exports[`thermostat/cul_hm-tc > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
   "E863F12E-079E-48FF-8F27-9C2605A29F52": [
@@ -57186,7 +57191,7 @@ exports[`thermostat/cul_hm-tc > converts readings 1`] = `
     "6 <- "off" "0" "1" "2" "3" "-5" "0.35" "000000" "0.4573,0.41"",
     "20 <- "20"",
     "21.5 <- "21.5"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
 }
 `;
@@ -57772,7 +57777,7 @@ exports[`thermostat/generic-without-set > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
   "TargetHeatingCoolingState": [
@@ -58128,7 +58133,7 @@ exports[`thermostat/max-heating > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
   "E863F12E-079E-48FF-8F27-9C2605A29F52": [
@@ -58199,7 +58204,7 @@ exports[`thermostat/max-heating > converts readings 1`] = `
     "5 <- "off" "0" "1" "2" "3" "-5" "0.35" "000000" "0.4573,0.41"",
     "20 <- "20"",
     "21.5 <- "21.5"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
   ],
 }
 `;
@@ -58657,7 +58662,7 @@ exports[`thermostat/pid20 > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
   "E863F12E-079E-48FF-8F27-9C2605A29F52": [
@@ -58734,7 +58739,7 @@ exports[`thermostat/pid20 > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
 }
@@ -59180,7 +59185,7 @@ exports[`thermostat/subtype-with-measured > converts readings 1`] = `
     "21.5 <- "21.5"",
     "-5 <- "-5"",
     "0.35 <- "0.35"",
-    "null <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
   "TargetHeatingCoolingState": [
