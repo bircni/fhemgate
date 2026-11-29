@@ -29,7 +29,8 @@ export function resolveConverter(
     return;
   }
 
-  if (given.match(/^{.*}$/)) {
+  // [\s\S] rather than a dot, so that a body over several lines of the json form is a body too
+  if (/^\{[\s\S]*\}$/.test(given)) {
     if (!allowInline) {
       log.error('  ' + parameter + ': JavaScript in a mapping is refused, as allowInlineFunctions is false for this platform');
     } else {

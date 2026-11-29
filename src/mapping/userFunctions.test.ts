@@ -17,6 +17,13 @@ describe('resolveConverter', () => {
     expect((mapping.reading2homekit as (value: number) => unknown)(2)).toBe(6);
   });
 
+  it('builds a function from source between braces that spans several lines', () => {
+    const mapping: Mapping = { reading2homekit: '{\n  return Math.round(orig / 2.55);\n}' };
+
+    expect(resolve(mapping, 'reading2homekit')).toEqual([]);
+    expect((mapping.reading2homekit as (value: number) => unknown)(255)).toBe(100);
+  });
+
   it('refuses source between braces when it is not allowed, and does not run it', () => {
     const mapping: Mapping = { reading: 'state', reading2homekit: '{globalThis.fhemgateTestRan = true; return 1}' };
 
