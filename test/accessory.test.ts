@@ -1684,3 +1684,34 @@ describe('what docs/troubleshooting.md recommends', () => {
     expect(world.sent).toEqual(['set blind down', 'set blind go-my', 'set blind up']);
   });
 });
+
+describe('a readOnly mapping of a characteristic of hap', () => {
+  it('takes the write permission from it', () => {
+    const world = createWorld();
+    const shown = device({
+      Internals: { NAME: 'lamp' },
+      Readings: { state: 'on' },
+      PossibleSets: 'on off',
+      Attributes: { homebridgeMapping: 'On=state,readOnly=1' },
+    });
+
+    const on = characteristicOf(serviceOf(world.accessory(shown).getServices(), 'Switch'), Characteristic.On);
+
+    expect(on.props.perms).toEqual(['ev', 'pr']);
+  });
+
+  it('leaves no way to open a garage door that has no commands', () => {
+    const world = createWorld();
+    const door = device({
+      Internals: { NAME: 'door', TYPE: 'MQTT_DEVICE' },
+      Readings: { state: 'closed' },
+      PossibleSets: '',
+      Attributes: { genericDeviceType: 'garage' },
+    });
+
+    const opener = serviceOf(world.accessory(door).getServices(), 'GarageDoorOpener');
+
+    expect(characteristicOf(opener, Characteristic.TargetDoorState).props.perms).not.toContain('pw');
+    expect(characteristicOf(opener, Characteristic.CurrentDoorState).props.perms).not.toContain('pw');
+  });
+});

@@ -10384,7 +10384,6 @@ exports[`garage/generic-garage-no-setlist > gets its services 1`] = `
             "perms": [
               "ev",
               "pr",
-              "pw",
             ],
             "validValues": [
               0,
@@ -25116,7 +25115,6 @@ exports[`hmccu/hmip-etrv-datapoint-only > gets its services 1`] = `
             "perms": [
               "ev",
               "pr",
-              "pw",
             ],
             "validValues": [
               1,
@@ -29918,7 +29916,6 @@ exports[`hmccu/hmip-thermostat-by-reading > gets its services 1`] = `
             "perms": [
               "ev",
               "pr",
-              "pw",
             ],
             "validValues": [
               1,
@@ -40028,7 +40025,6 @@ exports[`mapping/readonly-and-suffix > gets its services 1`] = `
             "perms": [
               "ev",
               "pr",
-              "pw",
             ],
             "unit": "percentage",
           },
@@ -55553,7 +55549,6 @@ exports[`thermostat/comet-dect > gets its services 1`] = `
             "perms": [
               "ev",
               "pr",
-              "pw",
             ],
             "validValues": [
               1,
@@ -56045,7 +56040,6 @@ exports[`thermostat/cul_hm-rt > gets its services 1`] = `
             "perms": [
               "ev",
               "pr",
-              "pw",
             ],
             "validValues": [
               1,
@@ -56570,7 +56564,6 @@ exports[`thermostat/cul_hm-rt-valve-closed > gets its services 1`] = `
             "perms": [
               "ev",
               "pr",
-              "pw",
             ],
             "validValues": [
               1,
@@ -57663,7 +57656,6 @@ exports[`thermostat/generic-without-set > gets its services 1`] = `
             "perms": [
               "ev",
               "pr",
-              "pw",
             ],
             "validValues": [
               1,
@@ -58044,7 +58036,6 @@ exports[`thermostat/max-heating > gets its services 1`] = `
             "perms": [
               "ev",
               "pr",
-              "pw",
             ],
             "validValues": [
               1,
@@ -58581,7 +58572,6 @@ exports[`thermostat/pid20 > gets its services 1`] = `
             "perms": [
               "ev",
               "pr",
-              "pw",
             ],
             "validValues": [
               1,
@@ -59074,7 +59064,6 @@ exports[`thermostat/subtype-with-measured > gets its services 1`] = `
             "perms": [
               "ev",
               "pr",
-              "pw",
             ],
             "validValues": [
               1,
