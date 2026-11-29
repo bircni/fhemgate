@@ -183,6 +183,22 @@ export function settleNumbers(mapping: Mapping): void {
   }
 }
 
+/** the parameters of a mapping that are matched as text */
+const TEXTS = ['valueOn', 'valueOff'] as const;
+
+/**
+ * Makes the values of a mapping that are matched as text, and that the JSON form of the attribute
+ * can give as numbers or booleans, text, as a literal value or a `/regex/` is looked for in them.
+ */
+export function settleTexts(mapping: Mapping): void {
+  for (const name of TEXTS) {
+    const value = mapping[name] as unknown;
+    if (typeof value === 'number' || typeof value === 'boolean') {
+      mapping[name] = String(value);
+    }
+  }
+}
+
 /** whether the mapping is not to be answered from the cache */
 export function isNocache(mapping: object): boolean {
   return switchedOn((mapping as { nocache?: unknown }).nocache);
