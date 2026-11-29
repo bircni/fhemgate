@@ -1,6 +1,6 @@
 // thermostats, recognised by the command the desired temperature is set with
 import { CustomUUIDs } from '../../accessory/customCharacteristics.ts';
-import { numberAsText, type Mapping, type Mappings } from '../../mapping/types.ts';
+import type { Mapping, Mappings } from '../../mapping/types.ts';
 import type { Rule } from '../detect.ts';
 
 /** the opening of the valve in percent, shown with the characteristic Eve knows */
@@ -13,6 +13,35 @@ const actuation = (reading: string): Mapping => ({
   minValue: 0,
   minStep: 1,
 });
+
+/**
+ * the range of the target temperature from the widget of its set command, as the regular
+ * expressions below match it: the widget's name in the second group, its values in the third.
+ * a slider is `slider,<min>,<step>,<max>`, anything else a list of all values. a list may hold
+ * words, like `off` and `on` at its ends, and only its numbers give the range.
+ */
+function temperatureRange(targetTemperature: Mapping, match: RegExpMatchArray): void {
+  if (!match[3]) {
+    return;
+  }
+
+  const values = match[3].split(',');
+  if ((match[2] as string).match(/slider/)) {
+    targetTemperature.minValue = parseFloat(values[0] as string);
+    targetTemperature.maxValue = parseFloat(values[2] as string);
+    targetTemperature.minStep = parseFloat(values[1] as string);
+    return;
+  }
+
+  const numbers = values.filter((value) => /^-?\d+(\.\d+)?$/.test(value)).map((value) => parseFloat(value));
+  if (numbers.length) {
+    targetTemperature.minValue = Math.min(...numbers);
+    targetTemperature.maxValue = Math.max(...numbers);
+  }
+  if (numbers.length > 1) {
+    targetTemperature.minStep = (numbers[1] as number) - (numbers[0] as number);
+  }
+}
 
 /** genericDeviceType or subType thermostat. the mappings come from the rules below. */
 export const thermostatByType: Rule = ({ s, target, genericType }) => {
@@ -49,19 +78,7 @@ export const desiredTemp: Rule = ({ s, target, isHMCCU }) => {
     target.mappings[CustomUUIDs.Actuation] = actuation('ValvePosition');
   }
 
-  // the range comes from the widget of the set command: `slider,<min>,<step>,<max>` or a list of all values
-  if (match[3]) {
-    const values = match[3].split(',');
-    if ((match[2] as string).match(/slider/)) {
-      targetTemperature.minValue = parseFloat(values[0] as string);
-      targetTemperature.maxValue = parseFloat(values[2] as string);
-      targetTemperature.minStep = parseFloat(values[1] as string);
-    } else {
-      targetTemperature.minValue = parseFloat(values[0] as string);
-      targetTemperature.maxValue = parseFloat(values[values.length - 1] as string);
-      targetTemperature.minStep = numberAsText(values[1]) - numberAsText(values[0]);
-    }
-  }
+  temperatureRange(targetTemperature, match);
 
   if (s.PossibleSets.match(/(^| )mode($| )/)) {
     target.mappings.TargetHeatingCoolingState = {
@@ -92,19 +109,13 @@ export const maxDesiredTemperature: Rule = ({ s, target, isHMCCU }) => {
     target.mappings[CustomUUIDs.Actuation] = actuation('valveposition');
   }
 
-  // the list of values ends with `on`, the highest temperature is the one before
-  if (match[3]) {
-    const values = match[3].split(',');
-    targetTemperature.minValue = parseFloat(values[0] as string);
-    targetTemperature.maxValue = parseFloat(values[values.length - 2] as string);
-    targetTemperature.minStep = numberAsText(values[1]) - numberAsText(values[0]);
-  }
+  temperatureRange(targetTemperature, match);
   return true;
 };
 
 /** PID20: `set desired` */
 export const pid20Desired: Rule = ({ s, target, isHMCCU }) => {
-  if (isHMCCU || !s.PossibleSets.match(/(^| )desired(:[^\d]*([^$ ]*))?/)) {
+  if (isHMCCU || !s.PossibleSets.match(/(^| )desired(:|\s|$)/)) {
     return false;
   }
 

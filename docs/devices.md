@@ -203,7 +203,8 @@ readings of CUL_HM, so HomeMatic IP devices are detected automatically:
 - A bare `STATE` or `LEVEL` datapoint is only taken for an actuator if the device also has a
   command to set it, so sensors do not become switches.
 - The target temperature of a thermostat ranges from 4.5 to 30.5 degrees in steps of 0.5. The
-  modes auto and manual are offered when the device has the commands `auto` and `manu`.
+  modes auto and heat are offered when the device has the commands `auto` and `manu`, and off
+  when it also has the command `off`.
 
 At the usual log level every such device gets a line like
 `Lamp (HmIP-BDT/DIMMER_VIRTUAL_RECEIVER) mapped as HMCCU light; LEVEL=1.LEVEL x100`.

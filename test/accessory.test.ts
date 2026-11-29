@@ -1,6 +1,6 @@
 // what an accessory does once homekit talks to it
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { device } from './support/devices.ts';
+import { device, hmccuDevice } from './support/devices.ts';
 import { characteristicOf, read, serviceOf, settle, write } from './support/homekit.ts';
 import { createWorld, hap } from './support/subject.ts';
 import type { Mapping } from './support/types.ts';
@@ -1375,6 +1375,61 @@ describe('the modes a thermostat offers', () => {
     const { target } = targetState('TargetHeatingCoolingState=mode,cmds=/[0-3]/:mode+set');
 
     expect(target.props.validValues).toEqual([OFF, HEAT, COOL, AUTO]);
+  });
+
+  const hmip = (sets: string) => {
+    const world = createWorld();
+    const eTRV = hmccuDevice({
+      Internals: { NAME: 'valve', ccutype: 'HmIP-eTRV-2', ccurole: 'HEATING_CLIMATECONTROL_TRANSCEIVER' },
+      Readings: { '1.SET_POINT_TEMPERATURE': '21.0', '1.ACTUAL_TEMPERATURE': '19.4', '1.SET_POINT_MODE': '1' },
+      PossibleSets: sets,
+    });
+    const service = serviceOf(world.accessory(eTRV).getServices(), 'Thermostat');
+    return { world, target: characteristicOf(service, Characteristic.TargetHeatingCoolingState) };
+  };
+
+  it('are heating and automatic for a HMCCU thermostat without an off command, without cooling', () => {
+    const { target } = hmip('desired-temp:slider,4.5,0.5,30.5 auto manu datapoint');
+
+    expect(target.props.validValues).toEqual([HEAT, AUTO]);
+  });
+
+  it('are off, heating and automatic for a HMCCU thermostat with an off command, and off sends it', () => {
+    vi.useFakeTimers();
+    const { world, target } = hmip('desired-temp:slider,4.5,0.5,30.5 auto manu boost on off datapoint');
+
+    expect(target.props.validValues).toEqual([OFF, HEAT, AUTO]);
+
+    write(target, OFF);
+    vi.advanceTimersByTime(1000);
+    expect(world.sent).toEqual(['set valve off']);
+  });
+});
+
+describe('the range of the target temperature of a thermostat', () => {
+  const range = (sets: string, reading: string) => {
+    const world = createWorld();
+    const heating = device({ Internals: { NAME: 'heating' }, Readings: { [reading]: '21', temperature: '19.5' }, PossibleSets: sets });
+    const service = serviceOf(world.accessory(heating).getServices(), 'Thermostat');
+    return characteristicOf(service, Characteristic.TargetTemperature).props;
+  };
+
+  it('comes from the slider of a desiredTemperature command, as a dummy offers it', () => {
+    expect(range('desiredTemperature:slider,5,0.5,30', 'desiredTemperature')).toMatchObject({ minValue: 5, maxValue: 30, minStep: 0.5 });
+  });
+
+  it('comes from the numbers of a desired-temp list that has words at its ends', () => {
+    expect(range('desired-temp:off,6.0,6.5,7.0,29.5,30.0,on', 'desired-temp')).toMatchObject({ minValue: 6, maxValue: 30, minStep: 0.5 });
+  });
+});
+
+describe('a set command that starts with desired', () => {
+  it('does not make a switch a PID20 thermostat', () => {
+    const world = createWorld();
+    const services = world.accessory(device({ Readings: { state: 'on' }, PossibleSets: 'desiredState:open,closed on off' })).getServices();
+
+    expect(services.find((service) => service.UUID === hap.Service.Thermostat.UUID)).toBeUndefined();
+    expect(characteristicOf(serviceOf(services, 'Switch'), Characteristic.On).value).toBe(true);
   });
 });
 

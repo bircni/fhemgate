@@ -367,11 +367,15 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
 
     const MODE = hmccuReading(s, 'CONTROL_MODE') || hmccuReading(s, 'SET_POINT_MODE');
     if (MODE && sets.match(/(^| )auto\b/) && sets.match(/(^| )manu\b/)) {
+      // these thermostats heat. cooling is not offered, and off only with an off command, as manu
+      // heats again. both are still understood if they are asked for.
+      const hasOff = !!sets.match(/(^| )off\b/);
       accessory.mappings.TargetHeatingCoolingState = {
         reading: MODE,
         delay: true,
         values: ['/^(0|AUTO|auto|AUTO-MODE)$/:AUTO', '/.*/:HEAT'],
-        cmds: ['AUTO:auto', 'HEAT:manu', 'COOL:manu', 'OFF:' + (sets.match(/(^| )off\b/) ? 'off' : 'manu')],
+        cmds: ['AUTO:auto', 'HEAT:manu', 'COOL:manu', 'OFF:' + (hasOff ? 'off' : 'manu')],
+        valid: hasOff ? ['OFF', 'HEAT', 'AUTO'] : ['HEAT', 'AUTO'],
       };
     }
   } else if (type === 'contact') {
