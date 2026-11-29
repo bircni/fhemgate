@@ -55,7 +55,7 @@ export const desiredTemp: Rule = ({ s, target, isHMCCU }) => {
     if ((match[2] as string).match(/slider/)) {
       targetTemperature.minValue = parseFloat(values[0] as string);
       targetTemperature.maxValue = parseFloat(values[2] as string);
-      targetTemperature.minStep = numberAsText(values[1]);
+      targetTemperature.minStep = parseFloat(values[1] as string);
     } else {
       targetTemperature.minValue = parseFloat(values[0] as string);
       targetTemperature.maxValue = parseFloat(values[values.length - 1] as string);
