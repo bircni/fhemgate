@@ -15,7 +15,7 @@ exports[`blind/cul_hm-blindactuator > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
   "HoldPosition": [
     ""on" <- "on"",
@@ -81,7 +81,7 @@ exports[`blind/cul_hm-blindactuator > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
 }
 `;
@@ -404,7 +404,7 @@ exports[`blind/cul_hm-blindactuator-as-light > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
   "PositionState": [
     ""on" <- "on"",
@@ -465,7 +465,7 @@ exports[`blind/cul_hm-blindactuator-as-light > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
 }
 `;
@@ -749,7 +749,7 @@ exports[`blind/cul_hm-blindactuator-inverse > converts readings 1`] = `
     "-154 <- "254"",
     "-1400 <- "1500"",
     "78 <- "21.5"",
-    "104 <- "-5"",
+    "105 <- "-5"",
   ],
   "HoldPosition": [
     ""on" <- "on"",
@@ -815,7 +815,7 @@ exports[`blind/cul_hm-blindactuator-inverse > converts readings 1`] = `
     "-154 <- "254"",
     "-1400 <- "1500"",
     "78 <- "21.5"",
-    "104 <- "-5"",
+    "105 <- "-5"",
   ],
 }
 `;
@@ -1140,7 +1140,7 @@ exports[`blind/duofern > converts readings 1`] = `
     "-154 <- "254"",
     "-1400 <- "1500"",
     "78 <- "21.5"",
-    "104 <- "-5"",
+    "105 <- "-5"",
   ],
   "HoldPosition": [
     ""on" <- "on"",
@@ -1206,7 +1206,7 @@ exports[`blind/duofern > converts readings 1`] = `
     "-154 <- "254"",
     "-1400 <- "1500"",
     "78 <- "21.5"",
-    "104 <- "-5"",
+    "105 <- "-5"",
   ],
 }
 `;
@@ -1531,7 +1531,7 @@ exports[`blind/generic-blind-pct > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
   "PositionState": [
     ""on" <- "on"",
@@ -1592,7 +1592,7 @@ exports[`blind/generic-blind-pct > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
 }
 `;
@@ -2114,7 +2114,7 @@ exports[`blind/generic-window-pct > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
   "PositionState": [
     ""on" <- "on"",
@@ -2175,7 +2175,7 @@ exports[`blind/generic-window-pct > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
 }
 `;
@@ -3092,7 +3092,7 @@ exports[`blind/internals-type-blind > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
   "HoldPosition": [
     ""on" <- "on"",
@@ -3158,7 +3158,7 @@ exports[`blind/internals-type-blind > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
 }
 `;
@@ -3480,7 +3480,7 @@ exports[`blind/somfy > converts readings 1`] = `
     "-154 <- "254"",
     "-1400 <- "1500"",
     "78 <- "21.5"",
-    "104 <- "-5"",
+    "105 <- "-5"",
   ],
   "HoldPosition": [
     ""on" <- "on"",
@@ -3587,7 +3587,7 @@ exports[`blind/somfy > converts readings 1`] = `
     "-154 <- "254"",
     "-1400 <- "1500"",
     "78 <- "21.5"",
-    "104 <- "-5"",
+    "105 <- "-5"",
   ],
 }
 `;
@@ -3882,7 +3882,7 @@ exports[`blind/somfy-inverse > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
   "HoldPosition": [
     ""on" <- "on"",
@@ -3989,7 +3989,7 @@ exports[`blind/somfy-inverse > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
 }
 `;
@@ -9145,7 +9145,7 @@ exports[`dimmer/cul_hm-dimmer > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
   "FirmwareRevision": [
     "undefined <- "on" "off" "ON" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" """,
@@ -32209,7 +32209,7 @@ exports[`lock/generic-lock > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
 }
 `;
@@ -32548,7 +32548,7 @@ exports[`lock/hm-sec-key > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
 }
 `;
@@ -32934,7 +32934,7 @@ exports[`lock/hm-sec-key-uncertain > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
 }
 `;
@@ -33903,7 +33903,7 @@ exports[`mapping/copy-characteristic > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
   "PositionState": [
     ""on" <- "on"",
@@ -33964,7 +33964,7 @@ exports[`mapping/copy-characteristic > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
 }
 `;
@@ -35388,7 +35388,7 @@ exports[`mapping/empty-reading-and-format > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
   "On": [
     "true <- "on" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
@@ -36482,7 +36482,7 @@ exports[`mapping/invert > converts readings 1`] = `
     "-154 <- "254"",
     "-1400 <- "1500"",
     "78 <- "21.5"",
-    "104 <- "-5"",
+    "105 <- "-5"",
   ],
   "PositionState": [
     ""on" <- "on"",
@@ -36811,7 +36811,7 @@ exports[`mapping/invert-bare-word > converts readings 1`] = `
     "-154 <- "254"",
     "-1400 <- "1500"",
     "78 <- "21.5"",
-    "104 <- "-5"",
+    "105 <- "-5"",
   ],
   "PositionState": [
     ""on" <- "on"",
@@ -36872,7 +36872,7 @@ exports[`mapping/invert-bare-word > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
 }
 `;
@@ -37141,7 +37141,7 @@ exports[`mapping/invert-with-max-only > converts readings 1`] = `
     "30 <- "50"",
     "0 <- "99" "100" "254" "1500"",
     "58 <- "21.5"",
-    "84 <- "-5"",
+    "85 <- "-5"",
   ],
   "PositionState": [
     ""on" <- "on"",
@@ -37199,7 +37199,7 @@ exports[`mapping/invert-with-max-only > converts readings 1`] = `
     "30 <- "50"",
     "0 <- "99" "100" "254" "1500"",
     "58 <- "21.5"",
-    "84 <- "-5"",
+    "85 <- "-5"",
   ],
 }
 `;
@@ -38991,7 +38991,7 @@ exports[`mapping/linked-services > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
   "Television#ActiveIdentifier": [
     "undefined <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
@@ -40631,7 +40631,7 @@ exports[`mapping/readonly-and-suffix > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
   "On": [
     "true <- "on" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
@@ -41493,7 +41493,7 @@ exports[`mapping/syntax-errors-and-comments > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
   "CurrentTemperature": [
     "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
@@ -43336,7 +43336,7 @@ exports[`mapping/value-on-off-regex > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
   "MotionDetected": [
     "false <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
@@ -49620,7 +49620,7 @@ exports[`sensor/illuminance > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
   "CurrentAmbientLightLevel": [
     "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
@@ -50489,7 +50489,7 @@ exports[`sensor/netatmo-co2 > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
 }
 `;
@@ -51229,7 +51229,7 @@ exports[`sensor/zwave-multisensor > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
   "CurrentAmbientLightLevel": [
     "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
@@ -55679,7 +55679,7 @@ exports[`thermostat/comet-dect > converts readings 1`] = `
     "254 <- "254"",
     "1500 <- "1500"",
     "22 <- "21.5"",
-    "-4 <- "-5"",
+    "-5 <- "-5"",
   ],
   "CurrentHeatingCoolingState": [
     ""on" <- "on"",

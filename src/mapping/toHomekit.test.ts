@@ -35,6 +35,16 @@ describe('reading2homekit', () => {
     expect(reading2homekit({ ...mapping, max: 10 }, '2.5')).toBe(25);
   });
 
+  it('rounds a negative reading to the nearest whole number', () => {
+    const { mapping } = prepared({ reading: 'r', format: 'int', minValue: -90, maxValue: 90 });
+
+    expect(reading2homekit(mapping, '-90')).toBe(-90);
+    expect(reading2homekit(mapping, '-45.7')).toBe(-46);
+    expect(reading2homekit(mapping, '-2.3')).toBe(-2);
+    expect(reading2homekit(mapping, '-0.7')).toBe(-1);
+    expect(reading2homekit(mapping, '45.7')).toBe(46);
+  });
+
   it('clips to the limits before it inverts', () => {
     const { mapping } = prepared({ reading: 'r', format: 'float', factor: 2, minValue: 0, maxValue: 30, invert: true });
 
