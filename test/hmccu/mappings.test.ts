@@ -1,7 +1,7 @@
 // datapoint lookup and service type detection for HMCCUCHN/HMCCUDEV devices
 import { describe, it } from 'vitest';
 import { fixtureDevice } from '../support/devices.ts';
-import { check, device, mappingsFor } from '../support/ported.ts';
+import { accessoryFor, check, device, mappingsFor } from '../support/ported.ts';
 import { customUUIDs, hmccu } from '../support/subject.ts';
 
 describe('datapoint lookup and service type detection for HMCCUCHN/HMCCUDEV devices', () => {
@@ -227,6 +227,26 @@ describe('datapoint lookup and service type detection for HMCCUCHN/HMCCUDEV devi
       }),
     );
     check('SWD is a leak sensor', swd.accessory.service_name === 'LeakSensor', swd.accessory.service_name);
+  });
+
+  it('motion and presence read the words hmccu converts the datapoints to', () => {
+    const motion = (value: string) =>
+      accessoryFor(device({ Internals: { NAME: 'Mot', ccutype: 'HmIP-SMI', ccurole: 'MOTIONDETECTOR_TRANSCEIVER' }, Readings: { '1.MOTION': value } })).mappings
+        .MotionDetected?.cached;
+    check('motion is motion', motion('motion') === true, motion('motion'));
+    check('noMotion is no motion', motion('noMotion') === false, motion('noMotion'));
+    check('1 is still motion', motion('1') === true, motion('1'));
+
+    const presence = (value: string) =>
+      accessoryFor(
+        device({
+          Internals: { NAME: 'Pres', ccutype: 'HmIP-SPI', ccurole: 'PRESENCEDETECTOR_TRANSCEIVER' },
+          Readings: { '1.PRESENCE_DETECTION_STATE': value },
+        }),
+      ).mappings.OccupancyDetected?.cached;
+    check('presence is occupied', presence('presence') === 1, presence('presence'));
+    check('noPresence is not occupied', presence('noPresence') === 0, presence('noPresence'));
+    check('1 is still occupied', presence('1') === 1, presence('1'));
   });
 
   it('actuators are not guessed from a bare datapoint', () => {

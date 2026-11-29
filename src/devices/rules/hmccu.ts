@@ -445,7 +445,8 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
     }
 
     accessory.service_name = 'MotionSensor';
-    accessory.mappings.MotionDetected = { reading: MOTION, valueOn: '/^(1|[Tt]rue|TRUE|[Oo]n|ON)$/' };
+    // hmccu converts MOTION to motion and noMotion by default
+    accessory.mappings.MotionDetected = { reading: MOTION, valueOn: '/^(1|[Tt]rue|TRUE|[Oo]n|ON|motion)$/' };
   } else if (type === 'presence') {
     if (!PRESENCE) {
       log.error(s.Internals.NAME + ': detected as presence sensor but has no PRESENCE_DETECTION_STATE reading');
@@ -453,9 +454,10 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
     }
 
     accessory.service_name = 'OccupancySensor';
+    // hmccu converts PRESENCE_DETECTION_STATE to presence and noPresence by default
     accessory.mappings.OccupancyDetected = {
       reading: PRESENCE,
-      values: ['/^(1|[Tt]rue|TRUE)$/:OCCUPANCY_DETECTED', '/.*/:OCCUPANCY_NOT_DETECTED'],
+      values: ['/^(1|[Tt]rue|TRUE|presence)$/:OCCUPANCY_DETECTED', '/.*/:OCCUPANCY_NOT_DETECTED'],
     };
   } else if (type === 'smoke') {
     if (!SMOKE) {

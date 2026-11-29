@@ -26549,7 +26549,7 @@ exports[`hmccu/hmip-motion-by-reading > is detected 1`] = `
       "informId": "hmip_motion_by_reading-1.MOTION",
       "last_update": 1786881600,
       "reading": "1.MOTION",
-      "valueOn": "/^(1|[Tt]rue|TRUE|[Oo]n|ON)$/",
+      "valueOn": "/^(1|[Tt]rue|TRUE|[Oo]n|ON|motion)$/",
     },
   },
   "model": "X",
@@ -26779,7 +26779,7 @@ exports[`hmccu/hmip-presence-by-reading > is detected 1`] = `
       "value2homekit": {},
       "value2homekit_re": [
         {
-          "re": "^(1|[Tt]rue|TRUE)$",
+          "re": "^(1|[Tt]rue|TRUE|presence)$",
           "to": 1,
         },
         {
@@ -26788,7 +26788,7 @@ exports[`hmccu/hmip-presence-by-reading > is detected 1`] = `
         },
       ],
       "values": [
-        "/^(1|[Tt]rue|TRUE)$/:OCCUPANCY_DETECTED",
+        "/^(1|[Tt]rue|TRUE|presence)$/:OCCUPANCY_DETECTED",
         "/.*/:OCCUPANCY_NOT_DETECTED",
       ],
     },
@@ -27908,7 +27908,7 @@ exports[`hmccu/hmip-smi-motion > is detected 1`] = `
       "informId": "hmip_smi_motion-1.MOTION",
       "last_update": 1786881600,
       "reading": "1.MOTION",
-      "valueOn": "/^(1|[Tt]rue|TRUE|[Oo]n|ON)$/",
+      "valueOn": "/^(1|[Tt]rue|TRUE|[Oo]n|ON|motion)$/",
     },
   },
   "model": "HmIP-SMI",
@@ -28405,7 +28405,7 @@ exports[`hmccu/hmip-spi-presence > is detected 1`] = `
       "value2homekit": {},
       "value2homekit_re": [
         {
-          "re": "^(1|[Tt]rue|TRUE)$",
+          "re": "^(1|[Tt]rue|TRUE|presence)$",
           "to": 1,
         },
         {
@@ -28414,7 +28414,7 @@ exports[`hmccu/hmip-spi-presence > is detected 1`] = `
         },
       ],
       "values": [
-        "/^(1|[Tt]rue|TRUE)$/:OCCUPANCY_DETECTED",
+        "/^(1|[Tt]rue|TRUE|presence)$/:OCCUPANCY_DETECTED",
         "/.*/:OCCUPANCY_NOT_DETECTED",
       ],
     },
