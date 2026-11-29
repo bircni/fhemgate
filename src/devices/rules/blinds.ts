@@ -83,10 +83,9 @@ export const garage: Rule = ({ s, target, genericType }) => {
     targetDoorState.cmds = ['OPEN:open', 'CLOSED:close'];
   } else if (s.PossibleSets.match(/(^| )on\b/) && s.PossibleSets.match(/(^| )off\b/)) {
     targetDoorState.cmds = ['OPEN:on', 'CLOSED:off'];
-  } else {
-    // a door the device has no command for only follows it
-    targetDoorState.readOnly = true;
   }
+  // a door the device has no command for only follows it. that is settled in reviseMappings, as
+  // the homebridgeMapping attribute may still give it one
   target.mappings.TargetDoorState = targetDoorState;
   return true;
 };

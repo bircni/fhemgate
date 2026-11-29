@@ -174,8 +174,20 @@ export function detectMappings(target: DetectionTarget, s: Jsonlist2Device, stat
 
 /** what is settled only after the homebridgeMapping attribute was applied */
 export function reviseMappings(target: DetectionTarget, s: Jsonlist2Device): void {
-  // a garage door the device has no command for keeps its switch, which may be the only way to move it
+  // a garage door the device has no command for only follows it, and keeps its switch, which may
+  // be the only way to move it. a command given in the homebridgeMapping attribute moves the door.
   const garageDoor = target.mappings.TargetDoorState as Mapping | undefined;
+  if (
+    target.service_name === 'garage' &&
+    garageDoor &&
+    garageDoor.readOnly === undefined &&
+    garageDoor.cmd === undefined &&
+    garageDoor.cmds === undefined &&
+    garageDoor.cmdOn === undefined &&
+    garageDoor.cmdOff === undefined
+  ) {
+    garageDoor.readOnly = true;
+  }
   if (
     target.mappings.CurrentPosition ||
     target.mappings.TargetTemperature ||
