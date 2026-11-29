@@ -30,12 +30,30 @@ export interface HistoryService extends Service {
 
   /** kept by the plugin at the service: the extra data as last loaded */
   extra_persist: ExtraPersistedData;
+  /** kept by the plugin at the service: the type the history was created with */
+  history_type?: string;
 }
 
 /** the class fakegato-history exports for a homebridge */
 export type HistoryServiceClass = new (type: string, accessory: unknown, options: { size: number | string; storage: string }) => HistoryService;
 
 const cachedOf = (mapping: Mapping | Mapping[] | undefined): HomekitValue | undefined => (mapping as Mapping | undefined)?.cached;
+
+/**
+ * The values each type of history has a place for. fakegato-history writes an entry of these
+ * types with all of its values, and one that is missing is written as 0. a type that is not
+ * listed, like custom, takes what it is given.
+ */
+const historyFields: Record<string, string[] | undefined> = {
+  door: ['status'],
+  motion: ['status'],
+  switch: ['status'],
+  thermo: ['currentTemp', 'setTemp', 'valvePosition'],
+  weather: ['temp', 'humidity', 'pressure'],
+  room: ['temp', 'humidity', 'ppm'],
+  room2: ['temp', 'humidity'],
+  energy: ['power'],
+};
 
 /**
  * Whether the new value of a contact or motion sensor is the state it had before. A reading can
@@ -68,6 +86,7 @@ export function recordHistory(
     extra_persist = historyService.getExtraPersistedData();
   }
   historyService.extra_persist = extra_persist;
+  const type = historyService.history_type;
 
   if (mapping.name === 'Custom TimesOpened') {
     historyService.extra_persist.TimesOpened = value as number;
@@ -85,30 +104,25 @@ export function recordHistory(
     } else if (mapping.characteristic_type === 'MotionDetected') {
       entry.status = value ? 1 : 0;
     } else if (
-      mapping.characteristic_type === 'CurrentTemperature' ||
-      mapping.characteristic_type === 'TargetTemperature' ||
-      mapping.characteristic_type === CustomUUIDs.Actuation
+      type === 'thermo' &&
+      (mapping.characteristic_type === 'CurrentTemperature' ||
+        mapping.characteristic_type === 'TargetTemperature' ||
+        mapping.characteristic_type === CustomUUIDs.Actuation)
     ) {
-      const current = accessory.mappings.CurrentTemperature ? cachedOf(accessory.mappings.CurrentTemperature) : undefined;
-
-      if (accessory.mappings.TargetTemperature) {
-        const target = cachedOf(accessory.mappings.TargetTemperature);
-        if (target !== undefined) {
-          entry.setTemp = target;
-        }
-        if (current !== undefined) {
-          entry.currentTemp = current;
-        }
-      } else if (current !== undefined) {
-        entry.temp = current;
+      // a thermostat records current and target temperature and the valve together, and needs
+      // both temperatures for that. a missing one would be written as 0 degrees.
+      const current = cachedOf(accessory.mappings.CurrentTemperature);
+      const target = cachedOf(accessory.mappings.TargetTemperature);
+      const valve = cachedOf(accessory.mappings[CustomUUIDs.Actuation]);
+      if (current === undefined || target === undefined) {
+        entry = undefined;
+      } else {
+        entry.setTemp = target;
+        entry.currentTemp = current;
+        entry.valvePosition = valve ?? 0;
       }
-
-      if (accessory.mappings[CustomUUIDs.Actuation]) {
-        const valve = cachedOf(accessory.mappings[CustomUUIDs.Actuation]);
-        if (valve !== undefined) {
-          entry.valvePosition = valve;
-        }
-      }
+    } else if (mapping.characteristic_type === 'CurrentTemperature') {
+      entry.temp = value;
     } else if (mapping.characteristic_type === 'CurrentRelativeHumidity') {
       entry.humidity = value;
     } else if (mapping.characteristic_type === 'AirQuality') {
@@ -126,6 +140,21 @@ export function recordHistory(
       entry.power = value;
     } else {
       entry = undefined;
+    }
+
+    // an entry with nothing the history has a place for would be written as zeros. a door or
+    // motion history only records its own sensor, not the state of another one.
+    const fields = type === undefined ? undefined : historyFields[type];
+    if (entry !== undefined && fields !== undefined) {
+      const kept: Record<string, unknown> = { time: entry.time };
+      for (const field of fields) {
+        if (field in entry) {
+          kept[field] = entry[field];
+        }
+      }
+      const own =
+        (type !== 'door' || mapping.characteristic_type === 'ContactSensorState') && (type !== 'motion' || mapping.characteristic_type === 'MotionDetected');
+      entry = own && Object.keys(kept).length > 1 ? kept : undefined;
     }
 
     if (entry !== undefined) {
@@ -189,6 +218,7 @@ export function addHistoryService(accessory: FhemAccessory, state: PluginState, 
 
   log.debug('  FakeGatoHistory service with type ' + type + ' for ' + service_name);
   const historyService = new state.historyServiceClass(type, accessory, { size: mapping.size ? mapping.size : 1024, storage: 'fs' });
+  historyService.history_type = type;
   if (accessory.fuuid !== undefined) {
     state.histories.set(accessory.fuuid, (ofDevice ?? new Map<string, HistoryService>()).set(type, historyService));
   }
