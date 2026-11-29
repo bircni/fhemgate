@@ -5,6 +5,7 @@ import { connectionConfigs, DEFAULT_PORT, type ConnectionConfig, type FhemPlatfo
 import { DEFAULT_DEBUG_PORT, FALLBACK_DEBUG_PORT, debugPortOf, handleDebugRequest, startDebugServer } from './debug/server.ts';
 import { accessoryUuid, uuidPrefixOf } from './devices/identity.ts';
 import type { IdentityStore } from './devices/identityStore.ts';
+import { stopLongpolls } from './fhem/eventStream.ts';
 import { fetchDevicesNow } from './fhem/fetchNow.ts';
 import { connectionFindings, platformFindings } from './migration.ts';
 import { FhemServer, type Listing, type Outcome } from './server.ts';
@@ -185,8 +186,10 @@ export class FhemPlatform implements DynamicPlatformPlugin {
     }
   }
 
-  /** homebridge is shutting down: the histories are written to disk and the debug servers stop listening */
+  /** homebridge is shutting down: the long polls end, the histories are written to disk and the debug servers stop listening */
   shutdown(): void {
+    stopLongpolls(this.#plugin.state);
+
     for (const [port, server] of this.#plugin.debugServers) {
       server.close();
       this.#plugin.debugServers.delete(port);
