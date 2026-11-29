@@ -542,6 +542,34 @@ describe('writing a characteristic', () => {
     await vi.advanceTimersByTimeAsync(500);
     expect(target.value).toBe(Characteristic.TargetDoorState.CLOSED);
   });
+  it('shows a dummy lock as locked once it took the lock command into its state', async () => {
+    const world = createWorld();
+    const accessory = world.accessory(
+      device({
+        Internals: { NAME: 'lk' },
+        Readings: { state: 'unlocked' },
+        Attributes: { genericDeviceType: 'lock', setList: 'lock:locked,unlocked' },
+        PossibleSets: 'lock:locked,unlocked',
+      }),
+    );
+    const service = serviceOf(accessory.getServices(), 'LockMechanism');
+    const current = characteristicOf(service, Characteristic.LockCurrentState);
+    const target = characteristicOf(service, Characteristic.LockTargetState);
+    expect(current.value).toBe(Characteristic.LockCurrentState.UNSECURED);
+
+    write(target, Characteristic.LockTargetState.SECURED);
+    expect(world.sent).toEqual(['set lk lock locked']);
+
+    // a dummy joins the command and its argument into the state
+    world.update('lk-state', 'lock locked');
+    await settle();
+    expect(current.value).toBe(Characteristic.LockCurrentState.SECURED);
+    expect(target.value).toBe(Characteristic.LockTargetState.SECURED);
+
+    world.update('lk-state', 'lock unlocked');
+    await settle();
+    expect(current.value).toBe(Characteristic.LockCurrentState.UNSECURED);
+  });
 });
 
 describe('the heating state of a thermostat', () => {
