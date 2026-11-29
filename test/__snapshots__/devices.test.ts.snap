@@ -11694,7 +11694,7 @@ exports[`hmccu/captured/elv-sh-cth-1 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000021",
   "homekit_uuid": "aa7daf6d-7915-4229-ae39-7f92cb2ede2b",
   "log": [
-    "info elv_sh_cth_1 (ELV-SH-CTH/?): no HMCCU mapping, using generic autodetection",
+    "info elv_sh_cth_1 (ELV-SH-CTH/CLIMATE_TRANSCEIVER): no HMCCU mapping, using generic autodetection",
     "log elv_sh_cth_1 is thermometer",
   ],
   "mappings": {
@@ -12059,7 +12059,7 @@ exports[`hmccu/captured/elv-sh-cth-2 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000022",
   "homekit_uuid": "27767cb9-0454-4c39-80b7-2158b7b48b92",
   "log": [
-    "info elv_sh_cth_2 (ELV-SH-CTH/?): no HMCCU mapping, using generic autodetection",
+    "info elv_sh_cth_2 (ELV-SH-CTH/CLIMATE_TRANSCEIVER): no HMCCU mapping, using generic autodetection",
     "log elv_sh_cth_2 is thermometer",
   ],
   "mappings": {
@@ -12494,7 +12494,7 @@ exports[`hmccu/captured/hmip-broll-1 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000013",
   "homekit_uuid": "e768bf09-54ab-4395-bc5f-63fb6ba4f474",
   "log": [
-    "info hmip_broll_1 (HmIP-BROLL/?) mapped as HMCCU blind; LEVEL=pct x1; STATE=state",
+    "info hmip_broll_1 (HmIP-BROLL/SHUTTER_VIRTUAL_RECEIVER,SHUTTER_TRANSMITTER) mapped as HMCCU blind; LEVEL=pct x1; STATE=state",
     "log hmip_broll_1 is blind",
   ],
   "mappings": {
@@ -12978,7 +12978,7 @@ exports[`hmccu/captured/hmip-broll-2-1 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000014",
   "homekit_uuid": "50a7c1f8-e87d-443d-9ad3-ca10aff166f5",
   "log": [
-    "info hmip_broll_2_1 (HmIP-BROLL-2/?) mapped as HMCCU blind; LEVEL=pct x1; STATE=state",
+    "info hmip_broll_2_1 (HmIP-BROLL-2/SHUTTER_VIRTUAL_RECEIVER,SHUTTER_TRANSMITTER) mapped as HMCCU blind; LEVEL=pct x1; STATE=state",
     "log hmip_broll_2_1 is blind",
   ],
   "mappings": {
@@ -13440,7 +13440,7 @@ exports[`hmccu/captured/hmip-broll-2-2 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000017",
   "homekit_uuid": "48bb6d49-b276-40c7-aa1a-a8e06a9f9edb",
   "log": [
-    "info hmip_broll_2_2 (HmIP-BROLL-2/?) mapped as HMCCU blind; LEVEL=pct x1; STATE=state",
+    "info hmip_broll_2_2 (HmIP-BROLL-2/SHUTTER_VIRTUAL_RECEIVER,SHUTTER_TRANSMITTER) mapped as HMCCU blind; LEVEL=pct x1; STATE=state",
     "log hmip_broll_2_2 is blind",
   ],
   "mappings": {
@@ -13881,7 +13881,7 @@ exports[`hmccu/captured/hmip-broll-2-3 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000019",
   "homekit_uuid": "7a3053d5-c68b-4b43-927c-2874fa0e3749",
   "log": [
-    "info hmip_broll_2_3 (HmIP-BROLL-2/?) mapped as HMCCU blind; LEVEL=pct x1; STATE=state",
+    "info hmip_broll_2_3 (HmIP-BROLL-2/SHUTTER_VIRTUAL_RECEIVER,SHUTTER_TRANSMITTER) mapped as HMCCU blind; LEVEL=pct x1; STATE=state",
     "log hmip_broll_2_3 is blind",
   ],
   "mappings": {
@@ -14370,7 +14370,7 @@ exports[`hmccu/captured/hmip-drbli4-1 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000015",
   "homekit_uuid": "0a286af9-402f-45ac-9f82-03324de34cd4",
   "log": [
-    "info hmip_drbli4_1 (HmIP-DRBLI4/?) mapped as HMCCU blind; LEVEL=pct x1; STATE=state",
+    "info hmip_drbli4_1 (HmIP-DRBLI4/BLIND_VIRTUAL_RECEIVER,BLIND_TRANSMITTER) mapped as HMCCU blind; LEVEL=pct x1; STATE=state",
     "log hmip_drbli4_1 is blind",
   ],
   "mappings": {
@@ -14903,7 +14903,7 @@ exports[`hmccu/captured/hmip-drbli4-2 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000016",
   "homekit_uuid": "c94fca7f-5759-4846-9e6c-e10a61c64ff2",
   "log": [
-    "info hmip_drbli4_2 (HmIP-DRBLI4/?) mapped as HMCCU blind; LEVEL=pct x1; STATE=state",
+    "info hmip_drbli4_2 (HmIP-DRBLI4/BLIND_VIRTUAL_RECEIVER,BLIND_TRANSMITTER) mapped as HMCCU blind; LEVEL=pct x1; STATE=state",
     "log hmip_drbli4_2 is blind",
   ],
   "mappings": {
@@ -15436,7 +15436,7 @@ exports[`hmccu/captured/hmip-drbli4-3 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000018",
   "homekit_uuid": "fe740a97-85eb-4451-8a34-8fa3b35eb745",
   "log": [
-    "info hmip_drbli4_3 (HmIP-DRBLI4/?) mapped as HMCCU blind; LEVEL=pct x1; STATE=state",
+    "info hmip_drbli4_3 (HmIP-DRBLI4/BLIND_VIRTUAL_RECEIVER,BLIND_TRANSMITTER) mapped as HMCCU blind; LEVEL=pct x1; STATE=state",
     "log hmip_drbli4_3 is blind",
   ],
   "mappings": {
@@ -15798,7 +15798,7 @@ exports[`hmccu/captured/hmip-drsi4-1 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000012",
   "homekit_uuid": "151e6e98-aa10-40be-a2e9-910a4f8fe0a8",
   "log": [
-    "info hmip_drsi4_1 (HmIP-DRSI4/?) mapped as HMCCU switch; STATE=state",
+    "info hmip_drsi4_1 (HmIP-DRSI4/SWITCH_VIRTUAL_RECEIVER,SWITCH_TRANSMITTER) mapped as HMCCU switch; STATE=state",
     "log hmip_drsi4_1 is switch",
   ],
   "mappings": {
@@ -16101,7 +16101,7 @@ exports[`hmccu/captured/hmip-fci6-1 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000024",
   "homekit_uuid": "51c6af3e-2652-4b4d-aa4e-b080c358dd50",
   "log": [
-    "info hmip_fci6_1 (HmIP-FCI6/?) mapped as HMCCU contact; STATE=state",
+    "info hmip_fci6_1 (HmIP-FCI6/MULTI_MODE_INPUT_TRANSMITTER) mapped as HMCCU contact; STATE=state",
     "log hmip_fci6_1 is contact",
   ],
   "mappings": {
@@ -16462,7 +16462,7 @@ exports[`hmccu/captured/hmip-fci6-2 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000025",
   "homekit_uuid": "e4132066-06e7-4969-835b-26ef0b57b614",
   "log": [
-    "info hmip_fci6_2 (HmIP-FCI6/?) mapped as HMCCU contact; STATE=state",
+    "info hmip_fci6_2 (HmIP-FCI6/MULTI_MODE_INPUT_TRANSMITTER) mapped as HMCCU contact; STATE=state",
     "log hmip_fci6_2 is contact",
   ],
   "mappings": {
@@ -16815,7 +16815,7 @@ exports[`hmccu/captured/hmip-fdt-1 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000026",
   "homekit_uuid": "c1e3b408-bd15-4675-b79d-395cf69dbdd6",
   "log": [
-    "info hmip_fdt_1 (HmIP-FDT/?) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
+    "info hmip_fdt_1 (HmIP-FDT/DIMMER_VIRTUAL_RECEIVER,DIMMER_TRANSMITTER) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
     "log hmip_fdt_1 is light",
   ],
   "mappings": {
@@ -17401,7 +17401,7 @@ exports[`hmccu/captured/hmip-mod-ho-1 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000023",
   "homekit_uuid": "ef69d725-9471-470a-bf90-76f672deed77",
   "log": [
-    "info hmip_mod_ho_1 (HmIP-MOD-HO/?): no HMCCU mapping, using generic autodetection",
+    "info hmip_mod_ho_1 (HmIP-MOD-HO/DOOR_RECEIVER): no HMCCU mapping, using generic autodetection",
     "log hmip_mod_ho_1 is garage",
   ],
   "mappings": {
@@ -17720,7 +17720,7 @@ exports[`hmccu/captured/hmip-rgbw-1 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000002",
   "homekit_uuid": "9141433c-6242-48a4-9cc9-68674aca7fdc",
   "log": [
-    "info hmip_rgbw_1 (HmIP-RGBW/?) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
+    "info hmip_rgbw_1 (HmIP-RGBW/UNIVERSAL_LIGHT_RECEIVER) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
     "log hmip_rgbw_1 is light",
   ],
   "mappings": {
@@ -18026,7 +18026,7 @@ exports[`hmccu/captured/hmip-rgbw-2 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000003",
   "homekit_uuid": "fcd4a179-4cf1-4a41-9797-4ed37803ed3c",
   "log": [
-    "info hmip_rgbw_2 (HmIP-RGBW/?) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
+    "info hmip_rgbw_2 (HmIP-RGBW/UNIVERSAL_LIGHT_RECEIVER) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
     "log hmip_rgbw_2 is light",
   ],
   "mappings": {
@@ -18332,7 +18332,7 @@ exports[`hmccu/captured/hmip-rgbw-3 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000006",
   "homekit_uuid": "31020a9c-edf6-4e07-9e4d-472e4c5fd92b",
   "log": [
-    "info hmip_rgbw_3 (HmIP-RGBW/?) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
+    "info hmip_rgbw_3 (HmIP-RGBW/UNIVERSAL_LIGHT_RECEIVER) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
     "log hmip_rgbw_3 is light",
   ],
   "mappings": {
@@ -18638,7 +18638,7 @@ exports[`hmccu/captured/hmip-rgbw-4 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000007",
   "homekit_uuid": "e61235fb-880b-4834-9edb-faae104e2ffa",
   "log": [
-    "info hmip_rgbw_4 (HmIP-RGBW/?) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
+    "info hmip_rgbw_4 (HmIP-RGBW/UNIVERSAL_LIGHT_RECEIVER) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
     "log hmip_rgbw_4 is light",
   ],
   "mappings": {
@@ -18944,7 +18944,7 @@ exports[`hmccu/captured/hmip-rgbw-5 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000008",
   "homekit_uuid": "32713678-d054-49b3-95a5-e5cf6df3da0c",
   "log": [
-    "info hmip_rgbw_5 (HmIP-RGBW/?) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
+    "info hmip_rgbw_5 (HmIP-RGBW/UNIVERSAL_LIGHT_RECEIVER) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
     "log hmip_rgbw_5 is light",
   ],
   "mappings": {
@@ -19250,7 +19250,7 @@ exports[`hmccu/captured/hmip-rgbw-6 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000009",
   "homekit_uuid": "a5d1e5d5-61a3-41e7-962c-4b21e9057014",
   "log": [
-    "info hmip_rgbw_6 (HmIP-RGBW/?) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
+    "info hmip_rgbw_6 (HmIP-RGBW/UNIVERSAL_LIGHT_RECEIVER) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
     "log hmip_rgbw_6 is light",
   ],
   "mappings": {
@@ -19556,7 +19556,7 @@ exports[`hmccu/captured/hmip-rgbw-7 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000010",
   "homekit_uuid": "de553cfc-b2b7-4383-a98d-1ddd552f0cb8",
   "log": [
-    "info hmip_rgbw_7 (HmIP-RGBW/?) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
+    "info hmip_rgbw_7 (HmIP-RGBW/UNIVERSAL_LIGHT_RECEIVER) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
     "log hmip_rgbw_7 is light",
   ],
   "mappings": {
@@ -19862,7 +19862,7 @@ exports[`hmccu/captured/hmip-rgbw-8 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000011",
   "homekit_uuid": "cfeef4eb-93af-473d-9db9-2225ed2b7161",
   "log": [
-    "info hmip_rgbw_8 (HmIP-RGBW/?) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
+    "info hmip_rgbw_8 (HmIP-RGBW/UNIVERSAL_LIGHT_RECEIVER) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
     "log hmip_rgbw_8 is light",
   ],
   "mappings": {
@@ -20168,7 +20168,7 @@ exports[`hmccu/captured/hmip-rgbw-9 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000020",
   "homekit_uuid": "99fba86e-3fd8-43df-b986-791545aa00f4",
   "log": [
-    "info hmip_rgbw_9 (HmIP-RGBW/?) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
+    "info hmip_rgbw_9 (HmIP-RGBW/UNIVERSAL_LIGHT_RECEIVER) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
     "log hmip_rgbw_9 is light",
   ],
   "mappings": {
@@ -20524,7 +20524,7 @@ exports[`hmccu/captured/hmip-swdo-1 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000004",
   "homekit_uuid": "fdd220d9-624f-47b0-aca5-c2d687a08892",
   "log": [
-    "info hmip_swdo_1 (HMIP-SWDO/?) mapped as HMCCU contact; STATE=state",
+    "info hmip_swdo_1 (HMIP-SWDO/SHUTTER_CONTACT) mapped as HMCCU contact; STATE=state",
     "log hmip_swdo_1 is contact",
   ],
   "mappings": {
@@ -20918,7 +20918,7 @@ exports[`hmccu/captured/hmip-swdo-2 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000005",
   "homekit_uuid": "091c8025-8f3c-4098-a614-c47b48ab0327",
   "log": [
-    "info hmip_swdo_2 (HMIP-SWDO/?) mapped as HMCCU contact; STATE=state",
+    "info hmip_swdo_2 (HMIP-SWDO/SHUTTER_CONTACT) mapped as HMCCU contact; STATE=state",
     "log hmip_swdo_2 is contact",
   ],
   "mappings": {
@@ -21277,7 +21277,7 @@ exports[`hmccu/captured/hmip-swo-pr-1 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000027",
   "homekit_uuid": "a8ed7ff7-af8e-43ea-bdd3-996a9a8c25ff",
   "log": [
-    "info hmip_swo_pr_1 (HmIP-SWO-PR/?): no HMCCU mapping, using generic autodetection",
+    "info hmip_swo_pr_1 (HmIP-SWO-PR/WEATHER_TRANSMIT): no HMCCU mapping, using generic autodetection",
     "log hmip_swo_pr_1 is thermometer",
   ],
   "mappings": {
