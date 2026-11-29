@@ -74,4 +74,18 @@ describe('parseHomebridgeMapping', () => {
 
     expect(target.mappings).toEqual({ On: { reading: 'x' } });
   });
+
+  it('reads the name of a custom characteristic as its uuid, so it changes the detected one', () => {
+    const power = 'E863F10D-079E-48FF-8F27-9C2605A29F52';
+    const { target } = parse('Volume=vol Power=power,name=Power,unit=W Outlet#Voltage=volt,name=Voltage', {
+      [power]: { name: 'Power', reading: 'power', format: 'FLOAT' },
+    });
+
+    expect(target.mappings).toEqual({
+      [power]: { name: 'Power', reading: 'power', format: 'FLOAT', unit: 'W' },
+      'Outlet#E863F10A-079E-48FF-8F27-9C2605A29F52': { name: 'Voltage', reading: 'volt' },
+      // Volume is a characteristic of HomeKit too
+      Volume: { reading: 'vol' },
+    });
+  });
 });

@@ -1,9 +1,27 @@
 // reads the homebridgeMapping attribute of a device into the mappings of its accessory
 import type { Logging } from 'homebridge';
+import { CustomUUIDs } from '../accessory/customCharacteristics.ts';
 import type { Mapping, Mappings } from './types.ts';
 
 // entries of the accessory, not of a service, which never get the service named last
 const accessoryEntries = new Set(['AccessoryCategory', 'Manufacturer', 'Model', 'SerialNumber', 'FirmwareRevision', 'history']);
+
+// the custom characteristics a mapping can call by name. the detection keeps them by their uuid,
+// so the name is read as the uuid and a mapping of the user changes the detected one instead of
+// adding a second characteristic with the same uuid. Volume is a characteristic of HomeKit too,
+// which the name stands for.
+const customNames: Record<string, string | undefined> = Object.fromEntries(Object.entries(CustomUUIDs).filter(([name]) => name !== 'Volume'));
+
+/** the characteristic of an entry with a custom name replaced by its uuid */
+function byUuid(characteristic: string): string {
+  const parts = characteristic.split('#');
+  const name = parts[1] ?? characteristic;
+  const uuid = Object.hasOwn(customNames, name) ? customNames[name] : undefined;
+  if (uuid === undefined) {
+    return characteristic;
+  }
+  return parts[1] !== undefined ? parts[0] + '#' + uuid : uuid;
+}
 
 /** the part of an accessory the attribute is read into */
 export interface MappingTarget {
@@ -77,6 +95,7 @@ export function parseHomebridgeMapping(
     } else if (service !== undefined && !accessoryEntries.has(characteristic)) {
       characteristic = service + '#' + characteristic;
     }
+    characteristic = byUuid(characteristic);
 
     let mapping: Mapping;
     const existing = target.mappings[characteristic];

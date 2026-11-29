@@ -87,4 +87,19 @@ describe('FhemAccessory', () => {
     expect(target?.props).toMatchObject({ minValue: 40, maxValue: 75, minStep: 1 });
     expect(target?.value).toBe(55);
   });
+
+  it('adds a detected custom characteristic once when a mapping calls it by its name', () => {
+    const plug: Jsonlist2Device = {
+      ...lamp,
+      Readings: { state: { Value: 'on' }, power: { Value: '10' } },
+      Attributes: { genericDeviceType: 'outlet', homebridgeMapping: 'Power=power,name=Power,format=FLOAT,unit=W' },
+    };
+    const { accessory } = create(plug);
+
+    const outlet = accessory.getServices().find((service) => service.UUID === hap.Service.Outlet.UUID);
+    const power = outlet?.characteristics.filter((characteristic) => characteristic.UUID === 'E863F10D-079E-48FF-8F27-9C2605A29F52');
+
+    expect(power).toHaveLength(1);
+    expect(power?.[0]?.props.unit).toBe('W');
+  });
 });
