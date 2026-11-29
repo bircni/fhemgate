@@ -21,6 +21,14 @@ describe('commandFor', () => {
     expect(commandFor(source(), mapping, 25)).toBe('set dev bri 381');
   });
 
+  it('inverts on and off, as the reading is inverted', () => {
+    const mapping = prepared({ characteristic_type: 'On', cmdOn: 'on', cmdOff: 'off', invert: true });
+
+    expect(commandFor(source(), mapping, true)).toBe('set dev off');
+    expect(commandFor(source(), mapping, false)).toBe('set dev on');
+    expect(commandFor(source(), prepared({ cmd: 'power', invert: true }), true)).toBe('set dev power false');
+  });
+
   it('prefers cmdOn and cmdOff, then the cmds table, then its patterns', () => {
     const mapping = prepared({ cmd: 'x', cmdOn: 'an', cmdOff: 'aus', homekit2cmd: { 2: 'zwei' }, homekit2cmd_re: [{ re: '^3', to: 'drei' }] });
 
