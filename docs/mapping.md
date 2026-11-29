@@ -340,6 +340,9 @@ separators of the text form.
   `<Service>(<subtype>)#` where needed. The properties are the parameters of the tables above.
 - `reading`, `device` and `cmd` are properties of their own.
 - `values`, `cmds` and `valid` are lists of text: `"values": ["off:OFF", "manual:HEAT"]`.
+  A pair may hold a `:` in its value: a `/regex/` ends at the first `/:`, a literal of `values`
+  at its last `:` and a value of `cmds` at its first `:`, so `"values": ["12:00:ON"]` and
+  `"cmds": ["ON:at+12:00"]` work.
 - Several mappings for one characteristic are a list of objects.
 - The whole attribute has to be the object, from `{` to `}`. If it is not valid JSON, the log has
   `JSON.parse` with the reason and the detected mappings stay as they are.

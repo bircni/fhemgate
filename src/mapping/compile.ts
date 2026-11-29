@@ -142,7 +142,8 @@ export function prepareMappings(owner: MappingOwner, s: Jsonlist2Device, environ
           mapping.homekit2name = {};
         }
         for (const pair of mapping.values) {
-          const match = pair.match('^([^:]*)(:(.*))?$');
+          // a /regex/ ends at the first '/:', a literal at the last ':', as a HomeKit value has no ':'
+          const match = pair.match('^(/.*?/|.*?)(:([^:\\n]*))?$');
           if (!match) {
             owner.log.error('values: format wrong for ' + pair);
             continue;
@@ -211,7 +212,8 @@ export function prepareMappings(owner: MappingOwner, s: Jsonlist2Device, environ
         mapping.homekit2cmd = {};
         mapping.homekit2cmd_re = [];
         for (const pair of mapping.cmds) {
-          const match = pair.match('^([^:]*)(:(.*))?$');
+          // a /regex/ ends at the first '/:', a literal at the first ':', as the command may hold one
+          const match = pair.match('^(/.*?/|[^:]*)(:(.*))?$');
           if (!match) {
             owner.log.error('cmds: format wrong for ' + pair);
             continue;
