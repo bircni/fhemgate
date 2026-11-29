@@ -78,8 +78,8 @@ export function hsv2rgb(h: number, s: number, v: number): string {
  */
 export function ct2rgb(ct: number | string): string {
   let mired = Number(ct);
-  if (isNaN(mired)) {
-    // no colour temperature: white
+  if (!Number.isFinite(mired) || mired <= 0) {
+    // no colour temperature (also an empty reading or 0, which would divide by 0): white
     return 'ffffff';
   }
 
