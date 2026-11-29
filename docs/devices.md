@@ -191,6 +191,8 @@ readings of CUL_HM, so HomeMatic IP devices are detected automatically:
   they are read and set in percent. Once `attr <device> ccuscaleval` is set, HMCCU scales only the
   datapoints the attribute has a rule for; a level without one stays 0.0 to 1.0 and is scaled to
   0 to 100 for HomeKit.
+- HMCCU converts `MOTION` to `motion` and `noMotion`, and `PRESENCE_DETECTION_STATE` to `presence`
+  and `noPresence`. Both the words and the raw values are understood.
 - HMCCU puts words into `LEVEL` at the ends of its range, as the state values of the device say:
   `off` or `closed` is taken for 0, `on` or `open` for the full level.
 - A dimmer or blind that is set with `pct` and has a `pct` reading, as
