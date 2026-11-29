@@ -135,6 +135,9 @@ attr <device> homebridgeMapping BatteryLevel=clear StatusLowBattery=clear Status
 HomeKit recognises an accessory by a serial number the plugin works out from the device. The one a
 device was first published with is kept in `fhemgate-identities.json` in the storage directory of
 Homebridge and used from then on. Deleting that file makes the plugin work the identities out anew.
+A file the plugin can not read, because it is damaged or Homebridge may not read it, is left as it
+is and reported in the log, and no identity is remembered until it is repaired or deleted. Child
+bridges share the file, and each adds its devices to what the others wrote.
 To give a device a fixed identity yourself use `SerialNumber=serial=<text>` in its
 `homebridgeMapping`.
 
