@@ -400,7 +400,7 @@ describe('devices', () => {
 
     expect(accessories.map((accessory) => accessory.name)).toEqual(['dimmer-a', 'dimmer-c']);
     expect(world.log.errors()).toEqual([
-      "error no accessory created for dimmer_b: Error: Error setting CharacteristicsProps for 'Brightness': 'minValue' cannot be greater or equal the 'maxValue'!",
+      "error no accessory created for dimmer_b: Error: Error setting CharacteristicsProps for 'Brightness': 'minValue' cannot be greater than 'maxValue'!",
     ]);
     // the device that was left out listens to nothing, and can be published once its mapping is corrected
     expect(Object.keys(world.subscriptions).filter((informId) => informId.startsWith('dimmer_b-'))).toEqual([]);

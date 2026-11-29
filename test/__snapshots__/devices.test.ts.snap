@@ -40008,7 +40008,7 @@ exports[`mapping/thermostat-states > gets its services 1`] = `
           "props": {
             "format": "float",
             "maxValue": 30.5,
-            "minStep": "0.5",
+            "minStep": 0.5,
             "minValue": 4.5,
             "perms": [
               "ev",
@@ -40131,7 +40131,7 @@ exports[`mapping/thermostat-states > is detected 1`] = `
       "informId": "thermostat_states-desired-temp",
       "last_update": 1786881600,
       "maxValue": 30.5,
-      "minStep": "0.5",
+      "minStep": 0.5,
       "minValue": 4.5,
       "reading": "desired-temp",
     },
@@ -54075,7 +54075,7 @@ exports[`thermostat/comet-dect > gets its services 1`] = `
           "props": {
             "format": "float",
             "maxValue": 28,
-            "minStep": "0.5",
+            "minStep": 0.5,
             "minValue": 8,
             "perms": [
               "ev",
@@ -54241,7 +54241,7 @@ exports[`thermostat/comet-dect > is detected 1`] = `
       "informId": "comet_dect-temperature",
       "last_update": 1786881600,
       "maxValue": 28,
-      "minStep": "0.5",
+      "minStep": 0.5,
       "minValue": 8,
       "reading": "temperature",
     },
@@ -54567,7 +54567,7 @@ exports[`thermostat/cul_hm-rt > gets its services 1`] = `
           "props": {
             "format": "float",
             "maxValue": 30.5,
-            "minStep": "0.5",
+            "minStep": 0.5,
             "minValue": 4.5,
             "perms": [
               "ev",
@@ -54764,7 +54764,7 @@ exports[`thermostat/cul_hm-rt > is detected 1`] = `
       "informId": "cul_hm_rt-desired-temp",
       "last_update": 1786881600,
       "maxValue": 30.5,
-      "minStep": "0.5",
+      "minStep": 0.5,
       "minValue": 4.5,
       "reading": "desired-temp",
     },
@@ -55092,7 +55092,7 @@ exports[`thermostat/cul_hm-rt-valve-closed > gets its services 1`] = `
           "props": {
             "format": "float",
             "maxValue": 30.5,
-            "minStep": "0.5",
+            "minStep": 0.5,
             "minValue": 4.5,
             "perms": [
               "ev",
@@ -55243,7 +55243,7 @@ exports[`thermostat/cul_hm-rt-valve-closed > is detected 1`] = `
       "informId": "cul_hm_rt_valve_closed-desired-temp",
       "last_update": 1786881600,
       "maxValue": 30.5,
-      "minStep": "0.5",
+      "minStep": 0.5,
       "minValue": 4.5,
       "reading": "desired-temp",
     },

@@ -13,7 +13,7 @@ function warningsFor(characteristic: hap.Characteristic, value: unknown): string
 }
 
 describe('acceptableValue', () => {
-  it.each([
+  it.each<[string, () => hap.Characteristic, unknown, unknown]>([
     ['a number in the range', () => new Characteristic.Brightness(), 40, 40],
     ['a number as text', () => new Characteristic.Brightness(), '40', '40'],
     ['a boolean for a number', () => new Characteristic.Brightness(), true, true],

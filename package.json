@@ -58,18 +58,18 @@
     "prepublishOnly": "bun run verify"
   },
   "devDependencies": {
-    "@homebridge/hap-nodejs": "2.3.0",
-    "@types/node": "^26.6.6",
-    "@vitest/coverage-v8": "^5.1.1",
-    "homebridge": "^2.5.0",
-    "oxfmt": "^0.79.0",
-    "oxlint": "^1.94.0",
-    "oxlint-tsgolint": "^7.0.2007",
+    "@homebridge/hap-nodejs": "2.3.1",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "homebridge": "^2.5.1",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "optionalDependencies": {
-    "fakegato-history": ">=0.5.3"
+    "fakegato-history": ">=0.6.7"
   },
   "engines": {
     "homebridge": "^1.8.0 || ^2.0.0",

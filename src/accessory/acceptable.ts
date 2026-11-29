@@ -26,14 +26,16 @@ const defaultMaxLength = 64;
  */
 export function acceptableValue(characteristic: Characteristic, value: unknown): HomekitValue | undefined {
   const props = characteristic.props;
-  const range = formatRange[props.format];
+  // compared as text: the Formats enum is a value of HAP-NodeJS, which homebridge brings at run time
+  const format: string = props.format;
+  const range = formatRange[format];
 
-  if (props.format === 'bool') {
+  if (format === 'bool') {
     // HAP-NodeJS takes 1 and '1' and 'true' for true and every other number or text for false
     return typeof value === 'boolean' || typeof value === 'number' || typeof value === 'string' ? value : undefined;
   }
 
-  if (props.format === 'string') {
+  if (format === 'string') {
     if (typeof value !== 'string' && typeof value !== 'number' && typeof value !== 'boolean') {
       return undefined;
     }
@@ -51,7 +53,7 @@ export function acceptableValue(characteristic: Characteristic, value: unknown):
   if (typeof value === 'boolean') {
     number = value ? 1 : 0;
   } else if (typeof value === 'string') {
-    number = props.format === 'float' ? Number.parseFloat(value) : Number.parseInt(value, 10);
+    number = format === 'float' ? Number.parseFloat(value) : Number.parseInt(value, 10);
   }
   if (typeof number !== 'number' || !Number.isFinite(number)) {
     return undefined;
