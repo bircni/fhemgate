@@ -182,6 +182,8 @@ readings of CUL_HM, so HomeMatic IP devices are detected automatically:
 | leak | `WATERLEVEL_DETECTED`, `MOISTURE_DETECTED` | read only |
 
 `LOW_BAT` and the datapoints `POWER`, `CURRENT`, `VOLTAGE` and `ENERGY_COUNTER` are mapped as well.
+A device with a `VOLTAGE` datapoint shows it as its voltage, not the reading `voltage` that HMCCU
+fills with the operating voltage of the device.
 
 - The reading names are looked up by datapoint, so any `ccureadingformat` works: `STATE`, `state`,
   `1.STATE` and `ABC1234567:1.STATE` are all recognised.
