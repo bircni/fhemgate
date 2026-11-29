@@ -932,6 +932,25 @@ describe('reconnecting', () => {
     expect(world.longpoll[baseUrl()]).toMatchObject({ connected: true, connects: 2 });
   });
 
+  it('takes a long poll answered with an error page for a failure, keeps the csrf token and reads no event from the page', async () => {
+    const platform = await connect({ csrfToken: 'csrf_42', devices: [{ Name: 'lamp', ...lamp() }] });
+    (await firstAccessoryOf(platform)).getServices();
+    world.log.clear();
+
+    fhem.options.streamStatus = 404;
+    fhem.options.streamBody = JSON.stringify(['lamp-state', 'off', '<div>off</div>']);
+    fhem.endStreams();
+    await waitFor(() => world.log.errors().length === 2, 'the error page');
+
+    expect(world.log.errors()).toEqual([
+      'error longpoll ended, reconnect in: 200msec',
+      'error longpoll refused by fhem with 404 Not Found: this is no long poll of FHEMWEB. check server, port, webname and ssl of the platform. retry in: 6000msec',
+    ]);
+    expect(world.csrfToken[baseUrl()]).toBe('csrf_42');
+    expect(world.cached['lamp-state']).toBe('on');
+    expect(world.longpoll[baseUrl()]).toMatchObject({ connected: false, reachable: false, connects: 2, disconnects: 2 });
+  });
+
   it('reconnects 200 milliseconds after every end of a stream that carried events, also from a FHEMWEB without csrf token', async () => {
     const platform = await connect({ csrfToken: undefined, devices: [{ Name: 'lamp', ...lamp() }] });
     (await firstAccessoryOf(platform)).getServices();

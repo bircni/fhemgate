@@ -24,6 +24,10 @@ export interface FakeFhemOptions {
   forbidden?: boolean;
   /** takes commands and never answers them, as a fhem that hangs. the event streams stay as they are. */
   hangs?: boolean;
+  /** answers the request of the long poll with this status and an html page, as a wrong webname or a proxy does */
+  streamStatus?: number;
+  /** what that page carries */
+  streamBody?: string;
   /** takes the request of the long poll and never answers it, as a fhem or a proxy that hangs */
   streamsHang?: boolean;
   /** the commands whose answer is held back until `release` is called, as a fhem that is busy. the event streams stay as they are. */
@@ -142,6 +146,12 @@ export async function startFakeFhem(options: FakeFhemOptions = {}): Promise<Fake
     if (query.includes('inform=')) {
       fhem.streams.push(url);
       if (fhem.options.streamsHang) {
+        return;
+      }
+      if (fhem.options.streamStatus !== undefined) {
+        // a proxy or a web server that is no FHEMWEB sends no csrf token
+        response.removeHeader('X-FHEM-csrfToken');
+        response.writeHead(fhem.options.streamStatus, { 'Content-Type': 'text/html' }).end(`<html>\n${fhem.options.streamBody ?? ''}\n</html>\n`);
         return;
       }
       response.writeHead(200, { 'Content-Type': 'application/octet-stream' });
