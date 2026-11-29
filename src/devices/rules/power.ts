@@ -31,7 +31,9 @@ export const current: Rule = ({ s, target, isHMCCU }) => {
 
   const mapping: Mapping = { name: 'Current', reading: 'current', format: 'FLOAT', factor: 1 };
   target.mappings[CustomUUIDs.Current] = mapping;
-  if (isHomematicPowerMeter(s)) {
+  // a bare current of a HMCCU device is its CURRENT datapoint, e.g. with ccureadingformat
+  // datapointlc, and the ccu reports that in milliampere
+  if (isHomematicPowerMeter(s) || s.Internals.TYPE === 'HMCCUCHN' || s.Internals.TYPE === 'HMCCUDEV') {
     mapping.factor = 0.001;
   }
   return true;
