@@ -275,7 +275,11 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
 
   const levelFactor = hmccuScalesLevel(s) ? 1 : 100;
 
-  if (type === 'blind' || type === 'light') {
+  // a lamp on a switch actuator, given genericDeviceType light, has no LEVEL to dim it. it is
+  // switched by STATE like a switch and keeps the metering of the actuator
+  const onOffLight = type === 'light' && !LEVEL && Boolean(STATE);
+
+  if ((type === 'blind' || type === 'light') && !onOffLight) {
     if (!LEVEL) {
       log.error(s.Internals.NAME + ': detected as ' + type + ' but has no LEVEL reading');
       return false;
@@ -360,7 +364,7 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
       brightness.reading2homekit = level2homekit.bind(null, brightness);
       brightness.homekit2reading = homekit2level.bind(null, brightness);
     }
-  } else if (type === 'switch' || type === 'outlet') {
+  } else if (type === 'switch' || type === 'outlet' || onOffLight) {
     if (!STATE) {
       log.error(s.Internals.NAME + ': detected as ' + type + ' but has no STATE reading');
       return false;

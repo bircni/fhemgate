@@ -1,7 +1,9 @@
 // the mappings that survive the whole FHEMAccessory constructor, plus the CUL_HM devices
 // the constructor already handled before HMCCU support was added
 import { describe, expect, it } from 'vitest';
+import { fixtureDevice } from '../support/devices.ts';
 import { accessoryFor, check, device, errors } from '../support/ported.ts';
+import { customUUIDs } from '../support/subject.ts';
 
 describe('the mappings that survive the whole FHEMAccessory constructor, plus the CUL_HM devices', () => {
   it('HmIP-PS switch through the constructor', () => {
@@ -16,6 +18,18 @@ describe('the mappings that survive the whole FHEMAccessory constructor, plus th
     check('On survives', !!a.mappings.On);
     check('informId is Plug-3.STATE', a.mappings.On.informId === 'Plug-3.STATE', a.mappings.On.informId);
     check('model taken from ccutype', a.model === 'HmIP-PS', a.model);
+    expect(errors()).toEqual([]);
+  });
+
+  it('a lamp on a HmIP-FSM switch actuator, given genericDeviceType light, keeps its metering', () => {
+    // the captured actuator has attr genericDeviceType light and no LEVEL to dim it
+    const a = accessoryFor(fixtureDevice('hmccu/captured/hmip-fsm-1'));
+    check('service is light', a.service_name === 'light', a.service_name);
+    check('switched on and off like the switch', a.mappings.On?.cmdOn === 'on' && a.mappings.On?.cmdOff === 'off', a.mappings.On);
+    check('no brightness', !a.mappings.Brightness);
+    check('power mapped', a.mappings[customUUIDs.Power]?.reading === '5.POWER', a.mappings[customUUIDs.Power]?.reading);
+    check('current mapped', a.mappings[customUUIDs.Current]?.reading === '5.CURRENT', a.mappings[customUUIDs.Current]?.reading);
+    check('energy mapped', a.mappings[customUUIDs.Energy]?.reading === '5.ENERGY_COUNTER', a.mappings[customUUIDs.Energy]?.reading);
     expect(errors()).toEqual([]);
   });
 
