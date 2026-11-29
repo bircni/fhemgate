@@ -1770,4 +1770,35 @@ describe('a readOnly mapping of a characteristic of hap', () => {
     expect(characteristicOf(opener, Characteristic.TargetDoorState).props.perms).not.toContain('pw');
     expect(characteristicOf(opener, Characteristic.CurrentDoorState).props.perms).not.toContain('pw');
   });
+
+  it('is not made of a garage door the homebridgeMapping gives the commands', () => {
+    const world = createWorld();
+    const door = device({
+      Internals: { NAME: 'door', TYPE: 'MQTT2_DEVICE' },
+      Readings: { doorState: 'closed' },
+      PossibleSets: 'pulse',
+      Attributes: { genericDeviceType: 'garage', homebridgeMapping: 'TargetDoorState=doorState,cmds=OPEN:pulse;CLOSED:pulse' },
+    });
+
+    const target = characteristicOf(serviceOf(world.accessory(door).getServices(), 'GarageDoorOpener'), Characteristic.TargetDoorState);
+
+    expect(target.props.perms).toContain('pw');
+    world.sent.length = 0;
+    write(target, Characteristic.TargetDoorState.OPEN);
+    expect(world.sent).toEqual(['set door pulse']);
+  });
+
+  it('stays on a garage door the homebridgeMapping says is readOnly', () => {
+    const world = createWorld();
+    const door = device({
+      Internals: { NAME: 'door', TYPE: 'MQTT2_DEVICE' },
+      Readings: { doorState: 'closed' },
+      PossibleSets: 'open close',
+      Attributes: { genericDeviceType: 'garage', homebridgeMapping: 'TargetDoorState=readOnly=1' },
+    });
+
+    const target = characteristicOf(serviceOf(world.accessory(door).getServices(), 'GarageDoorOpener'), Characteristic.TargetDoorState);
+
+    expect(target.props.perms).not.toContain('pw');
+  });
 });
