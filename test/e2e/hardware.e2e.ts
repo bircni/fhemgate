@@ -339,15 +339,15 @@ describe.skipIf(realFhemUrl !== undefined)('devices of other fhem modules', () =
     it.each([
       // 2000 kelvin, a warm white
       ['500', 28, 57],
-      // no colour temperature is taken for white
+      // no colour temperature, or one below 0, is taken for white
       ['abc', 0, 0],
-      ['-1000', 0, 100],
+      ['-1000', 0, 0],
       // just below and just above 5600 kelvin, where the white turns from yellowish to bluish
       ['179', 60, 1],
       ['178', 300, 2],
       // 10000 kelvin, a cold white
       ['100', 222, 23],
-      ['-100', 0, 100],
+      ['-100', 0, 0],
     ])('has a colour temperature of %s worked out as a hue of %d degrees with a saturation of %d percent', async (ct, hue, saturation) => {
       await world.fhem.change('e2e_hw_worked_out', 'ct', ct);
 

@@ -23,6 +23,9 @@ describe('colour conversions', () => {
     expect(ct2rgb(6500)).toBe(ct2rgb('6500'));
     expect(ct2rgb(1000000 / 6500)).toBe(ct2rgb(6500));
     expect(ct2rgb('warm')).toBe('ffffff');
+    expect(ct2rgb(0)).toBe('ffffff');
+    expect(ct2rgb('')).toBe('ffffff');
+    expect(ct2rgb(-5)).toBe('ffffff');
   });
 
   it('format a list of components like three single ones', () => {
