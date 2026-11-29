@@ -42,6 +42,8 @@ A plug with a `power` reading then records its power.
   `_persist.json`, and survives a restart. It is written again when Homebridge shuts down.
 - A contact sensor with a history also gets the counters Eve shows: times opened and last
   activation, with a reset. A motion sensor gets the last activation.
+- Only a change of the state counts and is recorded. A window handle that goes from open to tilted
+  and back is still open, and is opened once until it is closed again.
 - A contact sensor with a history only shows `ContactSensorState`. A `CurrentDoorState` mapping of
   the same device is skipped, with a line in the log.
 - If the log has `fakegato-history not installed`, the optional dependency was left out when the

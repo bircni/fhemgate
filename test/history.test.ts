@@ -107,6 +107,51 @@ describe('a contact sensor with history', () => {
     expect(w.cached['door-EVE-TimesOpened']).toBe(4);
   });
 
+  it('counts one opening for a window handle that goes from open to tilted and back before it is closed', async () => {
+    const w = world();
+    const sensor = serviceOf(w.accessory(contact()).getServices(), 'ContactSensor');
+    const history = FakeHistory.instances[0];
+
+    w.update('door-state', 'open');
+    await vi.advanceTimersByTimeAsync(5000);
+    w.update('door-state', 'tilted');
+    w.update('door-state', 'open (to VCCU)');
+    w.update('door-state', 'tilted');
+    await vi.advanceTimersByTimeAsync(5000);
+    w.update('door-state', 'closed');
+
+    expect(history?.entries).toEqual([
+      { time: 1786882200, status: 1 },
+      { time: 1786882210, status: 0 },
+    ]);
+    expect(w.cached['door-EVE-TimesOpened']).toBe(4);
+
+    // the last activation is the closing, before it the opening, not when the handle was tilted
+    expect(read(characteristicOf(sensor, 'LastActivation')).value).toBe(1786882210 - 1786881000);
+  });
+
+  it('records a motion sensor only when the motion starts or ends', async () => {
+    const w = world();
+    w.accessory(
+      device({
+        Internals: { NAME: 'flur' },
+        Readings: { motion: 'off' },
+        Attributes: { genericDeviceType: 'MotionSensor', homebridgeMapping: 'MotionDetected=motion,values=/^on/:1;/.*/:0 history=size=10' },
+      }),
+    ).getServices();
+    const history = FakeHistory.instances[0];
+
+    w.update('flur-motion', 'on');
+    w.update('flur-motion', 'on (to VCCU)');
+    w.update('flur-motion', 'off');
+    w.update('flur-motion', 'nomotion');
+
+    expect(history?.entries).toEqual([
+      { time: 1786882200, status: 1 },
+      { time: 1786882200, status: 0 },
+    ]);
+  });
+
   it('answers the eve characteristics', () => {
     const w = world();
     const sensor = serviceOf(w.accessory(contact()).getServices(), 'ContactSensor');
