@@ -17132,7 +17132,7 @@ exports[`hmccu/captured/hmip-fsm-1 > gets its services 1`] = `
             ],
           },
           "uuid": "E863F10A-079E-48FF-8F27-9C2605A29F52",
-          "value": 0,
+          "value": 232.1,
         },
       ],
       "linked": [],
@@ -17142,8 +17142,8 @@ exports[`hmccu/captured/hmip-fsm-1 > gets its services 1`] = `
     },
   ],
   "subscriptions": {
+    "hmip_fsm_1-5.VOLTAGE": 1,
     "hmip_fsm_1-state": 1,
-    "hmip_fsm_1-voltage": 1,
   },
 }
 `;
@@ -17161,16 +17161,16 @@ exports[`hmccu/captured/hmip-fsm-1 > is detected 1`] = `
   ],
   "mappings": {
     "E863F10A-079E-48FF-8F27-9C2605A29F52": {
-      "cached": 0,
+      "cached": 232.1,
       "characteristic": undefined,
       "characteristic_type": "E863F10A-079E-48FF-8F27-9C2605A29F52",
       "device": "hmip_fsm_1",
       "factor": 1,
       "format": "FLOAT",
-      "informId": "hmip_fsm_1-voltage",
-      "last_update": 1792924388,
+      "informId": "hmip_fsm_1-5.VOLTAGE",
+      "last_update": 1795363069,
       "name": "Voltage",
-      "reading": "voltage",
+      "reading": "5.VOLTAGE",
     },
     "On": {
       "cached": true,
@@ -17221,16 +17221,17 @@ exports[`hmccu/captured/hmip-fsm-1 > sends commands 1`] = `
 
 exports[`hmccu/captured/hmip-fsm-1 > updates characteristics 1`] = `
 {
-  "hmip_fsm_1-state": [
-    "On=true <- "on" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
-    "On=false <- "off"",
-  ],
-  "hmip_fsm_1-voltage": [
-    "Voltage=0 <- "on" "off" "0"",
+  "hmip_fsm_1-5.VOLTAGE": [
+    "Voltage=232.1 <- "on" "off"",
+    "Voltage=0 <- "0"",
     "Voltage=1 <- "1"",
     "Voltage=50 <- "50"",
     "Voltage=100 <- "100"",
     "Voltage=21.5 <- "21.5" "closed" "open" "ff8000" """,
+  ],
+  "hmip_fsm_1-state": [
+    "On=true <- "on" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
+    "On=false <- "off"",
   ],
 }
 `;

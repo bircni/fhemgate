@@ -3,6 +3,7 @@ import { CustomUUIDs } from '../../accessory/customCharacteristics.ts';
 import type { Mapping } from '../../mapping/types.ts';
 import type { Jsonlist2Device } from '../types.ts';
 import type { Rule } from '../detect.ts';
+import { hmccuMeasurement } from './hmccu.ts';
 
 /** the HomeMatic power meter plugs report milliampere and watt hours */
 function isHomematicPowerMeter(s: Jsonlist2Device): boolean {
@@ -10,17 +11,21 @@ function isHomematicPowerMeter(s: Jsonlist2Device): boolean {
   return !!model && (model.toUpperCase() === 'HM-ES-PMSW1-PL' || model.toUpperCase() === 'HM-ES-PMSW1-PL-DN-R1');
 }
 
+// the reading voltage of a HMCCU device is the OPERATING_VOLTAGE hmccu renames. a device that
+// measures the mains voltage shows its VOLTAGE datapoint instead.
 export const voltage: Rule = ({ s, target }) => {
-  if (!s.Readings.voltage) {
+  const isHMCCU = s.Internals.TYPE === 'HMCCUCHN' || s.Internals.TYPE === 'HMCCUDEV';
+  const reading = (isHMCCU && hmccuMeasurement(s, 'VOLTAGE')) || (s.Readings.voltage ? 'voltage' : undefined);
+  if (!reading) {
     return false;
   }
 
-  target.mappings[CustomUUIDs.Voltage] = { name: 'Voltage', reading: 'voltage', format: 'FLOAT', factor: 1 };
+  target.mappings[CustomUUIDs.Voltage] = { name: 'Voltage', reading, format: 'FLOAT', factor: 1 };
   return true;
 };
 
-export const current: Rule = ({ s, target }) => {
-  if (!s.Readings.current) {
+export const current: Rule = ({ s, target, isHMCCU }) => {
+  if (!s.Readings.current || (isHMCCU && target.mappings[CustomUUIDs.Current])) {
     return false;
   }
 
@@ -32,8 +37,8 @@ export const current: Rule = ({ s, target }) => {
   return true;
 };
 
-export const power: Rule = ({ s, target }) => {
-  if (!s.Readings.power) {
+export const power: Rule = ({ s, target, isHMCCU }) => {
+  if (!s.Readings.power || (isHMCCU && target.mappings[CustomUUIDs.Power])) {
     return false;
   }
 
@@ -41,8 +46,8 @@ export const power: Rule = ({ s, target }) => {
   return true;
 };
 
-export const energy: Rule = ({ s, target }) => {
-  if (!s.Readings.energy) {
+export const energy: Rule = ({ s, target, isHMCCU }) => {
+  if (!s.Readings.energy || (isHMCCU && target.mappings[CustomUUIDs.Energy])) {
     return false;
   }
 

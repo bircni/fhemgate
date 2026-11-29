@@ -1,6 +1,7 @@
 import * as hap from '@homebridge/hap-nodejs';
 import { describe, expect, it } from 'vitest';
 import { createLog } from '../../test/support/log.ts';
+import { CustomUUIDs } from '../accessory/customCharacteristics.ts';
 import { PluginState } from '../state/pluginState.ts';
 import { detectMappings, reviseMappings, type DetectionTarget } from './detect.ts';
 import type { Jsonlist2Device } from './types.ts';
@@ -94,6 +95,32 @@ describe('detectMappings', () => {
     expect(target.mappings.CurrentPosition).toMatchObject({ reading: '4.LEVEL' });
     expect(target.mappings.TargetPosition).toMatchObject({ reading: '4.LEVEL', cmd: 'datapoint 4.LEVEL' });
     expect(target.mappings).toHaveProperty('HoldPosition');
+  });
+
+  it('shows the measured VOLTAGE of a HMCCU power meter, not the operating voltage hmccu calls voltage', () => {
+    const meter = {
+      Internals: { NAME: 'dev', TYPE: 'HMCCUDEV', ccutype: 'HmIP-FSM' },
+      Readings: {
+        '5.VOLTAGE': { Value: '232.1' },
+        '5.POWER': { Value: '31.8' },
+        voltage: { Value: '0.0' },
+        '4.STATE': { Value: 'on' },
+      },
+      PossibleSets: 'on:noArg off:noArg',
+    };
+
+    expect(detect(meter).target.mappings).toMatchObject({
+      [CustomUUIDs.Voltage]: { reading: '5.VOLTAGE' },
+      [CustomUUIDs.Power]: { reading: '5.POWER' },
+    });
+    // a type the HMCCU rule does not map the device as leaves it to the other rules
+    expect(detect({ ...meter, Attributes: { genericDeviceType: 'light' } }).target.mappings[CustomUUIDs.Voltage]).toMatchObject({
+      reading: '5.VOLTAGE',
+    });
+    // a device without a measured VOLTAGE keeps showing its operating voltage
+    expect(detect({ ...meter, Readings: { voltage: { Value: '3.0' }, '4.STATE': { Value: 'on' } } }).target.mappings[CustomUUIDs.Voltage]).toMatchObject({
+      reading: 'voltage',
+    });
   });
 
   it('takes a blind that is set with pct for a blind, unless its type says otherwise', () => {

@@ -22,6 +22,15 @@ export function hmccuReadings(s: Jsonlist2Device, datapoint: string): string[] {
   return readings.sort((a, b) => a.length - b.length || a.localeCompare(b));
 }
 
+/**
+ * the reading of a measured datapoint. a bare lower case name is left out, hmccu names readings
+ * of its own like that: voltage is the OPERATING_VOLTAGE of the device, not the measured VOLTAGE.
+ */
+export function hmccuMeasurement(s: Jsonlist2Device, datapoint: string): string | undefined {
+  const readings = hmccuReadings(s, datapoint).filter((reading) => reading.endsWith(datapoint) || /[.:]/.test(reading));
+  return hmccuReading(s, datapoint, readings);
+}
+
 /** the channel pinned by attr controldatapoint/statedatapoint for the datapoint, if any */
 export function hmccuChannel(s: Jsonlist2Device, datapoint: string): string | undefined {
   for (const attr of ['controldatapoint', 'statedatapoint']) {
@@ -40,8 +49,7 @@ export function hmccuChannel(s: Jsonlist2Device, datapoint: string): string | un
 }
 
 /** the reading to use for the datapoint, honoring the pinned channel */
-export function hmccuReading(s: Jsonlist2Device, datapoint: string): string | undefined {
-  const readings = hmccuReadings(s, datapoint);
+export function hmccuReading(s: Jsonlist2Device, datapoint: string, readings = hmccuReadings(s, datapoint)): string | undefined {
   if (!readings.length) {
     return undefined;
   }
@@ -502,10 +510,10 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
   }
 
   // power measurement, e.g. HmIP-PSM / HmIP-BSM
-  const POWER = hmccuReading(s, 'POWER');
-  const CURRENT = hmccuReading(s, 'CURRENT');
-  const VOLTAGE = hmccuReading(s, 'VOLTAGE');
-  const ENERGY = hmccuReading(s, 'ENERGY_COUNTER');
+  const POWER = hmccuMeasurement(s, 'POWER');
+  const CURRENT = hmccuMeasurement(s, 'CURRENT');
+  const VOLTAGE = hmccuMeasurement(s, 'VOLTAGE');
+  const ENERGY = hmccuMeasurement(s, 'ENERGY_COUNTER');
 
   if (POWER && !accessory.mappings[CustomUUIDs.Power]) {
     accessory.mappings[CustomUUIDs.Power] = { name: 'Power', reading: POWER, format: 'FLOAT', factor: 1 };
