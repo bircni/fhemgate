@@ -528,11 +528,6 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
     };
   }
 
-  // motion and presence detectors report brightness as their own light sensor service
-  if (LUX && (type === 'motion' || type === 'presence')) {
-    accessory.mappings['LightSensor#CurrentAmbientLightLevel'] = { reading: LUX, minValue: 0 };
-  }
-
   // battery, common to all HmIP battery powered devices
   if (!s.Readings.battery) {
     const LOWBAT = hmccuReading(s, 'LOW_BAT') || hmccuReading(s, 'LOWBAT');
@@ -561,6 +556,13 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
   }
   if (ENERGY && !accessory.mappings[CustomUUIDs.Energy]) {
     accessory.mappings[CustomUUIDs.Energy] = { name: 'Energy', reading: ENERGY, format: 'FLOAT', factor: 0.001 };
+  }
+
+  // motion and presence detectors report brightness as their own light sensor service. it comes
+  // last: a mapping without a service of its own lands on the service named before it, so the
+  // battery and the power above would end up on the light sensor.
+  if (LUX && (type === 'motion' || type === 'presence')) {
+    accessory.mappings['LightSensor#CurrentAmbientLightLevel'] = { reading: LUX, minValue: 0 };
   }
 
   log.info(

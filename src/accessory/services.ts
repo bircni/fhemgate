@@ -158,6 +158,8 @@ export function createServices(accessory: FhemAccessory, state: PluginState): Se
   // mappings that follow: a mapping without a service of its own lands on the service of the
   // mapping before it.
   let service_name = controlService.service_name as string;
+  // the history belongs to no service and can stand anywhere: its kind follows from the main service
+  const main_service_name = service_name;
 
   const seen: Record<string, boolean | undefined> = {};
   const services_hash: Record<string, NamedService | undefined> = {};
@@ -192,7 +194,7 @@ export function createServices(accessory: FhemAccessory, state: PluginState): Se
       }
 
       if (characteristic_type === 'history') {
-        addHistoryService(accessory, state, services, each, service_name);
+        addHistoryService(accessory, state, services, each, main_service_name);
         continue;
       }
 
