@@ -81,11 +81,12 @@ export function recordHistory(
   value: HomekitValue,
   state: PluginState,
 ): void {
-  let extra_persist: ExtraPersistedData = {};
-  if (historyService.isHistoryLoaded()) {
-    extra_persist = historyService.getExtraPersistedData();
+  // only a door or motion history has extra data. one of another type, like the weather of a
+  // thermometer that also has a contact, has none, and keeps the empty one it was created with.
+  const loaded = historyService.isHistoryLoaded() ? (historyService.getExtraPersistedData() as ExtraPersistedData | undefined) : undefined;
+  if (loaded !== undefined) {
+    historyService.extra_persist = loaded;
   }
-  historyService.extra_persist = extra_persist;
   const type = historyService.history_type;
 
   if (mapping.name === 'Custom TimesOpened') {
@@ -96,8 +97,8 @@ export function recordHistory(
     let entry: Record<string, unknown> | undefined = { time: mapping.last_update };
     if (mapping.characteristic_type === 'ContactSensorState') {
       entry.status = value;
-      if (value === state.hap.Characteristic.ContactSensorState.CONTACT_NOT_DETECTED) {
-        const timesOpened = (historyService.extra_persist.TimesOpened as number) + 1;
+      if (value === state.hap.Characteristic.ContactSensorState.CONTACT_NOT_DETECTED && historyService.extra_persist.TimesOpened !== undefined) {
+        const timesOpened = historyService.extra_persist.TimesOpened + 1;
         historyService.extra_persist.TimesOpened = timesOpened;
         state.update(mapping.device + '-EVE-TimesOpened', timesOpened);
       }
@@ -225,6 +226,7 @@ export function addHistoryService(accessory: FhemAccessory, state: PluginState, 
   accessory.historyService = historyService;
   services.push(historyService);
 
+  historyService.extra_persist = {};
   let hasExtra = false;
   if (service_name === 'ContactSensor') {
     historyService.extra_persist = { TimesOpened: 0, LastActivation: 0, OpenDuration: 0, ClosedDuration: 0, reset: 0 };
@@ -340,7 +342,7 @@ export function addEveCharacteristics(
         return;
       }
 
-      const value = historyService.extra_persist.TimesOpened;
+      const value = historyService.extra_persist.TimesOpened ?? 0;
       log.debug('query Custom TimesOpened for ' + from + ': ' + value);
       callback(null, value);
     });

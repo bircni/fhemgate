@@ -277,6 +277,32 @@ describe('a contact sensor with history', () => {
 
     expect(FakeHistory.instances[0]?.saved).toBe(1);
   });
+
+  it('shows the contact of a thermometer whose weather history has no extra data', async () => {
+    // fakegato-history has extra data only for a history it was given some, which the plugin
+    // does for a door or motion history
+    FakeHistory.persisted = undefined;
+    const w = world();
+    const services = w
+      .accessory(
+        device({
+          Internals: { NAME: 'dc' },
+          Readings: { contact: 'closed', temperature: '20' },
+          Attributes: { homebridgeMapping: 'ContactSensorState=contact,values=closed:CONTACT_DETECTED;/.*/:CONTACT_NOT_DETECTED history=size=1024' },
+        }),
+      )
+      .getServices();
+    const sensor = serviceOf(services, 'TemperatureSensor');
+
+    w.update('dc-contact', 'open');
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(FakeHistory.instances[0]?.type).toBe('weather');
+    expect(w.log.errors()).toEqual([]);
+    expect(characteristicOf(sensor, 'Contact Sensor State').value).toBe(hap.Characteristic.ContactSensorState.CONTACT_NOT_DETECTED);
+    expect(w.cached['dc-EVE-TimesOpened']).toBeUndefined();
+    expect(read(characteristicOf(sensor, 'TimesOpened'))).toEqual({ error: null, value: 0, answered: true });
+  });
 });
 
 describe('the kind of history', () => {
