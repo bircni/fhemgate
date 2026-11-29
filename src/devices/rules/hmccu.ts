@@ -160,7 +160,10 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
 
   const LEVEL = hmccuReading(s, 'LEVEL');
   const STATE = hmccuReading(s, 'STATE');
-  const SETPOINT = hmccuReading(s, 'SET_POINT_TEMPERATURE') || hmccuReading(s, 'SET_TEMPERATURE') || hmccuReading(s, 'SETPOINT');
+  // homematic ip names the set point SET_POINT_TEMPERATURE, classic homematic SET_TEMPERATURE.
+  // the datapoint that matched is the one a 'set datapoint' has to name
+  const SETPOINT_DATAPOINT = ['SET_POINT_TEMPERATURE', 'SET_TEMPERATURE', 'SETPOINT'].find((dp) => hmccuReading(s, dp)) || 'SET_POINT_TEMPERATURE';
+  const SETPOINT = hmccuReading(s, SETPOINT_DATAPOINT);
   const ACTUAL = hmccuReading(s, 'ACTUAL_TEMPERATURE');
   const HUMIDITY = hmccuReading(s, 'HUMIDITY');
 
@@ -335,7 +338,7 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
 
     accessory.service_name = 'thermostat';
 
-    const tempCmd = sets.match(/(^| )desired-temp\b/) ? 'desired-temp' : 'datapoint ' + hmccuDatapoint(s, SETPOINT, 'SET_POINT_TEMPERATURE');
+    const tempCmd = sets.match(/(^| )desired-temp\b/) ? 'desired-temp' : 'datapoint ' + hmccuDatapoint(s, SETPOINT, SETPOINT_DATAPOINT);
 
     accessory.mappings.TargetTemperature = { reading: SETPOINT, cmd: tempCmd, delay: true, minValue: 4.5, maxValue: 30.5, minStep: 0.5 };
 
