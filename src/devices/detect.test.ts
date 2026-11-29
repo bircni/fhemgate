@@ -153,6 +153,15 @@ describe('a window', () => {
   });
 });
 
+describe('a switch with a setList of two commands', () => {
+  it('leaves their FHEMWEB widget out of the commands and the value it is on at', () => {
+    const { target } = detect({ PossibleSets: 'auf zu', Attributes: { setList: 'auf:noArg zu:noArg' }, Readings: { state: { Value: 'auf' } } });
+
+    expect(target.service_name).toBe('switch');
+    expect(target.mappings.On).toEqual({ reading: 'state', valueOn: 'auf', cmdOn: 'auf', cmdOff: 'zu' });
+  });
+});
+
 describe('a garage door', () => {
   const door = (device: Parameters<typeof detect>[0]) => {
     const { target, s } = detect({ ...device, Attributes: { genericDeviceType: 'garage', ...device.Attributes } });
@@ -173,6 +182,13 @@ describe('a garage door', () => {
     const target = door({ PossibleSets: 'open close stop', Attributes: { setList: 'open close stop' }, Readings: { state: { Value: 'close' } } });
 
     expect(target.mappings.TargetDoorState).toMatchObject({ reading: 'state', cmds: ['OPEN:open', 'CLOSED:close'] });
+  });
+
+  it('with a setList of two commands leaves their FHEMWEB widget out', () => {
+    const target = door({ PossibleSets: 'open close', Attributes: { setList: 'open:noArg close:noArg' }, Readings: { state: { Value: 'open' } } });
+
+    expect(target.mappings.CurrentDoorState).toEqual({ reading: 'state', values: ['open:OPEN', 'close:CLOSED'] });
+    expect(target.mappings.TargetDoorState).toEqual({ reading: 'state', values: ['open:OPEN', 'close:CLOSED'], cmds: ['OPEN:open', 'CLOSED:close'] });
   });
 
   it('follows its doorState reading where it has one', () => {

@@ -25,7 +25,8 @@ export const setList: Rule = ({ s, target }) => {
     return false;
   }
 
-  const parts = s.Attributes.setList.split(' ');
+  // an entry may carry its FHEMWEB widget (`auf:noArg`, `state:on,off`), which is no part of the command
+  const parts = s.Attributes.setList.split(' ').map((p) => p.split(':')[0] as string);
   if (parts.length === 2) {
     const [first, second] = parts as [string, string];
     if (!target.service_name) {
