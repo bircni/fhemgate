@@ -172,6 +172,9 @@ nothing. Without `scope` everything is published. It takes a list or text separa
 "scope": ["alexa", "siri"]
 ```
 
+Blanks around the names and their case do not matter, so `"alexa, Siri"` contains `siri` as well.
+An empty `scope` (`""` or `[]`) counts as no `scope`.
+
 ## jsFunctions
 
 A mapping can convert a value with a JavaScript function of yours, see

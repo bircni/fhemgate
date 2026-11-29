@@ -543,21 +543,17 @@ export class FhemAccessory {
       return true;
     }
     const scopes = this.fhem.scope;
-    if (scopes === undefined) {
+    if (typeof scopes !== 'string' && !Array.isArray(scopes)) {
       return true;
     }
 
-    if (Array.isArray(scopes)) {
-      if (scopes.includes(scope)) {
-        return true;
-      }
-    } else {
-      if ((scopes as string).match('(^|,)(' + scope + ')(,|$)')) {
-        return true;
-      }
+    // "alexa, siri" and "Siri" name siri as well, and an empty scope names none, as no scope does
+    const named = (typeof scopes === 'string' ? scopes.split(',') : scopes).map((entry) => String(entry).trim().toLowerCase()).filter((entry) => entry !== '');
+    if (named.length === 0) {
+      return true;
     }
 
-    return false;
+    return named.includes(scope.toLowerCase());
   }
 
   /** a new service for a genericDeviceType value or the name of a HomeKit service. undefined if there is no such service. */
