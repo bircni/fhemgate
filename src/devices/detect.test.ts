@@ -126,6 +126,46 @@ describe('a window', () => {
   });
 });
 
+describe('a garage door', () => {
+  const door = (device: Parameters<typeof detect>[0]) => {
+    const { target, s } = detect({ ...device, Attributes: { genericDeviceType: 'garage', ...device.Attributes } });
+    reviseMappings(target, s);
+    return target;
+  };
+
+  it('without a setList follows its state and is set on and off', () => {
+    const target = door({ TYPE: 'CUL_HM', PossibleSets: 'on off toggle:noArg', Readings: { state: { Value: 'off' } } });
+
+    expect(target.service_name).toBe('garage');
+    expect(Object.keys(target.mappings)).toEqual(['CurrentDoorState', 'TargetDoorState']);
+    expect(target.mappings.CurrentDoorState).toMatchObject({ reading: 'state' });
+    expect(target.mappings.TargetDoorState).toEqual({ reading: 'state', values: ['/^(open|on)/:OPEN', '/.*/:CLOSED'], cmds: ['OPEN:on', 'CLOSED:off'] });
+  });
+
+  it('with a setList of more than two commands is set with open and close', () => {
+    const target = door({ PossibleSets: 'open close stop', Attributes: { setList: 'open close stop' }, Readings: { state: { Value: 'close' } } });
+
+    expect(target.mappings.TargetDoorState).toMatchObject({ reading: 'state', cmds: ['OPEN:open', 'CLOSED:close'] });
+  });
+
+  it('follows its doorState reading where it has one', () => {
+    const target = door({ PossibleSets: 'open close', Readings: { doorState: { Value: 'closed' } } });
+
+    expect(target.mappings.CurrentDoorState).toMatchObject({ reading: 'doorState' });
+    expect(target.mappings.TargetDoorState).toMatchObject({ reading: 'doorState', cmds: ['OPEN:open', 'CLOSED:close'] });
+  });
+
+  it('that the device has no command for only follows it, and keeps its switch', () => {
+    const { target, s } = detect({ Attributes: { genericDeviceType: 'garage' }, Readings: { doorState: { Value: 'closed' } } });
+    target.mappings.On = { reading: 'relay', cmdOn: 'relay on', cmdOff: 'relay off' };
+
+    reviseMappings(target, s);
+
+    expect(target.mappings.TargetDoorState).toMatchObject({ reading: 'doorState', readOnly: true });
+    expect(target.mappings).toHaveProperty('On');
+  });
+});
+
 describe('an FS20 dimmer', () => {
   const step = (percent: number) => {
     const { target } = detect({ PossibleSets: 'on off dim06% dim50% dim100%', Readings: { state: { Value: 'dim50%' } } });

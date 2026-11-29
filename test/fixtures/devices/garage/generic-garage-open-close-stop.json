@@ -1,0 +1,21 @@
+{
+  "Name": "generic_garage_open_close_stop",
+  "PossibleSets": "open close stop",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr setList readingList",
+  "Internals": {
+    "NAME": "generic_garage_open_close_stop",
+    "TYPE": "dummy",
+    "FUUID": "e7b25d90-f33f-4a6c-93d1-58c0a2f4e7b3",
+    "STATE": "close"
+  },
+  "Readings": {
+    "state": {
+      "Value": "close",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "genericDeviceType": "garage",
+    "setList": "open close stop"
+  }
+}

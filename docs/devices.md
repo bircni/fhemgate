@@ -103,7 +103,7 @@ The `eventMap` attribute of a device is honoured for entries that map to `on` or
 | reading `motor`, `moving` or `direction` | | which way the blind is moving |
 | attribute `model` is `HM-SEC-WIN` | window | position from `state`, 0 for `locked`; position 0 sends `set lock` |
 | `genericDeviceType window` with `set pct` | window | position from `pct` |
-| `genericDeviceType garage` | garage door | the two commands of the `setList` attribute open and close; `on off` for a device that can have a `setList` and has none |
+| `genericDeviceType garage` | garage door | the two commands of the `setList` attribute open and close; `on off` for a device that can have a `setList` and has none. Any other door follows its `doorState`, else its `state`, and is set with `open` and `close` if the commands exist, else with `on` and `off`; a door without them only follows the device |
 | reading `doorState` | | current door state: `open`, `closed`, `opening`, `closing` |
 
 HomeKit counts how far a blind is open: 100 is open. See

@@ -32,7 +32,11 @@ export const doorState: Rule = ({ s, target }) => {
   return true;
 };
 
-/** genericDeviceType garage: the two commands of the setList open and close the door */
+/**
+ * genericDeviceType garage: the two commands of the setList open and close the door. A door
+ * without such a setList follows the reading of its door state, and is moved with `set open` and
+ * `set close` where the device has them, else with `set on` and `set off`, else not at all.
+ */
 export const garage: Rule = ({ s, target, genericType }) => {
   if (genericType !== 'garage') {
     return false;
@@ -43,18 +47,36 @@ export const garage: Rule = ({ s, target, genericType }) => {
   if (s.PossibleAttrs.match(/(^| )setList\b/) && !s.Attributes.setList) {
     s.Attributes.setList = 'on off';
   }
-  if (s.Attributes.setList) {
-    const parts = s.Attributes.setList.split(' ');
-    if (parts.length === 2) {
-      const [open, closed] = parts as [string, string];
-      target.mappings.CurrentDoorState = { reading: 'state', values: [open + ':OPEN', closed + ':CLOSED'] };
-      target.mappings.TargetDoorState = {
-        reading: 'state',
-        values: [open + ':OPEN', closed + ':CLOSED'],
-        cmds: ['OPEN:' + open, 'CLOSED:' + closed],
-      };
-    }
+  const parts = s.Attributes.setList?.split(' ');
+  if (parts?.length === 2) {
+    const [open, closed] = parts as [string, string];
+    target.mappings.CurrentDoorState = { reading: 'state', values: [open + ':OPEN', closed + ':CLOSED'] };
+    target.mappings.TargetDoorState = {
+      reading: 'state',
+      values: [open + ':OPEN', closed + ':CLOSED'],
+      cmds: ['OPEN:' + open, 'CLOSED:' + closed],
+    };
+    return true;
   }
+
+  // without a doorState reading the state says where the door is, in the words it is set with
+  if (!target.mappings.CurrentDoorState) {
+    target.mappings.CurrentDoorState = {
+      reading: 'state',
+      values: ['/^opening/:OPENING', '/^closing/:CLOSING', '/^(open|on)/:OPEN', '/^(clos|off)/:CLOSED', '/.*/:STOPPED'],
+    };
+  }
+  // the door is on its way to where it is going: a door that is not open or opening is to be closed
+  const targetDoorState: Mapping = { reading: (target.mappings.CurrentDoorState as Mapping).reading, values: ['/^(open|on)/:OPEN', '/.*/:CLOSED'] };
+  if (s.PossibleSets.match(/(^| )open\b/) && s.PossibleSets.match(/(^| )close\b/)) {
+    targetDoorState.cmds = ['OPEN:open', 'CLOSED:close'];
+  } else if (s.PossibleSets.match(/(^| )on\b/) && s.PossibleSets.match(/(^| )off\b/)) {
+    targetDoorState.cmds = ['OPEN:on', 'CLOSED:off'];
+  } else {
+    // a door the device has no command for only follows it
+    targetDoorState.readOnly = true;
+  }
+  target.mappings.TargetDoorState = targetDoorState;
   return true;
 };
 

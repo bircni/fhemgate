@@ -10014,6 +10014,11 @@ exports[`garage/generic-garage-no-setlist > converts readings 1`] = `
     "undefined <- "set-on" "set_off" """,
     "2 <- "opening"",
   ],
+  "TargetDoorState": [
+    "0 <- "on" "open" "opening"",
+    "1 <- "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
+    "undefined <- "set-on" "set_off" """,
+  ],
 }
 `;
 
@@ -10171,7 +10176,7 @@ exports[`garage/generic-garage-no-setlist > gets its services 1`] = `
     },
   ],
   "subscriptions": {
-    "generic_garage_no_setlist-doorState": 1,
+    "generic_garage_no_setlist-doorState": 2,
   },
 }
 `;
@@ -10233,6 +10238,35 @@ exports[`garage/generic-garage-no-setlist > is detected 1`] = `
         "/.*/:STOPPED",
       ],
     },
+    "TargetDoorState": {
+      "cached": 0,
+      "characteristic": "class TargetDoorState",
+      "characteristic_type": "TargetDoorState",
+      "device": "generic_garage_no_setlist",
+      "homekit2name": {
+        "0": "OPEN",
+        "1": "CLOSED",
+      },
+      "informId": "generic_garage_no_setlist-doorState",
+      "last_update": 1786881600,
+      "readOnly": true,
+      "reading": "doorState",
+      "value2homekit": {},
+      "value2homekit_re": [
+        {
+          "re": "^(open|on)",
+          "to": 0,
+        },
+        {
+          "re": ".*",
+          "to": 1,
+        },
+      ],
+      "values": [
+        "/^(open|on)/:OPEN",
+        "/.*/:CLOSED",
+      ],
+    },
   },
   "model": "<unknown>",
   "name": "generic-garage-no-setlist",
@@ -10252,15 +10286,653 @@ exports[`garage/generic-garage-no-setlist > sends commands 1`] = `
   "CurrentDoorState": [
     "set generic_garage_no_setlist undefined 1 <- 1",
   ],
+  "TargetDoorState": [
+    "(nothing) <- 1",
+  ],
 }
 `;
 
 exports[`garage/generic-garage-no-setlist > updates characteristics 1`] = `
 {
   "generic_garage_no_setlist-doorState": [
-    "Current Door State=4 <- "on" "off" "0" "1" "50" "100" "21.5" "ff8000" """,
-    "Current Door State=1 <- "closed"",
-    "Current Door State=0 <- "open"",
+    "Current Door State=4 Target Door State=0 <- "on"",
+    "Current Door State=4 Target Door State=1 <- "off" "0" "1" "50" "100" "21.5" "ff8000" """,
+    "Current Door State=1 Target Door State=1 <- "closed"",
+    "Current Door State=0 Target Door State=0 <- "open"",
+  ],
+}
+`;
+
+exports[`garage/generic-garage-open-close-stop > converts readings 1`] = `
+{
+  "CurrentDoorState": [
+    "0 <- "on" "open"",
+    "1 <- "off" "closed"",
+    "4 <- "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
+    "undefined <- "set-on" "set_off" """,
+    "2 <- "opening"",
+  ],
+  "TargetDoorState": [
+    "0 <- "on" "open" "opening"",
+    "1 <- "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
+    "undefined <- "set-on" "set_off" """,
+  ],
+}
+`;
+
+exports[`garage/generic-garage-open-close-stop > gets its services 1`] = `
+{
+  "displayName": "e7b25d90-f33f-4a6c-93d1-58c0a2f4e7b3",
+  "log": [],
+  "services": [
+    {
+      "characteristics": [
+        {
+          "name": "Identify",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "pw",
+            ],
+          },
+          "uuid": "00000014-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+        {
+          "name": "Manufacturer",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000020-0000-1000-8000-0026BB765291",
+          "value": "FHEM:dummy",
+        },
+        {
+          "name": "Model",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000021-0000-1000-8000-0026BB765291",
+          "value": "FHEM:<unknown>",
+        },
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "Unnamed Service",
+        },
+        {
+          "name": "Serial Number",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000030-0000-1000-8000-0026BB765291",
+          "value": "e7b25d90-f33f-4a6c-93d1-58c0a2f4e7b3",
+        },
+        {
+          "name": "Firmware Revision",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000052-0000-1000-8000-0026BB765291",
+          "value": "0.0.0",
+        },
+      ],
+      "linked": [],
+      "name": "",
+      "type": "AccessoryInformation",
+      "uuid": "0000003E-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "generic_garage_open_close_stop",
+        },
+        {
+          "name": "Current Door State",
+          "props": {
+            "format": "uint8",
+            "maxValue": 4,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+              2,
+              3,
+              4,
+            ],
+          },
+          "uuid": "0000000E-0000-1000-8000-0026BB765291",
+          "value": 1,
+        },
+        {
+          "name": "Target Door State",
+          "props": {
+            "format": "uint8",
+            "maxValue": 1,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+              "pw",
+            ],
+            "validValues": [
+              0,
+              1,
+            ],
+          },
+          "uuid": "00000032-0000-1000-8000-0026BB765291",
+          "value": 1,
+        },
+        {
+          "name": "Obstruction Detected",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "ev",
+              "pr",
+            ],
+          },
+          "uuid": "00000024-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+      ],
+      "linked": [],
+      "name": "generic_garage_open_close_stop",
+      "type": "GarageDoorOpener",
+      "uuid": "00000041-0000-1000-8000-0026BB765291",
+    },
+  ],
+  "subscriptions": {
+    "generic_garage_open_close_stop-state": 2,
+  },
+}
+`;
+
+exports[`garage/generic-garage-open-close-stop > is detected 1`] = `
+{
+  "alias": "generic_garage_open_close_stop",
+  "category": undefined,
+  "device": "generic_garage_open_close_stop",
+  "fuuid": "e7b25d90-f33f-4a6c-93d1-58c0a2f4e7b3",
+  "homekit_uuid": "7ca922a4-40ef-4b2d-b923-167666a4e6ff",
+  "log": [
+    "log generic_garage_open_close_stop is garage",
+  ],
+  "mappings": {
+    "CurrentDoorState": {
+      "cached": 1,
+      "characteristic": "class CurrentDoorState",
+      "characteristic_type": "CurrentDoorState",
+      "device": "generic_garage_open_close_stop",
+      "homekit2name": {
+        "0": "OPEN",
+        "1": "CLOSED",
+        "2": "OPENING",
+        "3": "CLOSING",
+        "4": "STOPPED",
+      },
+      "informId": "generic_garage_open_close_stop-state",
+      "last_update": 1786881600,
+      "reading": "state",
+      "value2homekit": {},
+      "value2homekit_re": [
+        {
+          "re": "^opening",
+          "to": 2,
+        },
+        {
+          "re": "^closing",
+          "to": 3,
+        },
+        {
+          "re": "^(open|on)",
+          "to": 0,
+        },
+        {
+          "re": "^(clos|off)",
+          "to": 1,
+        },
+        {
+          "re": ".*",
+          "to": 4,
+        },
+      ],
+      "values": [
+        "/^opening/:OPENING",
+        "/^closing/:CLOSING",
+        "/^(open|on)/:OPEN",
+        "/^(clos|off)/:CLOSED",
+        "/.*/:STOPPED",
+      ],
+    },
+    "TargetDoorState": {
+      "cached": 1,
+      "characteristic": "class TargetDoorState",
+      "characteristic_type": "TargetDoorState",
+      "cmds": [
+        "OPEN:open",
+        "CLOSED:close",
+      ],
+      "device": "generic_garage_open_close_stop",
+      "homekit2cmd": {
+        "0": "open",
+        "1": "close",
+      },
+      "homekit2cmd_re": [],
+      "homekit2name": {
+        "0": "OPEN",
+        "1": "CLOSED",
+      },
+      "informId": "generic_garage_open_close_stop-state",
+      "last_update": 1786881600,
+      "reading": "state",
+      "value2homekit": {},
+      "value2homekit_re": [
+        {
+          "re": "^(open|on)",
+          "to": 0,
+        },
+        {
+          "re": ".*",
+          "to": 1,
+        },
+      ],
+      "values": [
+        "/^(open|on)/:OPEN",
+        "/.*/:CLOSED",
+      ],
+    },
+  },
+  "model": "<unknown>",
+  "name": "generic-garage-open-close-stop",
+  "published": true,
+  "room": undefined,
+  "sent": [],
+  "serial": "e7b25d90-f33f-4a6c-93d1-58c0a2f4e7b3",
+  "service_name": "garage",
+  "siriName": "generic_garage_open_close_stop",
+  "type": "dummy",
+  "uuid_base": "e7b25d90-f33f-4a6c-93d1-58c0a2f4e7b3",
+}
+`;
+
+exports[`garage/generic-garage-open-close-stop > sends commands 1`] = `
+{
+  "CurrentDoorState": [
+    "set generic_garage_open_close_stop undefined 1 <- 1",
+  ],
+  "TargetDoorState": [
+    "set generic_garage_open_close_stop undefined true <- true",
+    "set generic_garage_open_close_stop undefined false <- false",
+    "set generic_garage_open_close_stop open <- 0",
+    "set generic_garage_open_close_stop close <- 1",
+    "set generic_garage_open_close_stop undefined 2 <- 2",
+    "set generic_garage_open_close_stop undefined 3 <- 3",
+    "set generic_garage_open_close_stop undefined 10 <- 10",
+    "set generic_garage_open_close_stop undefined 50 <- 50",
+    "set generic_garage_open_close_stop undefined 100 <- 100",
+    "set generic_garage_open_close_stop undefined 21.5 <- 21.5",
+    "set generic_garage_open_close_stop undefined -90 <- -90",
+    "set generic_garage_open_close_stop undefined 90 <- 90",
+    "set generic_garage_open_close_stop undefined 359 <- 359",
+  ],
+}
+`;
+
+exports[`garage/generic-garage-open-close-stop > updates characteristics 1`] = `
+{
+  "generic_garage_open_close_stop-state": [
+    "Current Door State=0 Target Door State=0 <- "on" "open"",
+    "Current Door State=1 Target Door State=1 <- "off" "closed"",
+    "Current Door State=4 Target Door State=1 <- "0" "1" "50" "100" "21.5" "ff8000" """,
+  ],
+}
+`;
+
+exports[`garage/generic-garage-relay > converts readings 1`] = `
+{
+  "CurrentDoorState": [
+    "0 <- "on" "open"",
+    "1 <- "off" "closed"",
+    "4 <- "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
+    "undefined <- "set-on" "set_off" """,
+    "2 <- "opening"",
+  ],
+  "TargetDoorState": [
+    "0 <- "on" "open" "opening"",
+    "1 <- "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
+    "undefined <- "set-on" "set_off" """,
+  ],
+}
+`;
+
+exports[`garage/generic-garage-relay > gets its services 1`] = `
+{
+  "displayName": "a41f6c2e-f33f-4d07-8b19-3e5f0c7d92b1",
+  "log": [],
+  "services": [
+    {
+      "characteristics": [
+        {
+          "name": "Identify",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "pw",
+            ],
+          },
+          "uuid": "00000014-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+        {
+          "name": "Manufacturer",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000020-0000-1000-8000-0026BB765291",
+          "value": "FHEM:CUL_HM",
+        },
+        {
+          "name": "Model",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000021-0000-1000-8000-0026BB765291",
+          "value": "FHEM:HM-LC-Sw1-Pl-DN-R1",
+        },
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "Unnamed Service",
+        },
+        {
+          "name": "Serial Number",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000030-0000-1000-8000-0026BB765291",
+          "value": "CUL_HM.undefined",
+        },
+        {
+          "name": "Firmware Revision",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000052-0000-1000-8000-0026BB765291",
+          "value": "0.0.0",
+        },
+      ],
+      "linked": [],
+      "name": "",
+      "type": "AccessoryInformation",
+      "uuid": "0000003E-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "generic_garage_relay",
+        },
+        {
+          "name": "Current Door State",
+          "props": {
+            "format": "uint8",
+            "maxValue": 4,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+              2,
+              3,
+              4,
+            ],
+          },
+          "uuid": "0000000E-0000-1000-8000-0026BB765291",
+          "value": 1,
+        },
+        {
+          "name": "Target Door State",
+          "props": {
+            "format": "uint8",
+            "maxValue": 1,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+              "pw",
+            ],
+            "validValues": [
+              0,
+              1,
+            ],
+          },
+          "uuid": "00000032-0000-1000-8000-0026BB765291",
+          "value": 1,
+        },
+        {
+          "name": "Obstruction Detected",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "ev",
+              "pr",
+            ],
+          },
+          "uuid": "00000024-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+      ],
+      "linked": [],
+      "name": "generic_garage_relay",
+      "type": "GarageDoorOpener",
+      "uuid": "00000041-0000-1000-8000-0026BB765291",
+    },
+  ],
+  "subscriptions": {
+    "generic_garage_relay-state": 2,
+  },
+}
+`;
+
+exports[`garage/generic-garage-relay > is detected 1`] = `
+{
+  "alias": "generic_garage_relay",
+  "category": undefined,
+  "device": "generic_garage_relay",
+  "fuuid": "a41f6c2e-f33f-4d07-8b19-3e5f0c7d92b1",
+  "homekit_uuid": "ed12cef8-c523-4020-868e-188250f4d145",
+  "log": [
+    "log generic_garage_relay is garage",
+  ],
+  "mappings": {
+    "CurrentDoorState": {
+      "cached": 1,
+      "characteristic": "class CurrentDoorState",
+      "characteristic_type": "CurrentDoorState",
+      "device": "generic_garage_relay",
+      "homekit2name": {
+        "0": "OPEN",
+        "1": "CLOSED",
+        "2": "OPENING",
+        "3": "CLOSING",
+        "4": "STOPPED",
+      },
+      "informId": "generic_garage_relay-state",
+      "last_update": 1786881600,
+      "reading": "state",
+      "value2homekit": {},
+      "value2homekit_re": [
+        {
+          "re": "^opening",
+          "to": 2,
+        },
+        {
+          "re": "^closing",
+          "to": 3,
+        },
+        {
+          "re": "^(open|on)",
+          "to": 0,
+        },
+        {
+          "re": "^(clos|off)",
+          "to": 1,
+        },
+        {
+          "re": ".*",
+          "to": 4,
+        },
+      ],
+      "values": [
+        "/^opening/:OPENING",
+        "/^closing/:CLOSING",
+        "/^(open|on)/:OPEN",
+        "/^(clos|off)/:CLOSED",
+        "/.*/:STOPPED",
+      ],
+    },
+    "TargetDoorState": {
+      "cached": 1,
+      "characteristic": "class TargetDoorState",
+      "characteristic_type": "TargetDoorState",
+      "cmds": [
+        "OPEN:on",
+        "CLOSED:off",
+      ],
+      "device": "generic_garage_relay",
+      "homekit2cmd": {
+        "0": "on",
+        "1": "off",
+      },
+      "homekit2cmd_re": [],
+      "homekit2name": {
+        "0": "OPEN",
+        "1": "CLOSED",
+      },
+      "informId": "generic_garage_relay-state",
+      "last_update": 1786881600,
+      "reading": "state",
+      "value2homekit": {},
+      "value2homekit_re": [
+        {
+          "re": "^(open|on)",
+          "to": 0,
+        },
+        {
+          "re": ".*",
+          "to": 1,
+        },
+      ],
+      "values": [
+        "/^(open|on)/:OPEN",
+        "/.*/:CLOSED",
+      ],
+    },
+  },
+  "model": "HM-LC-Sw1-Pl-DN-R1",
+  "name": "generic-garage-relay",
+  "published": true,
+  "room": undefined,
+  "sent": [],
+  "serial": "CUL_HM.undefined",
+  "service_name": "garage",
+  "siriName": "generic_garage_relay",
+  "type": "CUL_HM",
+  "uuid_base": "CUL_HM.undefined",
+}
+`;
+
+exports[`garage/generic-garage-relay > sends commands 1`] = `
+{
+  "CurrentDoorState": [
+    "set generic_garage_relay undefined 1 <- 1",
+  ],
+  "TargetDoorState": [
+    "set generic_garage_relay undefined true <- true",
+    "set generic_garage_relay undefined false <- false",
+    "set generic_garage_relay on <- 0",
+    "set generic_garage_relay off <- 1",
+    "set generic_garage_relay undefined 2 <- 2",
+    "set generic_garage_relay undefined 3 <- 3",
+    "set generic_garage_relay undefined 10 <- 10",
+    "set generic_garage_relay undefined 50 <- 50",
+    "set generic_garage_relay undefined 100 <- 100",
+    "set generic_garage_relay undefined 21.5 <- 21.5",
+    "set generic_garage_relay undefined -90 <- -90",
+    "set generic_garage_relay undefined 90 <- 90",
+    "set generic_garage_relay undefined 359 <- 359",
+  ],
+}
+`;
+
+exports[`garage/generic-garage-relay > updates characteristics 1`] = `
+{
+  "generic_garage_relay-state": [
+    "Current Door State=0 Target Door State=0 <- "on" "open"",
+    "Current Door State=1 Target Door State=1 <- "off" "closed"",
+    "Current Door State=4 Target Door State=1 <- "0" "1" "50" "100" "21.5" "ff8000" """,
   ],
 }
 `;
