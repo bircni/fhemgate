@@ -338,4 +338,13 @@ describe('reviseMappings', () => {
     expect(target.mappings).not.toHaveProperty('TargetTemperature');
     expect(log.at(-1)).toBe('error dev is NOT a thermostat. set command for target temperature missing: desired-temp 5');
   });
+
+  it('keeps a target temperature command the user mapped, also when the device does not list it', () => {
+    const { target, s } = detect({ PossibleSets: '', Attributes: { genericDeviceType: 'thermostat' } });
+    target.mappings.TargetTemperature = { reading: 'target', cmd: 'target' };
+
+    reviseMappings(target, s, true);
+
+    expect(target.mappings.TargetTemperature).toEqual({ reading: 'target', cmd: 'target' });
+  });
 });

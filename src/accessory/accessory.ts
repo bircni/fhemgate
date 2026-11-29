@@ -190,13 +190,16 @@ export class FhemAccessory {
       return;
     }
 
+    // a detected command is listed by the device. one the attribute gave need not be.
+    const detectedTargetCmd = (this.mappings.TargetTemperature as Mapping | undefined)?.cmd;
     this.fromHomebridgeMapping(s.Attributes.homebridgeMapping);
+    const targetCmd = (this.mappings.TargetTemperature as Mapping | undefined)?.cmd;
     this.log.debug('mappings for ' + s.Internals.NAME + ': ' + util.inspect(this.mappings));
 
     // the one line every device gets at the usual log level. the rest is there with debug logging.
     this.log(s.Internals.NAME + ' is ' + this.service_name);
 
-    reviseMappings(this, s);
+    reviseMappings(this, s, targetCmd !== undefined && targetCmd !== detectedTargetCmd);
 
     this.#logMappings(s);
 

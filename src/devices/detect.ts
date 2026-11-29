@@ -172,8 +172,12 @@ export function detectMappings(target: DetectionTarget, s: Jsonlist2Device, stat
   return 'detected';
 }
 
-/** what is settled only after the homebridgeMapping attribute was applied */
-export function reviseMappings(target: DetectionTarget, s: Jsonlist2Device): void {
+/**
+ * what is settled only after the homebridgeMapping attribute was applied
+ *
+ * @param targetCmdMapped the homebridgeMapping attribute gave the command of the target temperature
+ */
+export function reviseMappings(target: DetectionTarget, s: Jsonlist2Device, targetCmdMapped = false): void {
   // a garage door the device has no command for only follows it, and keeps its switch, which may
   // be the only way to move it. a command given in the homebridgeMapping attribute moves the door.
   const garageDoor = target.mappings.TargetDoorState as Mapping | undefined;
@@ -200,12 +204,13 @@ export function reviseMappings(target: DetectionTarget, s: Jsonlist2Device): voi
 
   if (target.service_name === 'thermostat') {
     // the cmd can carry arguments, e.g. 'datapoint 1.SET_POINT_TEMPERATURE'. only the
-    // command itself is listed in PossibleSets.
+    // command itself is listed in PossibleSets. a command the user mapped is taken as it is: a
+    // dummy lists only its setList, and still sets a reading of its readingList.
     const targetTemperature = target.mappings.TargetTemperature as Mapping | undefined;
     const targetCmd = targetTemperature ? targetTemperature.cmd : undefined;
     const targetVerb = targetCmd ? targetCmd.split(' ')[0] : undefined;
 
-    if (!targetVerb || !s.PossibleSets.match('(^| )' + targetVerb + '\\b')) {
+    if (!targetVerb || (!targetCmdMapped && !s.PossibleSets.match('(^| )' + targetVerb + '\\b'))) {
       target.log.error(s.Internals.NAME + ' is NOT a thermostat. set command for target temperature missing: ' + (targetCmd ? targetCmd : ''));
       delete target.mappings.TargetTemperature;
     }
