@@ -188,6 +188,44 @@ describe('a light that is set with rgb and given a hue', () => {
   });
 });
 
+describe('a light that is set with rgb and given a saturation or brightness', () => {
+  const { Saturation, Brightness } = hap.Characteristic;
+  const strip = () => fhemDevice({ Internals: { NAME: 'strip' }, Readings: { state: 'on' }, PossibleSets: 'on off rgb:colorpicker,RGB' });
+  const percentages = Array.from({ length: 101 }, (_, index) => index);
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it.each([Saturation, Brightness])('reads back every percentage HomeKit sets', (type) => {
+    // brightness is sent after a delay
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const world = createWorld();
+    const light = serviceOf(world.accessory(strip()).getServices(), 'Lightbulb');
+
+    const readBack = percentages.map((value) => {
+      write(characteristicOf(light, type), value);
+      vi.runAllTimers();
+      return read(characteristicOf(light, type)).value;
+    });
+
+    expect(readBack).toEqual(percentages);
+  });
+
+  it.each([
+    ['820000', Brightness, 51],
+    ['fffafa', Saturation, 2],
+    ['ffe3e3', Saturation, 11],
+  ])('reads the nearest percentage of a colour fhem reports, %s', (rgb, type, value) => {
+    const world = createWorld();
+    const light = serviceOf(world.accessory(strip()).getServices(), 'Lightbulb');
+
+    world.update('strip-rgb', rgb);
+
+    expect(read(characteristicOf(light, type)).value).toBe(value);
+  });
+});
+
 describe('a light that is set with rgb and dimmed', () => {
   const { Brightness } = hap.Characteristic;
   const strip = (rgb: string) => ({
