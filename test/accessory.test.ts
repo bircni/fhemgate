@@ -1176,6 +1176,23 @@ describe('a zwave dimmer', () => {
   });
 });
 
+describe('a switch', () => {
+  const plug = (state: string) =>
+    device({ Internals: { NAME: 'plug', TYPE: 'MQTT2_DEVICE' }, Readings: { state }, PossibleSets: 'on:noArg off:noArg toggle:noArg' });
+
+  it.each([
+    ['off', false],
+    ['OFF', false],
+    ['Off', false],
+    ['on', true],
+    ['ON', true],
+  ])('with the state %j is on: %j', (state, on) => {
+    const outlet = serviceOf(createWorld().accessory(plug(state)).getServices(), 'Switch');
+
+    expect(characteristicOf(outlet, Characteristic.On).value).toBe(on);
+  });
+});
+
 describe('delayed commands of one accessory', () => {
   const venetian = () =>
     device({
