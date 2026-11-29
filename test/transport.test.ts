@@ -1121,6 +1121,27 @@ describe('a long poll nothing arrives on', () => {
     expect(probes()).toBe(3);
   });
 
+  it('is left open when something arrives on it while fhem is asked', async () => {
+    await quietLamp();
+    fhem.options.holds = (cmd) => cmd === '{1}';
+
+    vi.advanceTimersByTime(quarterHour);
+    await waitFor(() => fhem.held() === 1, 'fhem to be asked');
+    await event('off');
+    fhem.release();
+    await waitFor(() => world.log.debugLines.includes('longpoll: something arrived while fhem was asked, the long poll stays open'), 'the answer of fhem');
+
+    expect(fhem.streams).toHaveLength(1);
+    expect(fhem.openStreams()).toBe(1);
+    expect(logged()).toEqual([]);
+    expect(world.longpoll[baseUrl()]).toMatchObject({ connected: true, connects: 1, reopened_silent: 0 });
+
+    // the wait for the next byte started over with the event, and is a quarter of an hour again
+    vi.advanceTimersByTime(quarterHour);
+    await waitFor(() => fhem.held() === 1, 'fhem to be asked again');
+    expect(probes()).toBe(2);
+  });
+
   it('is taken for failed when fhem does not answer within ten seconds, and tried again like after any failure', async () => {
     await quietLamp();
     fhem.options.hangs = true;
