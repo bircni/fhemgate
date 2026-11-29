@@ -26,6 +26,8 @@ the configuration, to the filter result or to an attribute of a device, restart 
 While FHEM can not be reached, the accessories stay, and HomeKit shows them as not responding. An
 accessory is removed when FHEM no longer lists its device, or lists it left out on purpose (with
 `genericDeviceType ignore`, outside the filter or the `scope`), and still does ten minutes later.
+So is the old accessory of a device that gets a new identity, as when it is deleted and defined
+again in FHEM or given a `SerialNumber` in `homebridgeMapping`: the device lives on in a new one.
 A device FHEM lists but the plugin can not make an accessory of keeps its accessory.
 
 ## Options

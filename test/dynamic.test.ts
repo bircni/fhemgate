@@ -277,6 +277,24 @@ describe('a dynamic platform', () => {
     expect(await read(switchOf([...bridge.accessories.values()][0]))).toBe(true);
   });
 
+  it('removes the old accessory of a device fhem lists with a new identity, as after it was defined again', async () => {
+    const bridge = await launched([lamp('lamp_a', 'fuuid-old')]);
+    const old = [...bridge.accessories.keys()];
+
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+    await relist([lamp('lamp_a', 'fuuid-new')], 0);
+    await waitFor(() => log.lines.some((line) => line.includes('lamp-a is no longer published by fhem')), 'the old accessory to be missed');
+    expect(bridge.accessories.size).toBe(2);
+
+    vi.advanceTimersByTime(REMOVAL_DELAY + 1000);
+    await waitFor(() => bridge.accessories.size === 1, 'the old accessory to be removed');
+
+    const [uuid, accessory] = [...bridge.accessories][0] ?? [];
+    expect(old).not.toContain(uuid);
+    expect(accessory?.context).toMatchObject({ device: 'lamp_a', fuuid: 'fuuid-new' });
+    expect(await read(switchOf(accessory))).toBe(true);
+  });
+
   it('removes the accessory of a device that is gone in time, also while the one of another is due already', async () => {
     const bridge = await launched([lamp('lamp_a'), lamp('lamp_b'), lamp('lamp_c')]);
 
