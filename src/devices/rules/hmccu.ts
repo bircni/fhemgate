@@ -49,6 +49,30 @@ export function hmccuChannel(s: Jsonlist2Device, datapoint: string): string | un
   return undefined;
 }
 
+/** the place of a door, from its DOOR_STATE, as a number or the word HMCCU makes of it; undefined if unknown */
+function doorPlace(orig: string): 'OPEN' | 'CLOSED' | undefined {
+  const value = orig.trim().toUpperCase();
+  if (value === '0' || value === 'CLOSED') {
+    return 'CLOSED';
+  }
+  if (value === '1' || value === '2' || value === 'OPEN' || value === 'VENTILATION_POSITION') {
+    return 'OPEN';
+  }
+  return undefined;
+}
+
+// CurrentDoorState: OPEN 0, CLOSED 1, STOPPED 4
+function door2current(orig: string): number {
+  const place = doorPlace(orig);
+  return place === 'OPEN' ? 0 : place === 'CLOSED' ? 1 : 4;
+}
+
+// TargetDoorState: OPEN 0, CLOSED 1; nothing while the place of the door is unknown
+function door2target(orig: string): number | undefined {
+  const place = doorPlace(orig);
+  return place === 'OPEN' ? 0 : place === 'CLOSED' ? 1 : undefined;
+}
+
 /** the reading to use for the datapoint, honoring the pinned channel */
 export function hmccuReading(s: Jsonlist2Device, datapoint: string, readings = hmccuReadings(s, datapoint)): string | undefined {
   if (!readings.length) {
@@ -240,13 +264,16 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
   const PRESENCE = hmccuReading(s, 'PRESENCE_DETECTION_STATE');
   const SMOKE = hmccuReading(s, 'SMOKE_DETECTOR_ALARM_STATUS');
   const WATER = hmccuReading(s, 'WATERLEVEL_DETECTED') || hmccuReading(s, 'MOISTURE_DETECTED');
+  const DOOR = hmccuReading(s, 'DOOR_STATE');
   const LUX = hmccuReading(s, 'ILLUMINATION') || hmccuReading(s, 'CURRENT_ILLUMINATION') || hmccuReading(s, 'AVERAGE_ILLUMINATION');
 
   let type = genericType;
   if (type === undefined) {
     // contact roles have to be tested before the blind roles: SHUTTER_CONTACT would
     // otherwise be taken for a shutter actuator.
-    if (ccurole.match(/(SHUTTER_CONTACT|CONTACT_TRANSCEIVER|ROTARY_HANDLE)/)) {
+    if (ccurole.match(/DOOR_RECEIVER/)) {
+      type = 'garage';
+    } else if (ccurole.match(/(SHUTTER_CONTACT|CONTACT_TRANSCEIVER|ROTARY_HANDLE)/)) {
       type = 'contact';
     } else if (ccurole.match(/MOTIONDETECTOR/)) {
       type = 'motion';
@@ -290,7 +317,12 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
     }
   }
 
-  if (type === undefined || !['blind', 'light', 'switch', 'outlet', 'thermostat', 'contact', 'motion', 'presence', 'smoke', 'leak'].includes(type)) {
+  // a garage door without a DOOR_STATE is left to the generic rule, which moves it by its state
+  if (type === 'garage' && !DOOR) {
+    type = undefined;
+  }
+
+  if (type === undefined || !['blind', 'light', 'switch', 'outlet', 'thermostat', 'contact', 'motion', 'presence', 'smoke', 'leak', 'garage'].includes(type)) {
     log.info(s.Internals.NAME + ' (' + (ccutype || '?') + '/' + (ccurole || '?') + '): no HMCCU mapping, using generic autodetection');
     return false;
   }
@@ -463,6 +495,22 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
         valid: hasOff ? ['OFF', 'HEAT', 'AUTO'] : ['HEAT', 'AUTO'],
       };
     }
+  } else if (type === 'garage' && DOOR) {
+    accessory.service_name = 'garage';
+
+    // HmIP-MOD-HO and the like: 0 = CLOSED, 1 = OPEN, 2 = VENTILATION_POSITION, 3 = POSITION_UNKNOWN.
+    // the door stands open for ventilation, and stopped somewhere between where its place is unknown
+    accessory.mappings.CurrentDoorState = { reading: DOOR, reading2homekit: door2current };
+    // a door whose place is unknown is still on its way to where it was sent, so the target stays
+    const targetDoorState: Mapping = { reading: DOOR, reading2homekit: door2target };
+    if (sets.match(/(^| )open\b/) && sets.match(/(^| )close\b/)) {
+      targetDoorState.cmds = ['OPEN:open', 'CLOSED:close'];
+    } else if (sets.match(/(^| )datapoint\b/)) {
+      // DOOR_COMMAND: 1 = OPEN, 3 = CLOSE
+      const dp = hmccuDatapoint(s, DOOR, 'DOOR_COMMAND');
+      targetDoorState.cmds = ['OPEN:datapoint ' + dp + ' 1', 'CLOSED:datapoint ' + dp + ' 3'];
+    }
+    accessory.mappings.TargetDoorState = targetDoorState;
   } else if (type === 'contact') {
     if (!STATE) {
       log.error(s.Internals.NAME + ': detected as contact but has no STATE reading');
@@ -574,7 +622,8 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
       ') mapped as HMCCU ' +
       type +
       (LEVEL ? '; LEVEL=' + levelShown(s, sets, LEVEL, levelFactor) : '') +
-      (STATE ? '; STATE=' + STATE : '') +
+      (STATE && type !== 'garage' ? '; STATE=' + STATE : '') +
+      (DOOR && type === 'garage' ? '; DOOR_STATE=' + DOOR : '') +
       (SETPOINT ? '; setpoint=' + SETPOINT : ''),
   );
 

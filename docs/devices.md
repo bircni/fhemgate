@@ -177,6 +177,7 @@ readings of CUL_HM, so HomeMatic IP devices are detected automatically:
 | light without `LEVEL`, as `genericDeviceType light` makes a switch actuator | `STATE` | `on` and `off`, else `datapoint <ch>.STATE` |
 | blind, shutter | `pct` or `LEVEL`, `LEVEL_2`, `ACTIVITY_STATE` or `DIRECTION` | `pct`, else `datapoint <ch>.LEVEL` |
 | thermostat | `SET_POINT_TEMPERATURE`, `SET_TEMPERATURE` or `SETPOINT`, `ACTUAL_TEMPERATURE`, `HUMIDITY`, `LEVEL`, `CONTROL_MODE` or `SET_POINT_MODE` | `desired-temp`, else `datapoint <ch>.<set point datapoint>` |
+| garage door (role `DOOR_RECEIVER`, as HmIP-MOD-HO has) | `DOOR_STATE` | `open` and `close`, else `datapoint <ch>.DOOR_COMMAND` |
 | contact | `STATE` | read only |
 | motion | `MOTION`, `ILLUMINATION` | read only |
 | presence | `PRESENCE_DETECTION_STATE`, `ILLUMINATION` | read only |
@@ -214,6 +215,10 @@ bare `current` with `ccureadingformat datapointlc`.
   `motion`, `presence`, `smoke` and `leak` are understood for these devices.
 - A bare `STATE` or `LEVEL` datapoint is only taken for an actuator if the device also has a
   command to set it, so sensors do not become switches.
+- A garage door is open in `OPEN` and `VENTILATION_POSITION`, and stopped in `POSITION_UNKNOWN`,
+  where it halted on its way. Its target stays what it was while the position is unknown.
+- `values=` in the `homebridgeMapping` attribute take the place of the conversion detected for
+  the characteristic.
 - The target temperature of a thermostat ranges from 4.5 to 30.5 degrees in steps of 0.5. A set
   point that HMCCU shows as `off` is read as 4.5 degrees, one it shows as `on` as 30.5. The
   modes auto and heat are offered when the device has the commands `auto` and `manu`, and off
