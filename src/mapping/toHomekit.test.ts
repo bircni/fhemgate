@@ -113,6 +113,16 @@ describe('reading2homekit', () => {
     expect(other.log.lines).toEqual(['warn d-r value high not handled in values']);
   });
 
+  it('warns once about a value of a reading that several mappings read', () => {
+    const { mapping, log } = prepared({ reading: 'r', format: 'float', value2homekit: { low: '10' }, value2homekit_re: [] });
+    const target = { ...mapping, value2homekit: { low: '20' } } as PreparedMapping;
+
+    reading2homekit(mapping, 'high');
+    reading2homekit(target, 'high');
+
+    expect(log.lines.filter((line) => !line.startsWith('info '))).toEqual(['warn d-r value high not handled in values']);
+  });
+
   it('remembers the converted value at the mapping', () => {
     const { mapping, log } = prepared({ reading: 'r', format: 'int', characteristic_type: 'Brightness' });
 
