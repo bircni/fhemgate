@@ -17882,7 +17882,7 @@ exports[`hmccu/captured/hmip-mod-ho-1 > is detected 1`] = `
   "fuuid": "7f000000-f33f-0000-0000-000000000023",
   "homekit_uuid": "ef69d725-9471-470a-bf90-76f672deed77",
   "log": [
-    "info hmip_mod_ho_1 (HmIP-MOD-HO/DOOR_RECEIVER): no HMCCU mapping, using generic autodetection",
+    "info hmip_mod_ho_1 (HmIP-MOD-HO/DOOR_RECEIVER) mapped as HMCCU garage; DOOR_STATE=DOOR_STATE",
     "log hmip_mod_ho_1 is garage",
   ],
   "mappings": {

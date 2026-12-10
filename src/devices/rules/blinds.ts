@@ -47,7 +47,11 @@ export const doorState: Rule = ({ s, target }) => {
  * without such a setList follows the reading of its door state, and is moved with `set open` and
  * `set close` where the device has them, else with `set on` and `set off`, else not at all.
  */
-export const garage: Rule = ({ s, target, genericType }) => {
+export const garage: Rule = ({ s, target, genericType, isHMCCU }) => {
+  // the HMCCU rule has mapped the door from its DOOR_STATE already
+  if (isHMCCU && target.service_name === 'garage') {
+    return true;
+  }
   if (genericType !== 'garage') {
     return false;
   }

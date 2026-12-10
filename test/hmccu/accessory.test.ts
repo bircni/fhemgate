@@ -2,7 +2,9 @@
 // the constructor already handled before HMCCU support was added
 import { describe, expect, it } from 'vitest';
 import { fixtureDevice } from '../support/devices.ts';
-import { accessoryFor, check, device, errors } from '../support/ported.ts';
+import { accessoryFor, check, command, device, errors } from '../support/ported.ts';
+import { reading2homekit } from '../../src/mapping/toHomekit.ts';
+import type { PreparedMapping } from '../../src/mapping/types.ts';
 import { customUUIDs } from '../support/subject.ts';
 
 describe('the mappings that survive the whole FHEMAccessory constructor, plus the CUL_HM devices', () => {
@@ -259,5 +261,58 @@ describe('the mappings that survive the whole FHEMAccessory constructor, plus th
       }),
     );
     check('service taken from genericDisplayType', a.service_name === 'switch', a.service_name);
+  });
+
+  /** the HomeKit value of the reading, as the mapping of the accessory converts it */
+  const converted = (mapping: unknown, reading: string) => reading2homekit(mapping as PreparedMapping, reading);
+
+  it('a HmIP-MOD-HO garage door is mapped from its DOOR_STATE without a homebridgeMapping', () => {
+    const a = accessoryFor(
+      fixtureDevice('hmccu/captured/hmip-mod-ho-1', (d) => {
+        delete d.Attributes.homebridgeMapping;
+        delete d.Attributes.genericDeviceType;
+      }),
+    );
+    check('service is garage', a.service_name === 'garage', a.service_name);
+    const current = a.mappings.CurrentDoorState;
+    const target = a.mappings.TargetDoorState;
+    check('reads DOOR_STATE', current?.reading === 'DOOR_STATE' && target?.reading === 'DOOR_STATE', current?.reading);
+    command(a, 'TargetDoorState', 0, 'set hmip_mod_ho_1 open');
+    command(a, 'TargetDoorState', 1, 'set hmip_mod_ho_1 close');
+    check('no switch beside the door', !a.mappings.On);
+
+    // CurrentDoorState: OPEN 0, CLOSED 1, STOPPED 4. TargetDoorState: OPEN 0, CLOSED 1
+    expect(['CLOSED', 'OPEN', 'VENTILATION_POSITION', 'POSITION_UNKNOWN', '0', '1', '2', '3'].map((v) => converted(current, v))).toEqual([
+      1, 0, 0, 4, 1, 0, 0, 4,
+    ]);
+    expect(['CLOSED', 'OPEN', 'VENTILATION_POSITION', 'POSITION_UNKNOWN'].map((v) => converted(target, v))).toEqual([1, 0, 0, undefined]);
+    expect(errors()).toEqual([]);
+  });
+
+  it('a HmIP-MOD-HO garage door given genericDeviceType garage gets the same mapping', () => {
+    const a = accessoryFor(fixtureDevice('hmccu/captured/hmip-mod-ho-1', (d) => delete d.Attributes.homebridgeMapping));
+    check('service is garage', a.service_name === 'garage', a.service_name);
+    check('target from DOOR_STATE', converted(a.mappings.TargetDoorState, 'POSITION_UNKNOWN') === undefined);
+    check('stopped where the place is unknown', converted(a.mappings.CurrentDoorState, 'POSITION_UNKNOWN') === 4);
+  });
+
+  it('the values of a homebridgeMapping attribute take the place of the detected conversion', () => {
+    // the captured door carries values for OPEN and CLOSED only
+    const a = accessoryFor(fixtureDevice('hmccu/captured/hmip-mod-ho-1'));
+    check('closed as the user says', converted(a.mappings.CurrentDoorState, 'CLOSED') === 1);
+    check('nothing for a value the user left out', converted(a.mappings.CurrentDoorState, 'POSITION_UNKNOWN') === undefined);
+  });
+
+  it('a garage door without set open and close is moved through DOOR_COMMAND', () => {
+    const a = accessoryFor(
+      device({
+        Internals: { NAME: 'Gate', ccutype: 'HmIP-MOD-HO', ccurole: 'DOOR_RECEIVER' },
+        Readings: { '1.DOOR_STATE': 'CLOSED' },
+        PossibleSets: 'datapoint',
+      }),
+    );
+    check('service is garage', a.service_name === 'garage', a.service_name);
+    command(a, 'TargetDoorState', 0, 'set Gate datapoint 1.DOOR_COMMAND 1');
+    command(a, 'TargetDoorState', 1, 'set Gate datapoint 1.DOOR_COMMAND 3');
   });
 });
