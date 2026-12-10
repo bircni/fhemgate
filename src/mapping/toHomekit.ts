@@ -84,21 +84,22 @@ export function firmwareVersion(reading: unknown): string | undefined {
   return /\d+(\.\d+){0,2}/.exec(String(reading))?.[0];
 }
 
-// the values each mapping was already warned about, so that a reading that keeps reporting one
-// does not fill the log
-const unhandledValues = new WeakMap<PreparedMapping, Set<string>>();
+// the values already warned about, by log and by reading, so that a reading that keeps reporting
+// one does not fill the log, and a reading behind several characteristics warns about it once
+const unhandledValues = new WeakMap<PreparedMapping['log'], Set<string>>();
 
-/** warns that the values of the mapping do not cover the value, the first time it is seen */
+/** warns that the values of the mapping do not cover the value, the first time the reading has it */
 function warnOnce(mapping: PreparedMapping, value: unknown): void {
-  let warned = unhandledValues.get(mapping);
+  let warned = unhandledValues.get(mapping.log);
   if (!warned) {
     warned = new Set();
-    unhandledValues.set(mapping, warned);
+    unhandledValues.set(mapping.log, warned);
   }
 
   const text = String(value);
-  if (!warned.has(text)) {
-    warned.add(text);
+  const key = mapping.informId + '\u0000' + text;
+  if (!warned.has(key)) {
+    warned.add(key);
     mapping.log.warn(mapping.informId + ' value ' + text + ' not handled in values');
   }
 }
