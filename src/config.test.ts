@@ -7,14 +7,14 @@ import { createLog } from '../test/support/log.ts';
 import { baseUrl, connectionConfigs, isSwitchedOff, loadJsFunctions, optionalSwitch, type ConnectionConfig, type FhemPlatformConfig } from './config.ts';
 import { PLATFORM_NAME } from './settings.ts';
 
-// node:path as on windows, for a test that turns it on
+// node:path as on windows, for a test that turns it on, else as on the host the tests run on
 const onWindows = vi.hoisted(() => ({ on: false }));
 vi.mock('node:path', async (original) => {
   const path = await original<typeof import('node:path')>();
   return {
     ...path,
-    isAbsolute: (p: string) => (onWindows.on ? path.win32 : path.posix).isAbsolute(p),
-    join: (...parts: string[]) => (onWindows.on ? path.win32 : path.posix).join(...parts),
+    isAbsolute: (p: string) => (onWindows.on ? path.win32 : path).isAbsolute(p),
+    join: (...parts: string[]) => (onWindows.on ? path.win32 : path).join(...parts),
   };
 });
 
