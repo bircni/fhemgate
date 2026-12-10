@@ -1,7 +1,7 @@
 // packs the plugin, installs the tarball with npm into an empty directory and imports it with
 // node. this is how homebridge installs and loads a plugin, so it catches a package that is
 // missing files or that fails to load on the running node version.
-import { execFileSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -23,7 +23,15 @@ try {
   // variables, as if they were given on its command line. the install is to be one of a user, so
   // they are left out.
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.toLowerCase().startsWith('npm_config_')));
-  execFileSync('npm', ['install', '--no-audit', '--no-fund', '--loglevel=error', join(work, tarball)], { cwd: work, stdio: 'inherit', env });
+  const install = ['install', '--no-audit', '--no-fund', '--loglevel=error'];
+  const options = { cwd: work, stdio: 'inherit', env } as const;
+  if (process.platform === 'win32') {
+    // npm is npm.cmd on windows, which node starts only through a shell. the shell gets one line,
+    // with the path of the tarball quoted in case it holds a space
+    execSync(['npm', ...install, JSON.stringify(join(work, tarball))].join(' '), options);
+  } else {
+    execFileSync('npm', [...install, join(work, tarball)], options);
+  }
 
   // the plugin has to export the function homebridge calls to register it
   const check = `
