@@ -139,6 +139,11 @@ export function parseHomebridgeMapping(
         const [name, value] = p as [string, string];
         if (name === 'values' || name === 'valid' || name === 'cmds') {
           mapping[name] = value.split(';');
+          // the values of the user take the place of the conversion the plugin detected, which
+          // would otherwise be used instead of them. one the user names here is still a name.
+          if (name === 'values' && typeof mapping.reading2homekit === 'function') {
+            delete mapping.reading2homekit;
+          }
         } else if (name === 'delay') {
           const delay = parseInt(value);
           mapping.delay = isNaN(delay) ? true : delay;
