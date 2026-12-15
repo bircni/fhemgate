@@ -64,7 +64,7 @@ export interface Accessory {
   command(mapping: Mapping | string, value?: unknown): void;
   delayed(mapping: Mapping, value: unknown, delay?: number | boolean): void;
   query(mapping: Mapping | string, callback?: QueryCallback): unknown;
-  execute(cmd: string, callback?: (result: string) => void): void;
+  execute(cmd: string, callback?: (result: string) => void, failed?: () => void): void;
   identify(callback: () => void): void;
   subscribe(mapping: Mapping | string, characteristic?: Characteristic): void;
   unsubscribe(mapping?: Mapping | string, characteristic?: Characteristic): void;
@@ -103,7 +103,7 @@ export interface Server {
   scope?: unknown;
   jsFunctions?: unknown;
   siri_device?: string;
-  execute(cmd: string, callback?: (result: string) => void): void;
+  execute(cmd: string, callback?: (result: string) => void, failed?: () => void): void;
   checkAndSetGenericDeviceType(): void;
 }
 

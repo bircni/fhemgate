@@ -1322,13 +1322,67 @@ describe('commands', () => {
     expect(world.log.lines).toEqual([]);
 
     vi.advanceTimersByTime(1);
-    await waitFor(() => world.log.lines.length === 2, 'the report');
+    await waitFor(() => world.log.lines.length === 1, 'the report');
 
     expect(world.log.lines.map(withoutPort)).toEqual([
-      'log There was a problem connecting to FHEM (http://127.0.0.1:PORT/fhem?cmd=set%20lamp%20off&fwcsrf=***&XHR=1).',
-      'log There was a problem connecting to FHEM (http://127.0.0.1:PORT/fhem?cmd=set%20lamp%20off&fwcsrf=***&XHR=1):Error: no answer within 30 seconds',
+      'log There was a problem connecting to FHEM (http://127.0.0.1:PORT/fhem?cmd=set%20lamp%20off&fwcsrf=***&XHR=1):Error: no answer within 30 seconds' +
+        ' (until fhem answers again, further commands that do not reach it are logged at debug level)',
     ]);
     expect(answered).not.toHaveBeenCalled();
+  });
+
+  it('logs only the first of the commands that do not reach fhem, and how many more there were once it answers again', async () => {
+    const platform = await connect();
+    const failed = vi.fn();
+    fhem.options.hangs = true;
+    world.log.clear();
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+
+    for (const cmd of ['set lamp off', 'set lamp on', 'set other on']) {
+      platform.servers[0]?.execute(cmd, undefined, failed);
+    }
+    await waitFor(() => fhem.commands.includes('set other on'), 'the commands');
+    vi.advanceTimersByTime(30_000);
+    await waitFor(() => failed.mock.calls.length === 3, 'the failures');
+
+    expect(world.log.lines.map(withoutPort)).toEqual([
+      'log There was a problem connecting to FHEM (http://127.0.0.1:PORT/fhem?cmd=set%20lamp%20off&fwcsrf=***&XHR=1):Error: no answer within 30 seconds' +
+        ' (until fhem answers again, further commands that do not reach it are logged at debug level)',
+    ]);
+    expect(world.log.debugLines.filter((line) => line.includes('problem connecting')).map(withoutPort)).toEqual([
+      'There was a problem connecting to FHEM (http://127.0.0.1:PORT/fhem?cmd=set%20lamp%20on&fwcsrf=***&XHR=1):Error: no answer within 30 seconds',
+      'There was a problem connecting to FHEM (http://127.0.0.1:PORT/fhem?cmd=set%20other%20on&fwcsrf=***&XHR=1):Error: no answer within 30 seconds',
+    ]);
+
+    vi.useRealTimers();
+    fhem.options.hangs = false;
+    const result = await new Promise((resolve) => {
+      platform.servers[0]?.execute('set lamp on', resolve);
+    });
+
+    expect(result).toBe('');
+    expect(world.log.lines.at(-1)).toBe('log FHEM answers commands again; 2 more commands did not reach it meanwhile');
+
+    // the next failure is logged as the first one again
+    world.log.clear();
+    fhem.options.hangs = true;
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    platform.servers[0]?.execute('set lamp off', undefined, failed);
+    await waitFor(() => fhem.commands.filter((cmd) => cmd === 'set lamp off').length === 2, 'the command');
+    vi.advanceTimersByTime(30_000);
+    await waitFor(() => world.log.lines.length === 1, 'the report');
+    expect(world.log.lines[0]).toContain('(until fhem answers again');
+  });
+
+  it('calls back that a command failed when fhem refuses it', async () => {
+    const platform = await connect({ answer: (cmd) => (cmd === 'boom' ? { status: 500, body: 'no' } : undefined) });
+
+    await new Promise<void>((resolve) => {
+      platform.servers[0]?.execute('boom', () => undefined, resolve);
+    });
+
+    // fhem answered, so it is no command that did not reach it
+    expect(world.log.lines.some((line) => line.includes('answers commands again'))).toBe(false);
   });
 
   it('asks fhem for a reading of another device when the accessory is created', async () => {
