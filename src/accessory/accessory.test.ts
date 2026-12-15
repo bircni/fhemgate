@@ -28,7 +28,7 @@ describe('FhemAccessory', () => {
 
     accessory.command(accessory.mappings.On as PreparedMapping, false);
 
-    expect(execute).toHaveBeenCalledWith(log, connection, 'set lamp off', undefined);
+    expect(execute).toHaveBeenCalledWith(log, connection, 'set lamp off', undefined, undefined);
   });
 
   it('has no service and no name when its device is not to be published', () => {
@@ -105,7 +105,7 @@ describe('FhemAccessory', () => {
 
     expect(accessory.mappings).toHaveProperty('TargetTemperature');
     accessory.command(accessory.mappings.TargetTemperature as PreparedMapping, 22);
-    expect(execute).toHaveBeenCalledWith(log, connection, 'set Heating target 22', undefined);
+    expect(execute).toHaveBeenCalledWith(log, connection, 'set Heating target 22', undefined, undefined);
   });
 
   it('takes the target temperature away from a thermostat the attribute maps no command for', () => {

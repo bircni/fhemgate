@@ -5,6 +5,7 @@ import { detectMappings, reviseMappings, type Detection } from '../devices/detec
 import { deviceIdentity } from '../devices/identity.ts';
 import { identityKey, type IdentityStore } from '../devices/identityStore.ts';
 import type { Jsonlist2Device } from '../devices/types.ts';
+import { COMMAND_TIMEOUT } from '../fhem/client.ts';
 import { prepareMappings } from '../mapping/compile.ts';
 import { parseHomebridgeMapping } from '../mapping/parser.ts';
 import { commandFor } from '../mapping/toFhem.ts';
@@ -17,8 +18,21 @@ import { CustomUUIDs } from './customCharacteristics.ts';
 import type { HistoryService } from './history.ts';
 import { createServices } from './services.ts';
 
-/** sends a command to fhem and hands the answer to the callback. the callback is not called when fhem can not be reached. */
-export type Execute = (log: Logging, connection: unknown, cmd: string, callback?: (result: string) => void) => void;
+/**
+ * sends a command to fhem and hands the answer to the callback. the callback is not called when
+ * fhem can not be reached or refuses the command: failed is called then.
+ */
+export type Execute = (log: Logging, connection: unknown, cmd: string, callback?: (result: string) => void, failed?: () => void) => void;
+
+/** a read of a reading that was sent to fhem and is not answered yet, see #ask */
+interface PendingRead {
+  /** the callers that wait for the answer, with how many changes the reading had when each asked */
+  waiters: { before: number; answered: (value: string | undefined, newer: boolean) => void }[];
+  /** when it was sent, in milliseconds since the epoch */
+  since: number;
+  /** a read that waited for it already logged that fhem did not answer in time */
+  reportedSlow: boolean;
+}
 
 /** answers a read of a characteristic: with an error, or with undefined and the value */
 export type QueryCallback = (error?: unknown, value?: HomekitValue) => void;
@@ -151,6 +165,8 @@ export class FhemAccessory {
   #services?: Service[];
   /** when fhem was last asked for a reading that is cached, by the id of the reading */
   readonly #refreshed = new Map<string, number>();
+  /** the reads sent to fhem that are not answered yet, by the id of the reading and the command */
+  readonly #pending = new Map<string, PendingRead>();
 
   constructor(platform: AccessoryPlatform, s: Jsonlist2Device, state: PluginState, execute: Execute) {
     this.#state = state;
@@ -338,8 +354,8 @@ export class FhemAccessory {
     this.execute(command);
   }
 
-  execute(cmd: string, callback?: (result: string) => void): void {
-    this.#execute(this.log, this.connection, cmd, callback);
+  execute(cmd: string, callback?: (result: string) => void, failed?: () => void): void {
+    this.#execute(this.log, this.connection, cmd, callback, failed);
   }
 
   /**
@@ -425,18 +441,28 @@ export class FhemAccessory {
     }
 
     let timedOut = false;
+    let read: PendingRead | undefined = undefined;
     const timer = setTimeout(() => {
       timedOut = true;
+      const slow = 'query: no answer from fhem for ' + informId + ' within ' + QUERY_TIMEOUT / 1000 + ' seconds';
       if (cached !== undefined) {
-        this.log.debug('query: no answer from fhem for ' + informId + ' within ' + QUERY_TIMEOUT / 1000 + ' seconds, answering with the last value');
+        this.log.debug(slow + ', answering with the last value');
         callback(undefined, cached);
       } else {
-        this.log.error('query: no answer from fhem for ' + informId + ' within ' + QUERY_TIMEOUT / 1000 + ' seconds');
+        // two characteristics of a reading wait for the one read: it is logged once
+        if (read?.reportedSlow) {
+          this.log.debug(slow);
+        } else {
+          this.log.error(slow);
+        }
+        if (read) {
+          read.reportedSlow = true;
+        }
         callback(this.#state.hap.HAPStatus.OPERATION_TIMED_OUT);
       }
     }, QUERY_TIMEOUT);
 
-    this.#ask(informId, cmd, (value, newer) => {
+    read = this.#ask(informId, cmd, (value, newer) => {
       clearTimeout(timer);
       if (value === undefined && !newer) {
         // a read asked fhem, which no longer has the reading: what the plugin knew of it is gone,
@@ -471,13 +497,41 @@ export class FhemAccessory {
    * Asks fhem for a reading. The answer is undefined when fhem has no such reading: it answers
    * with nothing then. It is newer when the reading changed
    * while fhem was asked, by an event or a value the plugin set itself: see changesOf.
+   *
+   * A reading that fhem is already being asked for is not asked for again: the caller gets the
+   * answer to that read. Several characteristics often show one reading, and HomeKit reads them
+   * together. When fhem does not answer, nobody is called, and the next read asks again. A read
+   * that was neither answered nor failed within COMMAND_TIMEOUT is not waited for any more.
    */
-  #ask(informId: string, cmd: string, answered: (value: string | undefined, newer: boolean) => void): void {
-    const before = this.#state.changesOf(informId);
-    this.execute(cmd, (result) => {
-      this.log.debug('  value: ' + result);
-      answered(result === '' ? undefined : result, this.#state.changesOf(informId) !== before);
-    });
+  #ask(informId: string, cmd: string, answered: (value: string | undefined, newer: boolean) => void): PendingRead {
+    const key = informId + '\u0000' + cmd;
+    const waiter = { before: this.#state.changesOf(informId), answered };
+    const pending = this.#pending.get(key);
+    if (pending !== undefined && Date.now() - pending.since < COMMAND_TIMEOUT) {
+      pending.waiters.push(waiter);
+      return pending;
+    }
+
+    const read: PendingRead = { waiters: [waiter], since: Date.now(), reportedSlow: false };
+    this.#pending.set(key, read);
+    const done = () => {
+      if (this.#pending.get(key) === read) {
+        this.#pending.delete(key);
+      }
+    };
+    this.execute(
+      cmd,
+      (result) => {
+        done();
+        this.log.debug('  value: ' + result);
+        const changes = this.#state.changesOf(informId);
+        for (const waiting of read.waiters) {
+          waiting.answered(result === '' ? undefined : result, changes !== waiting.before);
+        }
+      },
+      done,
+    );
+    return read;
   }
 
   /** asks fhem for a reading nobody waits for, see #takeInBackground */

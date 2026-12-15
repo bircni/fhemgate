@@ -425,6 +425,94 @@ describe('reading a characteristic', () => {
   });
 });
 
+describe('reads of one reading while fhem is asked for it', () => {
+  // HomeKit reads the current and the target position of a blind together, and both show pct
+  const shade = () =>
+    device({
+      Internals: { NAME: 'shade' },
+      Readings: {},
+      PossibleSets: 'pct:slider,0,1,100',
+      Attributes: { genericDeviceType: 'blind', homebridgeMapping: 'CurrentPosition=pct\nTargetPosition=pct,cmd=pct' },
+    });
+
+  /** the accessory for the shade, with the commands it sends kept to be answered or failed by the test */
+  function create() {
+    const world = createWorld();
+    const accessory = world.accessory(shade());
+    const asked: { cmd: string; answered?: (result: string) => void; failed?: () => void }[] = [];
+    accessory.execute = (cmd, answered, failed) => {
+      asked.push({ cmd, answered, failed });
+    };
+    const blind = serviceOf(accessory.getServices(), 'WindowCovering');
+    return {
+      world,
+      asked,
+      current: characteristicOf(blind, Characteristic.CurrentPosition),
+      target: characteristicOf(blind, Characteristic.TargetPosition),
+    };
+  }
+
+  it('asks fhem once, and answers each read with what it answers', () => {
+    const { asked, current, target } = create();
+
+    const first = read(current);
+    const second = read(target);
+    expect(asked.map((ask) => ask.cmd)).toEqual(['{ReadingsVal("shade","pct","")}']);
+
+    asked[0]?.answered?.('40');
+    expect(first).toEqual({ error: undefined, value: 40, answered: true });
+    expect(second).toEqual({ error: undefined, value: 40, answered: true });
+  });
+
+  it('logs once that fhem did not answer in time, and answers every read with the error', () => {
+    vi.useFakeTimers();
+    const { world, asked, current, target } = create();
+
+    const first = read(current);
+    const second = read(target);
+    vi.advanceTimersByTime(2000);
+
+    expect(asked).toHaveLength(1);
+    expect(first).toEqual({ error: hap.HAPStatus.OPERATION_TIMED_OUT, value: undefined, answered: true });
+    expect(second).toEqual({ error: hap.HAPStatus.OPERATION_TIMED_OUT, value: undefined, answered: true });
+    expect(world.log.errors()).toEqual(['error query: no answer from fhem for shade-pct within 2 seconds']);
+  });
+
+  it('asks fhem again once the read failed', () => {
+    const { asked, current, target } = create();
+
+    read(current);
+    asked[0]?.failed?.();
+    read(target);
+
+    expect(asked.map((ask) => ask.cmd)).toEqual(['{ReadingsVal("shade","pct","")}', '{ReadingsVal("shade","pct","")}']);
+  });
+
+  it('asks fhem again once the read was answered', () => {
+    const { asked, current, target } = create();
+
+    read(current);
+    asked[0]?.answered?.('40');
+    read(target);
+
+    expect(asked).toHaveLength(2);
+  });
+
+  it('asks fhem again when a read was neither answered nor failed long after fhem gives up on a command', () => {
+    vi.useFakeTimers();
+    const { asked, current, target } = create();
+
+    read(current);
+    vi.advanceTimersByTime(29_999);
+    read(target);
+    expect(asked).toHaveLength(1);
+
+    vi.advanceTimersByTime(1);
+    read(target);
+    expect(asked).toHaveLength(2);
+  });
+});
+
 describe('writing a characteristic', () => {
   it('sends the command to fhem', () => {
     const world = createWorld();

@@ -25,6 +25,11 @@ export class PluginState {
    * time, and empty for a FHEMWEB that has none.
    */
   readonly csrfToken: Record<string, string | undefined> = {};
+  /**
+   * For each FHEMWEB that a command did not reach since it last answered one, by its url: how
+   * many more did not reach it after the first, which was logged.
+   */
+  readonly unreachedCommands: Record<string, number | undefined> = {};
 
   /** the history service of the fakegato-history package for this homebridge, if the package is installed */
   historyServiceClass?: HistoryServiceClass;

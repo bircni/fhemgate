@@ -77,14 +77,21 @@ export const DEVICE_LIST_TIMEOUT = 60_000;
 /**
  * Runs a command in fhem. The callback gets the answer without line breaks. It is not called
  * when fhem can not be reached, refuses the command or does not answer within COMMAND_TIMEOUT,
- * which is only logged.
+ * which is logged, and failed is called instead.
  *
  * A fhem that was restarted has a new csrf token, and refuses a command with the old one with
  * 400. FHEMWEB hands out its token with that answer too, so the command is sent once more with
  * it, instead of failing until the long poll is open again and has the new token.
  */
-export function execute(state: PluginState, log: Logging, connection: FhemConnection, cmd: string, callback?: (result: string) => void): void {
-  send(state, log, connection, cmd, callback, true);
+export function execute(
+  state: PluginState,
+  log: Logging,
+  connection: FhemConnection,
+  cmd: string,
+  callback?: (result: string) => void,
+  failed?: () => void,
+): void {
+  send(state, log, connection, cmd, callback, failed, true);
 }
 
 function send(
@@ -93,6 +100,7 @@ function send(
   connection: FhemConnection,
   cmd: string,
   callback: ((result: string) => void) | undefined,
+  failed: (() => void) | undefined,
   retry: boolean,
 ): void {
   const sent = state.csrfToken[connection.base_url];
@@ -101,28 +109,54 @@ function send(
   log.debug('  executing: ' + shown);
 
   getText(url, { ...requestOptions(connection), gzip: true, timeout: COMMAND_TIMEOUT }, (err, response, result) => {
-    const token = response && rememberCsrfToken(state, connection.base_url, response);
-    if (retry && response?.statusCode === 400 && token && token !== sent) {
-      log.debug('  fhem has a new csrf token, sending the command again');
-      send(state, log, connection, cmd, callback, false);
+    if (err || !response) {
+      unreached(state, log, connection.base_url, 'There was a problem connecting to FHEM (' + shown + '):' + describeError(err as Error));
+      failed?.();
       return;
     }
 
-    if (!err && response?.statusCode === 200) {
-      if (callback) {
-        callback((result as string).replace(/[\r\n]/g, ''));
-      }
-    } else {
-      log('There was a problem connecting to FHEM (' + shown + ').');
-      if (response) {
-        log('  ' + response.statusCode + ': ' + response.statusMessage);
-      }
+    reachedAgain(state, log, connection.base_url);
+    const token = rememberCsrfToken(state, connection.base_url, response);
+    if (retry && response.statusCode === 400 && token && token !== sent) {
+      log.debug('  fhem has a new csrf token, sending the command again');
+      send(state, log, connection, cmd, callback, failed, false);
+      return;
     }
 
-    if (err) {
-      log('There was a problem connecting to FHEM (' + shown + '):' + describeError(err));
+    if (response.statusCode === 200) {
+      callback?.((result as string).replace(/[\r\n]/g, ''));
+    } else {
+      log('There was a problem connecting to FHEM (' + shown + ').');
+      log('  ' + response.statusCode + ': ' + response.statusMessage);
+      failed?.();
     }
   });
+}
+
+/**
+ * Logs a command that did not reach fhem. When fhem is gone, every reading HomeKit asks for
+ * fails at once, so only the first command is logged as it is, and the others at debug level
+ * until fhem answers again, which then says how many there were.
+ */
+function unreached(state: PluginState, log: Logging, baseUrl: string, text: string): void {
+  const missed = state.unreachedCommands[baseUrl];
+  if (missed === undefined) {
+    state.unreachedCommands[baseUrl] = 0;
+    log(text + ' (until fhem answers again, further commands that do not reach it are logged at debug level)');
+  } else {
+    state.unreachedCommands[baseUrl] = missed + 1;
+    log.debug(text);
+  }
+}
+
+/** fhem answered a command: says so if commands did not reach it before */
+function reachedAgain(state: PluginState, log: Logging, baseUrl: string): void {
+  const missed = state.unreachedCommands[baseUrl];
+  if (missed === undefined) {
+    return;
+  }
+  delete state.unreachedCommands[baseUrl];
+  log('FHEM answers commands again' + (missed > 0 ? '; ' + missed + ' more command' + (missed === 1 ? '' : 's') + ' did not reach it meanwhile' : ''));
 }
 
 /**

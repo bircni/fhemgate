@@ -146,8 +146,8 @@ export class FhemServer {
   }
 
   /** runs a command in fhem. see execute in fhem/client.ts. */
-  execute(cmd: string, callback?: (result: string) => void): void {
-    execute(this.#plugin.state, this.log, this.connection as FhemConnection, cmd, callback);
+  execute(cmd: string, callback?: (result: string) => void, failed?: () => void): void {
+    execute(this.#plugin.state, this.log, this.connection as FhemConnection, cmd, callback, failed);
   }
 
   /**
@@ -301,8 +301,8 @@ export class FhemServer {
 
     let accessory: FhemAccessory;
     try {
-      accessory = new FhemAccessory(this, s as Jsonlist2Device, state, (log, target, cmd, answer) => {
-        execute(state, log, target as FhemConnection, cmd, answer);
+      accessory = new FhemAccessory(this, s as Jsonlist2Device, state, (log, target, cmd, answer, failed) => {
+        execute(state, log, target as FhemConnection, cmd, answer, failed);
       });
     } catch (error) {
       this.log.error('no accessory created for ' + (s?.Name ?? 'a device without a name') + ': ' + String(error));
