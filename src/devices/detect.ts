@@ -178,6 +178,14 @@ export function detectMappings(target: DetectionTarget, s: Jsonlist2Device, stat
  * @param targetCmdMapped the homebridgeMapping attribute gave the command of the target temperature
  */
 export function reviseMappings(target: DetectionTarget, s: Jsonlist2Device, targetCmdMapped = false): void {
+  // a door named by its HomeKit service gets only its current state from its doorState reading.
+  // its target follows the same reading, or HomeKit keeps the target it starts with and the Home
+  // app shows the door as opening or closing whenever it is moved by other means than HomeKit.
+  const currentDoor = target.mappings.CurrentDoorState;
+  if (target.service_name === 'GarageDoorOpener' && currentDoor && !Array.isArray(currentDoor) && !target.mappings.TargetDoorState) {
+    target.mappings.TargetDoorState = { reading: currentDoor.reading, values: ['/^(open|on)/:OPEN', '/.*/:CLOSED'], readOnly: true };
+  }
+
   // a garage door the device has no command for only follows it, and keeps its switch, which may
   // be the only way to move it. a command given in the homebridgeMapping attribute moves the door.
   const garageDoor = target.mappings.TargetDoorState as Mapping | undefined;
