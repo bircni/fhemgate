@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/icon-dark.svg">
+  <img src="docs/icon-light.svg" alt="" width="100" height="100" align="right">
+</picture>
+
 # fhemgate
 
 [![npm](https://img.shields.io/npm/v/homebridge-fhemgate)](https://www.npmjs.com/package/homebridge-fhemgate)
