@@ -432,6 +432,45 @@ attr TV genericDeviceType Television
 attr TV homebridgeMapping clear Television#Active=power,values=on:ACTIVE;;off:INACTIVE,cmds=ACTIVE:power+on;;INACTIVE:power+off ActiveIdentifier=input,values=hdmi1:1;;hdmi2:2,cmds=1:input+hdmi1;;2:input+hdmi2 InputSource(hdmi1)#Identifier=default=1 linkedTo=Television InputSource(hdmi2)#Identifier=default=2 linkedTo=Television
 ```
 
+### A doorbell
+
+```
+attr Bell genericDeviceType Doorbell
+attr Bell homebridgeMapping clear ProgrammableSwitchEvent=state,values=ring:SINGLE_PRESS
+```
+
+HomeKit rings at every event of the reading with the value `ring`, also when it is the same as
+before. Any other value is no ring. For a doorbell whose reading says something else, name that
+value instead of `ring`.
+
+### A smoke detector
+
+```
+attr Smoke genericDeviceType SmokeSensor
+attr Smoke homebridgeMapping clear SmokeDetected=alarm,values=/smoke|alarm|on/:SMOKE_DETECTED;/.*/:SMOKE_NOT_DETECTED
+```
+
+The HomeKit service is `SmokeSensor`, not `SmokeDetector`. Use the reading of your detector and the
+values it reports while it detects smoke: `jsonlist2 <device>` shows them.
+
+### Opening a KeyMatic from a tile of its own
+
+A HomeMatic KeyMatic (`HM-SEC-KEY`) is a lock by itself. The Home app has no button to open the
+door of a lock, so this adds a push button next to it:
+
+```
+attr Door homebridgeMapping Switch(Open)#On=open,cmdOn=open,default=0,timeout=500
+```
+
+Pressing it sends `set Door open`, and HomeKit shows it as off again half a second later. Without
+`clear` the lock stays as it is. In the Home app, show the accessory as separate tiles and give the
+switch a name to say to Siri.
+
+### The energy of a plug in Eve
+
+A device with a `power` or `energy` reading shows them in the Eve app by itself. For its history,
+see [history](history.md).
+
 ### Blinds, thermostat modes, battery
 
 See the [troubleshooting](troubleshooting.md): [blinds](troubleshooting.md#blinds),
