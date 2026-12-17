@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/icon-dark.svg">
-  <img src="docs/icon-light.svg" alt="" width="100" height="100" align="right">
-</picture>
+<p align="center"><img src="docs/logo.svg" alt="" width="120" height="120"></p>
 
 # fhemgate
 
