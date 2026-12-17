@@ -298,7 +298,7 @@ Differences:
 | `scope` | may also be a list |
 | `auth.sendImmediately`, `auth.bearer` | not used any more, see above |
 | `rejectUnauthorized` | new. `true` checks the certificate of fhem also with `auth`, `false` never checks it |
-| `allowInlineFunctions` | new. `false` refuses JavaScript in `homebridgeMapping` attributes. It is allowed if not given, as before |
+| `allowInlineFunctions` | new. `false` refuses JavaScript in `homebridgeMapping` attributes. It is allowed if not given, as before, with a warning in the log once |
 | `debugPort` | new. The port of the debug page, `false` or `0` for none |
 | `debugHost` | new. The address the debug page listens on, `127.0.0.1` if not given; `0.0.0.0` for every address |
 

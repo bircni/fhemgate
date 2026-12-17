@@ -216,6 +216,9 @@ The plugin does what FHEM tells it to. Two things reach further than the devices
   `"allowInlineFunctions": false` for the platform, and for each of its `connections`. Mappings with such a function then lose it,
   with a line in the log, and everything else goes on working. Functions from the `jsFunctions`
   file are not affected: that file lies on the Homebridge machine.
+  Without `allowInlineFunctions` in the configuration, JavaScript in a mapping runs, and the log
+  warns once, at the first device that has some. Set it to `true` to keep the JavaScript without
+  the warning.
 - The `jsFunctions` file is loaded as code. Keep it where only the Homebridge user can write.
 
 ## Debug page
