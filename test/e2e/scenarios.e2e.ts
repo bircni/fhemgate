@@ -158,6 +158,32 @@ describe('a reading that changes in fhem', () => {
   });
 });
 
+describe('a lock', () => {
+  const current = () => world.characteristic('e2e_lock', hapType.LockMechanism, hapType.LockCurrentState);
+  const target = () => world.characteristic('e2e_lock', hapType.LockMechanism, hapType.LockTargetState);
+
+  // the Home app shows a lock as locking or unlocking for as long as its target and its current
+  // state differ, so a change in fhem has to reach both
+  it.each([
+    ['unlocked', 0],
+    ['locked', 1],
+    // as a dummy shows it after `set lock unlocked` and `set lock locked`
+    ['lock unlocked', 0],
+    ['lock locked', 1],
+  ])('that reads %s in fhem tells HomeKit %d as its current and its target state', async (value, expected) => {
+    await world.notifies(current(), expected, () => world.notifies(target(), expected, () => world.fhem.change('e2e_lock', 'state', value)));
+    await world.becomes(target(), expected);
+  });
+
+  it('that HomeKit unlocks shows as unlocked once fhem reports it', async () => {
+    await world.notifies(current(), 0, async () => {
+      await world.homebridge.write(target(), 0);
+      await world.fhem.wasSet('e2e_lock', 'lock unlocked', 'state', 'lock unlocked');
+    });
+    await world.becomes(target(), 0);
+  });
+});
+
 describe('a request to identify', () => {
   it('toggles a device that can be toggled, twice', async () => {
     await world.homebridge.write(world.characteristic('e2e_lamp', hapType.AccessoryInformation, hapType.Identify), true);
