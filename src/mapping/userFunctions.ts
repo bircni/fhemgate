@@ -16,6 +16,7 @@ type UserFunction = (mapping: Mapping, value: unknown) => unknown;
  *
  * @param allowInline whether the body of a function between braces is accepted. A mapping that
  *   carries one is left without the converter otherwise.
+ * @returns whether the converter is the body of a function between braces that was accepted
  */
 export function resolveConverter(
   mapping: Mapping,
@@ -23,12 +24,13 @@ export function resolveConverter(
   jsFunctions: unknown,
   log: Logging,
   allowInline = true,
-): void {
+): boolean {
   const given = mapping[parameter];
   if (given === undefined || typeof given === 'function') {
-    return;
+    return false;
   }
 
+  let inline = false;
   // [\s\S] rather than a dot, so that a body over several lines of the json form is a body too
   if (/^\{[\s\S]*\}$/.test(given)) {
     if (!allowInline) {
@@ -37,6 +39,7 @@ export function resolveConverter(
       try {
         // eslint-disable-next-line @typescript-eslint/no-implied-eval -- the configuration allows code in mappings
         mapping[parameter] = new Function('mapping', 'orig', given).bind(null, mapping) as Converter;
+        inline = true;
       } catch (err) {
         log.error('  ' + parameter + ': ' + String(err));
       }
@@ -54,4 +57,5 @@ export function resolveConverter(
     log.error('  ' + parameter + ' disabled.');
     delete mapping[parameter];
   }
+  return inline;
 }

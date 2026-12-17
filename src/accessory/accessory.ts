@@ -46,6 +46,8 @@ export interface AccessoryPlatform {
   jsFunctions?: unknown;
   /** false if mappings must not carry JavaScript */
   allowInlineFunctions?: boolean;
+  /** told when a mapping of the device carries JavaScript that was accepted */
+  inlineFunctionUsed?: (device: string) => void;
   /** what each device was first published as. without it a device is what is worked out for it now. */
   identities?: IdentityStore;
 }
@@ -239,6 +241,7 @@ export class FhemAccessory {
       },
       reading2homekit: reading2homekit,
       allowInlineFunctions: platform.allowInlineFunctions,
+      inlineFunctionUsed: () => platform.inlineFunctionUsed?.(s.Internals.NAME),
     });
   }
 

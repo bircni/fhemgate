@@ -54,6 +54,8 @@ export class FhemServer {
   readonly scope: unknown;
   /** false if mappings must not carry JavaScript */
   readonly allowInlineFunctions: boolean;
+  /** the configuration leaves allowInlineFunctions out, and nobody was warned about JavaScript in a mapping yet */
+  #warnAboutInlineFunctions: boolean;
 
   /** not there for a fhem without a server */
   declare connection?: FhemConnection;
@@ -85,6 +87,7 @@ export class FhemServer {
       this.scope = undefined;
     }
     this.allowInlineFunctions = !isSwitchedOff(config.allowInlineFunctions);
+    this.#warnAboutInlineFunctions = config.allowInlineFunctions === undefined;
 
     if (config.server === undefined) {
       log.error('incomplete configuration ');
@@ -141,6 +144,23 @@ export class FhemServer {
   }
 
   /** whether FHEMWEB answers the long poll */
+  /**
+   * A mapping of the device carries JavaScript that was accepted. Without allowInlineFunctions in
+   * the configuration this is said once: the code runs inside homebridge, and whoever can set
+   * attributes in fhem can put it there.
+   */
+  inlineFunctionUsed(device: string): void {
+    if (!this.#warnAboutInlineFunctions) {
+      return;
+    }
+    this.#warnAboutInlineFunctions = false;
+    this.log.warn(
+      device +
+        ': the homebridgeMapping carries JavaScript, which runs inside homebridge. whoever can set attributes in fhem can run code there. ' +
+        'set allowInlineFunctions to true to keep it and no longer be warned, or to false to refuse it.',
+    );
+  }
+
   get reachable(): boolean {
     return this.connection !== undefined && this.#plugin.state.longpoll[this.connection.base_url]?.reachable === true;
   }
