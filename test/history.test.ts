@@ -286,6 +286,25 @@ describe('a contact sensor with history', () => {
     expect(w.log.errors()).toEqual(['error door: FakeGatoHistory already created forContactSensor']);
   });
 
+  it('is left out when fakegato-history fails to create it, and the contact sensor stays', () => {
+    // fakegato-history up to 0.6.4 reads Characteristic.Formats, which homebridge 2 no longer has
+    class OldFakeGato extends FakeHistory {
+      constructor(type: string, accessory: unknown, options: unknown) {
+        super(type, accessory, options);
+        throw new TypeError("Cannot read properties of undefined (reading 'DATA')");
+      }
+    }
+    const w = createWorld({ fakeGato: OldFakeGato });
+
+    const services = w.accessory(contact()).getServices();
+
+    expect(services.map((service) => service.constructor.name)).toContain('ContactSensor');
+    expect(services.map((service) => service.displayName)).not.toContain('History');
+    expect(w.log.errors()).toEqual([
+      "error door: fakegato-history failed to create the history, the accessory goes without it: TypeError: Cannot read properties of undefined (reading 'DATA')",
+    ]);
+  });
+
   it('is saved once when homebridge shuts down', () => {
     const w = world();
     w.accessory(contact()).getServices();

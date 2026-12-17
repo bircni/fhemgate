@@ -90,6 +90,7 @@ right colour in HomeKit after it was set as xy colour or as colour temperature.
 | type `SONOSPLAYER` | switch | on while `transportState` is `PLAYING`; `set play` and `set pause` |
 | type `harmony`, the hub | one switch per activity | on while `activity` is that activity; `set activity <name>` and `set off` |
 | type `harmony`, a device of the hub | not published | with a `genericDeviceType`: on from `power`, `set on` and `set off` |
+| type `LightScene` | one switch per scene | on while `state` is that scene; switching it on sends `set scene <name>`, switching it off sends nothing |
 
 The `eventMap` attribute of a device is honoured for entries that map to `on` or `off`.
 
@@ -104,7 +105,7 @@ The `eventMap` attribute of a device is honoured for entries that map to `on` or
 | attribute `model` is `HM-SEC-WIN` | window | position from `state`, 0 for `locked`; position 0 sends `set lock` |
 | `genericDeviceType window` with `set pct` | window | position from `pct` |
 | `genericDeviceType garage` | garage door | the two commands of the `setList` attribute open and close, without their FHEMWEB widget (`open:noArg`); `on off` for a device that can have a `setList` and has none. Any other door follows its `doorState`, else its `state`, and is set with `open` and `close` if the commands exist, else with `on` and `off`; a door without them only follows the device, unless its `homebridgeMapping` gives `TargetDoorState` a command |
-| reading `doorState` | | current door state: `open`, `closed`, `opening`, `closing` |
+| reading `doorState` | | current door state: `open`, `closed`, `opening`, `closing`. For `genericDeviceType GarageDoorOpener` the target door state follows it as well: open while the door is open or opening, closed otherwise |
 
 HomeKit counts how far a blind is open: 100 is open. See
 [blinds in the troubleshooting](troubleshooting.md#blinds) for devices that count the other way.

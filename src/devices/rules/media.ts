@@ -91,3 +91,29 @@ export const harmony: Rule = ({ s, target }) => {
   }
   return true;
 };
+
+/**
+ * A LightScene gets one switch per scene: on while the scene is the one set, and switching it on
+ * sets it. A scene has nothing to switch off, so switching one off sends nothing.
+ */
+export const lightScene: Rule = ({ s, target }) => {
+  if (s.Internals.TYPE !== 'LightScene') {
+    return false;
+  }
+
+  if (!s.Attributes.homebridgeMapping) {
+    const match = s.PossibleSets.match(/(^| )scene:([^\s]*)/);
+    if (!match) {
+      return false;
+    }
+
+    if (!target.service_name) {
+      target.service_name = 'switch';
+    }
+    target.mappings.On = (match[2] as string)
+      .split(',')
+      .filter((scene) => scene !== '')
+      .map((scene) => ({ reading: 'state', subtype: scene, valueOn: scene, cmdOn: 'scene+' + scene }));
+  }
+  return true;
+};

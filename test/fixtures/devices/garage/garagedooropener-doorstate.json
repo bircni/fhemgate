@@ -1,0 +1,24 @@
+{
+  "Name": "garagedooropener_doorstate",
+  "PossibleSets": "",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "garagedooropener_doorstate",
+    "TYPE": "MQTT2_DEVICE",
+    "FUUID": "5d2b8e41-f33f-3d26-4c1a-7e9b0f3a6d52",
+    "STATE": "ok"
+  },
+  "Readings": {
+    "state": {
+      "Value": "ok",
+      "Time": "2026-12-17 12:00:00"
+    },
+    "doorState": {
+      "Value": "closed",
+      "Time": "2026-12-17 12:00:00"
+    }
+  },
+  "Attributes": {
+    "genericDeviceType": "GarageDoorOpener"
+  }
+}

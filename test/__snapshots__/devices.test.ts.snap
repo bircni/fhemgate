@@ -10303,6 +10303,303 @@ exports[`dimmer/zwave-dimmer-off > updates characteristics 1`] = `
 }
 `;
 
+exports[`garage/garagedooropener-doorstate > converts readings 1`] = `
+{
+  "CurrentDoorState": [
+    "4 <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
+    "1 <- "closed"",
+    "0 <- "open"",
+    "undefined <- "set-on" "set_off" """,
+    "2 <- "opening"",
+  ],
+  "TargetDoorState": [
+    "0 <- "on" "open" "opening"",
+    "1 <- "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
+    "undefined <- "set-on" "set_off" """,
+  ],
+}
+`;
+
+exports[`garage/garagedooropener-doorstate > gets its services 1`] = `
+{
+  "displayName": "5d2b8e41-f33f-3d26-4c1a-7e9b0f3a6d52",
+  "log": [],
+  "services": [
+    {
+      "characteristics": [
+        {
+          "name": "Identify",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "pw",
+            ],
+          },
+          "uuid": "00000014-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+        {
+          "name": "Manufacturer",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000020-0000-1000-8000-0026BB765291",
+          "value": "FHEM:MQTT2_DEVICE",
+        },
+        {
+          "name": "Model",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000021-0000-1000-8000-0026BB765291",
+          "value": "FHEM:<unknown>",
+        },
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "Unnamed Service",
+        },
+        {
+          "name": "Serial Number",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000030-0000-1000-8000-0026BB765291",
+          "value": "5d2b8e41-f33f-3d26-4c1a-7e9b0f3a6d52",
+        },
+        {
+          "name": "Firmware Revision",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000052-0000-1000-8000-0026BB765291",
+          "value": "0.0.0",
+        },
+      ],
+      "linked": [],
+      "name": "",
+      "type": "AccessoryInformation",
+      "uuid": "0000003E-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "garagedooropener_doorstate",
+        },
+        {
+          "name": "Current Door State",
+          "props": {
+            "format": "uint8",
+            "maxValue": 4,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+              2,
+              3,
+              4,
+            ],
+          },
+          "uuid": "0000000E-0000-1000-8000-0026BB765291",
+          "value": 1,
+        },
+        {
+          "name": "Target Door State",
+          "props": {
+            "format": "uint8",
+            "maxValue": 1,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+            ],
+          },
+          "uuid": "00000032-0000-1000-8000-0026BB765291",
+          "value": 1,
+        },
+        {
+          "name": "Obstruction Detected",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "ev",
+              "pr",
+            ],
+          },
+          "uuid": "00000024-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+      ],
+      "linked": [],
+      "name": "garagedooropener_doorstate",
+      "type": "GarageDoorOpener",
+      "uuid": "00000041-0000-1000-8000-0026BB765291",
+    },
+  ],
+  "subscriptions": {
+    "garagedooropener_doorstate-doorState": 2,
+  },
+}
+`;
+
+exports[`garage/garagedooropener-doorstate > is detected 1`] = `
+{
+  "alias": "garagedooropener_doorstate",
+  "category": undefined,
+  "device": "garagedooropener_doorstate",
+  "fuuid": "5d2b8e41-f33f-3d26-4c1a-7e9b0f3a6d52",
+  "homekit_uuid": "07c6fb50-dcaf-425e-8a5f-f6bcf988a7e6",
+  "log": [
+    "log garagedooropener_doorstate is GarageDoorOpener",
+  ],
+  "mappings": {
+    "CurrentDoorState": {
+      "cached": 1,
+      "characteristic": "class CurrentDoorState",
+      "characteristic_type": "CurrentDoorState",
+      "device": "garagedooropener_doorstate",
+      "homekit2name": {
+        "0": "OPEN",
+        "1": "CLOSED",
+        "2": "OPENING",
+        "3": "CLOSING",
+        "4": "STOPPED",
+      },
+      "informId": "garagedooropener_doorstate-doorState",
+      "last_update": 1797508800,
+      "reading": "doorState",
+      "value2homekit": {},
+      "value2homekit_re": [
+        {
+          "re": "^opening",
+          "to": 2,
+        },
+        {
+          "re": "^closing",
+          "to": 3,
+        },
+        {
+          "re": "^open",
+          "to": 0,
+        },
+        {
+          "re": "^closed",
+          "to": 1,
+        },
+        {
+          "re": ".*",
+          "to": 4,
+        },
+      ],
+      "values": [
+        "/^opening/:OPENING",
+        "/^closing/:CLOSING",
+        "/^open/:OPEN",
+        "/^closed/:CLOSED",
+        "/.*/:STOPPED",
+      ],
+    },
+    "TargetDoorState": {
+      "cached": 1,
+      "characteristic": "class TargetDoorState",
+      "characteristic_type": "TargetDoorState",
+      "device": "garagedooropener_doorstate",
+      "homekit2name": {
+        "0": "OPEN",
+        "1": "CLOSED",
+      },
+      "informId": "garagedooropener_doorstate-doorState",
+      "last_update": 1797508800,
+      "readOnly": true,
+      "reading": "doorState",
+      "value2homekit": {},
+      "value2homekit_re": [
+        {
+          "re": "^(open|on)",
+          "to": 0,
+        },
+        {
+          "re": ".*",
+          "to": 1,
+        },
+      ],
+      "values": [
+        "/^(open|on)/:OPEN",
+        "/.*/:CLOSED",
+      ],
+    },
+  },
+  "model": "<unknown>",
+  "name": "garagedooropener-doorstate",
+  "published": true,
+  "room": undefined,
+  "sent": [],
+  "serial": "5d2b8e41-f33f-3d26-4c1a-7e9b0f3a6d52",
+  "service_name": "GarageDoorOpener",
+  "siriName": "garagedooropener_doorstate",
+  "type": "MQTT2_DEVICE",
+  "uuid_base": "5d2b8e41-f33f-3d26-4c1a-7e9b0f3a6d52",
+}
+`;
+
+exports[`garage/garagedooropener-doorstate > sends commands 1`] = `
+{
+  "CurrentDoorState": [
+    "(nothing) <- 1",
+  ],
+  "TargetDoorState": [
+    "(nothing) <- 1",
+  ],
+}
+`;
+
+exports[`garage/garagedooropener-doorstate > updates characteristics 1`] = `
+{
+  "garagedooropener_doorstate-doorState": [
+    "Current Door State=4 Target Door State=0 <- "on"",
+    "Current Door State=4 Target Door State=1 <- "off" "0" "1" "50" "100" "21.5" "ff8000" """,
+    "Current Door State=1 Target Door State=1 <- "closed"",
+    "Current Door State=0 Target Door State=0 <- "open"",
+  ],
+}
+`;
+
 exports[`garage/generic-garage-default-setlist > converts readings 1`] = `
 {
   "CurrentDoorState": [
@@ -46998,6 +47295,478 @@ exports[`presence/roommate > updates characteristics 1`] = `
 {
   "roommate-presence": [
     "Occupancy Detected=0 <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
+  ],
+}
+`;
+
+exports[`scene/lightscene > converts readings 1`] = `
+{
+  "On[0]": [
+    "false <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "set-on" "set_off"",
+  ],
+  "On[1]": [
+    "false <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "set-on" "set_off"",
+  ],
+  "On[2]": [
+    "false <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "set-on" "set_off"",
+  ],
+}
+`;
+
+exports[`scene/lightscene > gets its services 1`] = `
+{
+  "displayName": "6f1a4c2e-f33f-3d26-1b7a-0d3c9e5a7f21",
+  "log": [],
+  "services": [
+    {
+      "characteristics": [
+        {
+          "name": "Identify",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "pw",
+            ],
+          },
+          "uuid": "00000014-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+        {
+          "name": "Manufacturer",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000020-0000-1000-8000-0026BB765291",
+          "value": "FHEM:LightScene",
+        },
+        {
+          "name": "Model",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000021-0000-1000-8000-0026BB765291",
+          "value": "FHEM:<unknown>",
+        },
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "Unnamed Service",
+        },
+        {
+          "name": "Serial Number",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000030-0000-1000-8000-0026BB765291",
+          "value": "6f1a4c2e-f33f-3d26-1b7a-0d3c9e5a7f21",
+        },
+        {
+          "name": "Firmware Revision",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000052-0000-1000-8000-0026BB765291",
+          "value": "0.0.0",
+        },
+      ],
+      "linked": [],
+      "name": "",
+      "type": "AccessoryInformation",
+      "uuid": "0000003E-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "Abend",
+        },
+        {
+          "name": "On",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "ev",
+              "pr",
+              "pw",
+            ],
+          },
+          "uuid": "00000025-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+      ],
+      "linked": [],
+      "name": "lightscene",
+      "subtype": "Abend",
+      "type": "Switch",
+      "uuid": "00000049-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "Kino",
+        },
+        {
+          "name": "On",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "ev",
+              "pr",
+              "pw",
+            ],
+          },
+          "uuid": "00000025-0000-1000-8000-0026BB765291",
+          "value": true,
+        },
+      ],
+      "linked": [],
+      "name": "Kino - lightscene",
+      "subtype": "Kino",
+      "type": "Switch",
+      "uuid": "00000049-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "Aus",
+        },
+        {
+          "name": "On",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "ev",
+              "pr",
+              "pw",
+            ],
+          },
+          "uuid": "00000025-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+      ],
+      "linked": [],
+      "name": "Aus - lightscene",
+      "subtype": "Aus",
+      "type": "Switch",
+      "uuid": "00000049-0000-1000-8000-0026BB765291",
+    },
+  ],
+  "subscriptions": {
+    "lightscene-state": 3,
+  },
+}
+`;
+
+exports[`scene/lightscene > is detected 1`] = `
+{
+  "alias": "lightscene",
+  "category": undefined,
+  "device": "lightscene",
+  "fuuid": "6f1a4c2e-f33f-3d26-1b7a-0d3c9e5a7f21",
+  "homekit_uuid": "c64f91c5-44eb-43ff-a12c-9808733f638d",
+  "log": [
+    "log lightscene is switch",
+  ],
+  "mappings": {
+    "On": [
+      {
+        "cached": false,
+        "characteristic": "class On",
+        "characteristic_type": "On",
+        "cmdOn": "scene+Abend",
+        "device": "lightscene",
+        "informId": "lightscene-state",
+        "last_update": 1797508800,
+        "reading": "state",
+        "subtype": "Abend",
+        "valueOn": "Abend",
+      },
+      {
+        "cached": true,
+        "characteristic": "class On",
+        "characteristic_type": "On",
+        "cmdOn": "scene+Kino",
+        "device": "lightscene",
+        "informId": "lightscene-state",
+        "last_update": 1797508800,
+        "reading": "state",
+        "subtype": "Kino",
+        "valueOn": "Kino",
+      },
+      {
+        "cached": false,
+        "characteristic": "class On",
+        "characteristic_type": "On",
+        "cmdOn": "scene+Aus",
+        "device": "lightscene",
+        "informId": "lightscene-state",
+        "last_update": 1797508800,
+        "reading": "state",
+        "subtype": "Aus",
+        "valueOn": "Aus",
+      },
+    ],
+  },
+  "model": "<unknown>",
+  "name": "lightscene",
+  "published": true,
+  "room": "HomeKit",
+  "sent": [],
+  "serial": "6f1a4c2e-f33f-3d26-1b7a-0d3c9e5a7f21",
+  "service_name": "switch",
+  "siriName": "lightscene",
+  "type": "LightScene",
+  "uuid_base": "6f1a4c2e-f33f-3d26-1b7a-0d3c9e5a7f21",
+}
+`;
+
+exports[`scene/lightscene > sends commands 1`] = `
+{
+  "On[0]": [
+    "set lightscene scene+Abend <- true 1",
+    "(nothing) <- false 0 2 3 10 50 100 21.5 -90 90 359",
+  ],
+  "On[1]": [
+    "set lightscene scene+Kino <- true 1",
+    "(nothing) <- false 0 2 3 10 50 100 21.5 -90 90 359",
+  ],
+  "On[2]": [
+    "set lightscene scene+Aus <- true 1",
+    "(nothing) <- false 0 2 3 10 50 100 21.5 -90 90 359",
+  ],
+}
+`;
+
+exports[`scene/lightscene > updates characteristics 1`] = `
+{
+  "lightscene-state": [
+    "On=false On=false On=false <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
+  ],
+}
+`;
+
+exports[`scene/lightscene-with-mapping > converts readings 1`] = `
+{
+  "On": [
+    "false <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "undefined <- "set-on" "set_off"",
+  ],
+}
+`;
+
+exports[`scene/lightscene-with-mapping > gets its services 1`] = `
+{
+  "displayName": "6f1a4c2e-f33f-3d26-1b7a-0d3c9e5a7f22",
+  "log": [],
+  "services": [
+    {
+      "characteristics": [
+        {
+          "name": "Identify",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "pw",
+            ],
+          },
+          "uuid": "00000014-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+        {
+          "name": "Manufacturer",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000020-0000-1000-8000-0026BB765291",
+          "value": "FHEM:LightScene",
+        },
+        {
+          "name": "Model",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000021-0000-1000-8000-0026BB765291",
+          "value": "FHEM:<unknown>",
+        },
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "Unnamed Service",
+        },
+        {
+          "name": "Serial Number",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000030-0000-1000-8000-0026BB765291",
+          "value": "6f1a4c2e-f33f-3d26-1b7a-0d3c9e5a7f22",
+        },
+        {
+          "name": "Firmware Revision",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000052-0000-1000-8000-0026BB765291",
+          "value": "0.0.0",
+        },
+      ],
+      "linked": [],
+      "name": "",
+      "type": "AccessoryInformation",
+      "uuid": "0000003E-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "lightscene_with_mapping",
+        },
+        {
+          "name": "On",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "ev",
+              "pr",
+              "pw",
+            ],
+          },
+          "uuid": "00000025-0000-1000-8000-0026BB765291",
+          "value": true,
+        },
+      ],
+      "linked": [],
+      "name": "lightscene_with_mapping",
+      "type": "Switch",
+      "uuid": "00000049-0000-1000-8000-0026BB765291",
+    },
+  ],
+  "subscriptions": {
+    "lightscene_with_mapping-state": 1,
+  },
+}
+`;
+
+exports[`scene/lightscene-with-mapping > is detected 1`] = `
+{
+  "alias": "lightscene_with_mapping",
+  "category": undefined,
+  "device": "lightscene_with_mapping",
+  "fuuid": "6f1a4c2e-f33f-3d26-1b7a-0d3c9e5a7f22",
+  "homekit_uuid": "6fde3cba-78b3-4688-87db-404f2f0bd84a",
+  "log": [
+    "log lightscene_with_mapping is switch",
+  ],
+  "mappings": {
+    "On": {
+      "cached": true,
+      "characteristic": "class On",
+      "characteristic_type": "On",
+      "cmdOff": "scene Aus",
+      "cmdOn": "scene Kino",
+      "device": "lightscene_with_mapping",
+      "informId": "lightscene_with_mapping-state",
+      "last_update": 1797508800,
+      "reading": "state",
+      "valueOn": "Kino",
+    },
+  },
+  "model": "<unknown>",
+  "name": "lightscene-with-mapping",
+  "published": true,
+  "room": "HomeKit",
+  "sent": [],
+  "serial": "6f1a4c2e-f33f-3d26-1b7a-0d3c9e5a7f22",
+  "service_name": "switch",
+  "siriName": "lightscene_with_mapping",
+  "type": "LightScene",
+  "uuid_base": "6f1a4c2e-f33f-3d26-1b7a-0d3c9e5a7f22",
+}
+`;
+
+exports[`scene/lightscene-with-mapping > sends commands 1`] = `
+{
+  "On": [
+    "set lightscene_with_mapping scene Kino <- true 1",
+    "set lightscene_with_mapping scene Aus <- false 0",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
+  ],
+}
+`;
+
+exports[`scene/lightscene-with-mapping > updates characteristics 1`] = `
+{
+  "lightscene_with_mapping-state": [
+    "On=false <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
   ],
 }
 `;

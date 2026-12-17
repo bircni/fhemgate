@@ -440,10 +440,14 @@ describe('a reading that changes in fhem', () => {
     ['e2e_window_contact', 'contact', 'closed (to VCCU)', 'ContactSensor', 'CurrentDoorState', 1],
     ['e2e_garage', 'state', 'down', 'GarageDoorOpener', 'CurrentDoorState', 1],
     ['e2e_garage', 'state', 'up', 'GarageDoorOpener', 'TargetDoorState', 0],
+    // a door moved by its own switch moves its target too, else the Home app shows it as opening or closing
+    ['e2e_garage', 'state', 'down', 'GarageDoorOpener', 'TargetDoorState', 1],
     ['e2e_skylight', 'pct', '90', 'Window', 'CurrentPosition', 90],
     ['e2e_fan', 'state', 'on', 'Fan', 'On', 1],
     ['e2e_door', 'doorState', 'opening', 'GarageDoorOpener', 'CurrentDoorState', 2],
     ['e2e_door', 'doorState', 'open', 'GarageDoorOpener', 'CurrentDoorState', 0],
+    // the target of a door known by its HomeKit service follows the door, else the Home app shows it as closing
+    ['e2e_door', 'doorState', 'closing', 'GarageDoorOpener', 'TargetDoorState', 1],
     // the window drive reports its opening in percent, or that it is locked
     ['e2e_window_drive', 'state', '75 %', 'Window', 'CurrentPosition', 75],
     ['e2e_window_drive', 'state', 'locked', 'Window', 'CurrentPosition', 0],
