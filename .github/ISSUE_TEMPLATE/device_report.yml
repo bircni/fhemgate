@@ -1,0 +1,70 @@
+name: Device report
+description: Tell us how a device of yours does in HomeKit, also when it works. It becomes a test fixture.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Most devices the plugin knows were written from its detection code, not taken from real
+        hardware. A `jsonlist2` of a real device makes sure the next release keeps it working.
+        Something that is wrong is a [bug report](?template=bug_report.yml) instead.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: plugin, homebridge and node version
+      placeholder: homebridge-fhemgate 0.3.2, homebridge 2.5.0, node 26.10
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: the fhem module (TYPE) and the model, as far as you know it
+      placeholder: CUL_HM, HM-LC-BL1PBU-FM
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: How it does
+      options:
+        - works as expected
+        - works, but something is missing or odd
+        - is not published, or published as the wrong thing
+    validations:
+      required: true
+  - type: textarea
+    id: homekit
+    attributes:
+      label: What HomeKit shows
+      description: the tiles in the Home app or Eve, and what they do. Say what you expected if it differs.
+  - type: textarea
+    id: jsonlist2
+    attributes:
+      label: jsonlist2 of the device
+      description: >
+        Run `jsonlist2 <device>` in fhem and paste the result. Replace anything private first
+        (names, aliases, rooms, addresses, serial numbers, FUUID).
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: mapping
+    attributes:
+      label: homebridgeMapping and genericDeviceType
+      description: the values of these two attributes, if set
+      render: text
+  - type: textarea
+    id: log
+    attributes:
+      label: Homebridge log
+      description: the lines of the plugin for this device, from the start of Homebridge
+      render: text
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before sending
+      options:
+        - label: I replaced names, addresses, serial numbers and anything else private in what I pasted.
+          required: true
