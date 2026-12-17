@@ -218,7 +218,15 @@ export function addHistoryService(accessory: FhemAccessory, state: PluginState, 
   }
 
   log.debug('  FakeGatoHistory service with type ' + type + ' for ' + service_name);
-  const historyService = new state.historyServiceClass(type, accessory, { size: mapping.size ? mapping.size : 1024, storage: 'fs' });
+  let historyService: HistoryService;
+  try {
+    historyService = new state.historyServiceClass(type, accessory, { size: mapping.size ? mapping.size : 1024, storage: 'fs' });
+  } catch (e) {
+    // an old fakegato-history, made for homebridge 1, throws here on homebridge 2. the history is
+    // lost, the accessory is not.
+    log.error(accessory.name + ': fakegato-history failed to create the history, the accessory goes without it: ' + String(e));
+    return;
+  }
   historyService.history_type = type;
   if (accessory.fuuid !== undefined) {
     state.histories.set(accessory.fuuid, (ofDevice ?? new Map<string, HistoryService>()).set(type, historyService));
