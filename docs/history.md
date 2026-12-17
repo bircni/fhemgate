@@ -55,3 +55,7 @@ with a valve position of 0 if it has none.
   plugin was installed. Install `fakegato-history` next to the plugin.
 - If the log has `fakegato-history failed to load`, it is installed but broken, and the line says
   why. The plugin runs without the history until it is installed again.
+- If the log has `fakegato-history failed to create the history` with `Cannot read properties of
+  undefined (reading 'DATA')`, a fakegato-history older than 0.6.5 was found, which does not work
+  with Homebridge 2. The accessory is published without its history. Install fakegato-history
+  0.6.7 or later next to the plugin.
