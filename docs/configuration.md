@@ -49,7 +49,7 @@ A device FHEM lists but the plugin can not make an accessory of keeps its access
 | `migrateFrom` | text | none | Only for an entry that was a platform of homebridge-fhem: what it said for `platform`. See [moving from homebridge-fhem](migration.md). |
 | `neverTimeout` | boolean | | Not needed any more: FHEM is tried for as long as Homebridge runs. |
 | `debugPort` | number or `false` | `8282` | The port of the [debug page](#debug-page). `false` or `0` switches it off. |
-| `debugHost` | text | all addresses | The address the debug page listens on. |
+| `debugHost` | text | `127.0.0.1` | The address the debug page listens on. `0.0.0.0` opens it to the network. |
 | `connections` | list | none | More FHEM servers for this entry, see [several FHEM servers](#several-fhem-servers). |
 
 Notes:
@@ -224,18 +224,19 @@ The plugin serves a small web page that shows what it knows:
 
 | Address | Shows |
 | --- | --- |
-| `http://<homebridge>:8282/cached` | the state of the connection to each FHEM, and for every reading the plugin follows its value in FHEM and the value of each characteristic made from it |
-| `http://<homebridge>:8282/subscriptions` | which characteristic follows which reading, with the whole mapping |
+| `http://127.0.0.1:8282/cached` | the state of the connection to each FHEM, and for every reading the plugin follows its value in FHEM and the value of each characteristic made from it |
+| `http://127.0.0.1:8282/subscriptions` | which characteristic follows which reading, with the whole mapping |
 
 - The port is `8282`. When that is taken and no `debugPort` is configured, `8283` is tried. The
   log has a line `debug server listening on ...` with the port in use.
 - `"debugPort": false` or `"debugPort": 0` switches the page off.
-- The page asks for no password and listens on all addresses of the machine, so **anybody who
-  reaches the port can read the names and readings of the devices**. To reach it from the Homebridge
-  machine only:
+- The page asks for no password, so it listens on `127.0.0.1` and only the Homebridge machine
+  reaches it: open it there, or through an SSH tunnel (`ssh -L 8282:127.0.0.1:8282 <homebridge>`).
+  To reach it from other machines, let it listen on every address. Then **anybody who reaches the
+  port can read the names and readings of the devices**:
 
   ```json
-  "debugHost": "127.0.0.1"
+  "debugHost": "0.0.0.0"
   ```
 
 ## Log level

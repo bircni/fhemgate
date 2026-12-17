@@ -248,8 +248,8 @@
         "type": "string",
         "title": "Debug address",
         "required": false,
-        "placeholder": "e.g. 127.0.0.1",
-        "description": "address the debug page listens on. all addresses of the machine if not given, so that anybody who reaches the port can read it. 127.0.0.1 restricts it to the machine homebridge runs on."
+        "placeholder": "127.0.0.1",
+        "description": "address the debug page listens on. 127.0.0.1 if not given: only the machine homebridge runs on reaches it. 0.0.0.0 opens it to every address of the machine, so that anybody who reaches the port can read the names and readings of the devices, without a password."
       }
     }
   }

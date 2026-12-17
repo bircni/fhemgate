@@ -66,7 +66,7 @@ describe('FhemPlatform', () => {
     expect(plugin.debugServers.size).toBe(0);
   });
 
-  it('serves the debug page on all addresses of the machine unless the configuration names one', async () => {
+  it('serves the debug page on the machine homebridge runs on only, unless the configuration names an address', async () => {
     const plugin: Plugin = { state: new PluginState(hap), storagePath: () => '/nonexistent', debugServers: new Map() };
     const probe = createServer();
     await new Promise<void>((resolve) => probe.listen(0, resolve));
@@ -78,10 +78,17 @@ describe('FhemPlatform', () => {
     const server = plugin.debugServers.get(debugPort);
     await new Promise((resolve) => server?.once('listening', resolve));
 
-    expect(['::', '0.0.0.0']).toContain((server?.address() as AddressInfo | undefined)?.address);
-    expect(log.lines.filter((line) => line.includes('debug'))).toEqual([`info debug server listening on http://<ip>:${debugPort}`]);
-
+    expect((server?.address() as AddressInfo | undefined)?.address).toBe('127.0.0.1');
+    expect(log.lines.filter((line) => line.includes('debug'))).toEqual([`info debug server listening on http://127.0.0.1:${debugPort}`]);
     platform.shutdown();
+
+    // every address of the machine, when the configuration asks for it
+    const everywhere = new FhemPlatform(log as unknown as Logging, { platform: 'fhemgate', debugPort, debugHost: '0.0.0.0' }, api(), plugin);
+    const open = plugin.debugServers.get(debugPort);
+    await new Promise((resolve) => open?.once('listening', resolve));
+
+    expect((open?.address() as AddressInfo | undefined)?.address).toBe('0.0.0.0');
+    everywhere.shutdown();
   });
 
   it('starts no debug server for something that is no port', () => {
