@@ -18,6 +18,7 @@ const devices: FhemDevice[] = [
   fixture('presence/residents'),
   fixture('media/sonosplayer'),
   fixture('media/harmony-hub'),
+  fixture('scene/lightscene'),
   // with the colour temperature as a characteristic, so that the plugin listens to the ct reading
   fixture('color/hue-color-xy', (device) => {
     device.Attributes.homebridgeMapping = 'CT=ct,name=CT,format=UINT16';
@@ -122,6 +123,9 @@ describe.skipIf(realFhemUrl !== undefined)('devices of other fhem modules', () =
       ['harmony_hub', 'Switch', 'TV', 'On', 1],
       ['harmony_hub', 'Switch', 'Musik', 'On', 0],
       ['harmony_hub', 'Switch', 'PowerOff', 'On', 0],
+      // one switch per scene, on for the scene that is set
+      ['lightscene', 'Switch', 'Kino', 'On', 1],
+      ['lightscene', 'Switch', 'Abend', 'On', 0],
       ['hue_color_xy', 'Lightbulb', undefined, 'On', 1],
       ['hue_color_xy', 'Lightbulb', undefined, 'Brightness', 100],
       ['hue_color_xy', 'Lightbulb', undefined, 'Hue', 46],
@@ -209,6 +213,7 @@ describe.skipIf(realFhemUrl !== undefined)('devices of other fhem modules', () =
       ['sonosplayer', 'Switch', undefined, 'Volume', 40, 'Volume 40'],
       ['harmony_hub', 'Switch', 'Musik', 'On', true, 'activity Musik'],
       ['harmony_hub', 'Switch', 'TV', 'On', false, 'off'],
+      ['lightscene', 'Switch', 'Abend', 'On', true, 'scene Abend'],
       ['hue_color_xy', 'Lightbulb', undefined, 'Brightness', 50, 'pct 50'],
       ['hue_color_xy', 'Lightbulb', undefined, 'Hue', 180, 'hue 32859'],
       // a WifiLight is set with hue, saturation and brightness in one command
@@ -248,6 +253,9 @@ describe.skipIf(realFhemUrl !== undefined)('devices of other fhem modules', () =
       ['sonosplayer', 'transportState', 'PAUSED_PLAYBACK', 'Switch', undefined, 'On', 0],
       ['harmony_hub', 'activity', 'PowerOff', 'Switch', 'PowerOff', 'On', 1],
       ['harmony_hub', 'activity', 'TV', 'Switch', 'TV', 'On', 1],
+      // the switch of the scene that was set goes off when another one is set
+      ['lightscene', 'state', 'Abend', 'Switch', 'Kino', 'On', 0],
+      ['lightscene', 'state', 'Aus', 'Switch', 'Aus', 'On', 1],
       // bri 200 of 254
       ['hue_color_xy', 'bri', '200', 'Lightbulb', undefined, 'Brightness', 79],
       ['hue_color_xy', 'hue', '0', 'Lightbulb', undefined, 'Hue', 0],

@@ -8,7 +8,7 @@ import { colorMode, colorTemperature, hue, milight, rgb, saturation, wifilight }
 import { fs20di, fs20Dimmer, homematicDimmer, hueBrightness, zwaveDimmer } from './rules/dimmers.ts';
 import { hmccuMappings } from './rules/hmccu.ts';
 import { hmSecKey, lock } from './rules/locks.ts';
-import { harmony, sonos, volume } from './rules/media.ts';
+import { harmony, lightScene, sonos, volume } from './rules/media.ts';
 import { current, energy, power, voltage } from './rules/power.ts';
 import { presence, residents, roommateOrGuest } from './rules/presence.ts';
 import {
@@ -115,7 +115,7 @@ const rules: Rule[] = [
 
   firstOf(desiredTemp, maxDesiredTemperature, pid20Desired),
 
-  firstOf(sonos, harmony, onOff, setList),
+  firstOf(sonos, harmony, lightScene, onOff, setList),
 
   temperature,
   humidity,

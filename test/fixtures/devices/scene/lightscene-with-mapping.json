@@ -1,0 +1,23 @@
+{
+  "Name": "lightscene_with_mapping",
+  "PossibleSets": "all nextScene:noArg previousScene:noArg remove:Abend,Kino,Aus save:Abend,Kino,Aus scene:Abend,Kino,Aus set setcmd updateToScene:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr async_delay followDevices lightSceneParamsToSave lightSceneRestoreOnlyIfChanged switchingOrder traversalOrder",
+  "Internals": {
+    "NAME": "lightscene_with_mapping",
+    "TYPE": "LightScene",
+    "FUUID": "6f1a4c2e-f33f-3d26-1b7a-0d3c9e5a7f22",
+    "STATE": "Kino",
+    "DEF": "Lamp1,Lamp2"
+  },
+  "Readings": {
+    "state": {
+      "Value": "Kino",
+      "Time": "2026-12-17 12:00:00"
+    }
+  },
+  "Attributes": {
+    "room": "HomeKit",
+    "homebridgeMapping": "On=state,valueOn=Kino,cmdOn=scene+Kino,cmdOff=scene+Aus",
+    "genericDeviceType": "switch"
+  }
+}

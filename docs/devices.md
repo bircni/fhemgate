@@ -90,6 +90,7 @@ right colour in HomeKit after it was set as xy colour or as colour temperature.
 | type `SONOSPLAYER` | switch | on while `transportState` is `PLAYING`; `set play` and `set pause` |
 | type `harmony`, the hub | one switch per activity | on while `activity` is that activity; `set activity <name>` and `set off` |
 | type `harmony`, a device of the hub | not published | with a `genericDeviceType`: on from `power`, `set on` and `set off` |
+| type `LightScene` | one switch per scene | on while `state` is that scene; switching it on sends `set scene <name>`, switching it off sends nothing |
 
 The `eventMap` attribute of a device is honoured for entries that map to `on` or `off`.
 
