@@ -2,7 +2,7 @@ import type { Server } from 'node:http';
 import type { API, Categories, DynamicPlatformPlugin, Logging, PlatformAccessory } from 'homebridge';
 import { answerNotResponding, applyServices, type AccessoryContext } from './accessory/platformAccessory.ts';
 import { connectionConfigs, DEFAULT_PORT, type ConnectionConfig, type FhemPlatformConfig } from './config.ts';
-import { DEFAULT_DEBUG_PORT, FALLBACK_DEBUG_PORT, debugPortOf, handleDebugRequest, startDebugServer } from './debug/server.ts';
+import { DEFAULT_DEBUG_HOST, DEFAULT_DEBUG_PORT, FALLBACK_DEBUG_PORT, debugPortOf, handleDebugRequest, startDebugServer } from './debug/server.ts';
 import { accessoryUuid, uuidPrefixOf } from './devices/identity.ts';
 import type { IdentityStore } from './devices/identityStore.ts';
 import { stopLongpolls } from './fhem/eventStream.ts';
@@ -170,7 +170,7 @@ export class FhemPlatform implements DynamicPlatformPlugin {
       return;
     }
 
-    const host = typeof this.config.debugHost === 'string' && this.config.debugHost !== '' ? this.config.debugHost : undefined;
+    const host = typeof this.config.debugHost === 'string' && this.config.debugHost !== '' ? this.config.debugHost : DEFAULT_DEBUG_HOST;
     const fallbackPort = this.config.debugPort === undefined && port === DEFAULT_DEBUG_PORT ? FALLBACK_DEBUG_PORT : undefined;
 
     const { state, debugServers } = this.#plugin;

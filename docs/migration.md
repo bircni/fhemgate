@@ -276,7 +276,9 @@ selects them. A HomeKit bridge takes 149 accessories; the plugin logs a warning 
 - Reads, events and the details of each device are logged at debug level only.
 - Values are published to HomeKit in a way that Eve and other apps are notified under
   homebridge 2. Repeated presses of a button are reported each time.
-- The debug page is still on port 8282, or 8283 when that is taken.
+- The debug page is still on port 8282, or 8283 when that is taken, but only reachable from the
+  Homebridge machine itself. `"debugHost": "0.0.0.0"` makes it reachable from the network, as it
+  was with homebridge-fhem.
 
 ## Configuration
 
@@ -298,7 +300,7 @@ Differences:
 | `rejectUnauthorized` | new. `true` checks the certificate of fhem also with `auth`, `false` never checks it |
 | `allowInlineFunctions` | new. `false` refuses JavaScript in `homebridgeMapping` attributes. It is allowed if not given, as before |
 | `debugPort` | new. The port of the debug page, `false` or `0` for none |
-| `debugHost` | new. The address the debug page listens on, e.g. `127.0.0.1` |
+| `debugHost` | new. The address the debug page listens on, `127.0.0.1` if not given; `0.0.0.0` for every address |
 
 ## Files
 

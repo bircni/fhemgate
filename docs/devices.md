@@ -264,7 +264,7 @@ set with a mapping, see [accessory information](mapping.md#accessory-information
 
    followed by the services and characteristics it creates, with their first values.
 
-3. **The debug page.** `http://<homebridge>:8282/cached` shows every reading the plugin follows
+3. **The debug page.** `http://127.0.0.1:8282/cached` on the Homebridge machine shows every reading the plugin follows
    with its value in FHEM and in HomeKit. See [debug page](configuration.md#debug-page).
 
 4. **In FHEM.** `list <devspec of the filter>` shows which devices the plugin is given, and

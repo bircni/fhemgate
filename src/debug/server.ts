@@ -106,6 +106,12 @@ export const DEFAULT_DEBUG_PORT = 8282;
 export const FALLBACK_DEBUG_PORT = 8283;
 
 /**
+ * The address the debug page listens on unless debugHost names another. The page asks for no
+ * password, so it is only reachable from the machine homebridge runs on.
+ */
+export const DEFAULT_DEBUG_HOST = '127.0.0.1';
+
+/**
  * What the configuration says about the port of the debug server: a port, `off` for false or 0,
  * or undefined for anything else. Without a value it is the default port.
  */

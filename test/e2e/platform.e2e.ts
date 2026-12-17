@@ -426,7 +426,7 @@ describe.skipIf(realFhemUrl !== undefined)('a platform', () => {
     expect(page).toContain('e2e_p_lamp-state: off');
   });
 
-  it('serves the debug page on every address of the machine without a debugHost: what is cached, who is subscribed, and nothing of a device it could not publish', async () => {
+  it('serves the debug page on the machine homebridge runs on without a debugHost: what is cached, who is subscribed, and nothing of a device it could not publish', async () => {
     const debugPort = await freePort();
     const { fhem, homebridge } = await start(
       [
@@ -463,7 +463,7 @@ describe.skipIf(realFhemUrl !== undefined)('a platform', () => {
       worldOf(fhem, homebridge, accessories, (device) => device).characteristic('e2e_p_unseen', hapType.TemperatureSensor, hapType.CurrentTemperature),
     );
     expect(logged(homebridge, /no accessory created for e2e_p_twice: Error: Cannot add a Characteristic with the same UUID/)).toHaveLength(1);
-    await says(homebridge, new RegExp(`debug server listening on http://<ip>:${debugPort}`));
+    await says(homebridge, new RegExp(`debug server listening on http://127\\.0\\.0\\.1:${debugPort}`));
 
     expect(await page('/')).toBe('<a href="/cached">cached</a><br><a href="/subscriptions">subscriptions</a>');
 
