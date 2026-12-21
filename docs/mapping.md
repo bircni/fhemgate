@@ -207,8 +207,8 @@ attr Lamp homebridgeMapping Brightness=level::level,reading2homekit={return+Math
 
 In the text form such a body can not contain a comma, and every `+` becomes a blank. Use
 [the JSON form](#the-json-form) or a file for anything longer than a formula. Code in attributes is
-run inside Homebridge; see [who is trusted](configuration.md#who-is-trusted) and the option
-`allowInlineFunctions`.
+run inside Homebridge and refused unless the option `allowInlineFunctions` is `true`; see
+[who is trusted](configuration.md#who-is-trusted).
 
 Both functions are called with the mapping and the value, and return the converted value:
 

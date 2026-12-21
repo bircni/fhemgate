@@ -76,7 +76,8 @@ function start(fixture: Fixture): { world: World; accessory: Accessory } {
     jsFunctions,
     respond: (cmd) => (cmd.startsWith('{ReadingsVal(') ? '19.5' : undefined),
   });
-  return { world, accessory: world.accessory(fixture.load()) };
+  // some fixtures are there for the functions their mappings carry
+  return { world, accessory: world.accessory(fixture.load(), { allowInlineFunctions: true }) };
 }
 
 /** the platform only publishes accessories that got a service */

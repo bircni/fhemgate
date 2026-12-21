@@ -37,7 +37,7 @@ export interface ConnectionConfig {
   neverTimeout?: boolean;
   /**
    * Whether a mapping may carry the body of a JavaScript function between braces, as
-   * reading2homekit or homekit2reading. It may unless this is false. Such code comes from the
+   * reading2homekit or homekit2reading. It may only if this is true: such code comes from the
    * attributes of fhem devices and runs inside homebridge.
    */
   allowInlineFunctions?: boolean;
@@ -79,6 +79,11 @@ export function connectionConfigs(config: FhemPlatformConfig): ConnectionConfig[
 /** whether an option that is on unless the configuration says otherwise was switched off: with false, or with text or a number that says so */
 export function isSwitchedOff(value: unknown): boolean {
   return value === false || value === 0 || (typeof value === 'string' && ['false', '0'].includes(value.trim().toLowerCase()));
+}
+
+/** whether an option that is off unless the configuration says otherwise was switched on: with true, or with text or a number that says so */
+export function isSwitchedOn(value: unknown): boolean {
+  return value === true || value === 1 || (typeof value === 'string' && ['true', '1'].includes(value.trim().toLowerCase()));
 }
 
 /** an option that is true, false or not given, with text and numbers that say false taken as false and anything else as true */

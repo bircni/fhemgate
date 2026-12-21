@@ -3,7 +3,7 @@ import { createLog } from '../../test/support/log.ts';
 import type { Mapping } from './types.ts';
 import { resolveConverter } from './userFunctions.ts';
 
-function resolve(mapping: Mapping, parameter: 'reading2homekit' | 'homekit2reading', jsFunctions?: unknown, allowInline?: boolean) {
+function resolve(mapping: Mapping, parameter: 'reading2homekit' | 'homekit2reading', jsFunctions?: unknown, allowInline = true) {
   const log = createLog();
   resolveConverter(mapping, parameter, jsFunctions, log as unknown as Parameters<typeof resolveConverter>[3], allowInline);
   return log.lines;
@@ -25,14 +25,25 @@ describe('resolveConverter', () => {
   });
 
   it('refuses source between braces when it is not allowed, and does not run it', () => {
-    const mapping: Mapping = { reading: 'state', reading2homekit: '{globalThis.fhemgateTestRan = true; return 1}' };
+    const mapping: Mapping = { reading: 'state', informId: 'lamp-state', reading2homekit: '{globalThis.fhemgateTestRan = true; return 1}' };
 
     expect(resolve(mapping, 'reading2homekit', undefined, false)).toEqual([
-      'error   reading2homekit: JavaScript in a mapping is refused, as allowInlineFunctions is false for this platform',
+      'error lamp-state reading2homekit: JavaScript in a mapping is refused unless allowInlineFunctions is true for this platform',
       'error   reading2homekit disabled.',
     ]);
-    expect(mapping).toEqual({ reading: 'state' });
+    expect(mapping).toEqual({ reading: 'state', informId: 'lamp-state' });
     expect(globalThis).not.toHaveProperty('fhemgateTestRan');
+  });
+
+  it('makes a mapping read only when its homekit2reading is refused, so that no unconverted value is sent', () => {
+    const mapping: Mapping = { cmd: 'pct', informId: 'blind-pct', homekit2reading: '{return 100 - orig}' };
+
+    expect(resolve(mapping, 'homekit2reading', undefined, false)).toEqual([
+      'error blind-pct homekit2reading: JavaScript in a mapping is refused unless allowInlineFunctions is true for this platform',
+      'error   HomeKit can not change it, as the device would be sent the value unconverted.',
+      'error   homekit2reading disabled.',
+    ]);
+    expect(mapping).toEqual({ cmd: 'pct', informId: 'blind-pct', readOnly: true });
   });
 
   it('still takes a function of the jsFunctions file by name when source between braces is not allowed', () => {

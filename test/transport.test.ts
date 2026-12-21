@@ -475,10 +475,11 @@ describe('devices', () => {
   });
 
   it.each([
-    [undefined, 'function'],
+    [undefined, 'undefined'],
     [true, 'function'],
+    ['true', 'function'],
     [false, 'undefined'],
-    ['false', 'undefined'],
+    ['no', 'undefined'],
   ])('with allowInlineFunctions %j in the config, javascript in a mapping ends up as %s', async (allowInlineFunctions, kind) => {
     const scripted = device({
       Internals: { NAME: 'lamp' },
@@ -491,42 +492,6 @@ describe('devices', () => {
     const accessory = await firstAccessoryOf(platform);
 
     expect(typeof (accessory.mappings.On as { reading2homekit?: unknown }).reading2homekit).toBe(kind);
-  });
-
-  it.each([
-    [undefined, 1],
-    [true, 0],
-    [false, 0],
-  ])('with allowInlineFunctions %j in the config, warns %d times about javascript in the mappings of two devices', async (allowInlineFunctions, warnings) => {
-    const scripted = (name: string) =>
-      device({
-        Internals: { NAME: name },
-        Readings: { state: 'on' },
-        PossibleSets: 'on off',
-        Attributes: { homebridgeMapping: 'On=state,cmdOn=on,cmdOff=off,reading2homekit={return+orig.length<3},homekit2reading={return+orig}' },
-      });
-    const platform = await connect(
-      {
-        devices: [
-          { Name: 'lamp', ...scripted('lamp') },
-          { Name: 'desk', ...scripted('desk') },
-        ],
-      },
-      { allowInlineFunctions },
-    );
-
-    expect(await accessoriesOf(platform)).toHaveLength(2);
-
-    // it names the first device that has some, whichever that is
-    const warned = world.log.lines.filter((line) => line.includes('carries JavaScript')).map((line) => line.replace(/^warn (lamp|desk):/, 'warn <device>:'));
-    expect(warned).toEqual(
-      Array.from(
-        { length: warnings },
-        () =>
-          'warn <device>: the homebridgeMapping carries JavaScript, which runs inside homebridge. whoever can set attributes in fhem can run code there. ' +
-          'set allowInlineFunctions to true to keep it and no longer be warned, or to false to refuse it.',
-      ),
-    );
   });
 
   it('leaves out the devices that are not in the scope siri', async () => {
