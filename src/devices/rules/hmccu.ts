@@ -5,7 +5,7 @@
 // same datapoint. readings are therefore looked up by datapoint name instead of being hardcoded.
 import { CustomUUIDs } from '../../accessory/customCharacteristics.ts';
 import type { Mapping } from '../../mapping/types.ts';
-import type { DetectionTarget } from '../detect.ts';
+import type { DetectionTarget, Rule } from '../detect.ts';
 import type { Jsonlist2Device } from '../types.ts';
 import { minTemperature } from './sensors.ts';
 
@@ -234,6 +234,50 @@ function levelShown(s: Jsonlist2Device, sets: string, LEVEL: string, levelFactor
 }
 
 /**
+ * the roles of the channels of the device, upper case and joined by commas. hmccu 5 sets the roles
+ * of the state and control channel as ccurolestate and ccurolectrl. ccurole is kept for older
+ * versions and for setting the role by hand.
+ */
+function hmccuRoles(s: Jsonlist2Device): string {
+  return [s.Internals.ccurole || s.Attributes.ccurole, s.Internals.ccurolectrl, s.Internals.ccurolestate]
+    .filter((role, i, roles): role is string => Boolean(role) && roles.indexOf(role) === i)
+    .join(',')
+    .toUpperCase();
+}
+
+/** the reading of the brightness the device measures, in lux */
+function hmccuIllumination(s: Jsonlist2Device): string | undefined {
+  return hmccuReading(s, 'ILLUMINATION') || hmccuReading(s, 'CURRENT_ILLUMINATION') || hmccuReading(s, 'AVERAGE_ILLUMINATION');
+}
+
+/**
+ * HmIP weather stations (WEATHER_TRANSMIT) have no HMCCU mapping and are left to the general rules,
+ * which know temperature and humidity but none of the brightness datapoints. their brightness is
+ * a light sensor service of its own, as for motion detectors. this rule runs last: a mapping
+ * without a service of its own lands on the service named before it, so the battery would
+ * otherwise end up on the light sensor. a station the general rules found nothing else on is a
+ * light sensor.
+ */
+export const hmccuWeatherLight: Rule = ({ s, target }) => {
+  if ((s.Internals.TYPE !== 'HMCCUCHN' && s.Internals.TYPE !== 'HMCCUDEV') || !hmccuRoles(s).match(/WEATHER/)) {
+    return false;
+  }
+
+  const LUX = hmccuIllumination(s);
+  if (!LUX || target.mappings.CurrentAmbientLightLevel || target.mappings['LightSensor#CurrentAmbientLightLevel']) {
+    return false;
+  }
+
+  if (target.service_name) {
+    target.mappings['LightSensor#CurrentAmbientLightLevel'] = { reading: LUX, minValue: 0 };
+  } else {
+    target.service_name = 'LightSensor';
+    target.mappings.CurrentAmbientLightLevel = { reading: LUX, minValue: 0 };
+  }
+  return true;
+};
+
+/**
  * Sets up the mappings for a HMCCUCHN/HMCCUDEV device. Returns false if the device is none of
  * the types handled here, in which case the general rules are left to recognise it.
  */
@@ -242,12 +286,7 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
   const sets = s.PossibleSets || '';
 
   const ccutype = s.Internals.ccutype || '';
-  // hmccu 5 sets the roles of the state and control channel as ccurolestate and ccurolectrl.
-  // ccurole is kept for older versions and for setting the role by hand
-  const ccurole = [s.Internals.ccurole || s.Attributes.ccurole, s.Internals.ccurolectrl, s.Internals.ccurolestate]
-    .filter((role, i, roles): role is string => Boolean(role) && roles.indexOf(role) === i)
-    .join(',')
-    .toUpperCase();
+  const ccurole = hmccuRoles(s);
 
   const hasOnOff = Boolean(sets.match(/(^| )on\b/) && sets.match(/(^| )off\b/));
 
@@ -265,7 +304,7 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
   const SMOKE = hmccuReading(s, 'SMOKE_DETECTOR_ALARM_STATUS');
   const WATER = hmccuReading(s, 'WATERLEVEL_DETECTED') || hmccuReading(s, 'MOISTURE_DETECTED');
   const DOOR = hmccuReading(s, 'DOOR_STATE');
-  const LUX = hmccuReading(s, 'ILLUMINATION') || hmccuReading(s, 'CURRENT_ILLUMINATION') || hmccuReading(s, 'AVERAGE_ILLUMINATION');
+  const LUX = hmccuIllumination(s);
 
   let type = genericType;
   if (type === undefined) {

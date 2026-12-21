@@ -21521,6 +21521,22 @@ exports[`hmccu/captured/hmip-swo-pr-1 > converts readings 1`] = `
     "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0.4573 <- "0.4573,0.41"",
   ],
+  "LightSensor#CurrentAmbientLightLevel": [
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "0 <- "0" "-5" "000000"",
+    "1 <- "1"",
+    "2 <- "2"",
+    "3 <- "3"",
+    "20 <- "20"",
+    "50 <- "50"",
+    "99 <- "99"",
+    "100 <- "100"",
+    "254 <- "254"",
+    "1500 <- "1500"",
+    "21.5 <- "21.5"",
+    "0.35 <- "0.35"",
+    "0.4573 <- "0.4573,0.41"",
+  ],
   "StatusLowBattery": [
     "1 <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
     "0 <- "ok"",
@@ -21698,8 +21714,44 @@ exports[`hmccu/captured/hmip-swo-pr-1 > gets its services 1`] = `
       "type": "HumiditySensor",
       "uuid": "00000082-0000-1000-8000-0026BB765291",
     },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "hmip swo pr 1",
+        },
+        {
+          "name": "Current Ambient Light Level",
+          "props": {
+            "format": "float",
+            "maxValue": 100000,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "unit": "lux",
+          },
+          "uuid": "0000006B-0000-1000-8000-0026BB765291",
+          "value": 337.4,
+        },
+      ],
+      "linked": [],
+      "name": "hmip swo pr 1",
+      "subtype": "",
+      "type": "LightSensor",
+      "uuid": "00000084-0000-1000-8000-0026BB765291",
+    },
   ],
   "subscriptions": {
+    "hmip_swo_pr_1-ILLUMINATION": 1,
     "hmip_swo_pr_1-battery": 1,
     "hmip_swo_pr_1-humidity": 1,
     "hmip_swo_pr_1-temperature": 1,
@@ -21737,6 +21789,16 @@ exports[`hmccu/captured/hmip-swo-pr-1 > is detected 1`] = `
       "last_update": 1795362932,
       "minValue": -270,
       "reading": "temperature",
+    },
+    "LightSensor#CurrentAmbientLightLevel": {
+      "cached": 337.4,
+      "characteristic": "class CurrentAmbientLightLevel",
+      "characteristic_type": "LightSensor#CurrentAmbientLightLevel",
+      "device": "hmip_swo_pr_1",
+      "informId": "hmip_swo_pr_1-ILLUMINATION",
+      "last_update": 1795362932,
+      "minValue": 0,
+      "reading": "ILLUMINATION",
     },
     "StatusLowBattery": {
       "cached": 0,
@@ -21786,6 +21848,9 @@ exports[`hmccu/captured/hmip-swo-pr-1 > sends commands 1`] = `
   "CurrentTemperature": [
     "(nothing) <- 1",
   ],
+  "LightSensor#CurrentAmbientLightLevel": [
+    "(nothing) <- 1",
+  ],
   "StatusLowBattery": [
     "(nothing) <- 1",
   ],
@@ -21794,6 +21859,14 @@ exports[`hmccu/captured/hmip-swo-pr-1 > sends commands 1`] = `
 
 exports[`hmccu/captured/hmip-swo-pr-1 > updates characteristics 1`] = `
 {
+  "hmip_swo_pr_1-ILLUMINATION": [
+    "Current Ambient Light Level=337.4 <- "on" "off"",
+    "Current Ambient Light Level=0 <- "0"",
+    "Current Ambient Light Level=1 <- "1"",
+    "Current Ambient Light Level=50 <- "50"",
+    "Current Ambient Light Level=100 <- "100"",
+    "Current Ambient Light Level=21.5 <- "21.5" "closed" "open" "ff8000" """,
+  ],
   "hmip_swo_pr_1-battery": [
     "Status Low Battery=1 <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
   ],
