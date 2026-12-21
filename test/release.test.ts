@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { releaseOfTag, supportsTrustedPublishing, TRUSTED_PUBLISHING_NPM } from '../scripts/release-tag.ts';
 import {
+  comparison,
   compareVersions,
   distTag,
   formatNotes,
@@ -129,42 +130,72 @@ describe('the release before', () => {
 });
 
 describe('the release notes', () => {
-  it('group features, fixes and the rest, in the order of the commits', () => {
+  const nothing = { breaking: [], features: [], fixes: [], other: [], internal: 0, unexplained: [] };
+
+  it('say what the release note of a commit says, in the group of its type', () => {
     const notes = groupCommits([
-      commit('feat: support HomeMatic IP devices via HMCCU', '', '1111111aaaa'),
-      commit('fix(parser): read a mapping on several lines', '', '2222222aaaa'),
-      commit('docs: describe the options', '', '3333333aaaa'),
-      commit('feat(history): keep a history for plugs', '', '4444444aaaa'),
-      commit('Merge the old way of doing it', '', '5555555aaaa'),
+      commit('feat: map the first channel', 'why it is done this way\n\nRELEASE NOTE: Shelly relays work\nwithout a mapping.\n\nRefs: 12'),
+      commit('fix(hmccu): read ccurolectrl', 'RELEASE-NOTE: Blinds behind a CCU open again.'),
+      commit('perf: cache', 'RELEASE NOTE: Starts faster.'),
+      commit('build: bundle the history', 'RELEASE NOTE: The history needs no other plugin.'),
     ]);
 
     expect(notes).toEqual({
-      breaking: [],
-      features: ['- support HomeMatic IP devices via HMCCU (1111111)', '- history: keep a history for plugs (4444444)'],
-      fixes: ['- parser: read a mapping on several lines (2222222)'],
-      other: ['- Merge the old way of doing it (5555555)'],
-      internal: 1,
+      ...nothing,
+      features: ['Shelly relays work without a mapping.'],
+      fixes: ['Blinds behind a CCU open again.'],
+      other: ['Starts faster.', 'The history needs no other plugin.'],
     });
   });
 
-  it('list a commit as breaking for a ! in its subject or a BREAKING CHANGE line in its body, and nowhere else', () => {
-    const notes = groupCommits([
-      commit('feat!: drop node 20', '', '1111111aaaa'),
-      commit('fix(config)!: check the certificate unless told not to', '', '2222222aaaa'),
-      commit('refactor: read the configuration in one place', 'some text\n\nBREAKING CHANGE: the option ssl has to be\n  a boolean\n\nRefs: 12', '3333333aaaa'),
-      commit('fix: a fix', 'BREAKING-CHANGE: with a dash', '4444444aaaa'),
-    ]);
+  it('have an entry for each item of a list, and for each release note, also with the line ends of a pull request', () => {
+    const body =
+      'RELEASE NOTE:\n- Remotes have\n  their buttons.\n* Nuki is a lock.\n\n- no part of it\n\nRELEASE NOTE: MAX has modes.\nBREAKING CHANGE: Blinds turn round.';
+    const expected = { ...nothing, breaking: ['Blinds turn round.'], features: ['Remotes have their buttons.', 'Nuki is a lock.', 'MAX has modes.'] };
 
-    expect(notes.breaking).toEqual([
-      '- feat!: drop node 20 (1111111)',
-      '- fix(config)!: check the certificate unless told not to (2222222)',
-      '- refactor: read the configuration in one place (3333333)\n  the option ssl has to be a boolean',
-      '- fix: a fix (4444444)\n  with a dash',
-    ]);
-    expect([notes.features, notes.fixes, notes.other, notes.internal]).toEqual([[], [], [], 0]);
+    expect(groupCommits([commit('feat: devices', body)])).toEqual(expected);
+    expect(groupCommits([commit('feat: devices', body.replaceAll('\n', '\r\n'))])).toEqual(expected);
   });
 
-  it('count the commits that change nothing for users instead of listing them, unless they are breaking', () => {
+  it('fall back to the subject, and name the commits they did so for', () => {
+    const notes = groupCommits([
+      commit('feat: support HomeMatic IP devices via HMCCU'),
+      commit('fix(parser): read a mapping on several lines'),
+      commit('fix: homebridgeMapping entries keep their case'),
+      commit('Merge the old way of doing it'),
+    ]);
+
+    expect(notes).toEqual({
+      ...nothing,
+      features: ['Support HomeMatic IP devices via HMCCU'],
+      fixes: ['parser: Read a mapping on several lines', 'homebridgeMapping entries keep their case'],
+      other: ['Merge the old way of doing it'],
+      unexplained: [
+        'feat: support HomeMatic IP devices via HMCCU',
+        'fix(parser): read a mapping on several lines',
+        'fix: homebridgeMapping entries keep their case',
+        'Merge the old way of doing it',
+      ],
+    });
+  });
+
+  it('put what users have to do first, for a ! in the subject or a BREAKING CHANGE in the body', () => {
+    const notes = groupCommits([
+      commit('feat!: drop node 20'),
+      commit('build!: drop node 21', 'RELEASE NOTE: Node 21 no longer works.'),
+      commit('refactor: read the configuration in one place', 'some text\n\nBREAKING CHANGE: Set ssl to\n  a boolean.\n\nRefs: 12'),
+      commit('fix!: a fix', 'BREAKING-CHANGE: with a dash\n\nRELEASE NOTE: What it is good for.'),
+    ]);
+
+    expect(notes).toEqual({
+      ...nothing,
+      breaking: ['Drop node 20', 'Node 21 no longer works.', 'Set ssl to a boolean.', 'with a dash'],
+      fixes: ['What it is good for.'],
+      unexplained: ['feat!: drop node 20'],
+    });
+  });
+
+  it('count the commits that change nothing for users instead of listing them', () => {
     const notes = groupCommits([
       commit('build: prepare the package for publishing'),
       commit('ci: publish a tagged release'),
@@ -173,47 +204,42 @@ describe('the release notes', () => {
       commit('refactor: one place for the options'),
       commit('style: format'),
       commit('test(e2e): cover the migration'),
-      commit('build!: drop node 20', '', '1111111aaaa'),
-      commit('perf: read the readings once', '', '2222222aaaa'),
+      commit('fix: a mistake of the commit before', 'RELEASE NOTE: none'),
     ]);
 
-    expect(notes).toEqual({
-      breaking: ['- build!: drop node 20 (1111111)'],
-      features: [],
-      fixes: [],
-      other: ['- perf: read the readings once (2222222)'],
-      internal: 7,
-    });
+    expect(notes).toEqual({ ...nothing, internal: 8 });
   });
 
   it('leave out the commits of earlier releases', () => {
-    expect(groupCommits([commit('chore(release): v0.5.0'), commit('Update the lockfile')])).toEqual({
-      breaking: [],
-      features: [],
-      fixes: [],
-      other: ['- Update the lockfile (abcdef0)'],
-      internal: 0,
-    });
+    expect(groupCommits([commit('chore(release): v0.5.0')])).toEqual(nothing);
   });
 
-  it('are plain text with a section for every group that has entries', () => {
-    const notes = formatNotes('homebridge-fhemgate', '0.6.0', { breaking: ['- b'], features: ['- f1', '- f2'], fixes: [], other: ['- o'], internal: 0 });
-    expect(notes).toBe('homebridge-fhemgate v0.6.0\n\nBreaking changes:\n- b\n\nFeatures:\n- f1\n- f2\n\nOther changes:\n- o\n');
-    expect(notes).not.toMatch(/^#/m);
-  });
-
-  it('end with the number of internal changes', () => {
-    expect(formatNotes('x', '1.0.0', { breaking: [], features: [], fixes: ['- f'], other: [], internal: 3 })).toBe(
-      'x v1.0.0\n\nFixes:\n- f\n\nand 3 internal changes (tests, build, documentation).\n',
+  it('have a section for every group that has entries, and end with where the details are', () => {
+    const notes = formatNotes(
+      'homebridge-fhemgate',
+      '0.6.0',
+      { ...nothing, breaking: ['b'], features: ['f1', 'f2'], other: ['o'], internal: 2 },
+      'https://x.test',
     );
-    expect(formatNotes('x', '1.0.0', { breaking: [], features: [], fixes: ['- f'], other: [], internal: 1 })).toContain('and 1 internal change (tests');
+
+    expect(notes).toBe(
+      'homebridge-fhemgate v0.6.0\n\n**Check before you update**\n\n- b\n\n**New**\n\n- f1\n- f2\n\n**Also changed**\n\n- o\n\nEvery change in detail: https://x.test\n',
+    );
   });
 
   it('say so when nothing changed, or nothing for users', () => {
-    expect(formatNotes('x', '1.0.0', { breaking: [], features: [], fixes: [], other: [], internal: 0 })).toBe('x v1.0.0\n\nNo changes.\n');
-    expect(formatNotes('x', '1.0.0', { breaking: [], features: [], fixes: [], other: [], internal: 2 })).toBe(
-      'x v1.0.0\n\nNothing changes for users: 2 internal changes (tests, build, documentation).\n',
-    );
+    expect(formatNotes('x', '1.0.0', nothing)).toBe('x v1.0.0\n\nNo changes.\n');
+    expect(formatNotes('x', '1.0.0', { ...nothing, internal: 2 })).toBe('x v1.0.0\n\nNothing changes for you: only tests, build or documentation did.\n');
+  });
+
+  it('link the comparison of the two releases on GitHub', () => {
+    const page = 'https://github.com/bircni/fhemgate/compare/v0.4.1...v0.5.0';
+
+    for (const url of ['git+https://github.com/bircni/fhemgate.git', 'https://github.com/bircni/fhemgate', 'git@github.com:bircni/fhemgate.git']) {
+      expect(comparison(url, 'v0.4.1', 'v0.5.0'), url).toBe(page);
+    }
+    expect(comparison('https://example.org/fhemgate.git', 'v0.4.1', 'v0.5.0')).toBeUndefined();
+    expect(comparison(undefined, 'v0.4.1', 'v0.5.0')).toBeUndefined();
   });
 });
 

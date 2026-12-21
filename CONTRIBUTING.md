@@ -187,12 +187,8 @@ fails. After that it
 
 1. sets the version in `package.json`,
 2. commits it as `chore(release): vX.Y.Z`,
-3. tags the commit. The notes are made from the subjects of the commits since the release
-   before, grouped into breaking changes (a `!` before the colon, or a `BREAKING CHANGE:` line in
-   the body), features (`feat`), fixes (`fix`) and other changes. Commits of the types `build`,
-   `chore`, `ci`, `docs`, `refactor`, `style` and `test` are only counted, unless they are
-   breaking. There is no changelog file: the notes live in the tag, `git show vX.Y.Z` prints
-   them.
+3. tags the commit with the [release notes](#release-notes) as its message. There is no changelog
+   file: `git show vX.Y.Z` prints them, and the GitHub release shows them.
 
 The release before is the highest `v*` tag below the new version whose commit has a
 `package.json` with the name `homebridge-fhemgate`. The repository also holds the `v0.5.x` tags of
@@ -200,8 +196,30 @@ homebridge-fhem, which name another package and do not count. Without a release 
 start at the commit that gave the package its name, the rewrite. `--notes-from <ref>` starts them
 after another commit or tag instead.
 
-Look at the notes before pushing: until it is pushed, a release is undone with
+Look at the notes before pushing. The script names the commits without a release note, whose subject
+users will read. Until it is pushed, a release is undone with
 `git tag -d vX.Y.Z` and `git reset --hard HEAD~1`.
+
+### Release notes
+
+The notes are read by people who use the plugin, and a commit subject is written for people who
+work on it. So a commit that changes something for users says it in their words, in a paragraph of
+its body. With a squash merge, that is the text of the pull request:
+
+```
+RELEASE NOTE: Hue remotes appear in HomeKit with a button for each of theirs.
+
+BREAKING CHANGE: Blinds of ROLLO are turned round. If a scene sets their position, set it again.
+```
+
+- `RELEASE NOTE:` says what somebody can do now, or what no longer goes wrong. Name the device or the
+  setting, not the code. It is listed under "New" for a `feat`, "Fixed" for a `fix` and "Also
+  changed" for the rest. Without one the subject is listed. `RELEASE NOTE: none` lists nothing.
+- `BREAKING CHANGE:` says what to do before or after the update. It comes first, under "Check before
+  you update", as does a commit with a `!` before the colon of its subject.
+- Both end at the next empty line. Several items are a list, with `- ` before each.
+- Commits of the types `build`, `chore`, `ci`, `docs`, `refactor`, `style` and `test` are not listed,
+  unless they have one of the two.
 
 ### What the workflow does
 
