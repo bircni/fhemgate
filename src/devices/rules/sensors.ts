@@ -2,7 +2,7 @@
 import { CustomUUIDs } from '../../accessory/customCharacteristics.ts';
 import type { Mapping } from '../../mapping/types.ts';
 import type { PluginState } from '../../state/pluginState.ts';
-import type { Rule } from '../detect.ts';
+import type { DetectionTarget, Rule } from '../detect.ts';
 import { isMappedByUser } from '../inspect.ts';
 import type { Jsonlist2Device } from '../types.ts';
 
@@ -140,6 +140,13 @@ export const reachable: Rule = ({ s, target }) => {
   return true;
 };
 
+/** the door of a contact that is a garage door by its genericDeviceType. HomeKit has no such state for a contact sensor. */
+function mapGarageDoor(target: DetectionTarget, reading: string, closed: string): void {
+  if (target.service_name === 'GarageDoorOpener') {
+    target.mappings.CurrentDoorState = { reading, values: [closed + ':CLOSED', '/.*/:OPEN'] };
+  }
+}
+
 /** the window contact of the FHT80 */
 export const fhttk: Rule = ({ s, target }) => {
   if (s.Internals.TYPE !== 'CUL_FHTTK') {
@@ -150,7 +157,7 @@ export const fhttk: Rule = ({ s, target }) => {
     target.service_name = 'ContactSensor';
   }
   target.mappings.ContactSensorState = { reading: 'Window', values: ['/^Closed/:CONTACT_DETECTED', '/.*/:CONTACT_NOT_DETECTED'] };
-  target.mappings.CurrentDoorState = { reading: 'Window', values: ['/^Closed/:CLOSED', '/.*/:OPEN'] };
+  mapGarageDoor(target, 'Window', '/^Closed/');
   return true;
 };
 
@@ -161,7 +168,6 @@ export const maxShutterContact: Rule = ({ s, target }) => {
 
   target.service_name = 'ContactSensor';
   target.mappings.ContactSensorState = { reading: 'state', values: ['closed:CONTACT_DETECTED', '/.*/:CONTACT_NOT_DETECTED'] };
-  target.mappings.CurrentDoorState = { reading: 'state', values: ['closed:CLOSED', '/.*/:OPEN'] };
   return true;
 };
 
@@ -176,7 +182,7 @@ export const threeStateSensor: Rule = ({ s, target }) => {
     target.service_name = 'ContactSensor';
   }
   target.mappings.ContactSensorState = { reading: 'contact', values: ['/^closed/:CONTACT_DETECTED', '/.*/:CONTACT_NOT_DETECTED'] };
-  target.mappings.CurrentDoorState = { reading: 'contact', values: ['/^closed/:CLOSED', '/.*/:OPEN'] };
+  mapGarageDoor(target, 'contact', '/^closed/');
   return true;
 };
 

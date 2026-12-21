@@ -269,7 +269,7 @@ describe('a contact sensor with history', () => {
     expect(w.log.debugLines).toContain('door: FakeGatoHistory extra persisted data is empty');
   });
 
-  it('leaves out the door state, which the detection may have added', () => {
+  it('leaves out a door state that is mapped as well', () => {
     const w = world();
     const accessory = w.accessory(contact('CurrentDoorState=state,values=closed:CLOSED;/.*/:OPEN'));
     const sensor = serviceOf(accessory.getServices(), 'ContactSensor');
@@ -278,7 +278,7 @@ describe('a contact sensor with history', () => {
     expect(w.log.errors()).toEqual(['error door: skipping CurrentDoorState characteristic as ContactSensor is also given and history is enabled']);
   });
 
-  it('leaves out the door state the detection added without an error', () => {
+  it('has no door state of its own', () => {
     const w = world();
     const window = device({
       Internals: { NAME: 'door', TYPE: 'CUL_FHTTK' },
@@ -289,7 +289,6 @@ describe('a contact sensor with history', () => {
 
     expect(sensor.characteristics.map((characteristic) => characteristic.displayName)).not.toContain('Current Door State');
     expect(w.log.errors()).toEqual([]);
-    expect(w.log.debugLines).toContain('door: skipping CurrentDoorState characteristic as ContactSensor is also given and history is enabled');
   });
 
   it('creates only one history service', () => {
@@ -491,6 +490,24 @@ describe('history entries', () => {
     expect(FakeHistory.instances.map((history) => history.type)).toEqual(['weather', 'energy']);
     expect(FakeHistory.instances[0]?.entries).toEqual([{ time: 1786882200, pressure: 1013 }]);
     expect(FakeHistory.instances[1]?.entries).toEqual([{ time: 1786882200, power: 9 }]);
+  });
+
+  it('records the first of several channels, as an accessory has one history', async () => {
+    const w = world();
+    w.accessory(
+      device({
+        Internals: { NAME: 'relays', TYPE: 'Shelly' },
+        PossibleSets: 'on off',
+        Readings: { relay_0: 'on', relay_1: 'on', power_0: '5', power_1: '60' },
+        Attributes: { homebridgeMapping: 'history=type=energy' },
+      }),
+    ).getServices();
+
+    w.update('relays-power_0', '7');
+    w.update('relays-power_1', '61');
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(FakeHistory.instances[0]?.entries).toEqual([{ time: 1786882200, power: 7 }]);
   });
 
   it('records no humidity in the history of a thermostat, which would be written as 0 degrees', async () => {

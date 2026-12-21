@@ -25734,28 +25734,6 @@ exports[`hmccu/captured/hmip-fci6-1 > gets its services 1`] = `
           "value": 0,
         },
         {
-          "name": "Current Door State",
-          "props": {
-            "format": "uint8",
-            "maxValue": 4,
-            "minStep": 1,
-            "minValue": 0,
-            "perms": [
-              "ev",
-              "pr",
-            ],
-            "validValues": [
-              0,
-              1,
-              2,
-              3,
-              4,
-            ],
-          },
-          "uuid": "0000000E-0000-1000-8000-0026BB765291",
-          "value": 1,
-        },
-        {
           "name": "Voltage",
           "props": {
             "format": "float",
@@ -25785,6 +25763,28 @@ exports[`hmccu/captured/hmip-fci6-1 > gets its services 1`] = `
           },
           "uuid": "00000079-0000-1000-8000-0026BB765291",
           "value": 0,
+        },
+        {
+          "name": "Current Door State",
+          "props": {
+            "format": "uint8",
+            "maxValue": 4,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+              2,
+              3,
+              4,
+            ],
+          },
+          "uuid": "0000000E-0000-1000-8000-0026BB765291",
+          "value": 1,
         },
       ],
       "linked": [],
@@ -26095,28 +26095,6 @@ exports[`hmccu/captured/hmip-fci6-2 > gets its services 1`] = `
           "value": 0,
         },
         {
-          "name": "Current Door State",
-          "props": {
-            "format": "uint8",
-            "maxValue": 4,
-            "minStep": 1,
-            "minValue": 0,
-            "perms": [
-              "ev",
-              "pr",
-            ],
-            "validValues": [
-              0,
-              1,
-              2,
-              3,
-              4,
-            ],
-          },
-          "uuid": "0000000E-0000-1000-8000-0026BB765291",
-          "value": 1,
-        },
-        {
           "name": "Voltage",
           "props": {
             "format": "float",
@@ -26146,6 +26124,28 @@ exports[`hmccu/captured/hmip-fci6-2 > gets its services 1`] = `
           },
           "uuid": "00000079-0000-1000-8000-0026BB765291",
           "value": 0,
+        },
+        {
+          "name": "Current Door State",
+          "props": {
+            "format": "uint8",
+            "maxValue": 4,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+              2,
+              3,
+              4,
+            ],
+          },
+          "uuid": "0000000E-0000-1000-8000-0026BB765291",
+          "value": 1,
         },
       ],
       "linked": [],
@@ -30056,11 +30056,6 @@ exports[`hmccu/captured/hmip-swdo-1 > converts readings 1`] = `
     "0 <- "0" "closed" "false"",
     "undefined <- "set-on" "set_off" """,
   ],
-  "CurrentDoorState": [
-    "0 <- "on" "off" "ON" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
-    "1 <- "0" "closed" "false"",
-    "undefined <- "set-on" "set_off" """,
-  ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
     "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "0 <- "0" "000000"",
@@ -30218,28 +30213,6 @@ exports[`hmccu/captured/hmip-swdo-1 > gets its services 1`] = `
           "value": 0,
         },
         {
-          "name": "Current Door State",
-          "props": {
-            "format": "uint8",
-            "maxValue": 4,
-            "minStep": 1,
-            "minValue": 0,
-            "perms": [
-              "ev",
-              "pr",
-            ],
-            "validValues": [
-              0,
-              1,
-              2,
-              3,
-              4,
-            ],
-          },
-          "uuid": "0000000E-0000-1000-8000-0026BB765291",
-          "value": 1,
-        },
-        {
           "name": "Voltage",
           "props": {
             "format": "float",
@@ -30280,7 +30253,7 @@ exports[`hmccu/captured/hmip-swdo-1 > gets its services 1`] = `
   "subscriptions": {
     "hmip_swdo_1-D-firmware": 1,
     "hmip_swdo_1-battery": 1,
-    "hmip_swdo_1-state": 2,
+    "hmip_swdo_1-state": 1,
     "hmip_swdo_1-voltage": 1,
   },
 }
@@ -30324,34 +30297,6 @@ exports[`hmccu/captured/hmip-swdo-1 > is detected 1`] = `
       "values": [
         "/^(0|CLOSED|closed|[Ff]alse|FALSE)$/:CONTACT_DETECTED",
         "/.*/:CONTACT_NOT_DETECTED",
-      ],
-    },
-    "CurrentDoorState": {
-      "cached": 1,
-      "characteristic": "class CurrentDoorState",
-      "characteristic_type": "CurrentDoorState",
-      "device": "hmip_swdo_1",
-      "homekit2name": {
-        "0": "OPEN",
-        "1": "CLOSED",
-      },
-      "informId": "hmip_swdo_1-state",
-      "last_update": 1795361767,
-      "reading": "state",
-      "value2homekit": {},
-      "value2homekit_re": [
-        {
-          "re": "^(0|CLOSED|closed|[Ff]alse|FALSE)$",
-          "to": 1,
-        },
-        {
-          "re": ".*",
-          "to": 0,
-        },
-      ],
-      "values": [
-        "/^(0|CLOSED|closed|[Ff]alse|FALSE)$/:CLOSED",
-        "/.*/:OPEN",
       ],
     },
     "E863F10A-079E-48FF-8F27-9C2605A29F52": {
@@ -30420,9 +30365,6 @@ exports[`hmccu/captured/hmip-swdo-1 > sends commands 1`] = `
   "ContactSensorState": [
     "(nothing) <- 1",
   ],
-  "CurrentDoorState": [
-    "(nothing) <- 1",
-  ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
     "(nothing) <- 1",
   ],
@@ -30450,8 +30392,8 @@ exports[`hmccu/captured/hmip-swdo-1 > updates characteristics 1`] = `
     "Status Low Battery=1 <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
   ],
   "hmip_swdo_1-state": [
-    "Contact Sensor State=1 Current Door State=0 <- "on" "off" "1" "50" "100" "21.5" "open" "ff8000" """,
-    "Contact Sensor State=0 Current Door State=1 <- "0" "closed"",
+    "Contact Sensor State=1 <- "on" "off" "1" "50" "100" "21.5" "open" "ff8000" """,
+    "Contact Sensor State=0 <- "0" "closed"",
   ],
   "hmip_swdo_1-voltage": [
     "Voltage=1.2 <- "on" "off"",
@@ -30469,11 +30411,6 @@ exports[`hmccu/captured/hmip-swdo-2 > converts readings 1`] = `
   "ContactSensorState": [
     "1 <- "on" "off" "ON" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
     "0 <- "0" "closed" "false"",
-    "undefined <- "set-on" "set_off" """,
-  ],
-  "CurrentDoorState": [
-    "0 <- "on" "off" "ON" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
-    "1 <- "0" "closed" "false"",
     "undefined <- "set-on" "set_off" """,
   ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
@@ -30613,28 +30550,6 @@ exports[`hmccu/captured/hmip-swdo-2 > gets its services 1`] = `
           "value": 0,
         },
         {
-          "name": "Current Door State",
-          "props": {
-            "format": "uint8",
-            "maxValue": 4,
-            "minStep": 1,
-            "minValue": 0,
-            "perms": [
-              "ev",
-              "pr",
-            ],
-            "validValues": [
-              0,
-              1,
-              2,
-              3,
-              4,
-            ],
-          },
-          "uuid": "0000000E-0000-1000-8000-0026BB765291",
-          "value": 1,
-        },
-        {
           "name": "Voltage",
           "props": {
             "format": "float",
@@ -30674,7 +30589,7 @@ exports[`hmccu/captured/hmip-swdo-2 > gets its services 1`] = `
   ],
   "subscriptions": {
     "hmip_swdo_2-battery": 1,
-    "hmip_swdo_2-state": 2,
+    "hmip_swdo_2-state": 1,
     "hmip_swdo_2-voltage": 1,
   },
 }
@@ -30718,34 +30633,6 @@ exports[`hmccu/captured/hmip-swdo-2 > is detected 1`] = `
       "values": [
         "/^(0|CLOSED|closed|[Ff]alse|FALSE)$/:CONTACT_DETECTED",
         "/.*/:CONTACT_NOT_DETECTED",
-      ],
-    },
-    "CurrentDoorState": {
-      "cached": 1,
-      "characteristic": "class CurrentDoorState",
-      "characteristic_type": "CurrentDoorState",
-      "device": "hmip_swdo_2",
-      "homekit2name": {
-        "0": "OPEN",
-        "1": "CLOSED",
-      },
-      "informId": "hmip_swdo_2-state",
-      "last_update": 1795361426,
-      "reading": "state",
-      "value2homekit": {},
-      "value2homekit_re": [
-        {
-          "re": "^(0|CLOSED|closed|[Ff]alse|FALSE)$",
-          "to": 1,
-        },
-        {
-          "re": ".*",
-          "to": 0,
-        },
-      ],
-      "values": [
-        "/^(0|CLOSED|closed|[Ff]alse|FALSE)$/:CLOSED",
-        "/.*/:OPEN",
       ],
     },
     "E863F10A-079E-48FF-8F27-9C2605A29F52": {
@@ -30805,9 +30692,6 @@ exports[`hmccu/captured/hmip-swdo-2 > sends commands 1`] = `
   "ContactSensorState": [
     "(nothing) <- 1",
   ],
-  "CurrentDoorState": [
-    "(nothing) <- 1",
-  ],
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
     "(nothing) <- 1",
   ],
@@ -30823,8 +30707,8 @@ exports[`hmccu/captured/hmip-swdo-2 > updates characteristics 1`] = `
     "Status Low Battery=1 <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
   ],
   "hmip_swdo_2-state": [
-    "Contact Sensor State=1 Current Door State=0 <- "on" "off" "1" "50" "100" "21.5" "open" "ff8000" """,
-    "Contact Sensor State=0 Current Door State=1 <- "0" "closed"",
+    "Contact Sensor State=1 <- "on" "off" "1" "50" "100" "21.5" "open" "ff8000" """,
+    "Contact Sensor State=0 <- "0" "closed"",
   ],
   "hmip_swdo_2-voltage": [
     "Voltage=1.2 <- "on" "off"",
@@ -39879,11 +39763,6 @@ exports[`hmccu/hmip-srh-handle > converts readings 1`] = `
     "0 <- "0" "closed" "false"",
     "undefined <- "set-on" "set_off" """,
   ],
-  "CurrentDoorState": [
-    "0 <- "on" "off" "ON" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
-    "1 <- "0" "closed" "false"",
-    "undefined <- "set-on" "set_off" """,
-  ],
 }
 `;
 
@@ -39998,28 +39877,6 @@ exports[`hmccu/hmip-srh-handle > gets its services 1`] = `
           "uuid": "0000006A-0000-1000-8000-0026BB765291",
           "value": 1,
         },
-        {
-          "name": "Current Door State",
-          "props": {
-            "format": "uint8",
-            "maxValue": 4,
-            "minStep": 1,
-            "minValue": 0,
-            "perms": [
-              "ev",
-              "pr",
-            ],
-            "validValues": [
-              0,
-              1,
-              2,
-              3,
-              4,
-            ],
-          },
-          "uuid": "0000000E-0000-1000-8000-0026BB765291",
-          "value": 0,
-        },
       ],
       "linked": [],
       "name": "hmip_srh_handle",
@@ -40028,7 +39885,7 @@ exports[`hmccu/hmip-srh-handle > gets its services 1`] = `
     },
   ],
   "subscriptions": {
-    "hmip_srh_handle-1.STATE": 2,
+    "hmip_srh_handle-1.STATE": 1,
   },
 }
 `;
@@ -40073,34 +39930,6 @@ exports[`hmccu/hmip-srh-handle > is detected 1`] = `
         "/.*/:CONTACT_NOT_DETECTED",
       ],
     },
-    "CurrentDoorState": {
-      "cached": 0,
-      "characteristic": "class CurrentDoorState",
-      "characteristic_type": "CurrentDoorState",
-      "device": "hmip_srh_handle",
-      "homekit2name": {
-        "0": "OPEN",
-        "1": "CLOSED",
-      },
-      "informId": "hmip_srh_handle-1.STATE",
-      "last_update": 1786881600,
-      "reading": "1.STATE",
-      "value2homekit": {},
-      "value2homekit_re": [
-        {
-          "re": "^(0|CLOSED|closed|[Ff]alse|FALSE)$",
-          "to": 1,
-        },
-        {
-          "re": ".*",
-          "to": 0,
-        },
-      ],
-      "values": [
-        "/^(0|CLOSED|closed|[Ff]alse|FALSE)$/:CLOSED",
-        "/.*/:OPEN",
-      ],
-    },
   },
   "model": "HmIP-SRH",
   "name": "hmip-srh-handle",
@@ -40120,17 +39949,14 @@ exports[`hmccu/hmip-srh-handle > sends commands 1`] = `
   "ContactSensorState": [
     "(nothing) <- 1",
   ],
-  "CurrentDoorState": [
-    "(nothing) <- 1",
-  ],
 }
 `;
 
 exports[`hmccu/hmip-srh-handle > updates characteristics 1`] = `
 {
   "hmip_srh_handle-1.STATE": [
-    "Contact Sensor State=1 Current Door State=0 <- "on" "off" "1" "50" "100" "21.5" "open" "ff8000" """,
-    "Contact Sensor State=0 Current Door State=1 <- "0" "closed"",
+    "Contact Sensor State=1 <- "on" "off" "1" "50" "100" "21.5" "open" "ff8000" """,
+    "Contact Sensor State=0 <- "0" "closed"",
   ],
 }
 `;
@@ -40407,11 +40233,6 @@ exports[`hmccu/hmip-swdo-by-type > converts readings 1`] = `
     "0 <- "0" "closed" "false"",
     "undefined <- "set-on" "set_off" """,
   ],
-  "CurrentDoorState": [
-    "0 <- "on" "off" "ON" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
-    "1 <- "0" "closed" "false"",
-    "undefined <- "set-on" "set_off" """,
-  ],
 }
 `;
 
@@ -40526,28 +40347,6 @@ exports[`hmccu/hmip-swdo-by-type > gets its services 1`] = `
           "uuid": "0000006A-0000-1000-8000-0026BB765291",
           "value": 1,
         },
-        {
-          "name": "Current Door State",
-          "props": {
-            "format": "uint8",
-            "maxValue": 4,
-            "minStep": 1,
-            "minValue": 0,
-            "perms": [
-              "ev",
-              "pr",
-            ],
-            "validValues": [
-              0,
-              1,
-              2,
-              3,
-              4,
-            ],
-          },
-          "uuid": "0000000E-0000-1000-8000-0026BB765291",
-          "value": 0,
-        },
       ],
       "linked": [],
       "name": "hmip_swdo_by_type",
@@ -40556,7 +40355,7 @@ exports[`hmccu/hmip-swdo-by-type > gets its services 1`] = `
     },
   ],
   "subscriptions": {
-    "hmip_swdo_by_type-1.STATE": 2,
+    "hmip_swdo_by_type-1.STATE": 1,
   },
 }
 `;
@@ -40601,34 +40400,6 @@ exports[`hmccu/hmip-swdo-by-type > is detected 1`] = `
         "/.*/:CONTACT_NOT_DETECTED",
       ],
     },
-    "CurrentDoorState": {
-      "cached": 0,
-      "characteristic": "class CurrentDoorState",
-      "characteristic_type": "CurrentDoorState",
-      "device": "hmip_swdo_by_type",
-      "homekit2name": {
-        "0": "OPEN",
-        "1": "CLOSED",
-      },
-      "informId": "hmip_swdo_by_type-1.STATE",
-      "last_update": 1786881600,
-      "reading": "1.STATE",
-      "value2homekit": {},
-      "value2homekit_re": [
-        {
-          "re": "^(0|CLOSED|closed|[Ff]alse|FALSE)$",
-          "to": 1,
-        },
-        {
-          "re": ".*",
-          "to": 0,
-        },
-      ],
-      "values": [
-        "/^(0|CLOSED|closed|[Ff]alse|FALSE)$/:CLOSED",
-        "/.*/:OPEN",
-      ],
-    },
   },
   "model": "HmIP-SWDO-I",
   "name": "hmip-swdo-by-type",
@@ -40648,17 +40419,14 @@ exports[`hmccu/hmip-swdo-by-type > sends commands 1`] = `
   "ContactSensorState": [
     "(nothing) <- 1",
   ],
-  "CurrentDoorState": [
-    "(nothing) <- 1",
-  ],
 }
 `;
 
 exports[`hmccu/hmip-swdo-by-type > updates characteristics 1`] = `
 {
   "hmip_swdo_by_type-1.STATE": [
-    "Contact Sensor State=1 Current Door State=0 <- "on" "off" "1" "50" "100" "21.5" "open" "ff8000" """,
-    "Contact Sensor State=0 Current Door State=1 <- "0" "closed"",
+    "Contact Sensor State=1 <- "on" "off" "1" "50" "100" "21.5" "open" "ff8000" """,
+    "Contact Sensor State=0 <- "0" "closed"",
   ],
 }
 `;
@@ -56280,10 +56048,6 @@ exports[`media/harmony-hub > converts readings 1`] = `
     "false <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "undefined <- "set-on" "set_off"",
   ],
-  "On[2]": [
-    "false <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "undefined <- "set-on" "set_off"",
-  ],
 }
 `;
 
@@ -56432,42 +56196,9 @@ exports[`media/harmony-hub > gets its services 1`] = `
       "type": "Switch",
       "uuid": "00000049-0000-1000-8000-0026BB765291",
     },
-    {
-      "characteristics": [
-        {
-          "name": "Name",
-          "props": {
-            "format": "string",
-            "perms": [
-              "pr",
-            ],
-          },
-          "uuid": "00000023-0000-1000-8000-0026BB765291",
-          "value": "PowerOff",
-        },
-        {
-          "name": "On",
-          "props": {
-            "format": "bool",
-            "perms": [
-              "ev",
-              "pr",
-              "pw",
-            ],
-          },
-          "uuid": "00000025-0000-1000-8000-0026BB765291",
-          "value": false,
-        },
-      ],
-      "linked": [],
-      "name": "PowerOff - harmony_hub",
-      "subtype": "PowerOff",
-      "type": "Switch",
-      "uuid": "00000049-0000-1000-8000-0026BB765291",
-    },
   ],
   "subscriptions": {
-    "harmony_hub-activity": 3,
+    "harmony_hub-activity": 2,
   },
 }
 `;
@@ -56510,19 +56241,6 @@ exports[`media/harmony-hub > is detected 1`] = `
         "subtype": "Musik",
         "valueOn": "Musik",
       },
-      {
-        "cached": false,
-        "characteristic": "class On",
-        "characteristic_type": "On",
-        "cmdOff": "off",
-        "cmdOn": "activity+PowerOff",
-        "device": "harmony_hub",
-        "informId": "harmony_hub-activity",
-        "last_update": 1786881600,
-        "reading": "activity",
-        "subtype": "PowerOff",
-        "valueOn": "PowerOff",
-      },
     ],
   },
   "model": "<unknown>",
@@ -56550,18 +56268,13 @@ exports[`media/harmony-hub > sends commands 1`] = `
     "set harmony_hub off <- false 0",
     "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
   ],
-  "On[2]": [
-    "set harmony_hub activity+PowerOff <- true 1",
-    "set harmony_hub off <- false 0",
-    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
-  ],
 }
 `;
 
 exports[`media/harmony-hub > updates characteristics 1`] = `
 {
   "harmony_hub-activity": [
-    "On=false On=false On=false <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
+    "On=false On=false <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
   ],
 }
 `;
@@ -58832,11 +58545,6 @@ exports[`sensor/cul_fhttk > converts readings 1`] = `
     "0 <- "Closed"",
     "undefined <- "set-on" "set_off" """,
   ],
-  "CurrentDoorState": [
-    "0 <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
-    "1 <- "Closed"",
-    "undefined <- "set-on" "set_off" """,
-  ],
 }
 `;
 
@@ -58951,28 +58659,6 @@ exports[`sensor/cul_fhttk > gets its services 1`] = `
           "uuid": "0000006A-0000-1000-8000-0026BB765291",
           "value": 0,
         },
-        {
-          "name": "Current Door State",
-          "props": {
-            "format": "uint8",
-            "maxValue": 4,
-            "minStep": 1,
-            "minValue": 0,
-            "perms": [
-              "ev",
-              "pr",
-            ],
-            "validValues": [
-              0,
-              1,
-              2,
-              3,
-              4,
-            ],
-          },
-          "uuid": "0000000E-0000-1000-8000-0026BB765291",
-          "value": 1,
-        },
       ],
       "linked": [],
       "name": "cul_fhttk",
@@ -58981,7 +58667,7 @@ exports[`sensor/cul_fhttk > gets its services 1`] = `
     },
   ],
   "subscriptions": {
-    "cul_fhttk-Window": 2,
+    "cul_fhttk-Window": 1,
   },
 }
 `;
@@ -59025,34 +58711,6 @@ exports[`sensor/cul_fhttk > is detected 1`] = `
         "/.*/:CONTACT_NOT_DETECTED",
       ],
     },
-    "CurrentDoorState": {
-      "cached": 1,
-      "characteristic": "class CurrentDoorState",
-      "characteristic_type": "CurrentDoorState",
-      "device": "cul_fhttk",
-      "homekit2name": {
-        "0": "OPEN",
-        "1": "CLOSED",
-      },
-      "informId": "cul_fhttk-Window",
-      "last_update": 1786881600,
-      "reading": "Window",
-      "value2homekit": {},
-      "value2homekit_re": [
-        {
-          "re": "^Closed",
-          "to": 1,
-        },
-        {
-          "re": ".*",
-          "to": 0,
-        },
-      ],
-      "values": [
-        "/^Closed/:CLOSED",
-        "/.*/:OPEN",
-      ],
-    },
   },
   "model": "<unknown>",
   "name": "cul-fhttk",
@@ -59072,16 +58730,13 @@ exports[`sensor/cul_fhttk > sends commands 1`] = `
   "ContactSensorState": [
     "(nothing) <- 1",
   ],
-  "CurrentDoorState": [
-    "(nothing) <- 1",
-  ],
 }
 `;
 
 exports[`sensor/cul_fhttk > updates characteristics 1`] = `
 {
   "cul_fhttk-Window": [
-    "Contact Sensor State=1 Current Door State=0 <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
+    "Contact Sensor State=1 <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
   ],
 }
 `;
@@ -60110,11 +59765,6 @@ exports[`sensor/cul_hm-threestate > converts readings 1`] = `
     "0 <- "closed"",
     "undefined <- "set-on" "set_off" """,
   ],
-  "CurrentDoorState": [
-    "0 <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
-    "1 <- "closed"",
-    "undefined <- "set-on" "set_off" """,
-  ],
   "StatusLowBattery": [
     "1 <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
     "0 <- "ok"",
@@ -60253,28 +59903,6 @@ exports[`sensor/cul_hm-threestate > gets its services 1`] = `
           "uuid": "00000079-0000-1000-8000-0026BB765291",
           "value": 0,
         },
-        {
-          "name": "Current Door State",
-          "props": {
-            "format": "uint8",
-            "maxValue": 4,
-            "minStep": 1,
-            "minValue": 0,
-            "perms": [
-              "ev",
-              "pr",
-            ],
-            "validValues": [
-              0,
-              1,
-              2,
-              3,
-              4,
-            ],
-          },
-          "uuid": "0000000E-0000-1000-8000-0026BB765291",
-          "value": 0,
-        },
       ],
       "linked": [],
       "name": "cul_hm_threestate",
@@ -60284,7 +59912,7 @@ exports[`sensor/cul_hm-threestate > gets its services 1`] = `
   ],
   "subscriptions": {
     "cul_hm_threestate-battery": 1,
-    "cul_hm_threestate-contact": 2,
+    "cul_hm_threestate-contact": 1,
   },
 }
 `;
@@ -60326,34 +59954,6 @@ exports[`sensor/cul_hm-threestate > is detected 1`] = `
       "values": [
         "/^closed/:CONTACT_DETECTED",
         "/.*/:CONTACT_NOT_DETECTED",
-      ],
-    },
-    "CurrentDoorState": {
-      "cached": 0,
-      "characteristic": "class CurrentDoorState",
-      "characteristic_type": "CurrentDoorState",
-      "device": "cul_hm_threestate",
-      "homekit2name": {
-        "0": "OPEN",
-        "1": "CLOSED",
-      },
-      "informId": "cul_hm_threestate-contact",
-      "last_update": 1786881600,
-      "reading": "contact",
-      "value2homekit": {},
-      "value2homekit_re": [
-        {
-          "re": "^closed",
-          "to": 1,
-        },
-        {
-          "re": ".*",
-          "to": 0,
-        },
-      ],
-      "values": [
-        "/^closed/:CLOSED",
-        "/.*/:OPEN",
       ],
     },
     "StatusLowBattery": {
@@ -60401,9 +60001,6 @@ exports[`sensor/cul_hm-threestate > sends commands 1`] = `
   "ContactSensorState": [
     "(nothing) <- 1",
   ],
-  "CurrentDoorState": [
-    "(nothing) <- 1",
-  ],
   "StatusLowBattery": [
     "(nothing) <- 1",
   ],
@@ -60416,8 +60013,8 @@ exports[`sensor/cul_hm-threestate > updates characteristics 1`] = `
     "Status Low Battery=1 <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
   ],
   "cul_hm_threestate-contact": [
-    "Contact Sensor State=1 Current Door State=0 <- "on" "off" "0" "1" "50" "100" "21.5" "open" "ff8000" """,
-    "Contact Sensor State=0 Current Door State=1 <- "closed"",
+    "Contact Sensor State=1 <- "on" "off" "0" "1" "50" "100" "21.5" "open" "ff8000" """,
+    "Contact Sensor State=0 <- "closed"",
   ],
 }
 `;
@@ -64601,11 +64198,6 @@ exports[`sensor/max-shuttercontact > converts readings 1`] = `
     "0 <- "closed"",
     "undefined <- "set-on" "set_off" """,
   ],
-  "CurrentDoorState": [
-    "0 <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
-    "1 <- "closed"",
-    "undefined <- "set-on" "set_off" """,
-  ],
   "StatusLowBattery": [
     "1 <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
     "0 <- "ok"",
@@ -64744,28 +64336,6 @@ exports[`sensor/max-shuttercontact > gets its services 1`] = `
           "uuid": "00000079-0000-1000-8000-0026BB765291",
           "value": 1,
         },
-        {
-          "name": "Current Door State",
-          "props": {
-            "format": "uint8",
-            "maxValue": 4,
-            "minStep": 1,
-            "minValue": 0,
-            "perms": [
-              "ev",
-              "pr",
-            ],
-            "validValues": [
-              0,
-              1,
-              2,
-              3,
-              4,
-            ],
-          },
-          "uuid": "0000000E-0000-1000-8000-0026BB765291",
-          "value": 1,
-        },
       ],
       "linked": [],
       "name": "max_shuttercontact",
@@ -64775,7 +64345,7 @@ exports[`sensor/max-shuttercontact > gets its services 1`] = `
   ],
   "subscriptions": {
     "max_shuttercontact-battery": 1,
-    "max_shuttercontact-state": 2,
+    "max_shuttercontact-state": 1,
   },
 }
 `;
@@ -64815,32 +64385,6 @@ exports[`sensor/max-shuttercontact > is detected 1`] = `
       "values": [
         "closed:CONTACT_DETECTED",
         "/.*/:CONTACT_NOT_DETECTED",
-      ],
-    },
-    "CurrentDoorState": {
-      "cached": 1,
-      "characteristic": "class CurrentDoorState",
-      "characteristic_type": "CurrentDoorState",
-      "device": "max_shuttercontact",
-      "homekit2name": {
-        "0": "OPEN",
-        "1": "CLOSED",
-      },
-      "informId": "max_shuttercontact-state",
-      "last_update": 1786881600,
-      "reading": "state",
-      "value2homekit": {
-        "closed": 1,
-      },
-      "value2homekit_re": [
-        {
-          "re": ".*",
-          "to": 0,
-        },
-      ],
-      "values": [
-        "closed:CLOSED",
-        "/.*/:OPEN",
       ],
     },
     "StatusLowBattery": {
@@ -64888,9 +64432,6 @@ exports[`sensor/max-shuttercontact > sends commands 1`] = `
   "ContactSensorState": [
     "(nothing) <- 1",
   ],
-  "CurrentDoorState": [
-    "(nothing) <- 1",
-  ],
   "StatusLowBattery": [
     "(nothing) <- 1",
   ],
@@ -64903,8 +64444,8 @@ exports[`sensor/max-shuttercontact > updates characteristics 1`] = `
     "Status Low Battery=1 <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
   ],
   "max_shuttercontact-state": [
-    "Contact Sensor State=1 Current Door State=0 <- "on" "off" "0" "1" "50" "100" "21.5" "open" "ff8000" """,
-    "Contact Sensor State=0 Current Door State=1 <- "closed"",
+    "Contact Sensor State=1 <- "on" "off" "0" "1" "50" "100" "21.5" "open" "ff8000" """,
+    "Contact Sensor State=0 <- "closed"",
   ],
 }
 `;

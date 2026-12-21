@@ -122,7 +122,6 @@ describe.skipIf(realFhemUrl !== undefined)('devices of other fhem modules', () =
       // one switch per activity of the hub
       ['harmony_hub', 'Switch', 'TV', 'On', 1],
       ['harmony_hub', 'Switch', 'Musik', 'On', 0],
-      ['harmony_hub', 'Switch', 'PowerOff', 'On', 0],
       // one switch per scene, on for the scene that is set
       ['lightscene', 'Switch', 'Kino', 'On', 1],
       ['lightscene', 'Switch', 'Abend', 'On', 0],
@@ -252,8 +251,10 @@ describe.skipIf(realFhemUrl !== undefined)('devices of other fhem modules', () =
       ['residents', 'state', 'gone', 'SecuritySystem', undefined, 'SecuritySystemCurrentState', 1],
       ['residents', 'state', 'absent', 'SecuritySystem', undefined, 'SecuritySystemTargetState', 0],
       ['sonosplayer', 'transportState', 'PAUSED_PLAYBACK', 'Switch', undefined, 'On', 0],
-      ['harmony_hub', 'activity', 'PowerOff', 'Switch', 'PowerOff', 'On', 1],
+      // the activity that was switched on above goes off with the hub
+      ['harmony_hub', 'activity', 'PowerOff', 'Switch', 'Musik', 'On', 0],
       ['harmony_hub', 'activity', 'TV', 'Switch', 'TV', 'On', 1],
+      ['harmony_hub', 'activity', 'PowerOff', 'Switch', 'TV', 'On', 0],
       // the switch of the scene that was set goes off when another one is set
       ['lightscene', 'state', 'Abend', 'Switch', 'Kino', 'On', 0],
       ['lightscene', 'state', 'Aus', 'Switch', 'Aus', 'On', 1],
@@ -278,7 +279,7 @@ describe.skipIf(realFhemUrl !== undefined)('devices of other fhem modules', () =
       ['pid20', 'actuation', '55', 'Thermostat', undefined, 'Actuation', 55],
       ['comet_dect', 'temperature', '19.5', 'Thermostat', undefined, 'TargetTemperature', 19.5],
       ['cul_fhttk', 'Window', 'Open', 'ContactSensor', undefined, 'ContactSensorState', 1],
-      ['cul_fhttk', 'Window', 'Closed', 'ContactSensor', undefined, 'CurrentDoorState', 1],
+      ['cul_fhttk', 'Window', 'Closed', 'ContactSensor', undefined, 'ContactSensorState', 0],
       ['max_shuttercontact', 'state', 'opened', 'ContactSensor', undefined, 'ContactSensorState', 1],
       ['power_meter', 'current', '500', 'Switch', undefined, 'Current', 0.5],
       ['power_meter', 'energy', '2000', 'Switch', undefined, 'Energy', 2],

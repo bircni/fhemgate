@@ -231,6 +231,8 @@ start with the new plugin.
 | covers of Shelly, ROLLO, zigbee2mqtt and Siro, and Fibaro roller shutters with slats | Lightbulb, Siro a Switch | WindowCovering | `attr <device> genericDeviceType light`, or `switch` |
 | ROLLO, EnOcean and Siro with `genericDeviceType blind` | the position said how far the blind is closed | it says how far the blind is open. A scene or automation with a position moves the blind the other way | map `CurrentPosition` and `TargetPosition` in the `homebridgeMapping` |
 | a Shelly with several channels | one Switch or Lightbulb | one service for each channel | a `homebridgeMapping` that says what the one service does |
+| a harmony hub | a switch for each activity and one for `PowerOff` | no switch for `PowerOff`. Switching off the activity that is on does the same | see [one switch per activity](mapping.md#one-switch-per-activity-of-a-harmony-hub) |
+| window and door contacts of HomeMatic, MAX and FHT | also a Current Door State, which only apps like Eve show | only open or closed as a contact | `CurrentDoorState=<reading>,values=/^[Cc]losed/:CLOSED;/.*/:OPEN` in the `homebridgeMapping`. If the reading of a HomeMatic IP contact is `0` or `1`, with `0:CLOSED` |
 | EnOcean dimmers and zigbee2mqtt lights without colour | Switch | Lightbulb with brightness | `attr <device> genericDeviceType switch` |
 | the HomeMatic water detector HM-SEC-WDS | ContactSensor | LeakSensor | `attr <device> genericDeviceType contact` |
 | DUOFERN and SOMFY devices with a position command and no `genericDeviceType` | Switch | WindowCovering | `attr <device> genericDeviceType switch` |

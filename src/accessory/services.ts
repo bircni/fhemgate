@@ -220,14 +220,7 @@ export function createServices(accessory: FhemAccessory, state: PluginState): Se
     }
 
     if (service_name === 'ContactSensor' && characteristic_type === 'CurrentDoorState' && accessory.mappings.history && accessory.mappings.ContactSensorState) {
-      // the detection finds both for a contact. only somebody who asked for both needs to know
-      const given = (Array.isArray(entry) ? entry : [entry]).some((mapping) => mapping && !isDetected(mapping));
-      const text = accessory.name + ': skipping CurrentDoorState characteristic as ContactSensor is also given and history is enabled';
-      if (given) {
-        log.error(text);
-      } else {
-        log.debug(text);
-      }
+      log.error(accessory.name + ': skipping CurrentDoorState characteristic as ContactSensor is also given and history is enabled');
       continue;
     }
 

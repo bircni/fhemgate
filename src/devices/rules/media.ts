@@ -3,6 +3,7 @@ import { CustomUUIDs } from '../../accessory/customCharacteristics.ts';
 import type { Mapping } from '../../mapping/types.ts';
 import { looselyEqual } from '../../util/loose.ts';
 import type { Rule } from '../detect.ts';
+import { isSwitchingMapped } from './switches.ts';
 
 /** a volume reading becomes the volume characteristic Eve knows */
 export const volume: Rule = ({ s, target }) => {
@@ -60,8 +61,9 @@ export const sonos: Rule = ({ s, target }) => {
 };
 
 /**
- * A harmony hub gets one switch per activity. The devices behind a hub are only published when
- * they have a genericDeviceType.
+ * A harmony hub gets one switch per activity, unless its homebridgeMapping says what is switched.
+ * PowerOff is listed as an activity as well, but is what switching off any of them does. The
+ * devices behind a hub are only published when they have a genericDeviceType.
  */
 export const harmony: Rule = ({ s, target }) => {
   if (s.Internals.TYPE !== 'harmony') {
@@ -74,46 +76,44 @@ export const harmony: Rule = ({ s, target }) => {
     } else {
       return 'stop';
     }
-  } else if (!s.Attributes.homebridgeMapping) {
-    if (!target.service_name) {
-      target.service_name = 'switch';
-    }
+    return true;
+  }
 
-    const match = s.PossibleSets.match(/(^| )activity:([^\s]*)/);
-    if (match) {
-      const activities: Mapping[] = [];
-      target.mappings.On = activities;
-
-      for (const activity of (match[2] as string).split(',')) {
-        activities.push({ reading: 'activity', subtype: activity, valueOn: activity, cmdOn: 'activity+' + activity, cmdOff: 'off' });
-      }
-    }
+  target.service_name ??= 'switch';
+  const listed = s.PossibleSets.match(/(^| )activity:([^\s]*)/)?.[2]?.split(',') ?? [];
+  const activities = listed.filter((activity) => activity !== '' && activity !== 'PowerOff');
+  if (activities.length && !isSwitchingMapped(s, target.service_name)) {
+    target.mappings.On = activities.map((activity) => ({
+      reading: 'activity',
+      subtype: activity,
+      valueOn: activity,
+      cmdOn: 'activity+' + activity,
+      cmdOff: 'off',
+    }));
   }
   return true;
 };
 
 /**
  * A LightScene gets one switch per scene: on while the scene is the one set, and switching it on
- * sets it. A scene has nothing to switch off, so switching one off sends nothing.
+ * sets it. A scene has nothing to switch off, so switching one off sends nothing. That is left to
+ * a homebridgeMapping that says what is switched.
  */
 export const lightScene: Rule = ({ s, target }) => {
   if (s.Internals.TYPE !== 'LightScene') {
     return false;
   }
 
-  if (!s.Attributes.homebridgeMapping) {
-    const match = s.PossibleSets.match(/(^| )scene:([^\s]*)/);
-    if (!match) {
-      return false;
-    }
+  const scenes = s.PossibleSets.match(/(^| )scene:([^\s]*)/)?.[2]
+    ?.split(',')
+    .filter((scene) => scene !== '');
+  if (!scenes) {
+    return Boolean(s.Attributes.homebridgeMapping);
+  }
 
-    if (!target.service_name) {
-      target.service_name = 'switch';
-    }
-    target.mappings.On = (match[2] as string)
-      .split(',')
-      .filter((scene) => scene !== '')
-      .map((scene) => ({ reading: 'state', subtype: scene, valueOn: scene, cmdOn: 'scene+' + scene }));
+  target.service_name ??= 'switch';
+  if (!isSwitchingMapped(s, target.service_name)) {
+    target.mappings.On = scenes.map((scene) => ({ reading: 'state', subtype: scene, valueOn: scene, cmdOn: 'scene+' + scene }));
   }
   return true;
 };
