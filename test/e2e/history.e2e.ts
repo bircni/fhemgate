@@ -102,7 +102,7 @@ describe('a device with a history mapping', () => {
     expect(servicesByName(world.accessories)).toEqual({
       e2e_h_door: [hapType.ContactSensor, eveType.History],
       e2e_h_heating: [hapType.Thermostat, eveType.History],
-      e2e_h_climate: [hapType.TemperatureSensor, eveType.History],
+      e2e_h_climate: [hapType.TemperatureSensor, hapType.HumiditySensor, eveType.History],
       e2e_h_motion: [hapType.MotionSensor, eveType.History],
       e2e_h_air: [hapType.AirQualitySensor, eveType.History],
       e2e_h_plug: [hapType.Switch, eveType.History],

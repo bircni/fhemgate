@@ -2,6 +2,7 @@
 // characteristics to fhem
 import util from 'node:util';
 import type { Characteristic, CharacteristicProps, CharacteristicSetCallback, CharacteristicValue, Service } from '@homebridge/hap-nodejs';
+import { isDetected } from '../mapping/origin.ts';
 import { reading2homekit } from '../mapping/toHomekit.ts';
 import type { CharacteristicClass, HomekitValue, Mapping, PreparedMapping } from '../mapping/types.ts';
 import type { PluginState } from '../state/pluginState.ts';
@@ -42,6 +43,25 @@ function informationText(entry: Mapping | Mapping[] | undefined): string | undef
   const mapping = Array.isArray(entry) ? entry[0] : entry;
   const text = mapping?.value ?? mapping?.serial ?? mapping?.default ?? mapping?.cached;
   return text === undefined || text === '' ? undefined : String(text);
+}
+
+/**
+ * The services the readings of a sensor have in HomeKit. A device of another kind that also
+ * reports one of these, like a thermostat its battery or a thermometer its humidity, shows it in
+ * such a service next to its own: HomeKit shows no characteristic its service does not list.
+ */
+const companionServices: Record<string, string | undefined> = {
+  StatusLowBattery: 'Battery',
+  BatteryLevel: 'Battery',
+  ChargingState: 'Battery',
+  CurrentRelativeHumidity: 'HumiditySensor',
+  CurrentTemperature: 'TemperatureSensor',
+  ContactSensorState: 'ContactSensor',
+};
+
+/** whether the service has the characteristic or lists it as one it may have */
+function listsCharacteristic(service: Service, characteristic: { UUID: string }): boolean {
+  return [...service.characteristics, ...service.optionalCharacteristics].some((each) => each.UUID === characteristic.UUID);
 }
 
 /**
@@ -161,6 +181,22 @@ export function createServices(accessory: FhemAccessory, state: PluginState): Se
   // the history belongs to no service and can stand anywhere: its kind follows from the main service
   const main_service_name = service_name;
 
+  // the detected characteristics of one companion service go there together, where the service
+  // has no place for one of them: a battery level takes the low battery state along, which a
+  // Battery service has to have, and HomeKit shows the battery of the accessory in one place.
+  const needsCompanion = (service: Service, companion: string): boolean =>
+    Object.entries(accessory.mappings).some(([key, entry]) => {
+      const mapping = (Array.isArray(entry) ? entry[0] : entry) as PreparedMapping | undefined;
+      return (
+        companionServices[key] === companion &&
+        mapping !== undefined &&
+        isDetected(mapping) &&
+        // the class of the characteristic, or the characteristic itself once it has a service
+        mapping.characteristic !== undefined &&
+        !listsCharacteristic(service, mapping.characteristic)
+      );
+    });
+
   const seen: Record<string, boolean | undefined> = {};
   const services_hash: Record<string, NamedService | undefined> = {};
 
@@ -218,28 +254,41 @@ export function createServices(accessory: FhemAccessory, state: PluginState): Se
         }
       }
 
+      // the service of the mapping: the one it names, or the one of the mapping before it. the
+      // Home app shows no characteristic that service does not list, so a detected one that a
+      // sensor service has, like the humidity of a thermometer, goes to such a service of its own.
+      // a mapping the homebridgeMapping attribute gives, or one that names its service, stays.
+      let mapping_service_name = service_name;
+      let target = services_hash[service_name + '#' + each.subtype] ?? accessory.createDeviceService(service_name, each.subtype);
+      const characteristicClass = typeof each.characteristic === 'function' ? each.characteristic : undefined;
+      const companion = companionServices[characteristic_type];
+      if (companion !== undefined && characteristicClass && isDetected(each) && !parts[1] && needsCompanion(target, companion)) {
+        log.debug(
+          '    ' + characteristic_type + ' goes to a ' + companion + ' service of ' + accessory.name + ', as ' + target.service_name + ' has no place for it',
+        );
+        mapping_service_name = companion;
+        target = services_hash[companion + '#' + each.subtype] ?? accessory.createDeviceService(companion, each.subtype);
+      }
+
       // a custom characteristic is seen by its uuid, which it is added with below, so its name
       // and its uuid do not add two characteristics with the same uuid
       const custom = each.characteristic ? undefined : (CustomUUIDs as Record<string, string | undefined>)[characteristic_type];
-      if (seen[service_name + '#' + (custom ?? characteristic_type)]) {
+      if (seen[mapping_service_name + '#' + (custom ?? characteristic_type)]) {
         if (each.subtype === undefined) {
           log.error(accessory.name + ': ' + characteristic_type + ' characteristic already defined for service ' + accessory.name + ' and no subtype given');
           continue;
         }
       }
 
-      const known = services_hash[service_name + '#' + each.subtype];
-      if (known) {
-        controlService = known;
-      } else {
-        const created = accessory.createDeviceService(service_name, each.subtype);
+      if (services_hash[mapping_service_name + '#' + each.subtype] === undefined) {
+        const created = target;
         if (services.some((existing) => existing.UUID === created.UUID && (!created.subtype || existing.subtype === created.subtype))) {
           log.error(
             accessory.name +
               ': ' +
               (each.characteristic_type ?? characteristic_type) +
               ' needs another ' +
-              service_name +
+              mapping_service_name +
               ' service ' +
               (created.subtype ? 'with the subtype ' + created.subtype + ', which another one has' : 'without a subtype') +
               '. give it a subtype of its own. the mapping is skipped.',
@@ -247,15 +296,18 @@ export function createServices(accessory: FhemAccessory, state: PluginState): Se
           continue;
         }
 
-        controlService = created;
-        services.push(controlService);
-        services_hash[service_name + '#' + each.subtype] = controlService;
+        services.push(created);
+        services_hash[mapping_service_name + '#' + each.subtype] = created;
+      }
+      // the service of a companion is not the one the mappings after this one land on
+      if (mapping_service_name === service_name) {
+        controlService = target;
       }
 
       if (each.subtype !== undefined) {
-        controlService.subtype = each.subtype;
-        if (service_name !== 'InputSource') {
-          controlService.getCharacteristic(Characteristic.Name).setValue(each.subtype);
+        target.subtype = each.subtype;
+        if (mapping_service_name !== 'InputSource') {
+          target.getCharacteristic(Characteristic.Name).setValue(each.subtype);
         }
       }
 
@@ -290,18 +342,18 @@ export function createServices(accessory: FhemAccessory, state: PluginState): Se
           continue;
         }
         characteristic = new (Characteristic as unknown as CustomCharacteristicClass)(each.name, characteristic_type);
-        controlService.addCharacteristic(characteristic);
+        target.addCharacteristic(characteristic);
         each.name = 'Custom ' + each.name;
       } else {
-        // getCharacteristic only adds what the service knows as optional, and answers nothing for
-        // a characteristic that does not belong to the service. the types say it always answers.
-        const characteristicClass = each.characteristic as CharacteristicClass;
-        /* eslint-disable @typescript-eslint/no-unnecessary-condition */
-        characteristic = controlService.getCharacteristic(characteristicClass) || controlService.addCharacteristic(characteristicClass);
-        /* eslint-enable @typescript-eslint/no-unnecessary-condition */
+        // getCharacteristic adds what the service does not list as well, and HAP-NodeJS warns
+        // about that with a stack trace for every accessory at every start. such a characteristic
+        // was asked for, by the user or on purpose by the detection, like the push button that
+        // opens a HM-SEC-KEY: it is added without the warning.
+        const named = characteristicClass ?? (each.characteristic as CharacteristicClass);
+        characteristic = listsCharacteristic(target, named) ? target.getCharacteristic(named) : target.addCharacteristic(named);
       }
 
-      seen[service_name + '#' + characteristic_type] = true;
+      seen[mapping_service_name + '#' + characteristic_type] = true;
 
       log.debug('    ' + (each.name ? each.name : each.characteristic_type) + ' characteristic for ' + each.device + ':' + each.reading);
 

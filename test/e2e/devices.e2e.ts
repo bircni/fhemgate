@@ -149,7 +149,8 @@ const logged = (pattern: RegExp) =>
 
 describe('what homebridge publishes', () => {
   it('is one accessory per device, with the service of its kind', () => {
-    const expected: Record<string, TypeName> = {
+    // a device that reports what a sensor service shows, like its battery, gets that service as well
+    const expected: Record<string, TypeName | TypeName[]> = {
       e2e_security: 'SecuritySystem',
       e2e_switch: 'Switch',
       e2e_light: 'Lightbulb',
@@ -173,8 +174,8 @@ describe('what homebridge publishes', () => {
       e2e_shutter: 'WindowCovering',
       e2e_lux: 'LightSensor',
       e2e_air: 'AirQualitySensor',
-      e2e_weather: 'TemperatureSensor',
-      e2e_remote: 'Switch',
+      e2e_weather: ['TemperatureSensor', 'BatteryService', 'HumiditySensor'],
+      e2e_remote: ['Switch', 'BatteryService'],
       e2e_humidity: 'HumiditySensor',
       e2e_plug: 'Outlet',
       e2e_presence: 'OccupancySensor',
@@ -184,7 +185,11 @@ describe('what homebridge publishes', () => {
       e2e_avr: 'Switch',
     };
 
-    expect(servicesByName(world.accessories)).toEqual(Object.fromEntries(Object.entries(expected).map(([device, service]) => [device, [uuids[service]]])));
+    expect(servicesByName(world.accessories)).toEqual(
+      Object.fromEntries(
+        Object.entries(expected).map(([device, service]) => [device, (Array.isArray(service) ? service : [service]).map((name) => uuids[name])]),
+      ),
+    );
   });
 
   // the characteristics a service has by itself are there as well, with the value HomeKit gives them
@@ -216,8 +221,11 @@ describe('what homebridge publishes', () => {
     ['e2e_shutter', 'WindowCovering', ['CurrentPosition', 'PositionState', 'TargetPosition', 'HoldPosition']],
     ['e2e_lux', 'LightSensor', ['CurrentAmbientLightLevel']],
     ['e2e_air', 'AirQualitySensor', ['AirQuality', 'CarbonDioxideLevel']],
-    ['e2e_weather', 'TemperatureSensor', ['CurrentTemperature', 'BatteryLevel', 'StatusLowBattery', 'CurrentRelativeHumidity', 'AirPressure']],
-    ['e2e_remote', 'Switch', ['On', 'StatusLowBattery']],
+    ['e2e_weather', 'TemperatureSensor', ['CurrentTemperature', 'AirPressure']],
+    ['e2e_weather', 'BatteryService', ['StatusLowBattery', 'BatteryLevel']],
+    ['e2e_weather', 'HumiditySensor', ['CurrentRelativeHumidity']],
+    ['e2e_remote', 'Switch', ['On']],
+    ['e2e_remote', 'BatteryService', ['StatusLowBattery']],
     ['e2e_humidity', 'HumiditySensor', ['CurrentRelativeHumidity']],
     ['e2e_plug', 'Outlet', ['On', 'Voltage', 'Current', 'Power', 'Energy']],
     ['e2e_presence', 'OccupancySensor', ['OccupancyDetected']],
@@ -278,11 +286,11 @@ describe('what homebridge publishes', () => {
     ['e2e_air', 'AirQualitySensor', 'AirQuality', 3],
     ['e2e_air', 'AirQualitySensor', 'CarbonDioxideLevel', 900],
     ['e2e_weather', 'TemperatureSensor', 'CurrentTemperature', 12.5],
-    ['e2e_weather', 'TemperatureSensor', 'CurrentRelativeHumidity', 80],
+    ['e2e_weather', 'HumiditySensor', 'CurrentRelativeHumidity', 80],
     ['e2e_weather', 'TemperatureSensor', 'AirPressure', 1013],
-    ['e2e_weather', 'TemperatureSensor', 'BatteryLevel', 80],
-    ['e2e_weather', 'TemperatureSensor', 'StatusLowBattery', 0],
-    ['e2e_remote', 'Switch', 'StatusLowBattery', 0],
+    ['e2e_weather', 'BatteryService', 'BatteryLevel', 80],
+    ['e2e_weather', 'BatteryService', 'StatusLowBattery', 0],
+    ['e2e_remote', 'BatteryService', 'StatusLowBattery', 0],
     ['e2e_humidity', 'HumiditySensor', 'CurrentRelativeHumidity', 45],
     ['e2e_plug', 'Outlet', 'Power', 45.5],
     ['e2e_plug', 'Outlet', 'Voltage', 230.1],
@@ -478,11 +486,11 @@ describe('a reading that changes in fhem', () => {
     // no number: the quality of the air is not known
     ['e2e_air', 'co2', 'n/a', 'AirQualitySensor', 'AirQuality', 0],
     ['e2e_weather', 'temperature', '-4', 'TemperatureSensor', 'CurrentTemperature', -4],
-    ['e2e_weather', 'humidity', '93', 'TemperatureSensor', 'CurrentRelativeHumidity', 93],
+    ['e2e_weather', 'humidity', '93', 'HumiditySensor', 'CurrentRelativeHumidity', 93],
     ['e2e_weather', 'pressure', '990', 'TemperatureSensor', 'AirPressure', 990],
-    ['e2e_weather', 'battery', '15', 'TemperatureSensor', 'StatusLowBattery', 1],
-    ['e2e_weather', 'battery', '60', 'TemperatureSensor', 'BatteryLevel', 60],
-    ['e2e_remote', 'battery', 'low', 'Switch', 'StatusLowBattery', 1],
+    ['e2e_weather', 'battery', '15', 'BatteryService', 'StatusLowBattery', 1],
+    ['e2e_weather', 'battery', '60', 'BatteryService', 'BatteryLevel', 60],
+    ['e2e_remote', 'battery', 'low', 'BatteryService', 'StatusLowBattery', 1],
     ['e2e_humidity', 'humidity', '50', 'HumiditySensor', 'CurrentRelativeHumidity', 50],
     ['e2e_plug', 'power', '100', 'Outlet', 'Power', 100],
     ['e2e_plug', 'voltage', '228.5', 'Outlet', 'Voltage', 228.5],

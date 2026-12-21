@@ -49,7 +49,7 @@ describe('what homebridge publishes', () => {
       e2e_thermostat: [hapType.Thermostat],
       e2e_blind: [hapType.WindowCovering],
       e2e_contact: [hapType.ContactSensor],
-      e2e_climate: [hapType.TemperatureSensor],
+      e2e_climate: [hapType.TemperatureSensor, hapType.HumiditySensor],
       e2e_lock: [hapType.LockMechanism],
       e2e_outlet: [hapType.Outlet],
       Flurlicht: [hapType.Switch],
@@ -89,7 +89,7 @@ describe('what homebridge publishes', () => {
     ['e2e_blind', hapType.WindowCovering, hapType.TargetPosition, 30],
     ['e2e_contact', hapType.ContactSensor, hapType.ContactSensorState, 0],
     ['e2e_climate', hapType.TemperatureSensor, hapType.CurrentTemperature, 21.3],
-    ['e2e_climate', hapType.TemperatureSensor, hapType.CurrentRelativeHumidity, 55],
+    ['e2e_climate', hapType.HumiditySensor, hapType.CurrentRelativeHumidity, 55],
     ['e2e_lock', hapType.LockMechanism, hapType.LockCurrentState, 1],
     ['e2e_lock', hapType.LockMechanism, hapType.LockTargetState, 1],
   ])('shows the reading of %s in characteristic %s/%s as %d', (device, service, type, value) => {
@@ -148,7 +148,7 @@ describe('a reading that changes in fhem', () => {
     ['e2e_contact', 'state', 'open', hapType.ContactSensor, hapType.ContactSensorState, 1],
     ['e2e_contact', 'state', 'closed', hapType.ContactSensor, hapType.ContactSensorState, 0],
     ['e2e_climate', 'temperature', '-3.5', hapType.TemperatureSensor, hapType.CurrentTemperature, -3.5],
-    ['e2e_climate', 'humidity', '71', hapType.TemperatureSensor, hapType.CurrentRelativeHumidity, 71],
+    ['e2e_climate', 'humidity', '71', hapType.HumiditySensor, hapType.CurrentRelativeHumidity, 71],
     ['e2e_lock', 'state', 'locked', hapType.LockMechanism, hapType.LockCurrentState, 1],
   ])('%s %s = %s is told to HomeKit as %s/%s = %d', async (device, reading, value, service, type, expected) => {
     const target = world.characteristic(device, service, type);

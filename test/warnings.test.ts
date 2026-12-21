@@ -83,6 +83,28 @@ describe.each(fixtureDevices())('$id', (fixture) => {
   });
 });
 
+// HAP-NodeJS also warns, with a stack trace, about a characteristic on a service that does not
+// list it. homebridge prints that for every such accessory at every start.
+describe.each(fixtureDevices())('$id', (fixture) => {
+  it('puts no characteristic on a service that does not list it', () => {
+    const accessory = createWorld().accessory(fixture.load());
+    if (accessory.service_name === undefined) {
+      return;
+    }
+
+    const warnings: string[] = [];
+    const spy = vi.spyOn(hap.Service.prototype as unknown as { emitCharacteristicWarningEvent(...args: unknown[]): void }, 'emitCharacteristicWarningEvent');
+    spy.mockImplementation(function (this: Service, characteristic: unknown, _type: unknown, message: unknown) {
+      if (String(message).includes('not in required or optional characteristic section')) {
+        warnings.push(`${this.constructor.name}: ${(characteristic as Characteristic).displayName}`);
+      }
+    });
+    accessory.getServices();
+
+    expect(warnings).toEqual([]);
+  });
+});
+
 it('names no fixture as known to warn that does not exist', () => {
   const ids = new Set(fixtureDevices().map((fixture) => fixture.id));
   expect(Object.keys(known).filter((id) => !ids.has(id))).toEqual([]);
