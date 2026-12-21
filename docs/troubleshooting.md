@@ -91,10 +91,12 @@ On the very first start there are no accessories yet: they appear once FHEM answ
 
 ## Blinds
 
-A device is a blind with `genericDeviceType blind`. DUOFERN and SOMFY devices with a `position`
-command are blinds without it. The position is read from `position` and set with `set position`
-(`set pos` for SOMFY), or from and with `pct` for other devices. HomeKit counts how far a blind is
-open, 100 is open. If your device counts the other way round, add `invert`:
+A device is a blind with `genericDeviceType blind`, and many are
+[without it](devices.md#blinds-windows-and-doors). The position is read from `position` and set with
+`set position`, or from and with `pct`. HomeKit counts how far a blind is open, 100 is open. The
+plugin turns the position round for the
+[modules it knows](devices.md#blinds-windows-and-doors) to count the other way. If your device counts
+the other way as well, add `invert`:
 
 ```
 attr <blind> genericDeviceType blind
@@ -112,7 +114,9 @@ attr <blind> homebridgeMapping TargetPosition=state,cmds=0:down;;50:go-my;;100:u
 
 ## A thermostat offers modes it does not have
 
-Without a mapping for `TargetHeatingCoolingState` a thermostat is shown as heating only. With one,
+A thermostat that does not list its modes
+[in a set command](devices.md#thermostats), and has no mapping for `TargetHeatingCoolingState`, is
+shown as heating only. With a mapping,
 HomeKit offers the modes the mapping has commands for. `valid` says it directly:
 
 ```
@@ -124,8 +128,9 @@ The names of the modes are `OFF`, `HEAT`, `COOL` and `AUTO`. The numbers 0 to 3 
 ## The battery is shown as low although it is fine
 
 A `battery` reading of `ok` is a good battery, any other text a low one. A number is taken for the
-level in percent, low up to 20. Some devices report `1` for a good battery and `0` for an empty
-one, which then reads as 1 or 0 percent. Drop the level and say what the two values mean:
+level in percent, low up to 20. Without a `battery` reading that is a number, `batteryPercent` is
+the level, and `batteryState` says whether it is low. Some devices report `1` for a good battery and
+`0` for an empty one, which then reads as 1 or 0 percent, except for pilight. Drop the level and say what the two values mean:
 
 ```
 attr <device> homebridgeMapping BatteryLevel=clear StatusLowBattery=clear StatusLowBattery=battery,values=0:BATTERY_LEVEL_LOW;;1:BATTERY_LEVEL_NORMAL

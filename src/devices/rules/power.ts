@@ -20,7 +20,9 @@ export const voltage: Rule = ({ s, target }) => {
     return false;
   }
 
-  target.mappings[CustomUUIDs.Voltage] = { name: 'Voltage', reading, format: 'FLOAT', factor: 1 };
+  // no mains has a thousand volt: that is a battery in millivolt, as zigbee2mqtt reports it
+  const millivolt = parseFloat(s.Readings[reading]?.Value ?? '') > 1000;
+  target.mappings[CustomUUIDs.Voltage] = { name: 'Voltage', reading, format: 'FLOAT', factor: millivolt ? 0.001 : 1 };
   return true;
 };
 
@@ -58,6 +60,9 @@ export const energy: Rule = ({ s, target, isHMCCU }) => {
   if (isHomematicPowerMeter(s)) {
     mapping.factor = 0.001;
   } else if (s.Readings.energy.Value.match(/ Wh/)) {
+    mapping.factor = 0.001;
+  } else if (s.Internals.TYPE === 'Shelly' && /^[\d.]+$/.test(s.Readings.energy.Value)) {
+    // without its attribute showunits the module counts in watt hours, and does not say so
     mapping.factor = 0.001;
   }
   return true;

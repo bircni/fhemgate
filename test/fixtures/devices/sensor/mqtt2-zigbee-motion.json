@@ -1,0 +1,34 @@
+{
+  "Name": "mqtt2_zigbee_motion",
+  "PossibleSets": "",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "mqtt2_zigbee_motion",
+    "TYPE": "MQTT2_DEVICE",
+    "FUUID": "cefd7ffe-f33f-d73b-fd7b-2911c8ca1827",
+    "STATE": "???"
+  },
+  "Readings": {
+    "occupancy": {
+      "Value": "true",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "illuminance": {
+      "Value": "112",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "battery": {
+      "Value": "100",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "battery_low": {
+      "Value": "false",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "linkquality": {
+      "Value": "81",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {}
+}

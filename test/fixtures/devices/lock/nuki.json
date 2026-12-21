@@ -1,0 +1,31 @@
+{
+  "Name": "nuki",
+  "PossibleSets": "statusRequest:noArg unlock:noArg lock:noArg unlatch:noArg locknGo:noArg locknGoWithUnlatch:noArg unpair:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "nuki",
+    "TYPE": "NUKIDevice",
+    "FUUID": "3d879159-f33f-80a8-efb6-af21aab13d35",
+    "STATE": "locked",
+    "DEF": "512345678 0"
+  },
+  "Readings": {
+    "state": {
+      "Value": "locked",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "batteryState": {
+      "Value": "ok",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "batteryPercent": {
+      "Value": "82",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "doorsensorState": {
+      "Value": "closed",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {}
+}

@@ -6,6 +6,7 @@
 import { CustomUUIDs } from '../../accessory/customCharacteristics.ts';
 import type { Mapping } from '../../mapping/types.ts';
 import type { DetectionTarget, Rule } from '../detect.ts';
+import { hasSet } from '../inspect.ts';
 import type { Jsonlist2Device } from '../types.ts';
 import { minTemperature } from './sensors.ts';
 
@@ -304,6 +305,7 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
   const SMOKE = hmccuReading(s, 'SMOKE_DETECTOR_ALARM_STATUS');
   const WATER = hmccuReading(s, 'WATERLEVEL_DETECTED') || hmccuReading(s, 'MOISTURE_DETECTED');
   const DOOR = hmccuReading(s, 'DOOR_STATE');
+  const LOCK = hmccuReading(s, 'LOCK_STATE');
   const LUX = hmccuIllumination(s);
 
   let type = genericType;
@@ -312,6 +314,8 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
     // otherwise be taken for a shutter actuator.
     if (ccurole.match(/DOOR_RECEIVER/)) {
       type = 'garage';
+    } else if (ccurole.match(/(DOOR_LOCK_STATE_TRANSMITTER|KEYMATIC)/)) {
+      type = 'lock';
     } else if (ccurole.match(/(SHUTTER_CONTACT|CONTACT_TRANSCEIVER|ROTARY_HANDLE)/)) {
       type = 'contact';
     } else if (ccurole.match(/MOTIONDETECTOR/)) {
@@ -361,7 +365,15 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
     type = undefined;
   }
 
-  if (type === undefined || !['blind', 'light', 'switch', 'outlet', 'thermostat', 'contact', 'motion', 'presence', 'smoke', 'leak', 'garage'].includes(type)) {
+  // so is a lock without a reading for its bolt, which is set with `set lock` and `set unlock`
+  if (type === 'lock' && !LOCK && !STATE) {
+    type = undefined;
+  }
+
+  if (
+    type === undefined ||
+    !['blind', 'light', 'switch', 'outlet', 'thermostat', 'contact', 'motion', 'presence', 'smoke', 'leak', 'garage', 'lock'].includes(type)
+  ) {
     log.info(s.Internals.NAME + ' (' + (ccutype || '?') + '/' + (ccurole || '?') + '): no HMCCU mapping, using generic autodetection');
     return false;
   }
@@ -552,6 +564,34 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
       targetDoorState.cmds = ['OPEN:datapoint ' + dp + ' 1', 'CLOSED:datapoint ' + dp + ' 3'];
     }
     accessory.mappings.TargetDoorState = targetDoorState;
+  } else if (type === 'lock') {
+    accessory.service_name = 'lock';
+
+    // HmIP-DLD: LOCK_STATE 0 = UNKNOWN, 1 = LOCKED, 2 = UNLOCKED. a KeyMatic has a STATE instead,
+    // which is true while it is unlocked.
+    const bolt = (LOCK ?? STATE) as string;
+    const secured = LOCK ? '/^(1|LOCKED|locked)$/:SECURED' : '/^(0|[Ff]alse|FALSE|LOCKED|locked)$/:SECURED';
+    const unknown = LOCK ? ['/^(0|UNKNOWN|unknown)$/:UNKNOWN'] : [];
+    accessory.mappings.LockCurrentState = { reading: bolt, values: [...unknown, secured, '/.*/:UNSECURED'] };
+    const targetState: Mapping = { reading: bolt, values: [secured, '/.*/:UNSECURED'] };
+    accessory.mappings.LockTargetState = targetState;
+
+    if (hasSet(s, 'lock') && hasSet(s, 'unlock')) {
+      targetState.cmds = ['SECURED:lock', 'UNSECURED:unlock'];
+    } else if (hasSet(s, 'datapoint')) {
+      // LOCK_TARGET_LEVEL: 0 = LOCKED, 1 = UNLOCKED, 2 = OPEN
+      const dp = LOCK ? hmccuDatapoint(s, LOCK, 'LOCK_TARGET_LEVEL') : hmccuDatapoint(s, STATE, 'STATE');
+      targetState.cmds = LOCK
+        ? [`SECURED:datapoint ${dp} 0`, `UNSECURED:datapoint ${dp} 1`]
+        : [`SECURED:datapoint ${dp} false`, `UNSECURED:datapoint ${dp} true`];
+    } else {
+      targetState.readOnly = true;
+    }
+
+    // opening the door is a push button, as it is for the other locks
+    if (hasSet(s, 'open')) {
+      accessory.mappings.TargetDoorState = { reading: '', default: 'CLOSED', timeout: 500, cmds: ['OPEN:open'] };
+    }
   } else if (type === 'contact') {
     if (!STATE) {
       log.error(s.Internals.NAME + ': detected as contact but has no STATE reading');
@@ -665,6 +705,7 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
       (LEVEL ? '; LEVEL=' + levelShown(s, sets, LEVEL, levelFactor) : '') +
       (STATE && type !== 'garage' ? '; STATE=' + STATE : '') +
       (DOOR && type === 'garage' ? '; DOOR_STATE=' + DOOR : '') +
+      (LOCK && type === 'lock' ? '; LOCK_STATE=' + LOCK : '') +
       (SETPOINT ? '; setpoint=' + SETPOINT : ''),
   );
 

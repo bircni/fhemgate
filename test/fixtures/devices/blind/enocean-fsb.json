@@ -1,0 +1,31 @@
+{
+  "Name": "enocean_fsb",
+  "PossibleSets": "anglePos:slider,-180,20,180 closes:noArg down opens:noArg position:slider,0,5,100 stop:noArg teach:noArg up",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "enocean_fsb",
+    "TYPE": "EnOcean",
+    "FUUID": "53d5f800-f33f-fdec-8ab6-c724cab11610",
+    "STATE": "open",
+    "DEF": "0580A1B2"
+  },
+  "Readings": {
+    "state": {
+      "Value": "open",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "position": {
+      "Value": "0",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "endPosition": {
+      "Value": "open",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "subType": "manufProfile",
+    "manufID": "00D",
+    "model": "Eltako_FSB61"
+  }
+}

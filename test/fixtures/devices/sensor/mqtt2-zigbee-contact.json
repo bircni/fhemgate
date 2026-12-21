@@ -1,0 +1,34 @@
+{
+  "Name": "mqtt2_zigbee_contact",
+  "PossibleSets": "",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "mqtt2_zigbee_contact",
+    "TYPE": "MQTT2_DEVICE",
+    "FUUID": "9c66f1cf-f33f-777e-04c7-296edce0dd37",
+    "STATE": "???"
+  },
+  "Readings": {
+    "contact": {
+      "Value": "false",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "battery": {
+      "Value": "97",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "voltage": {
+      "Value": "3005",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "temperature": {
+      "Value": "21.4",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "linkquality": {
+      "Value": "70",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {}
+}

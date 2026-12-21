@@ -1,0 +1,27 @@
+{
+  "Name": "siro_position",
+  "PossibleSets": "on off stop fav position:slider,0,1,100",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "siro_position",
+    "TYPE": "Siro",
+    "FUUID": "020480b8-f33f-e3d9-9d43-7782146d131c",
+    "STATE": "80",
+    "DEF": "1234567 9"
+  },
+  "Readings": {
+    "state": {
+      "Value": "80",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "position": {
+      "Value": "80",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "action": {
+      "Value": "stop",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {}
+}

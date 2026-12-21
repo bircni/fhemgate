@@ -1,0 +1,30 @@
+{
+  "Name": "shelly_dimmer_off",
+  "PossibleSets": "on off toggle on-for-timer off-for-timer pct:slider,1,1,100 dimup dimdown dim-for-timer",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "shelly_dimmer_off",
+    "TYPE": "Shelly",
+    "FUUID": "64056f89-f33f-8ad5-f774-c7978e0075d8",
+    "STATE": "off",
+    "DEF": "192.0.2.14"
+  },
+  "Readings": {
+    "state": {
+      "Value": "off",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "light": {
+      "Value": "off",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "pct": {
+      "Value": "60",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "mode": "white",
+    "model": "shellydimmer"
+  }
+}

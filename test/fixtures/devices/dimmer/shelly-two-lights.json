@@ -1,0 +1,38 @@
+{
+  "Name": "shelly_two_lights",
+  "PossibleSets": "on off toggle on-for-timer off-for-timer ON:noArg OFF:noArg pct dimup dimdown",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "shelly_two_lights",
+    "TYPE": "Shelly",
+    "FUUID": "b99d738c-f33f-50c0-022e-41611827167d",
+    "STATE": "OK",
+    "DEF": "192.0.2.15"
+  },
+  "Readings": {
+    "state": {
+      "Value": "OK",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "light_0": {
+      "Value": "on",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "light_1": {
+      "Value": "off",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "pct_0": {
+      "Value": "40",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "pct_1": {
+      "Value": "75",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "mode": "white",
+    "model": "shellyprodm2pm"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "Name": "mqtt2_zigbee_cover",
+  "PossibleSets": "open:noArg close:noArg stop:noArg pct:slider,0,1,100",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "mqtt2_zigbee_cover",
+    "TYPE": "MQTT2_DEVICE",
+    "FUUID": "3e448b79-f33f-516a-7568-7cfb5b41c5d4",
+    "STATE": "OPEN"
+  },
+  "Readings": {
+    "state": {
+      "Value": "OPEN",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "pct": {
+      "Value": "75",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "moving": {
+      "Value": "STOP",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "linkquality": {
+      "Value": "92",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "jsonMap": "position:pct",
+    "setList": "open:noArg zigbee2mqtt/cover/set {\"state\":\"OPEN\"}\nclose:noArg zigbee2mqtt/cover/set {\"state\":\"CLOSE\"}\nstop:noArg zigbee2mqtt/cover/set {\"state\":\"STOP\"}\npct:slider,0,1,100 zigbee2mqtt/cover/set {\"position\":\"$EVTPART1\"}"
+  }
+}

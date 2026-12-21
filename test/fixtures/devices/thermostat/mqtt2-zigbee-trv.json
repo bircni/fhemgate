@@ -1,0 +1,36 @@
+{
+  "Name": "mqtt2_zigbee_trv",
+  "PossibleSets": "desired-temp:slider,5.0,0.5,30.0,1 mode:heat,auto,off",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "mqtt2_zigbee_trv",
+    "TYPE": "MQTT2_DEVICE",
+    "FUUID": "9b4c6428-f33f-2c95-bf00-b05cf0dac6a5",
+    "STATE": "???"
+  },
+  "Readings": {
+    "desired-temp": {
+      "Value": "21.5",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "measured-temp": {
+      "Value": "20.8",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "mode": {
+      "Value": "heat",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "running_state": {
+      "Value": "idle",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "batteryPercent": {
+      "Value": "45",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "genericDeviceType": "thermostat"
+  }
+}

@@ -6,7 +6,8 @@ import type { Mapping, Mappings } from '../mapping/types.ts';
 import type { PluginState } from '../state/pluginState.ts';
 import { doorState, garage, blind, hmSecWin, positionState, window } from './rules/blinds.ts';
 import { colorMode, colorTemperature, hue, milight, rgb, saturation, wifilight } from './rules/color.ts';
-import { fs20di, fs20Dimmer, homematicDimmer, hueBrightness, zwaveDimmer } from './rules/dimmers.ts';
+import { detector, namedDetector } from './rules/detectors.ts';
+import { enoceanDimmer, fs20di, fs20Dimmer, homematicDimmer, hueBrightness, mqttBrightness, zwaveDimmer } from './rules/dimmers.ts';
 import { hmccuMappings, hmccuWeatherLight } from './rules/hmccu.ts';
 import { hmSecKey, lock } from './rules/locks.ts';
 import { harmony, lightScene, sonos, volume } from './rules/media.ts';
@@ -19,14 +20,24 @@ import {
   firmware,
   humidity,
   lightLevel,
+  lux,
   maxShutterContact,
   pressure,
   reachable,
   temperature,
   threeStateSensor,
 } from './rules/sensors.ts';
+import { shelly, shellyMeter } from './rules/shelly.ts';
 import { onOff, setList } from './rules/switches.ts';
-import { desiredTemp, heatingStateDefault, maxDesiredTemperature, offerSupportedModes, pid20Desired, thermostatByType } from './rules/thermostats.ts';
+import {
+  desiredTemp,
+  heatingStateDefault,
+  maxDesiredTemperature,
+  offerSupportedModes,
+  pid20Desired,
+  thermostatByType,
+  thermostatMode,
+} from './rules/thermostats.ts';
 import type { Jsonlist2Device } from './types.ts';
 
 /** the part of an accessory the detection fills in */
@@ -76,13 +87,17 @@ function firstOf(...rules: Rule[]): Rule {
 // the rules run in this order, and it matters: later rules look at the service and the mappings
 // earlier ones have set, and the first rule to name a service wins.
 const rules: Rule[] = [
-  firstOf(zwaveDimmer, hueBrightness, homematicDimmer, fs20Dimmer),
+  firstOf(shelly, zwaveDimmer, hueBrightness, homematicDimmer, fs20Dimmer, enoceanDimmer),
   hue,
   saturation,
   firstOf(milight, wifilight),
   rgb,
+  mqttBrightness,
   colorTemperature,
   colorMode,
+
+  // before the readings that are measured beside it: a motion detector also tells the brightness
+  detector,
 
   volume,
   voltage,
@@ -113,14 +128,18 @@ const rules: Rule[] = [
     residents,
     fs20di,
   ),
+  namedDetector,
 
   firstOf(desiredTemp, maxDesiredTemperature, pid20Desired),
+  thermostatMode,
 
   firstOf(sonos, harmony, lightScene, onOff, setList),
 
   temperature,
   humidity,
   pressure,
+  lux,
+  shellyMeter,
 
   heatingStateDefault,
 

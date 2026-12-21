@@ -22,7 +22,7 @@ export const onOff: Rule = ({ s, target, isHMCCU }) => {
 
 // the services a setList of two commands switches. a sensor, like a dummy that stands for a
 // contact with `setList open closed`, only shows its reading and gets no switch
-const switchedServices = new Set(['switch', 'Switch', 'light', 'Lightbulb', 'outlet', 'Outlet']);
+export const switchedServices = new Set(['switch', 'Switch', 'light', 'Lightbulb', 'outlet', 'Outlet']);
 
 /** a setList of exactly two commands: the first switches on, the second off */
 export const setList: Rule = ({ s, target }) => {

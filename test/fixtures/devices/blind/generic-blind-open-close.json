@@ -1,0 +1,21 @@
+{
+  "Name": "generic_blind_open_close",
+  "PossibleSets": "open close stop",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "generic_blind_open_close",
+    "TYPE": "dummy",
+    "FUUID": "fd1bdf79-f33f-871f-0036-0f2d940e27aa",
+    "STATE": "stop"
+  },
+  "Readings": {
+    "state": {
+      "Value": "stop",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "genericDeviceType": "blind",
+    "setList": "open close stop"
+  }
+}

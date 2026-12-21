@@ -2,8 +2,9 @@
 import type { Mapping } from '../../mapping/types.ts';
 import { looselyEqual } from '../../util/loose.ts';
 import type { DetectionTarget, Rule } from '../detect.ts';
-import { setListCommands } from '../inspect.ts';
+import { hasSet, isMappedByUser, setListCommands } from '../inspect.ts';
 import type { Jsonlist2Device } from '../types.ts';
+import { shellyChannels } from './shelly.ts';
 
 /** which way a blind is moving, from the reading its module reports that in */
 export const positionState: Rule = ({ s, target }) => {
@@ -12,7 +13,7 @@ export const positionState: Rule = ({ s, target }) => {
   }
 
   if (s.Readings.moving) {
-    target.mappings.PositionState = { reading: 'moving', values: ['/^up/:INCREASING', '/^down/:DECREASING', '/.*/:STOPPED'] };
+    target.mappings.PositionState = { reading: 'moving', values: ['/^(up|UP)/:INCREASING', '/^(down|DOWN)/:DECREASING', '/.*/:STOPPED'] };
   }
 
   if (s.Readings.direction) {
@@ -96,7 +97,67 @@ export const garage: Rule = ({ s, target, genericType, isHMCCU }) => {
 };
 
 /** the modules whose devices with a position command are roller shutters */
-const shutterModules = new Set(['DUOFERN', 'SOMFY']);
+const shutterModules = new Set(['DUOFERN', 'SOMFY', 'Siro']);
+
+/** the modules that say in the state which way a blind is driving */
+const drivingModules = new Set(['Shelly', 'ROLLO']);
+
+/** the pairs of commands that open and close a blind, in the words of the different modules */
+const moves = [
+  ['open', 'close'],
+  ['open', 'closed'],
+  ['opens', 'closes'],
+  ['up', 'down'],
+] as const;
+
+/** the reading and the command of the position of a blind. inverted if the module counts how far it is closed. */
+interface Position {
+  reading: string;
+  cmd: string;
+  inverted: boolean;
+}
+
+/** where the module of a blind keeps its position, undefined if it can only be opened and closed */
+function positionOf(s: Jsonlist2Device): Position | undefined {
+  const type = s.Internals.TYPE;
+  // a homebridgeMapping for the position may turn it round already, in ways that can not be seen here,
+  // like a function. it was written for a position that was not inverted, and turning it again would undo it.
+  const mapped = isMappedByUser(s, 'CurrentPosition') || isMappedByUser(s, 'TargetPosition');
+  if (type === 'tahoma' && s.Readings.ClosureState && hasSet(s, 'dim')) {
+    return { reading: 'ClosureState', cmd: 'dim', inverted: !mapped && !Number(s.Attributes.levelInvert ?? 0) };
+  }
+
+  if (s.PossibleSets.match(/(^| )position\b/)) {
+    if (type === 'SOMFY') {
+      return { reading: 'position', cmd: 'pos', inverted: s.Attributes.positionInverse !== '1' };
+    }
+    return { reading: 'position', cmd: 'position', inverted: type === 'DUOFERN' || (!mapped && (type === 'EnOcean' || type === 'Siro')) };
+  }
+
+  if (s.PossibleSets.match(/(^| )pct\b/)) {
+    let inverted = Boolean(s.Attributes.param?.match(/levelInverse/i));
+    if (type === 'Shelly') {
+      inverted = !mapped && s.Attributes.pct100 === 'closed';
+    } else if (type === 'ROLLO') {
+      inverted = !mapped && s.Attributes.rl_type !== 'HomeKit';
+    }
+    return { reading: 'pct', cmd: 'pct', inverted };
+  }
+
+  return undefined;
+}
+
+/**
+ * Whether the commands of the device are those of a blind: it is opened, closed, stopped and set
+ * to a position. A dimmer has `stop` and `pct` as well, but nothing to open.
+ */
+function isBlind(s: Jsonlist2Device): boolean {
+  if (shutterModules.has(s.Internals.TYPE) && hasSet(s, 'position')) {
+    return true;
+  }
+  const opens = moves.some(([open, close]) => open !== 'up' && hasSet(s, open) && hasSet(s, close));
+  return opens && hasSet(s, 'stop') && positionOf(s) !== undefined;
+}
 
 /** stops the blind when HomeKit sets the characteristic. HomeKit never sets it to false, and nothing is sent if it does. */
 function holdPosition2stop(_mapping: Mapping, hold: unknown): number | undefined {
@@ -104,12 +165,12 @@ function holdPosition2stop(_mapping: Mapping, hold: unknown): number | undefined
 }
 
 export const blind: Rule = ({ s, target, genericType, isHMCCU }) => {
-  // a DUOFERN or SOMFY device that is set to a position is a blind without being told so, unless the user says what else it is
-  const shutter = genericType === undefined && shutterModules.has(s.Internals.TYPE) && /(^| )position\b/.test(s.PossibleSets);
+  // a device with the commands of a blind is one without being told so, unless the user says what else it is
+  const recognised = genericType === undefined && isBlind(s);
   // the HMCCU rule recognises a blind from its ccurole or ccutype and does not need the user to say so
   const hmccuBlind = isHMCCU && target.service_name === 'blind';
   if (
-    !shutter &&
+    !(recognised && !isHMCCU) &&
     !hmccuBlind &&
     genericType !== 'blind' &&
     s.Internals.type !== 'blind' &&
@@ -119,56 +180,90 @@ export const blind: Rule = ({ s, target, genericType, isHMCCU }) => {
     return false;
   }
 
-  // the HMCCU rule has mapped the position from the LEVEL datapoint already, a HMCCU blind only gets its stop here
-  if (!isHMCCU) {
-    mapPosition(s, target, genericType);
+  if (!isHMCCU && !target.mappings.PositionState && drivingModules.has(s.Internals.TYPE)) {
+    target.mappings.PositionState = { reading: 'state', values: ['/^drive-up/:INCREASING', '/^drive-down/:DECREASING', '/.*/:STOPPED'] };
   }
-  stoppedWithoutMovement(target);
+
+  // the HMCCU rule has mapped the position from the LEVEL datapoint already, a HMCCU blind only gets its stop here
+  let channels: string[] = [];
+  if (!isHMCCU) {
+    // the 'set pct' rule already claimed the service as a light. that guess only wins when
+    // the user did not ask for a specific type, otherwise a blindActuator ends up exposed as
+    // a Lightbulb instead of a WindowCovering.
+    if (!target.service_name || genericType === undefined) {
+      target.service_name = 'blind';
+    }
+    delete target.mappings.Brightness;
+
+    // a Shelly can drive two blinds, with the position of each in a reading of its own
+    if (s.Internals.TYPE === 'Shelly' && !s.Readings.pct && !s.Attributes.homebridgeMapping) {
+      channels = shellyChannels(s, 'pct');
+    }
+    mapPosition(s, target, channels);
+  }
+  if (!channels.length) {
+    stoppedWithoutMovement(target);
+  }
 
   // HomeKit sets HoldPosition to stop a blind where it is. it has no reading to follow.
   if (s.PossibleSets.match(/(^| )stop\b/)) {
-    const holdPosition: Mapping = { cmdOn: 'stop', default: false };
-    holdPosition.homekit2reading = holdPosition2stop.bind(null, holdPosition);
-    target.mappings.HoldPosition = holdPosition;
+    target.mappings.HoldPosition = channels.length ? channels.map((channel) => holdPosition(`stop ${channel}`, blindName(channel))) : holdPosition('stop');
   }
   return true;
 };
 
-/** the position of a blind, from `position` where it is set with that, else from `pct` */
-function mapPosition(s: Jsonlist2Device, target: DetectionTarget, genericType: string | undefined): void {
-  // the 'set pct' rule already claimed the service as a light. that guess only wins when
-  // the user did not ask for a specific type, otherwise a blindActuator ends up exposed as
-  // a Lightbulb instead of a WindowCovering.
-  if (!target.service_name || (target.service_name === 'light' && genericType === undefined)) {
-    target.service_name = 'blind';
-  }
-  delete target.mappings.Brightness;
+function holdPosition(cmdOn: string, subtype?: string): Mapping {
+  const mapping: Mapping = { cmdOn, default: false, ...(subtype === undefined ? {} : { subtype }) };
+  mapping.homekit2reading = holdPosition2stop.bind(null, mapping);
+  return mapping;
+}
 
-  let currentPosition: Mapping;
-  let targetPosition: Mapping;
-  if (s.PossibleSets.match(/(^| )position\b/)) {
-    currentPosition = { reading: 'position' };
-    targetPosition = { reading: 'position', cmd: 'position', delay: true };
-    if (s.Internals.TYPE === 'DUOFERN') {
-      currentPosition.invert = true;
-      targetPosition.invert = true;
-    } else if (s.Internals.TYPE === 'SOMFY') {
-      if (!s.Attributes.positionInverse || s.Attributes.positionInverse !== '1') {
-        currentPosition.invert = true;
-        targetPosition.invert = true;
-      }
-      targetPosition.cmd = 'pos';
-    }
-  } else {
-    currentPosition = { reading: 'pct' };
-    targetPosition = { reading: 'pct', cmd: 'pct', delay: true };
-    if (s.Attributes.param?.match(/levelInverse/i)) {
-      currentPosition.invert = true;
-      targetPosition.invert = true;
-    }
+/** what HomeKit calls one of several blinds of a device */
+const blindName = (channel: string): string => `blind ${channel}`;
+
+/** the position of a blind, from `position` where it is set with that, else from `pct` */
+function mapPosition(s: Jsonlist2Device, target: DetectionTarget, channels: string[]): void {
+  const position = positionOf(s);
+  if (position === undefined && mapMoves(s, target)) {
+    return;
   }
-  target.mappings.CurrentPosition = currentPosition;
-  target.mappings.TargetPosition = targetPosition;
+
+  const { reading, cmd, inverted } = position ?? { reading: 'pct', cmd: 'pct', inverted: false };
+  const invert = inverted ? { invert: true } : {};
+  if (channels.length) {
+    target.mappings.CurrentPosition = channels.map((channel) => ({ reading: `${reading}_${channel}`, subtype: blindName(channel), ...invert }));
+    target.mappings.TargetPosition = channels.map((channel) => ({
+      reading: `${reading}_${channel}`,
+      subtype: blindName(channel),
+      cmd,
+      cmdSuffix: channel,
+      delay: true,
+      ...invert,
+    }));
+    target.mappings.PositionState = channels.map((channel) => ({ default: 'STOPPED', subtype: blindName(channel) }));
+    return;
+  }
+
+  target.mappings.CurrentPosition = { reading, ...invert };
+  target.mappings.TargetPosition = { reading, cmd, delay: true, ...invert };
+}
+
+/**
+ * A blind that is only opened and closed: the half of the slider that is chosen says which. Its
+ * state is open, closed, or halfway where it was stopped. A homebridgeMapping, if there is one,
+ * says how such a blind is moved, and the commands found here would take the place of its own.
+ */
+function mapMoves(s: Jsonlist2Device, target: DetectionTarget): boolean {
+  const move = moves.find(([open, close]) => hasSet(s, open) && hasSet(s, close));
+  if (!move || !s.Readings.state || s.Attributes.homebridgeMapping) {
+    return false;
+  }
+
+  const [open, close] = move;
+  const values = ['/^(open|up|OPEN|UP)/:100', '/^(clos|down|CLOS|DOWN)/:0', '/^(stop|STOP)/:50'];
+  target.mappings.CurrentPosition = { reading: 'state', values };
+  target.mappings.TargetPosition = { reading: 'state', values, cmds: [`/^[1-4]?[0-9]$/:${close}`, `/.*/:${open}`], delay: true };
+  return true;
 }
 
 /**

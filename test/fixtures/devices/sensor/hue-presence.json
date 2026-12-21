@@ -1,0 +1,35 @@
+{
+  "Name": "hue_presence",
+  "PossibleSets": "statusRequest:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "hue_presence",
+    "TYPE": "HUEDevice",
+    "FUUID": "5add15a3-f33f-345e-ed93-072bf93de4f9",
+    "STATE": "motion",
+    "type": "ZLLPresence",
+    "DEF": "sensor 13 IODev=hue",
+    "ID": "S13"
+  },
+  "Readings": {
+    "state": {
+      "Value": "motion",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "batteryPercent": {
+      "Value": "87",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "batteryState": {
+      "Value": "ok",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "reachable": {
+      "Value": "1",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "model": "SML001"
+  }
+}

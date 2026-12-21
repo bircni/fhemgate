@@ -1,0 +1,34 @@
+{
+  "Name": "shelly_relay",
+  "PossibleSets": "on off toggle on-for-timer off-for-timer",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "shelly_relay",
+    "TYPE": "Shelly",
+    "FUUID": "b64f64bb-f33f-a913-d5a3-516467e3fec6",
+    "STATE": "Error: Network",
+    "DEF": "192.0.2.11"
+  },
+  "Readings": {
+    "state": {
+      "Value": "Error: Network",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "relay": {
+      "Value": "off",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "power": {
+      "Value": "0",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "energy": {
+      "Value": "1250",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "mode": "relay",
+    "model": "shelly1pm"
+  }
+}

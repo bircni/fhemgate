@@ -57,6 +57,7 @@ const companionServices: Record<string, string | undefined> = {
   CurrentRelativeHumidity: 'HumiditySensor',
   CurrentTemperature: 'TemperatureSensor',
   ContactSensorState: 'ContactSensor',
+  CurrentAmbientLightLevel: 'LightSensor',
 };
 
 /** whether the service has the characteristic or lists it as one it may have */

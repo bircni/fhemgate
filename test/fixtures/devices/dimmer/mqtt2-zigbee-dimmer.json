@@ -1,0 +1,26 @@
+{
+  "Name": "mqtt2_zigbee_dimmer",
+  "PossibleSets": "on:noArg off:noArg toggle:noArg brightness:colorpicker,BRI,0,5,255",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "mqtt2_zigbee_dimmer",
+    "TYPE": "MQTT2_DEVICE",
+    "FUUID": "14e6ef88-f33f-4641-7791-d0a456fa8225",
+    "STATE": "ON"
+  },
+  "Readings": {
+    "state": {
+      "Value": "ON",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "brightness": {
+      "Value": "127",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "linkquality": {
+      "Value": "110",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {}
+}

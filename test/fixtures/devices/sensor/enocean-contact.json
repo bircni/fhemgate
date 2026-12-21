@@ -1,0 +1,21 @@
+{
+  "Name": "enocean_contact",
+  "PossibleSets": "teach:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "enocean_contact",
+    "TYPE": "EnOcean",
+    "FUUID": "59cd2209-f33f-c700-235f-b13189a11728",
+    "STATE": "closed",
+    "DEF": "0180A1B2"
+  },
+  "Readings": {
+    "state": {
+      "Value": "closed",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "subType": "contact"
+  }
+}

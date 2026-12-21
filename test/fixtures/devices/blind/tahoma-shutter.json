@@ -1,0 +1,28 @@
+{
+  "Name": "tahoma_shutter",
+  "PossibleSets": "dim:slider,0,1,100 setClosure open:noArg close:noArg my:noArg stop:noArg cancel:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "tahoma_shutter",
+    "TYPE": "tahoma",
+    "FUUID": "c6eae1b2-f33f-6224-9863-7e24adab3c1e",
+    "STATE": "dim70",
+    "SUBTYPE": "DEVICE",
+    "inClass": "RollerShutter"
+  },
+  "Readings": {
+    "state": {
+      "Value": "dim70",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "ClosureState": {
+      "Value": "70",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "OpenClosedState": {
+      "Value": "open",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {}
+}
