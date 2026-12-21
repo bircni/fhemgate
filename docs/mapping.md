@@ -81,8 +81,10 @@ How entries and detected mappings go together:
 
 What the text form can not say:
 
-- A value can not contain a blank, a comma or a `=`. Write a blank as `+`: `cmdOn=activity+TV`
-  sends `set <device> activity TV`.
+- A value can not contain a blank or a comma. Write a blank as `+`: `cmdOn=activity+TV` sends
+  `set <device> activity TV`.
+- Nor can it contain a `=`, except in `default`, `value` and the two [functions](#functions):
+  `DisplayOrder=default=AQEBAgEC==` works.
 - The lists of `values`, `cmds` and `valid` are separated by `;` and their pairs by `:`, so a value
   in them can not contain these either.
 - Use [the JSON form](#the-json-form) for values with such characters.
@@ -203,7 +205,7 @@ attr Lamp homebridgeMapping Brightness=level::level,reading2homekit=byteToPercen
 attr Lamp homebridgeMapping Brightness=level::level,reading2homekit={return+Math.round(orig/2.55)},homekit2reading={return+Math.round(orig*2.55)}
 ```
 
-In the text form such a body can not contain a comma or a `=`, and every `+` becomes a blank. Use
+In the text form such a body can not contain a comma, and every `+` becomes a blank. Use
 [the JSON form](#the-json-form) or a file for anything longer than a formula. Code in attributes is
 run inside Homebridge; see [who is trusted](configuration.md#who-is-trusted) and the option
 `allowInlineFunctions`.

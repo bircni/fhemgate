@@ -130,6 +130,13 @@ describe('parameters', () => {
     });
   });
 
+  it('takes a default, a value and a function as they are, also with a = in them', () => {
+    expect(parse('X=default=AQEBAgEC==,value=a=b Y=reading2homekit={return+orig==1}').mappings).toEqual({
+      X: { default: 'AQEBAgEC==', value: 'a=b' },
+      Y: { reading2homekit: '{return orig==1}' },
+    });
+  });
+
   it('does not replace + inside the lists', () => {
     expect(parse('X=cmds=1:set+a').mappings.X).toEqual({ cmds: ['1:set+a'] });
   });

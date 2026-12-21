@@ -157,6 +157,36 @@ describe('a light that is set with rgb and has not reported a colour yet', () =>
   });
 });
 
+describe('a light that is set with rgb and shows another colour mode when homebridge starts', () => {
+  const start = (Readings: Record<string, string>, PossibleSets = 'on off rgb') => {
+    const world = createWorld();
+    const accessory = world.accessory(fhemDevice({ PossibleSets, Readings: { state: 'on', rgb: 'ff0000', ...Readings } }));
+    accessory.getServices();
+    return world;
+  };
+
+  it('has hue and saturation worked out for the colour temperature the detection mapped', () => {
+    const warm = color.rgb2hsv(color.ct2rgb(366)) as number[];
+    const { cached } = start({ colormode: 'ct', ct: '366 (2732K)' }, 'on off rgb ct:colorpicker,CT,153,1,500');
+
+    expect([cached['test-h'], cached['test-s'], cached['test-v']]).toEqual(warm);
+  });
+
+  it('has them worked out for its xy colour', () => {
+    const green = color.rgb2hsv(color.xyY2rgb('0.3', '0.6', 1)) as number[];
+    const { cached } = start({ colormode: 'xy', xy: '0.3,0.6' });
+
+    expect([cached['test-h'], cached['test-s'], cached['test-v']]).toEqual(green);
+  });
+
+  it.each(['', '0.3'])('is published as well when its xy colour is "%s"', (xy) => {
+    const { cached } = start({ colormode: 'xy', xy });
+
+    // what the rgb reading makes of it
+    expect([cached['test-h'], cached['test-s'], cached['test-v']]).toEqual([0, 1, 1]);
+  });
+});
+
 describe('a light that is set with rgb and given a hue', () => {
   const { Hue } = hap.Characteristic;
   const strip = () => fhemDevice({ Internals: { NAME: 'strip' }, Readings: { state: 'on' }, PossibleSets: 'on off rgb:colorpicker,RGB' });

@@ -22,6 +22,8 @@ describe('colour conversions', () => {
   it('take a colour temperature in kelvin or mired, as number or text', () => {
     expect(ct2rgb(6500)).toBe(ct2rgb('6500'));
     expect(ct2rgb(1000000 / 6500)).toBe(ct2rgb(6500));
+    // as a HUEDevice writes it
+    expect(ct2rgb('366 (2732K)')).toBe(ct2rgb(366));
     expect(ct2rgb('warm')).toBe('ffffff');
     expect(ct2rgb(0)).toBe('ffffff');
     expect(ct2rgb('')).toBe('ffffff');

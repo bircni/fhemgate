@@ -278,6 +278,20 @@ describe('a contact sensor with history', () => {
     expect(w.log.errors()).toEqual(['error door: skipping CurrentDoorState characteristic as ContactSensor is also given and history is enabled']);
   });
 
+  it('leaves out the door state the detection added without an error', () => {
+    const w = world();
+    const window = device({
+      Internals: { NAME: 'door', TYPE: 'CUL_FHTTK' },
+      Attributes: { homebridgeMapping: 'history=size=10' },
+      Readings: { Window: 'Closed' },
+    });
+    const sensor = serviceOf(w.accessory(window).getServices(), 'ContactSensor');
+
+    expect(sensor.characteristics.map((characteristic) => characteristic.displayName)).not.toContain('Current Door State');
+    expect(w.log.errors()).toEqual([]);
+    expect(w.log.debugLines).toContain('door: skipping CurrentDoorState characteristic as ContactSensor is also given and history is enabled');
+  });
+
   it('creates only one history service', () => {
     const w = world();
     w.accessory(contact('history=size=10')).getServices();

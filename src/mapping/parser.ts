@@ -24,6 +24,17 @@ function byUuid(characteristic: string): string {
   return parts[1] !== undefined ? parts[0] + '#' + uuid : uuid;
 }
 
+// the parameters whose value may hold a `=`: text, as base64 has it, and code. anywhere else a
+// second one is a `,` that was forgotten, which is worth a word in the log
+const freeText = new Set(['default', 'value', 'reading2homekit', 'homekit2reading']);
+
+/** the name of a parameter and its value, or only one of them */
+function parameterParts(param: string): string[] {
+  const at = param.indexOf('=');
+  const name = param.slice(0, at);
+  return at > 0 && freeText.has(name) ? [name, param.slice(at + 1)] : param.split('=');
+}
+
 /** the part of an accessory the attribute is read into */
 export interface MappingTarget {
   mappings: Mappings;
@@ -136,7 +147,7 @@ export function parseHomebridgeMapping(
         target.mappings[characteristic] = mapping;
       }
 
-      const p = param.split('=') as [string, ...string[]];
+      const p = parameterParts(param);
       if (p.length === 2) {
         const [name, value] = p as [string, string];
         if (name === 'values' || name === 'valid' || name === 'cmds') {

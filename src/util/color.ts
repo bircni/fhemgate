@@ -77,7 +77,8 @@ export function hsv2rgb(h: number, s: number, v: number): string {
  * Calculation from http://www.tannerhelland.com/4435/convert-temperature-rgb-algorithm-code
  */
 export function ct2rgb(ct: number | string): string {
-  let mired = Number(ct);
+  // a HUEDevice has the kelvin behind it: `366 (2732K)`
+  let mired = parseFloat(String(ct));
   if (!Number.isFinite(mired) || mired <= 0) {
     // no colour temperature (also an empty reading or 0, which would divide by 0): white
     return 'ffffff';

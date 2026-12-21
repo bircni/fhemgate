@@ -2,6 +2,7 @@
 import type { Mapping } from '../../mapping/types.ts';
 import { looselyEqual } from '../../util/loose.ts';
 import type { DetectionTarget, Rule } from '../detect.ts';
+import { setListCommands } from '../inspect.ts';
 import type { Jsonlist2Device } from '../types.ts';
 
 /** which way a blind is moving, from the reading its module reports that in */
@@ -57,13 +58,13 @@ export const garage: Rule = ({ s, target, genericType, isHMCCU }) => {
   }
 
   target.service_name = 'garage';
+  let parts = setListCommands(s);
   // a device that could have a setList but has none is given `on off`, for the rules that follow as well
   if (s.PossibleAttrs.match(/(^| )setList\b/) && !s.Attributes.setList) {
     s.Attributes.setList = 'on off';
+    parts = ['on', 'off'];
   }
-  // an entry may carry its FHEMWEB widget (`open:noArg`), which is no part of the command
-  const parts = s.Attributes.setList?.split(' ').map((p) => p.split(':')[0] as string);
-  if (parts?.length === 2) {
+  if (parts.length === 2) {
     const [open, closed] = parts as [string, string];
     target.mappings.CurrentDoorState = { reading: 'state', values: [open + ':OPEN', closed + ':CLOSED'] };
     target.mappings.TargetDoorState = {

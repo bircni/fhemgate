@@ -86,7 +86,7 @@ right colour in HomeKit after it was set as xy colour or as colour temperature.
 | Device has | Becomes | Details |
 | --- | --- | --- |
 | `set on` and `set off` | switch | off when `state` matches `off` in any case, `A0` or `000000`, on otherwise |
-| attribute `setList` with exactly two commands | switch | the first command switches on, the second off; on when `state` is the first. A FHEMWEB widget on a command (`on:noArg`) is left out. Also a light or an outlet by `genericDeviceType`, but no sensor |
+| attribute `setList` with exactly two commands | switch | the first command switches on, the second off; on when `state` is the first. A FHEMWEB widget on a command (`on:noArg`) is left out. Also a light or an outlet by `genericDeviceType`, but no sensor and no `MQTT2_DEVICE` |
 | type `SONOSPLAYER` | switch | on while `transportState` is `PLAYING`; `set play` and `set pause` |
 | type `harmony`, the hub | one switch per activity | on while `activity` is that activity; `set activity <name>` and `set off` |
 | type `harmony`, a device of the hub | not published | with a `genericDeviceType`: on from `power`, `set on` and `set off` |
@@ -161,7 +161,7 @@ HomeKit counts how far a blind is open: 100 is open. See
 | reading `volume` or `Volume` | a volume from 0 to 100 the Eve app shows, set with `set volume` or `set Volume` |
 | reading `power`, `energy`, `voltage`, `current` | the values the Eve app shows for a plug. `energy` in Wh is converted to kWh. |
 | reading `firmware` or `D-firmware` | the firmware revision, if the reading holds a version number |
-| reading `reachable` | while it is not `1`, reads from HomeKit are answered with an error and the accessory shows as not responding |
+| reading `reachable` | while it is not `1`, `true`, `on` or `online`, reads from HomeKit are answered with an error and the accessory shows as not responding |
 
 For SONOS the `Volume` reading is asked from FHEM on every read, as the module sends no events for
 it. With `attr <device> generateVolumeEvent 1` it is followed like any other reading.
