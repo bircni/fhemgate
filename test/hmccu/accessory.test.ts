@@ -315,4 +315,30 @@ describe('the mappings that survive the whole FHEMAccessory constructor, plus th
     command(a, 'TargetDoorState', 0, 'set Gate datapoint 1.DOOR_COMMAND 1');
     command(a, 'TargetDoorState', 1, 'set Gate datapoint 1.DOOR_COMMAND 3');
   });
+
+  it('a HmIP weather station stays a thermometer and gets its brightness as a light sensor of its own', () => {
+    const a = accessoryFor(fixtureDevice('hmccu/captured/hmip-swo-pr-1'));
+    check('service is thermometer', a.service_name === 'thermometer', a.service_name);
+    check('temperature is kept', !!a.mappings.CurrentTemperature);
+    check('humidity is kept', !!a.mappings.CurrentRelativeHumidity);
+    const light = a.mappings['LightSensor#CurrentAmbientLightLevel'];
+    check('brightness read from ILLUMINATION', light?.reading === 'ILLUMINATION', light?.reading);
+    check('brightness cached as 337.4', light?.cached === 337.4, light?.cached);
+    // a mapping without a service of its own lands on the service named before it
+    expect(Object.keys(a.mappings).at(-1)).toBe('LightSensor#CurrentAmbientLightLevel');
+    expect(errors()).toEqual([]);
+  });
+
+  it('a HmIP weather station with nothing but its brightness is a light sensor', () => {
+    const a = accessoryFor(
+      device({
+        Internals: { NAME: 'Sun', ccutype: 'HmIP-SWO-B', ccurolestate: 'WEATHER_TRANSMIT' },
+        Readings: { '1.ILLUMINATION': '1200' },
+        PossibleSets: 'datapoint',
+      }),
+    );
+    check('service is LightSensor', a.service_name === 'LightSensor', a.service_name);
+    check('brightness cached as 1200', a.mappings.CurrentAmbientLightLevel?.cached === 1200, a.mappings.CurrentAmbientLightLevel?.cached);
+    check('no second light sensor', a.mappings['LightSensor#CurrentAmbientLightLevel'] === undefined);
+  });
 });

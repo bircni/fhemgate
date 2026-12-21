@@ -7,7 +7,7 @@ import type { PluginState } from '../state/pluginState.ts';
 import { doorState, garage, blind, hmSecWin, positionState, window } from './rules/blinds.ts';
 import { colorMode, colorTemperature, hue, milight, rgb, saturation, wifilight } from './rules/color.ts';
 import { fs20di, fs20Dimmer, homematicDimmer, hueBrightness, zwaveDimmer } from './rules/dimmers.ts';
-import { hmccuMappings } from './rules/hmccu.ts';
+import { hmccuMappings, hmccuWeatherLight } from './rules/hmccu.ts';
 import { hmSecKey, lock } from './rules/locks.ts';
 import { harmony, lightScene, sonos, volume } from './rules/media.ts';
 import { current, energy, power, voltage } from './rules/power.ts';
@@ -123,6 +123,8 @@ const rules: Rule[] = [
   pressure,
 
   heatingStateDefault,
+
+  hmccuWeatherLight,
 ];
 
 /**

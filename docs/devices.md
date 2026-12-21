@@ -184,6 +184,7 @@ readings of CUL_HM, so HomeMatic IP devices are detected automatically:
 | presence | `PRESENCE_DETECTION_STATE`, `ILLUMINATION` | read only |
 | smoke | `SMOKE_DETECTOR_ALARM_STATUS`, where `INTRUSION_ALARM` (the detector as siren of the burglar alarm) is no smoke | read only |
 | leak | `WATERLEVEL_DETECTED`, `MOISTURE_DETECTED` | read only |
+| weather station (role `WEATHER_TRANSMIT`, as HmIP-SWO-PR, HmIP-SWO-B and HmIP-SWO-PL have) | temperature and humidity as for any device, `ILLUMINATION` as a light sensor of its own | read only |
 
 `LOW_BAT` and the datapoints `POWER`, `CURRENT`, `VOLTAGE` and `ENERGY_COUNTER` are mapped as well.
 A device with a `VOLTAGE` datapoint shows it as its voltage, not the reading `voltage` that HMCCU
