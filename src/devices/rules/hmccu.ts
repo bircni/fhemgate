@@ -6,7 +6,7 @@
 import { CustomUUIDs } from '../../accessory/customCharacteristics.ts';
 import type { Mapping } from '../../mapping/types.ts';
 import type { DetectionTarget, Rule } from '../detect.ts';
-import { hasSet } from '../inspect.ts';
+import { hasSet, isMappedByUser } from '../inspect.ts';
 import type { Jsonlist2Device } from '../types.ts';
 import { minTemperature } from './sensors.ts';
 
@@ -277,6 +277,56 @@ export const hmccuWeatherLight: Rule = ({ s, target }) => {
   }
   return true;
 };
+
+/**
+ * The colour of a HmIP-RGBW. Its first channel has the datapoints HUE and SATURATION in every mode
+ * of the device, also where it is a dimmer for white light, and no reading tells the mode. So the
+ * colour is only there if the homebridgeMapping asks for it with `Hue=HUE Saturation=SATURATION`.
+ *
+ * The CCU keeps the saturation from 0.0 to 1.0. The two belong together, and are sent in one command.
+ */
+export const hmccuColour: Rule = ({ s, target, state, isHMCCU }) => {
+  const HUE = hmccuReading(s, 'HUE');
+  const SATURATION = hmccuReading(s, 'SATURATION');
+  if (!isHMCCU || !HUE || !SATURATION || !target.mappings.Brightness || !(isMappedByUser(s, 'Hue') || isMappedByUser(s, 'Saturation'))) {
+    return false;
+  }
+
+  const cached = state.cache.values as Record<string, string | undefined>;
+  const hueId = `${s.Internals.NAME}-${HUE}`;
+  const saturationId = `${s.Internals.NAME}-${SATURATION}`;
+  const command = () => {
+    // HMCCU takes a plain 1 for one percent, and 1.0 for all of it
+    const saturation = saturation2percent(cached[saturationId] ?? '1.0') / 100;
+    return `${hmccuDatapoint(s, HUE, 'HUE')} ${cached[hueId] ?? 0} ${hmccuDatapoint(s, SATURATION, 'SATURATION')} ${saturation === 1 ? '1.0' : saturation}`;
+  };
+
+  // what is set is kept as if the device had reported it: HomeKit sets the hue and the saturation one after the other
+  target.mappings.Hue = {
+    reading: HUE,
+    cmd: 'datapoint',
+    homekit2reading: (hue: number) => {
+      cached[hueId] = String(Math.round(hue));
+      return command();
+    },
+  };
+  target.mappings.Saturation = {
+    reading: SATURATION,
+    cmd: 'datapoint',
+    reading2homekit: saturation2percent,
+    homekit2reading: (saturation: number) => {
+      cached[saturationId] = saturation === 100 ? '1.0' : String(saturation / 100);
+      return command();
+    },
+  };
+  return true;
+};
+
+/** 0.0 to 1.0, or a percentage if HMCCU scales it like a level */
+function saturation2percent(orig: string): number {
+  const value = parseFloat(orig);
+  return value > 1 ? value : Math.round(value * 100);
+}
 
 /**
  * Sets up the mappings for a HMCCUCHN/HMCCUDEV device. Returns false if the device is none of

@@ -16,6 +16,11 @@ export function shellyChannels(s: Jsonlist2Device, reading: string): string[] {
     .sort((a, b) => Number(a) - Number(b));
 }
 
+/** makes kWh of the energy. without its attribute showunits the module counts in watt hours, and does not say so. */
+export function energyFactor(energy: string): number {
+  return /^[\d.]+( Wh)?$/.test(energy) ? 0.001 : 1;
+}
+
 /**
  * The relays and lights of a Shelly. A dimmer keeps its `pct` while it is off, so only the output
  * says whether it is on. Several channels are one switch or light each, as a command without the
@@ -66,21 +71,42 @@ export const shelly: Rule = ({ s, target }) => {
   return true;
 };
 
+/** what each channel can measure */
+const measurements = [
+  ['power', 'Power'],
+  ['energy', 'Energy'],
+  ['current', 'Current'],
+  ['voltage', 'Voltage'],
+] as const;
+
 /**
- * What a Shelly with several channels measures as a whole, like its voltage, is shown with the
- * first of them. Without a subtype it would get a switch of its own, which switches nothing.
+ * What the channels of a Shelly measure, in readings like `power_0`, is shown with each of them.
+ * What the device measures as a whole, like its voltage, is shown with the first. Without a
+ * subtype it would get a switch of its own, which switches nothing.
  */
 export const shellyMeter: Rule = ({ s, target }) => {
-  const channels = target.mappings.On;
+  // a blind still has the On of its commands here, which is dropped at the end
+  const channels = target.mappings.CurrentPosition ?? target.mappings.On;
   if (s.Internals.TYPE !== 'Shelly' || !Array.isArray(channels)) {
     return false;
   }
 
-  const first = channels[0] as Mapping;
-  for (const uuid of Object.values(CustomUUIDs)) {
-    const mapping = target.mappings[uuid];
-    if (mapping && !Array.isArray(mapping)) {
-      mapping.subtype = first.subtype as string;
+  for (const [reading, name] of measurements) {
+    const uuid = CustomUUIDs[name];
+    const measured = channels.flatMap(({ reading: output, subtype }): Mapping[] => {
+      const channel = `${reading}_${/\d+$/.exec(output ?? '')?.[0]}`;
+      const value = s.Readings[channel]?.Value;
+      if (value === undefined) {
+        return [];
+      }
+      return [{ name, reading: channel, subtype, format: 'FLOAT', factor: reading === 'energy' ? energyFactor(value) : 1 }];
+    });
+
+    const whole = target.mappings[uuid];
+    if (measured.length) {
+      target.mappings[uuid] = measured;
+    } else if (whole && !Array.isArray(whole)) {
+      whole.subtype = channels[0]?.subtype;
     }
   }
   return true;

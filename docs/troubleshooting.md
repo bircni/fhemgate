@@ -116,7 +116,7 @@ attr <blind> homebridgeMapping TargetPosition=state,cmds=0:down;;50:go-my;;100:u
 
 A thermostat that does not list its modes
 [in a set command](devices.md#thermostats), and has no mapping for `TargetHeatingCoolingState`, is
-shown as heating only. With a mapping,
+shown as heating only. A MAX thermostat is the exception: it has auto and heat. With a mapping,
 HomeKit offers the modes the mapping has commands for. `valid` says it directly:
 
 ```

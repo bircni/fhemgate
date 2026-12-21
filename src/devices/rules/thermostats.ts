@@ -139,6 +139,37 @@ export const maxDesiredTemperature: Rule = ({ s, target, isHMCCU }) => {
   }
 
   temperatureRange(targetTemperature, match);
+
+  // `mode manual` keeps the temperature. it is no part of the commands the module lists. a boost and a
+  // temperature that is set until some time are left by hand, and heat.
+  if (s.Internals.TYPE === 'MAX' && s.Readings.mode && !isMappedByUser(s, 'TargetHeatingCoolingState')) {
+    target.mappings.TargetHeatingCoolingState = {
+      reading: 'mode',
+      values: ['auto:AUTO', '/.*/:HEAT'],
+      cmds: ['HEAT:mode manual', 'AUTO:desiredTemperature auto'],
+    };
+  }
+  return true;
+};
+
+/**
+ * The thermostats of deCONZ: a reading `heatsetpoint`. The command for it is there once the
+ * attribute configList has one, as the module only knows how to read these sensors.
+ */
+export const deconzSetpoint: Rule = ({ s, target }) => {
+  const match = s.PossibleSets.match(/(^| )heatsetpoint(:[^\d]*([^$ ]*))?/);
+  if (s.Internals.TYPE !== 'HUEDevice' || !match || !s.Readings.heatsetpoint) {
+    return false;
+  }
+
+  target.service_name ??= 'thermostat';
+  const targetTemperature: Mapping = { reading: 'heatsetpoint', cmd: 'heatsetpoint', delay: true, minValue: 5, maxValue: 30, minStep: 0.5 };
+  target.mappings.TargetTemperature = targetTemperature;
+  temperatureRange(targetTemperature, match);
+
+  if (s.Readings.valve) {
+    target.mappings[CustomUUIDs.Actuation] = actuation('valve');
+  }
   return true;
 };
 

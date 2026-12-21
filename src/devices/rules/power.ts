@@ -4,6 +4,7 @@ import type { Mapping } from '../../mapping/types.ts';
 import type { Jsonlist2Device } from '../types.ts';
 import type { Rule } from '../detect.ts';
 import { hmccuMeasurement } from './hmccu.ts';
+import { energyFactor } from './shelly.ts';
 
 /** the HomeMatic power meter plugs report milliampere and watt hours */
 function isHomematicPowerMeter(s: Jsonlist2Device): boolean {
@@ -61,9 +62,8 @@ export const energy: Rule = ({ s, target, isHMCCU }) => {
     mapping.factor = 0.001;
   } else if (s.Readings.energy.Value.match(/ Wh/)) {
     mapping.factor = 0.001;
-  } else if (s.Internals.TYPE === 'Shelly' && /^[\d.]+$/.test(s.Readings.energy.Value)) {
-    // without its attribute showunits the module counts in watt hours, and does not say so
-    mapping.factor = 0.001;
+  } else if (s.Internals.TYPE === 'Shelly') {
+    mapping.factor = energyFactor(s.Readings.energy.Value);
   }
   return true;
 };

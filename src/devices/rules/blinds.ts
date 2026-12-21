@@ -115,6 +115,37 @@ interface Position {
   reading: string;
   cmd: string;
   inverted: boolean;
+  /** what the reading says and the command takes, where that is not just the number */
+  conversion?: Pick<Mapping, 'reading2homekit' | 'homekit2reading'>;
+}
+
+/** ZWave counts from 0 to 99, and has `on` and `off` for the ends in the state */
+function zwavePosition(level: string | undefined): number | undefined {
+  const position = level === 'on' ? 99 : level === 'off' ? 0 : parseInt(level ?? '');
+  return isNaN(position) ? undefined : position >= 99 ? 100 : position;
+}
+
+const percent2zwave = (percent: number): number => Math.min(percent, 99);
+
+/** the blind and the slats of a Fibaro roller shutter in its venetian blind mode: `Blind 50 Slat 30` */
+const fibaro = /^Blind (\d+) Slat (\d+)/;
+
+const isFibaroVenetian = (s: Jsonlist2Device): boolean =>
+  s.Internals.TYPE === 'ZWave' && hasSet(s, 'positionBlinds') && fibaro.test(s.Readings.position?.Value ?? '');
+
+/** the slats of a Fibaro roller shutter, closed at 0 and at -90 degrees in HomeKit, as those of a HMCCU blind are */
+function mapFibaroSlats(s: Jsonlist2Device, target: DetectionTarget): void {
+  if (!isFibaroVenetian(s) || !hasSet(s, 'positionSlat') || isMappedByUser(s, 'CurrentHorizontalTiltAngle') || isMappedByUser(s, 'TargetHorizontalTiltAngle')) {
+    return;
+  }
+
+  const reading2homekit = (orig: string): number | undefined => {
+    const slat = zwavePosition(fibaro.exec(orig)?.[2]);
+    return slat === undefined ? undefined : Math.round(slat * 1.8 - 90);
+  };
+  const homekit2reading = (angle: number): number => percent2zwave(Math.round((angle + 90) / 1.8));
+  target.mappings.CurrentHorizontalTiltAngle = { reading: 'position', reading2homekit };
+  target.mappings.TargetHorizontalTiltAngle = { reading: 'position', cmd: 'positionSlat', delay: true, reading2homekit, homekit2reading };
 }
 
 /** where the module of a blind keeps its position, undefined if it can only be opened and closed */
@@ -125,6 +156,14 @@ function positionOf(s: Jsonlist2Device): Position | undefined {
   const mapped = isMappedByUser(s, 'CurrentPosition') || isMappedByUser(s, 'TargetPosition');
   if (type === 'tahoma' && s.Readings.ClosureState && hasSet(s, 'dim')) {
     return { reading: 'ClosureState', cmd: 'dim', inverted: !mapped && !Number(s.Attributes.levelInvert ?? 0) };
+  }
+
+  // a ZWave blind is a dimmer to fhem. the position a Fibaro reports beside it also has the slats
+  if (type === 'ZWave' && !mapped && hasSet(s, 'dim')) {
+    const venetian = isFibaroVenetian(s);
+    const read = (orig: string) => zwavePosition(venetian ? fibaro.exec(orig)?.[1] : orig.replace(/^dim /, ''));
+    const conversion = { reading2homekit: read, homekit2reading: percent2zwave };
+    return { reading: venetian ? 'position' : 'state', cmd: venetian ? 'positionBlinds' : 'dim', inverted: false, conversion };
   }
 
   if (s.PossibleSets.match(/(^| )position\b/)) {
@@ -152,7 +191,7 @@ function positionOf(s: Jsonlist2Device): Position | undefined {
  * to a position. A dimmer has `stop` and `pct` as well, but nothing to open.
  */
 function isBlind(s: Jsonlist2Device): boolean {
-  if (shutterModules.has(s.Internals.TYPE) && hasSet(s, 'position')) {
+  if ((shutterModules.has(s.Internals.TYPE) && hasSet(s, 'position')) || isFibaroVenetian(s)) {
     return true;
   }
   const opens = moves.some(([open, close]) => open !== 'up' && hasSet(s, open) && hasSet(s, close));
@@ -228,7 +267,7 @@ function mapPosition(s: Jsonlist2Device, target: DetectionTarget, channels: stri
     return;
   }
 
-  const { reading, cmd, inverted } = position ?? { reading: 'pct', cmd: 'pct', inverted: false };
+  const { reading, cmd, inverted, conversion } = position ?? { reading: 'pct', cmd: 'pct', inverted: false };
   const invert = inverted ? { invert: true } : {};
   if (channels.length) {
     target.mappings.CurrentPosition = channels.map((channel) => ({ reading: `${reading}_${channel}`, subtype: blindName(channel), ...invert }));
@@ -246,6 +285,11 @@ function mapPosition(s: Jsonlist2Device, target: DetectionTarget, channels: stri
 
   target.mappings.CurrentPosition = { reading, ...invert };
   target.mappings.TargetPosition = { reading, cmd, delay: true, ...invert };
+  if (conversion) {
+    target.mappings.CurrentPosition.reading2homekit = conversion.reading2homekit;
+    Object.assign(target.mappings.TargetPosition, conversion);
+  }
+  mapFibaroSlats(s, target);
 }
 
 /**

@@ -8539,6 +8539,3885 @@ exports[`blind/tahoma-shutter > updates characteristics 1`] = `
 }
 `;
 
+exports[`blind/zwave-dim > converts readings 1`] = `
+{
+  "CurrentPosition": [
+    "100 <- "on" "99" "100" "254" "1500"",
+    "0 <- "off" "0" "0.35" "000000" "0.4573,0.41"",
+    "undefined <- "ON" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "1 <- "1"",
+    "2 <- "2"",
+    "3 <- "3"",
+    "20 <- "20"",
+    "50 <- "50" "dim 50"",
+    "21 <- "21.5"",
+    "-5 <- "-5"",
+  ],
+  "HoldPosition": [
+    ""on" <- "on"",
+    ""off" <- "off"",
+    ""ON" <- "ON"",
+    ""0" <- "0"",
+    ""1" <- "1"",
+    ""2" <- "2"",
+    ""3" <- "3"",
+    ""20" <- "20"",
+    ""50" <- "50"",
+    ""99" <- "99"",
+    ""100" <- "100"",
+    ""254" <- "254"",
+    ""1500" <- "1500"",
+    ""21.5" <- "21.5"",
+    ""-5" <- "-5"",
+    ""0.35" <- "0.35"",
+    ""dim 50" <- "dim 50"",
+    ""dim50%" <- "dim50%"",
+    ""closed" <- "closed"",
+    ""open" <- "open"",
+    ""Closed" <- "Closed"",
+    ""present" <- "present"",
+    ""absent" <- "absent"",
+    ""locked" <- "locked"",
+    ""ok" <- "ok"",
+    ""low" <- "low"",
+    ""A0" <- "A0"",
+    ""000000" <- "000000"",
+    ""ff8000" <- "ff8000"",
+    ""0.4573,0.41" <- "0.4573,0.41"",
+    ""set-on" <- "set-on"",
+    ""set_off" <- "set_off"",
+    ""true" <- "true"",
+    ""false" <- "false"",
+    ""PLAYING" <- "PLAYING"",
+    ""opening" <- "opening"",
+    ""up:on" <- "up:on"",
+    ""auto" <- "auto"",
+    ""manual" <- "manual"",
+    ""home" <- "home"",
+    ""TV" <- "TV"",
+    ""short" <- "short"",
+    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
+    """ <- """,
+  ],
+  "PositionState": [
+    ""on" <- "on"",
+    ""off" <- "off"",
+    ""ON" <- "ON"",
+    ""0" <- "0"",
+    ""1" <- "1"",
+    ""2" <- "2"",
+    ""3" <- "3"",
+    ""20" <- "20"",
+    ""50" <- "50"",
+    ""99" <- "99"",
+    ""100" <- "100"",
+    ""254" <- "254"",
+    ""1500" <- "1500"",
+    ""21.5" <- "21.5"",
+    ""-5" <- "-5"",
+    ""0.35" <- "0.35"",
+    ""dim 50" <- "dim 50"",
+    ""dim50%" <- "dim50%"",
+    ""closed" <- "closed"",
+    ""open" <- "open"",
+    ""Closed" <- "Closed"",
+    ""present" <- "present"",
+    ""absent" <- "absent"",
+    ""locked" <- "locked"",
+    ""ok" <- "ok"",
+    ""low" <- "low"",
+    ""A0" <- "A0"",
+    ""000000" <- "000000"",
+    ""ff8000" <- "ff8000"",
+    ""0.4573,0.41" <- "0.4573,0.41"",
+    ""set-on" <- "set-on"",
+    ""set_off" <- "set_off"",
+    ""true" <- "true"",
+    ""false" <- "false"",
+    ""PLAYING" <- "PLAYING"",
+    ""opening" <- "opening"",
+    ""up:on" <- "up:on"",
+    ""auto" <- "auto"",
+    ""manual" <- "manual"",
+    ""home" <- "home"",
+    ""TV" <- "TV"",
+    ""short" <- "short"",
+    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
+    """ <- """,
+  ],
+  "TargetPosition": [
+    "100 <- "on" "99" "100" "254" "1500"",
+    "0 <- "off" "0" "0.35" "000000" "0.4573,0.41"",
+    "undefined <- "ON" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "1 <- "1"",
+    "2 <- "2"",
+    "3 <- "3"",
+    "20 <- "20"",
+    "50 <- "50" "dim 50"",
+    "21 <- "21.5"",
+    "-5 <- "-5"",
+  ],
+}
+`;
+
+exports[`blind/zwave-dim > gets its services 1`] = `
+{
+  "displayName": "ffebf934-f33f-35a3-d9f0-2c8c7e113c9d",
+  "log": [],
+  "services": [
+    {
+      "characteristics": [
+        {
+          "name": "Identify",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "pw",
+            ],
+          },
+          "uuid": "00000014-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+        {
+          "name": "Manufacturer",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000020-0000-1000-8000-0026BB765291",
+          "value": "FHEM:ZWave",
+        },
+        {
+          "name": "Model",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000021-0000-1000-8000-0026BB765291",
+          "value": "FHEM:<unknown>",
+        },
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "Unnamed Service",
+        },
+        {
+          "name": "Serial Number",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000030-0000-1000-8000-0026BB765291",
+          "value": "ZWave.c1e2f3a4-22",
+        },
+        {
+          "name": "Firmware Revision",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000052-0000-1000-8000-0026BB765291",
+          "value": "0.0.0",
+        },
+      ],
+      "linked": [],
+      "name": "",
+      "type": "AccessoryInformation",
+      "uuid": "0000003E-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "zwave_dim",
+        },
+        {
+          "name": "Current Position",
+          "props": {
+            "format": "uint8",
+            "maxValue": 100,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "unit": "percentage",
+          },
+          "uuid": "0000006D-0000-1000-8000-0026BB765291",
+          "value": 25,
+        },
+        {
+          "name": "Position State",
+          "props": {
+            "format": "uint8",
+            "maxValue": 2,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+              2,
+            ],
+          },
+          "uuid": "00000072-0000-1000-8000-0026BB765291",
+          "value": 2,
+        },
+        {
+          "name": "Target Position",
+          "props": {
+            "format": "uint8",
+            "maxValue": 100,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+              "pw",
+            ],
+            "unit": "percentage",
+          },
+          "uuid": "0000007C-0000-1000-8000-0026BB765291",
+          "value": 25,
+        },
+        {
+          "name": "Hold Position",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "pw",
+            ],
+          },
+          "uuid": "0000006F-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+      ],
+      "linked": [],
+      "name": "zwave_dim",
+      "type": "WindowCovering",
+      "uuid": "0000008C-0000-1000-8000-0026BB765291",
+    },
+  ],
+  "subscriptions": {
+    "zwave_dim-state": 2,
+  },
+}
+`;
+
+exports[`blind/zwave-dim > is detected 1`] = `
+{
+  "alias": "zwave_dim",
+  "category": undefined,
+  "device": "zwave_dim",
+  "fuuid": "ffebf934-f33f-35a3-d9f0-2c8c7e113c9d",
+  "homekit_uuid": "76018e24-d52e-4f89-b2f8-254b81ce8e5d",
+  "log": [
+    "log zwave_dim is blind",
+  ],
+  "mappings": {
+    "CurrentPosition": {
+      "cached": 25,
+      "characteristic": "class CurrentPosition",
+      "characteristic_type": "CurrentPosition",
+      "device": "zwave_dim",
+      "informId": "zwave_dim-state",
+      "last_update": 1786881600,
+      "reading": "state",
+      "reading2homekit": "[function]",
+    },
+    "HoldPosition": {
+      "characteristic": "class HoldPosition",
+      "characteristic_type": "HoldPosition",
+      "cmdOn": "stop",
+      "default": false,
+      "device": "zwave_dim",
+      "homekit2reading": "[function]",
+    },
+    "PositionState": {
+      "characteristic": "class PositionState",
+      "characteristic_type": "PositionState",
+      "default": 2,
+      "device": "zwave_dim",
+      "homekit2name": {
+        "2": "STOPPED",
+      },
+    },
+    "TargetPosition": {
+      "cached": 25,
+      "characteristic": "class TargetPosition",
+      "characteristic_type": "TargetPosition",
+      "cmd": "dim",
+      "delay": true,
+      "device": "zwave_dim",
+      "homekit2reading": "[function]",
+      "informId": "zwave_dim-state",
+      "last_update": 1786881600,
+      "reading": "state",
+      "reading2homekit": "[function]",
+    },
+  },
+  "model": "<unknown>",
+  "name": "zwave-dim",
+  "published": true,
+  "room": undefined,
+  "sent": [],
+  "serial": "ZWave.c1e2f3a4-22",
+  "service_name": "blind",
+  "siriName": "zwave_dim",
+  "type": "ZWave",
+  "uuid_base": "ZWave.c1e2f3a4-22",
+}
+`;
+
+exports[`blind/zwave-dim > sends commands 1`] = `
+{
+  "CurrentPosition": [
+    "(nothing) <- 1",
+  ],
+  "HoldPosition": [
+    "set zwave_dim stop <- true 1 2 3 10 50 100 21.5 -90 90 359",
+    "(nothing) <- false 0",
+  ],
+  "PositionState": [
+    "(nothing) <- 1",
+  ],
+  "TargetPosition": [
+    "set zwave_dim dim 1 <- true 1",
+    "set zwave_dim dim 0 <- false 0",
+    "set zwave_dim dim 2 <- 2",
+    "set zwave_dim dim 3 <- 3",
+    "set zwave_dim dim 10 <- 10",
+    "set zwave_dim dim 50 <- 50",
+    "set zwave_dim dim 99 <- 100 359",
+    "set zwave_dim dim 21.5 <- 21.5",
+    "set zwave_dim dim -90 <- -90",
+    "set zwave_dim dim 90 <- 90",
+  ],
+}
+`;
+
+exports[`blind/zwave-dim > updates characteristics 1`] = `
+{
+  "zwave_dim-state": [
+    "Current Position=100 Target Position=100 <- "on" "100"",
+    "Current Position=0 Target Position=0 <- "off" "0"",
+    "Current Position=1 Target Position=1 <- "1"",
+    "Current Position=50 Target Position=50 <- "50"",
+    "Current Position=21 Target Position=21 <- "21.5" "closed" "open" "ff8000" """,
+  ],
+}
+`;
+
+exports[`blind/zwave-fibaro-venetian > converts readings 1`] = `
+{
+  "CurrentHorizontalTiltAngle": [
+    "undefined <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "CurrentPosition": [
+    "undefined <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "E863F10D-079E-48FF-8F27-9C2605A29F52": [
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "0 <- "0" "000000"",
+    "1 <- "1"",
+    "2 <- "2"",
+    "3 <- "3"",
+    "20 <- "20"",
+    "50 <- "50"",
+    "99 <- "99"",
+    "100 <- "100"",
+    "254 <- "254"",
+    "1500 <- "1500"",
+    "21.5 <- "21.5"",
+    "-5 <- "-5"",
+    "0.35 <- "0.35"",
+    "0.4573 <- "0.4573,0.41"",
+  ],
+  "HoldPosition": [
+    ""on" <- "on"",
+    ""off" <- "off"",
+    ""ON" <- "ON"",
+    ""0" <- "0"",
+    ""1" <- "1"",
+    ""2" <- "2"",
+    ""3" <- "3"",
+    ""20" <- "20"",
+    ""50" <- "50"",
+    ""99" <- "99"",
+    ""100" <- "100"",
+    ""254" <- "254"",
+    ""1500" <- "1500"",
+    ""21.5" <- "21.5"",
+    ""-5" <- "-5"",
+    ""0.35" <- "0.35"",
+    ""dim 50" <- "dim 50"",
+    ""dim50%" <- "dim50%"",
+    ""closed" <- "closed"",
+    ""open" <- "open"",
+    ""Closed" <- "Closed"",
+    ""present" <- "present"",
+    ""absent" <- "absent"",
+    ""locked" <- "locked"",
+    ""ok" <- "ok"",
+    ""low" <- "low"",
+    ""A0" <- "A0"",
+    ""000000" <- "000000"",
+    ""ff8000" <- "ff8000"",
+    ""0.4573,0.41" <- "0.4573,0.41"",
+    ""set-on" <- "set-on"",
+    ""set_off" <- "set_off"",
+    ""true" <- "true"",
+    ""false" <- "false"",
+    ""PLAYING" <- "PLAYING"",
+    ""opening" <- "opening"",
+    ""up:on" <- "up:on"",
+    ""auto" <- "auto"",
+    ""manual" <- "manual"",
+    ""home" <- "home"",
+    ""TV" <- "TV"",
+    ""short" <- "short"",
+    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
+    """ <- """,
+  ],
+  "PositionState": [
+    ""on" <- "on"",
+    ""off" <- "off"",
+    ""ON" <- "ON"",
+    ""0" <- "0"",
+    ""1" <- "1"",
+    ""2" <- "2"",
+    ""3" <- "3"",
+    ""20" <- "20"",
+    ""50" <- "50"",
+    ""99" <- "99"",
+    ""100" <- "100"",
+    ""254" <- "254"",
+    ""1500" <- "1500"",
+    ""21.5" <- "21.5"",
+    ""-5" <- "-5"",
+    ""0.35" <- "0.35"",
+    ""dim 50" <- "dim 50"",
+    ""dim50%" <- "dim50%"",
+    ""closed" <- "closed"",
+    ""open" <- "open"",
+    ""Closed" <- "Closed"",
+    ""present" <- "present"",
+    ""absent" <- "absent"",
+    ""locked" <- "locked"",
+    ""ok" <- "ok"",
+    ""low" <- "low"",
+    ""A0" <- "A0"",
+    ""000000" <- "000000"",
+    ""ff8000" <- "ff8000"",
+    ""0.4573,0.41" <- "0.4573,0.41"",
+    ""set-on" <- "set-on"",
+    ""set_off" <- "set_off"",
+    ""true" <- "true"",
+    ""false" <- "false"",
+    ""PLAYING" <- "PLAYING"",
+    ""opening" <- "opening"",
+    ""up:on" <- "up:on"",
+    ""auto" <- "auto"",
+    ""manual" <- "manual"",
+    ""home" <- "home"",
+    ""TV" <- "TV"",
+    ""short" <- "short"",
+    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
+    """ <- """,
+  ],
+  "TargetHorizontalTiltAngle": [
+    "undefined <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "TargetPosition": [
+    "undefined <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+}
+`;
+
+exports[`blind/zwave-fibaro-venetian > gets its services 1`] = `
+{
+  "displayName": "c211af75-f33f-5491-2fe4-6960239e1284",
+  "log": [],
+  "services": [
+    {
+      "characteristics": [
+        {
+          "name": "Identify",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "pw",
+            ],
+          },
+          "uuid": "00000014-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+        {
+          "name": "Manufacturer",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000020-0000-1000-8000-0026BB765291",
+          "value": "FHEM:ZWave",
+        },
+        {
+          "name": "Model",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000021-0000-1000-8000-0026BB765291",
+          "value": "FHEM:FIBARO System FGRM222 Roller Shutter Controller 2",
+        },
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "Unnamed Service",
+        },
+        {
+          "name": "Serial Number",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000030-0000-1000-8000-0026BB765291",
+          "value": "ZWave.c1e2f3a4-21",
+        },
+        {
+          "name": "Firmware Revision",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000052-0000-1000-8000-0026BB765291",
+          "value": "0.0.0",
+        },
+      ],
+      "linked": [],
+      "name": "",
+      "type": "AccessoryInformation",
+      "uuid": "0000003E-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "zwave_fibaro_venetian",
+        },
+        {
+          "name": "Current Position",
+          "props": {
+            "format": "uint8",
+            "maxValue": 100,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "unit": "percentage",
+          },
+          "uuid": "0000006D-0000-1000-8000-0026BB765291",
+          "value": 40,
+        },
+        {
+          "name": "Position State",
+          "props": {
+            "format": "uint8",
+            "maxValue": 2,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+              2,
+            ],
+          },
+          "uuid": "00000072-0000-1000-8000-0026BB765291",
+          "value": 2,
+        },
+        {
+          "name": "Target Position",
+          "props": {
+            "format": "uint8",
+            "maxValue": 100,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+              "pw",
+            ],
+            "unit": "percentage",
+          },
+          "uuid": "0000007C-0000-1000-8000-0026BB765291",
+          "value": 40,
+        },
+        {
+          "name": "Power",
+          "props": {
+            "format": "float",
+            "perms": [
+              "pr",
+              "ev",
+            ],
+          },
+          "uuid": "E863F10D-079E-48FF-8F27-9C2605A29F52",
+          "value": 0,
+        },
+        {
+          "name": "Current Horizontal Tilt Angle",
+          "props": {
+            "format": "int",
+            "maxValue": 90,
+            "minStep": 1,
+            "minValue": -90,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "unit": "arcdegrees",
+          },
+          "uuid": "0000006C-0000-1000-8000-0026BB765291",
+          "value": 90,
+        },
+        {
+          "name": "Target Horizontal Tilt Angle",
+          "props": {
+            "format": "int",
+            "maxValue": 90,
+            "minStep": 1,
+            "minValue": -90,
+            "perms": [
+              "ev",
+              "pr",
+              "pw",
+            ],
+            "unit": "arcdegrees",
+          },
+          "uuid": "0000007B-0000-1000-8000-0026BB765291",
+          "value": 90,
+        },
+        {
+          "name": "Hold Position",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "pw",
+            ],
+          },
+          "uuid": "0000006F-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+      ],
+      "linked": [],
+      "name": "zwave_fibaro_venetian",
+      "type": "WindowCovering",
+      "uuid": "0000008C-0000-1000-8000-0026BB765291",
+    },
+  ],
+  "subscriptions": {
+    "zwave_fibaro_venetian-position": 4,
+    "zwave_fibaro_venetian-power": 1,
+  },
+}
+`;
+
+exports[`blind/zwave-fibaro-venetian > is detected 1`] = `
+{
+  "alias": "zwave_fibaro_venetian",
+  "category": undefined,
+  "device": "zwave_fibaro_venetian",
+  "fuuid": "c211af75-f33f-5491-2fe4-6960239e1284",
+  "homekit_uuid": "3f0e18b6-2a49-48bf-aba5-6e69ab3d3142",
+  "log": [
+    "log zwave_fibaro_venetian is blind",
+  ],
+  "mappings": {
+    "CurrentHorizontalTiltAngle": {
+      "cached": 90,
+      "characteristic": "class CurrentHorizontalTiltAngle",
+      "characteristic_type": "CurrentHorizontalTiltAngle",
+      "device": "zwave_fibaro_venetian",
+      "informId": "zwave_fibaro_venetian-position",
+      "last_update": 1786881600,
+      "reading": "position",
+      "reading2homekit": "[function]",
+    },
+    "CurrentPosition": {
+      "cached": 40,
+      "characteristic": "class CurrentPosition",
+      "characteristic_type": "CurrentPosition",
+      "device": "zwave_fibaro_venetian",
+      "informId": "zwave_fibaro_venetian-position",
+      "last_update": 1786881600,
+      "reading": "position",
+      "reading2homekit": "[function]",
+    },
+    "E863F10D-079E-48FF-8F27-9C2605A29F52": {
+      "cached": 0,
+      "characteristic": undefined,
+      "characteristic_type": "E863F10D-079E-48FF-8F27-9C2605A29F52",
+      "device": "zwave_fibaro_venetian",
+      "factor": 1,
+      "format": "FLOAT",
+      "informId": "zwave_fibaro_venetian-power",
+      "last_update": 1786881600,
+      "name": "Power",
+      "reading": "power",
+    },
+    "HoldPosition": {
+      "characteristic": "class HoldPosition",
+      "characteristic_type": "HoldPosition",
+      "cmdOn": "stop",
+      "default": false,
+      "device": "zwave_fibaro_venetian",
+      "homekit2reading": "[function]",
+    },
+    "PositionState": {
+      "characteristic": "class PositionState",
+      "characteristic_type": "PositionState",
+      "default": 2,
+      "device": "zwave_fibaro_venetian",
+      "homekit2name": {
+        "2": "STOPPED",
+      },
+    },
+    "TargetHorizontalTiltAngle": {
+      "cached": 90,
+      "characteristic": "class TargetHorizontalTiltAngle",
+      "characteristic_type": "TargetHorizontalTiltAngle",
+      "cmd": "positionSlat",
+      "delay": true,
+      "device": "zwave_fibaro_venetian",
+      "homekit2reading": "[function]",
+      "informId": "zwave_fibaro_venetian-position",
+      "last_update": 1786881600,
+      "reading": "position",
+      "reading2homekit": "[function]",
+    },
+    "TargetPosition": {
+      "cached": 40,
+      "characteristic": "class TargetPosition",
+      "characteristic_type": "TargetPosition",
+      "cmd": "positionBlinds",
+      "delay": true,
+      "device": "zwave_fibaro_venetian",
+      "homekit2reading": "[function]",
+      "informId": "zwave_fibaro_venetian-position",
+      "last_update": 1786881600,
+      "reading": "position",
+      "reading2homekit": "[function]",
+    },
+  },
+  "model": "FIBARO System FGRM222 Roller Shutter Controller 2",
+  "name": "zwave-fibaro-venetian",
+  "published": true,
+  "room": undefined,
+  "sent": [],
+  "serial": "ZWave.c1e2f3a4-21",
+  "service_name": "blind",
+  "siriName": "zwave_fibaro_venetian",
+  "type": "ZWave",
+  "uuid_base": "ZWave.c1e2f3a4-21",
+}
+`;
+
+exports[`blind/zwave-fibaro-venetian > sends commands 1`] = `
+{
+  "CurrentHorizontalTiltAngle": [
+    "(nothing) <- 1",
+  ],
+  "CurrentPosition": [
+    "(nothing) <- 1",
+  ],
+  "E863F10D-079E-48FF-8F27-9C2605A29F52": [
+    "(nothing) <- 1",
+  ],
+  "HoldPosition": [
+    "set zwave_fibaro_venetian stop <- true 1 2 3 10 50 100 21.5 -90 90 359",
+    "(nothing) <- false 0",
+  ],
+  "PositionState": [
+    "(nothing) <- 1",
+  ],
+  "TargetHorizontalTiltAngle": [
+    "set zwave_fibaro_venetian positionSlat 51 <- true 1 2",
+    "set zwave_fibaro_venetian positionSlat 50 <- false 0",
+    "set zwave_fibaro_venetian positionSlat 52 <- 3",
+    "set zwave_fibaro_venetian positionSlat 56 <- 10",
+    "set zwave_fibaro_venetian positionSlat 78 <- 50",
+    "set zwave_fibaro_venetian positionSlat 99 <- 100 90 359",
+    "set zwave_fibaro_venetian positionSlat 62 <- 21.5",
+    "set zwave_fibaro_venetian positionSlat 0 <- -90",
+  ],
+  "TargetPosition": [
+    "set zwave_fibaro_venetian positionBlinds 1 <- true 1",
+    "set zwave_fibaro_venetian positionBlinds 0 <- false 0",
+    "set zwave_fibaro_venetian positionBlinds 2 <- 2",
+    "set zwave_fibaro_venetian positionBlinds 3 <- 3",
+    "set zwave_fibaro_venetian positionBlinds 10 <- 10",
+    "set zwave_fibaro_venetian positionBlinds 50 <- 50",
+    "set zwave_fibaro_venetian positionBlinds 99 <- 100 359",
+    "set zwave_fibaro_venetian positionBlinds 21.5 <- 21.5",
+    "set zwave_fibaro_venetian positionBlinds -90 <- -90",
+    "set zwave_fibaro_venetian positionBlinds 90 <- 90",
+  ],
+}
+`;
+
+exports[`blind/zwave-fibaro-venetian > updates characteristics 1`] = `
+{
+  "zwave_fibaro_venetian-position": [
+    "Current Position=40 Target Position=40 Current Horizontal Tilt Angle=90 Target Horizontal Tilt Angle=90 <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
+  ],
+  "zwave_fibaro_venetian-power": [
+    "Power=0 <- "on" "off" "0"",
+    "Power=1 <- "1"",
+    "Power=50 <- "50"",
+    "Power=100 <- "100"",
+    "Power=21.5 <- "21.5" "closed" "open" "ff8000" """,
+  ],
+}
+`;
+
+exports[`button/deconz-aqara-button > converts readings 1`] = `
+{
+  "BatteryLevel": [
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "0 <- "0" "0.35" "000000" "0.4573,0.41"",
+    "1 <- "1"",
+    "2 <- "2"",
+    "3 <- "3"",
+    "20 <- "20"",
+    "50 <- "50"",
+    "99 <- "99"",
+    "100 <- "100"",
+    "254 <- "254"",
+    "1500 <- "1500"",
+    "22 <- "21.5"",
+    "-5 <- "-5"",
+  ],
+  "ProgrammableSwitchEvent[0]": [
+    "undefined <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "Reachable": [
+    "true <- "on" "ON" "1" "true"",
+    "false <- "off" "0" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "StatusLowBattery": [
+    "1 <- "on" "off" "ON" "0" "1" "2" "3" "20" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "0 <- "50" "99" "100" "254" "1500" "21.5"",
+    "undefined <- "set-on" "set_off"",
+  ],
+}
+`;
+
+exports[`button/deconz-aqara-button > gets its services 1`] = `
+{
+  "displayName": "a4aa1ad0-f33f-4ac6-8fba-7a06b6a8544d",
+  "log": [],
+  "services": [
+    {
+      "characteristics": [
+        {
+          "name": "Identify",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "pw",
+            ],
+          },
+          "uuid": "00000014-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+        {
+          "name": "Manufacturer",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000020-0000-1000-8000-0026BB765291",
+          "value": "FHEM:HUEDevice",
+        },
+        {
+          "name": "Model",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000021-0000-1000-8000-0026BB765291",
+          "value": "FHEM:lumi.remote.b186acn01",
+        },
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "Unnamed Service",
+        },
+        {
+          "name": "Serial Number",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000030-0000-1000-8000-0026BB765291",
+          "value": "a4aa1ad0-f33f-4ac6-8fba-7a06b6a8544d",
+        },
+        {
+          "name": "Firmware Revision",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000052-0000-1000-8000-0026BB765291",
+          "value": "0.0.0",
+        },
+      ],
+      "linked": [],
+      "name": "",
+      "type": "AccessoryInformation",
+      "uuid": "0000003E-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "deconz_aqara_button",
+        },
+        {
+          "name": "Programmable Switch Event",
+          "props": {
+            "format": "uint8",
+            "maxValue": 2,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+              2,
+            ],
+          },
+          "uuid": "00000073-0000-1000-8000-0026BB765291",
+          "value": 1,
+        },
+      ],
+      "linked": [],
+      "name": "deconz_aqara_button",
+      "type": "StatelessProgrammableSwitch",
+      "uuid": "00000089-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "deconz_aqara_button",
+        },
+        {
+          "name": "Status Low Battery",
+          "props": {
+            "format": "uint8",
+            "maxValue": 1,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+            ],
+          },
+          "uuid": "00000079-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+        {
+          "name": "Battery Level",
+          "props": {
+            "format": "uint8",
+            "maxValue": 100,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "unit": "percentage",
+          },
+          "uuid": "00000068-0000-1000-8000-0026BB765291",
+          "value": 100,
+        },
+      ],
+      "linked": [],
+      "name": "deconz_aqara_button",
+      "subtype": "",
+      "type": "Battery",
+      "uuid": "00000096-0000-1000-8000-0026BB765291",
+    },
+  ],
+  "subscriptions": {
+    "deconz_aqara_button-battery": 2,
+    "deconz_aqara_button-reachable": 1,
+    "deconz_aqara_button-state": 1,
+  },
+}
+`;
+
+exports[`button/deconz-aqara-button > is detected 1`] = `
+{
+  "alias": "deconz_aqara_button",
+  "category": undefined,
+  "device": "deconz_aqara_button",
+  "fuuid": "a4aa1ad0-f33f-4ac6-8fba-7a06b6a8544d",
+  "homekit_uuid": "fa014ec2-c0d9-49b8-be8c-0e272842fa27",
+  "log": [
+    "log deconz_aqara_button is StatelessProgrammableSwitch",
+  ],
+  "mappings": {
+    "BatteryLevel": {
+      "cached": 100,
+      "characteristic": "class BatteryLevel",
+      "characteristic_type": "BatteryLevel",
+      "device": "deconz_aqara_button",
+      "informId": "deconz_aqara_button-battery",
+      "last_update": 1786881600,
+      "reading": "battery",
+    },
+    "ProgrammableSwitchEvent": [
+      {
+        "cached": 1,
+        "characteristic": "class ProgrammableSwitchEvent",
+        "characteristic_type": "ProgrammableSwitchEvent",
+        "device": "deconz_aqara_button",
+        "informId": "deconz_aqara_button-state",
+        "last_update": 1786881600,
+        "reading": "state",
+        "reading2homekit": "[function]",
+        "valid": [
+          0,
+          1,
+          2,
+        ],
+      },
+    ],
+    "Reachable": {
+      "characteristic": undefined,
+      "characteristic_type": "Reachable",
+      "device": "deconz_aqara_button",
+      "informId": "deconz_aqara_button-reachable",
+      "last_update": 1786881600,
+      "reading": "reachable",
+    },
+    "StatusLowBattery": {
+      "cached": 0,
+      "characteristic": "class StatusLowBattery",
+      "characteristic_type": "StatusLowBattery",
+      "device": "deconz_aqara_button",
+      "homekit2name": {
+        "0": "BATTERY_LEVEL_NORMAL",
+        "1": "BATTERY_LEVEL_LOW",
+      },
+      "informId": "deconz_aqara_button-battery",
+      "last_update": 1786881600,
+      "reading": "battery",
+      "threshold": 20,
+      "value2homekit": {
+        "0": 1,
+        "1": 0,
+      },
+      "value2homekit_re": [],
+      "values": [
+        "0:BATTERY_LEVEL_LOW",
+        "1:BATTERY_LEVEL_NORMAL",
+      ],
+    },
+  },
+  "model": "lumi.remote.b186acn01",
+  "name": "deconz-aqara-button",
+  "published": true,
+  "room": undefined,
+  "sent": [],
+  "serial": "a4aa1ad0-f33f-4ac6-8fba-7a06b6a8544d",
+  "service_name": "StatelessProgrammableSwitch",
+  "siriName": "deconz_aqara_button",
+  "type": "HUEDevice",
+  "uuid_base": "a4aa1ad0-f33f-4ac6-8fba-7a06b6a8544d",
+}
+`;
+
+exports[`button/deconz-aqara-button > sends commands 1`] = `
+{
+  "BatteryLevel": [
+    "(nothing) <- 1",
+  ],
+  "ProgrammableSwitchEvent[0]": [
+    "(nothing) <- 1",
+  ],
+  "Reachable": [
+    "(nothing) <- 1",
+  ],
+  "StatusLowBattery": [
+    "(nothing) <- 1",
+  ],
+}
+`;
+
+exports[`button/deconz-aqara-button > updates characteristics 1`] = `
+{
+  "deconz_aqara_button-battery": [
+    "Battery Level=100 Status Low Battery=1 <- "on" "off"",
+    "Battery Level=0 Status Low Battery=1 <- "0"",
+    "Battery Level=1 Status Low Battery=1 <- "1"",
+    "Battery Level=50 Status Low Battery=0 <- "50"",
+    "Battery Level=100 Status Low Battery=0 <- "100"",
+    "Battery Level=22 Status Low Battery=0 <- "21.5"",
+    "Battery Level=22 Status Low Battery=1 <- "closed" "open" "ff8000" """,
+  ],
+  "deconz_aqara_button-reachable": [
+    "-=undefined <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
+  ],
+  "deconz_aqara_button-state": [
+    "Programmable Switch Event=1 <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
+  ],
+}
+`;
+
+exports[`button/deconz-tradfri-remote > converts readings 1`] = `
+{
+  "BatteryLevel": [
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "0 <- "0" "0.35" "000000" "0.4573,0.41"",
+    "1 <- "1"",
+    "2 <- "2"",
+    "3 <- "3"",
+    "20 <- "20"",
+    "50 <- "50"",
+    "99 <- "99"",
+    "100 <- "100"",
+    "254 <- "254"",
+    "1500 <- "1500"",
+    "22 <- "21.5"",
+    "-5 <- "-5"",
+  ],
+  "ProgrammableSwitchEvent[0]": [
+    "undefined <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "ProgrammableSwitchEvent[1]": [
+    "undefined <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "ProgrammableSwitchEvent[2]": [
+    "undefined <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "ProgrammableSwitchEvent[3]": [
+    "undefined <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "ProgrammableSwitchEvent[4]": [
+    "undefined <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "Reachable": [
+    "true <- "on" "ON" "1" "true"",
+    "false <- "off" "0" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "ServiceLabel#ServiceLabelNamespace": [
+    ""on" <- "on"",
+    ""off" <- "off"",
+    ""ON" <- "ON"",
+    ""0" <- "0"",
+    ""1" <- "1"",
+    ""2" <- "2"",
+    ""3" <- "3"",
+    ""20" <- "20"",
+    ""50" <- "50"",
+    ""99" <- "99"",
+    ""100" <- "100"",
+    ""254" <- "254"",
+    ""1500" <- "1500"",
+    ""21.5" <- "21.5"",
+    ""-5" <- "-5"",
+    ""0.35" <- "0.35"",
+    ""dim 50" <- "dim 50"",
+    ""dim50%" <- "dim50%"",
+    ""closed" <- "closed"",
+    ""open" <- "open"",
+    ""Closed" <- "Closed"",
+    ""present" <- "present"",
+    ""absent" <- "absent"",
+    ""locked" <- "locked"",
+    ""ok" <- "ok"",
+    ""low" <- "low"",
+    ""A0" <- "A0"",
+    ""000000" <- "000000"",
+    ""ff8000" <- "ff8000"",
+    ""0.4573,0.41" <- "0.4573,0.41"",
+    ""set-on" <- "set-on"",
+    ""set_off" <- "set_off"",
+    ""true" <- "true"",
+    ""false" <- "false"",
+    ""PLAYING" <- "PLAYING"",
+    ""opening" <- "opening"",
+    ""up:on" <- "up:on"",
+    ""auto" <- "auto"",
+    ""manual" <- "manual"",
+    ""home" <- "home"",
+    ""TV" <- "TV"",
+    ""short" <- "short"",
+    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
+    """ <- """,
+  ],
+  "ServiceLabelIndex[0]": [
+    ""on" <- "on"",
+    ""off" <- "off"",
+    ""ON" <- "ON"",
+    ""0" <- "0"",
+    ""1" <- "1"",
+    ""2" <- "2"",
+    ""3" <- "3"",
+    ""20" <- "20"",
+    ""50" <- "50"",
+    ""99" <- "99"",
+    ""100" <- "100"",
+    ""254" <- "254"",
+    ""1500" <- "1500"",
+    ""21.5" <- "21.5"",
+    ""-5" <- "-5"",
+    ""0.35" <- "0.35"",
+    ""dim 50" <- "dim 50"",
+    ""dim50%" <- "dim50%"",
+    ""closed" <- "closed"",
+    ""open" <- "open"",
+    ""Closed" <- "Closed"",
+    ""present" <- "present"",
+    ""absent" <- "absent"",
+    ""locked" <- "locked"",
+    ""ok" <- "ok"",
+    ""low" <- "low"",
+    ""A0" <- "A0"",
+    ""000000" <- "000000"",
+    ""ff8000" <- "ff8000"",
+    ""0.4573,0.41" <- "0.4573,0.41"",
+    ""set-on" <- "set-on"",
+    ""set_off" <- "set_off"",
+    ""true" <- "true"",
+    ""false" <- "false"",
+    ""PLAYING" <- "PLAYING"",
+    ""opening" <- "opening"",
+    ""up:on" <- "up:on"",
+    ""auto" <- "auto"",
+    ""manual" <- "manual"",
+    ""home" <- "home"",
+    ""TV" <- "TV"",
+    ""short" <- "short"",
+    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
+    """ <- """,
+  ],
+  "ServiceLabelIndex[1]": [
+    ""on" <- "on"",
+    ""off" <- "off"",
+    ""ON" <- "ON"",
+    ""0" <- "0"",
+    ""1" <- "1"",
+    ""2" <- "2"",
+    ""3" <- "3"",
+    ""20" <- "20"",
+    ""50" <- "50"",
+    ""99" <- "99"",
+    ""100" <- "100"",
+    ""254" <- "254"",
+    ""1500" <- "1500"",
+    ""21.5" <- "21.5"",
+    ""-5" <- "-5"",
+    ""0.35" <- "0.35"",
+    ""dim 50" <- "dim 50"",
+    ""dim50%" <- "dim50%"",
+    ""closed" <- "closed"",
+    ""open" <- "open"",
+    ""Closed" <- "Closed"",
+    ""present" <- "present"",
+    ""absent" <- "absent"",
+    ""locked" <- "locked"",
+    ""ok" <- "ok"",
+    ""low" <- "low"",
+    ""A0" <- "A0"",
+    ""000000" <- "000000"",
+    ""ff8000" <- "ff8000"",
+    ""0.4573,0.41" <- "0.4573,0.41"",
+    ""set-on" <- "set-on"",
+    ""set_off" <- "set_off"",
+    ""true" <- "true"",
+    ""false" <- "false"",
+    ""PLAYING" <- "PLAYING"",
+    ""opening" <- "opening"",
+    ""up:on" <- "up:on"",
+    ""auto" <- "auto"",
+    ""manual" <- "manual"",
+    ""home" <- "home"",
+    ""TV" <- "TV"",
+    ""short" <- "short"",
+    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
+    """ <- """,
+  ],
+  "ServiceLabelIndex[2]": [
+    ""on" <- "on"",
+    ""off" <- "off"",
+    ""ON" <- "ON"",
+    ""0" <- "0"",
+    ""1" <- "1"",
+    ""2" <- "2"",
+    ""3" <- "3"",
+    ""20" <- "20"",
+    ""50" <- "50"",
+    ""99" <- "99"",
+    ""100" <- "100"",
+    ""254" <- "254"",
+    ""1500" <- "1500"",
+    ""21.5" <- "21.5"",
+    ""-5" <- "-5"",
+    ""0.35" <- "0.35"",
+    ""dim 50" <- "dim 50"",
+    ""dim50%" <- "dim50%"",
+    ""closed" <- "closed"",
+    ""open" <- "open"",
+    ""Closed" <- "Closed"",
+    ""present" <- "present"",
+    ""absent" <- "absent"",
+    ""locked" <- "locked"",
+    ""ok" <- "ok"",
+    ""low" <- "low"",
+    ""A0" <- "A0"",
+    ""000000" <- "000000"",
+    ""ff8000" <- "ff8000"",
+    ""0.4573,0.41" <- "0.4573,0.41"",
+    ""set-on" <- "set-on"",
+    ""set_off" <- "set_off"",
+    ""true" <- "true"",
+    ""false" <- "false"",
+    ""PLAYING" <- "PLAYING"",
+    ""opening" <- "opening"",
+    ""up:on" <- "up:on"",
+    ""auto" <- "auto"",
+    ""manual" <- "manual"",
+    ""home" <- "home"",
+    ""TV" <- "TV"",
+    ""short" <- "short"",
+    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
+    """ <- """,
+  ],
+  "ServiceLabelIndex[3]": [
+    ""on" <- "on"",
+    ""off" <- "off"",
+    ""ON" <- "ON"",
+    ""0" <- "0"",
+    ""1" <- "1"",
+    ""2" <- "2"",
+    ""3" <- "3"",
+    ""20" <- "20"",
+    ""50" <- "50"",
+    ""99" <- "99"",
+    ""100" <- "100"",
+    ""254" <- "254"",
+    ""1500" <- "1500"",
+    ""21.5" <- "21.5"",
+    ""-5" <- "-5"",
+    ""0.35" <- "0.35"",
+    ""dim 50" <- "dim 50"",
+    ""dim50%" <- "dim50%"",
+    ""closed" <- "closed"",
+    ""open" <- "open"",
+    ""Closed" <- "Closed"",
+    ""present" <- "present"",
+    ""absent" <- "absent"",
+    ""locked" <- "locked"",
+    ""ok" <- "ok"",
+    ""low" <- "low"",
+    ""A0" <- "A0"",
+    ""000000" <- "000000"",
+    ""ff8000" <- "ff8000"",
+    ""0.4573,0.41" <- "0.4573,0.41"",
+    ""set-on" <- "set-on"",
+    ""set_off" <- "set_off"",
+    ""true" <- "true"",
+    ""false" <- "false"",
+    ""PLAYING" <- "PLAYING"",
+    ""opening" <- "opening"",
+    ""up:on" <- "up:on"",
+    ""auto" <- "auto"",
+    ""manual" <- "manual"",
+    ""home" <- "home"",
+    ""TV" <- "TV"",
+    ""short" <- "short"",
+    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
+    """ <- """,
+  ],
+  "ServiceLabelIndex[4]": [
+    ""on" <- "on"",
+    ""off" <- "off"",
+    ""ON" <- "ON"",
+    ""0" <- "0"",
+    ""1" <- "1"",
+    ""2" <- "2"",
+    ""3" <- "3"",
+    ""20" <- "20"",
+    ""50" <- "50"",
+    ""99" <- "99"",
+    ""100" <- "100"",
+    ""254" <- "254"",
+    ""1500" <- "1500"",
+    ""21.5" <- "21.5"",
+    ""-5" <- "-5"",
+    ""0.35" <- "0.35"",
+    ""dim 50" <- "dim 50"",
+    ""dim50%" <- "dim50%"",
+    ""closed" <- "closed"",
+    ""open" <- "open"",
+    ""Closed" <- "Closed"",
+    ""present" <- "present"",
+    ""absent" <- "absent"",
+    ""locked" <- "locked"",
+    ""ok" <- "ok"",
+    ""low" <- "low"",
+    ""A0" <- "A0"",
+    ""000000" <- "000000"",
+    ""ff8000" <- "ff8000"",
+    ""0.4573,0.41" <- "0.4573,0.41"",
+    ""set-on" <- "set-on"",
+    ""set_off" <- "set_off"",
+    ""true" <- "true"",
+    ""false" <- "false"",
+    ""PLAYING" <- "PLAYING"",
+    ""opening" <- "opening"",
+    ""up:on" <- "up:on"",
+    ""auto" <- "auto"",
+    ""manual" <- "manual"",
+    ""home" <- "home"",
+    ""TV" <- "TV"",
+    ""short" <- "short"",
+    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
+    """ <- """,
+  ],
+  "StatusLowBattery": [
+    "1 <- "on" "off" "ON" "0" "1" "2" "3" "20" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "0 <- "50" "99" "100" "254" "1500" "21.5"",
+    "undefined <- "set-on" "set_off"",
+  ],
+}
+`;
+
+exports[`button/deconz-tradfri-remote > gets its services 1`] = `
+{
+  "displayName": "ee2d932a-f33f-03e8-246a-129116e7dfec",
+  "log": [],
+  "services": [
+    {
+      "characteristics": [
+        {
+          "name": "Identify",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "pw",
+            ],
+          },
+          "uuid": "00000014-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+        {
+          "name": "Manufacturer",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000020-0000-1000-8000-0026BB765291",
+          "value": "FHEM:HUEDevice",
+        },
+        {
+          "name": "Model",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000021-0000-1000-8000-0026BB765291",
+          "value": "FHEM:TRADFRI remote control",
+        },
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "Unnamed Service",
+        },
+        {
+          "name": "Serial Number",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000030-0000-1000-8000-0026BB765291",
+          "value": "ee2d932a-f33f-03e8-246a-129116e7dfec",
+        },
+        {
+          "name": "Firmware Revision",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000052-0000-1000-8000-0026BB765291",
+          "value": "0.0.0",
+        },
+      ],
+      "linked": [],
+      "name": "",
+      "type": "AccessoryInformation",
+      "uuid": "0000003E-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "button 1",
+        },
+        {
+          "name": "Programmable Switch Event",
+          "props": {
+            "format": "uint8",
+            "maxValue": 2,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+              2,
+            ],
+          },
+          "uuid": "00000073-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+        {
+          "name": "Service Label Index",
+          "props": {
+            "format": "uint8",
+            "maxValue": 255,
+            "minStep": 1,
+            "minValue": 1,
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "000000CB-0000-1000-8000-0026BB765291",
+          "value": 1,
+        },
+      ],
+      "linked": [],
+      "name": "deconz_tradfri_remote",
+      "subtype": "button 1",
+      "type": "StatelessProgrammableSwitch",
+      "uuid": "00000089-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "button 2",
+        },
+        {
+          "name": "Programmable Switch Event",
+          "props": {
+            "format": "uint8",
+            "maxValue": 2,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+              2,
+            ],
+          },
+          "uuid": "00000073-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+        {
+          "name": "Service Label Index",
+          "props": {
+            "format": "uint8",
+            "maxValue": 255,
+            "minStep": 1,
+            "minValue": 1,
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "000000CB-0000-1000-8000-0026BB765291",
+          "value": 2,
+        },
+      ],
+      "linked": [],
+      "name": "button 2 - deconz_tradfri_remote",
+      "subtype": "button 2",
+      "type": "StatelessProgrammableSwitch",
+      "uuid": "00000089-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "button 3",
+        },
+        {
+          "name": "Programmable Switch Event",
+          "props": {
+            "format": "uint8",
+            "maxValue": 2,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+              2,
+            ],
+          },
+          "uuid": "00000073-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+        {
+          "name": "Service Label Index",
+          "props": {
+            "format": "uint8",
+            "maxValue": 255,
+            "minStep": 1,
+            "minValue": 1,
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "000000CB-0000-1000-8000-0026BB765291",
+          "value": 3,
+        },
+      ],
+      "linked": [],
+      "name": "button 3 - deconz_tradfri_remote",
+      "subtype": "button 3",
+      "type": "StatelessProgrammableSwitch",
+      "uuid": "00000089-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "button 4",
+        },
+        {
+          "name": "Programmable Switch Event",
+          "props": {
+            "format": "uint8",
+            "maxValue": 2,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+              2,
+            ],
+          },
+          "uuid": "00000073-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+        {
+          "name": "Service Label Index",
+          "props": {
+            "format": "uint8",
+            "maxValue": 255,
+            "minStep": 1,
+            "minValue": 1,
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "000000CB-0000-1000-8000-0026BB765291",
+          "value": 4,
+        },
+      ],
+      "linked": [],
+      "name": "button 4 - deconz_tradfri_remote",
+      "subtype": "button 4",
+      "type": "StatelessProgrammableSwitch",
+      "uuid": "00000089-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "button 5",
+        },
+        {
+          "name": "Programmable Switch Event",
+          "props": {
+            "format": "uint8",
+            "maxValue": 2,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+              2,
+            ],
+          },
+          "uuid": "00000073-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+        {
+          "name": "Service Label Index",
+          "props": {
+            "format": "uint8",
+            "maxValue": 255,
+            "minStep": 1,
+            "minValue": 1,
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "000000CB-0000-1000-8000-0026BB765291",
+          "value": 5,
+        },
+      ],
+      "linked": [],
+      "name": "button 5 - deconz_tradfri_remote",
+      "subtype": "button 5",
+      "type": "StatelessProgrammableSwitch",
+      "uuid": "00000089-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "deconz_tradfri_remote",
+        },
+        {
+          "name": "Service Label Namespace",
+          "props": {
+            "format": "uint8",
+            "maxValue": 1,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+            ],
+          },
+          "uuid": "000000CD-0000-1000-8000-0026BB765291",
+          "value": 1,
+        },
+      ],
+      "linked": [],
+      "name": "deconz_tradfri_remote",
+      "subtype": "",
+      "type": "ServiceLabel",
+      "uuid": "000000CC-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "deconz_tradfri_remote",
+        },
+        {
+          "name": "Status Low Battery",
+          "props": {
+            "format": "uint8",
+            "maxValue": 1,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+            ],
+          },
+          "uuid": "00000079-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+        {
+          "name": "Battery Level",
+          "props": {
+            "format": "uint8",
+            "maxValue": 100,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "unit": "percentage",
+          },
+          "uuid": "00000068-0000-1000-8000-0026BB765291",
+          "value": 74,
+        },
+      ],
+      "linked": [],
+      "name": "deconz_tradfri_remote",
+      "subtype": "",
+      "type": "Battery",
+      "uuid": "00000096-0000-1000-8000-0026BB765291",
+    },
+  ],
+  "subscriptions": {
+    "deconz_tradfri_remote-battery": 2,
+    "deconz_tradfri_remote-reachable": 1,
+    "deconz_tradfri_remote-state": 5,
+  },
+}
+`;
+
+exports[`button/deconz-tradfri-remote > is detected 1`] = `
+{
+  "alias": "deconz_tradfri_remote",
+  "category": undefined,
+  "device": "deconz_tradfri_remote",
+  "fuuid": "ee2d932a-f33f-03e8-246a-129116e7dfec",
+  "homekit_uuid": "ef55f95d-995f-4374-99ae-fd12dad09f74",
+  "log": [
+    "log deconz_tradfri_remote is StatelessProgrammableSwitch",
+  ],
+  "mappings": {
+    "BatteryLevel": {
+      "cached": 74,
+      "characteristic": "class BatteryLevel",
+      "characteristic_type": "BatteryLevel",
+      "device": "deconz_tradfri_remote",
+      "informId": "deconz_tradfri_remote-battery",
+      "last_update": 1786881600,
+      "reading": "battery",
+    },
+    "ProgrammableSwitchEvent": [
+      {
+        "characteristic": "class ProgrammableSwitchEvent",
+        "characteristic_type": "ProgrammableSwitchEvent",
+        "device": "deconz_tradfri_remote",
+        "informId": "deconz_tradfri_remote-state",
+        "last_update": 1786881600,
+        "reading": "state",
+        "reading2homekit": "[function]",
+        "subtype": "button 1",
+        "valid": [
+          0,
+          1,
+          2,
+        ],
+      },
+      {
+        "characteristic": "class ProgrammableSwitchEvent",
+        "characteristic_type": "ProgrammableSwitchEvent",
+        "device": "deconz_tradfri_remote",
+        "informId": "deconz_tradfri_remote-state",
+        "last_update": 1786881600,
+        "reading": "state",
+        "reading2homekit": "[function]",
+        "subtype": "button 2",
+        "valid": [
+          0,
+          1,
+          2,
+        ],
+      },
+      {
+        "characteristic": "class ProgrammableSwitchEvent",
+        "characteristic_type": "ProgrammableSwitchEvent",
+        "device": "deconz_tradfri_remote",
+        "informId": "deconz_tradfri_remote-state",
+        "last_update": 1786881600,
+        "reading": "state",
+        "reading2homekit": "[function]",
+        "subtype": "button 3",
+        "valid": [
+          0,
+          1,
+          2,
+        ],
+      },
+      {
+        "characteristic": "class ProgrammableSwitchEvent",
+        "characteristic_type": "ProgrammableSwitchEvent",
+        "device": "deconz_tradfri_remote",
+        "informId": "deconz_tradfri_remote-state",
+        "last_update": 1786881600,
+        "reading": "state",
+        "reading2homekit": "[function]",
+        "subtype": "button 4",
+        "valid": [
+          0,
+          1,
+          2,
+        ],
+      },
+      {
+        "cached": 0,
+        "characteristic": "class ProgrammableSwitchEvent",
+        "characteristic_type": "ProgrammableSwitchEvent",
+        "device": "deconz_tradfri_remote",
+        "informId": "deconz_tradfri_remote-state",
+        "last_update": 1786881600,
+        "reading": "state",
+        "reading2homekit": "[function]",
+        "subtype": "button 5",
+        "valid": [
+          0,
+          1,
+          2,
+        ],
+      },
+    ],
+    "Reachable": {
+      "characteristic": undefined,
+      "characteristic_type": "Reachable",
+      "device": "deconz_tradfri_remote",
+      "informId": "deconz_tradfri_remote-reachable",
+      "last_update": 1786881600,
+      "reading": "reachable",
+    },
+    "ServiceLabel#ServiceLabelNamespace": {
+      "characteristic": "class ServiceLabelNamespace",
+      "characteristic_type": "ServiceLabel#ServiceLabelNamespace",
+      "default": 1,
+      "device": "deconz_tradfri_remote",
+      "homekit2name": {
+        "1": "ARABIC_NUMERALS",
+      },
+    },
+    "ServiceLabelIndex": [
+      {
+        "characteristic": "class ServiceLabelIndex",
+        "characteristic_type": "ServiceLabelIndex",
+        "default": 1,
+        "device": "deconz_tradfri_remote",
+        "subtype": "button 1",
+      },
+      {
+        "characteristic": "class ServiceLabelIndex",
+        "characteristic_type": "ServiceLabelIndex",
+        "default": 2,
+        "device": "deconz_tradfri_remote",
+        "subtype": "button 2",
+      },
+      {
+        "characteristic": "class ServiceLabelIndex",
+        "characteristic_type": "ServiceLabelIndex",
+        "default": 3,
+        "device": "deconz_tradfri_remote",
+        "subtype": "button 3",
+      },
+      {
+        "characteristic": "class ServiceLabelIndex",
+        "characteristic_type": "ServiceLabelIndex",
+        "default": 4,
+        "device": "deconz_tradfri_remote",
+        "subtype": "button 4",
+      },
+      {
+        "characteristic": "class ServiceLabelIndex",
+        "characteristic_type": "ServiceLabelIndex",
+        "default": 5,
+        "device": "deconz_tradfri_remote",
+        "subtype": "button 5",
+      },
+    ],
+    "StatusLowBattery": {
+      "cached": 0,
+      "characteristic": "class StatusLowBattery",
+      "characteristic_type": "StatusLowBattery",
+      "device": "deconz_tradfri_remote",
+      "homekit2name": {
+        "0": "BATTERY_LEVEL_NORMAL",
+        "1": "BATTERY_LEVEL_LOW",
+      },
+      "informId": "deconz_tradfri_remote-battery",
+      "last_update": 1786881600,
+      "reading": "battery",
+      "threshold": 20,
+      "value2homekit": {
+        "0": 1,
+        "1": 0,
+      },
+      "value2homekit_re": [],
+      "values": [
+        "0:BATTERY_LEVEL_LOW",
+        "1:BATTERY_LEVEL_NORMAL",
+      ],
+    },
+  },
+  "model": "TRADFRI remote control",
+  "name": "deconz-tradfri-remote",
+  "published": true,
+  "room": undefined,
+  "sent": [],
+  "serial": "ee2d932a-f33f-03e8-246a-129116e7dfec",
+  "service_name": "StatelessProgrammableSwitch",
+  "siriName": "deconz_tradfri_remote",
+  "type": "HUEDevice",
+  "uuid_base": "ee2d932a-f33f-03e8-246a-129116e7dfec",
+}
+`;
+
+exports[`button/deconz-tradfri-remote > sends commands 1`] = `
+{
+  "BatteryLevel": [
+    "(nothing) <- 1",
+  ],
+  "ProgrammableSwitchEvent[0]": [
+    "(nothing) <- 1",
+  ],
+  "ProgrammableSwitchEvent[1]": [
+    "(nothing) <- 1",
+  ],
+  "ProgrammableSwitchEvent[2]": [
+    "(nothing) <- 1",
+  ],
+  "ProgrammableSwitchEvent[3]": [
+    "(nothing) <- 1",
+  ],
+  "ProgrammableSwitchEvent[4]": [
+    "(nothing) <- 1",
+  ],
+  "Reachable": [
+    "(nothing) <- 1",
+  ],
+  "ServiceLabel#ServiceLabelNamespace": [
+    "(nothing) <- 1",
+  ],
+  "ServiceLabelIndex[0]": [
+    "(nothing) <- 1",
+  ],
+  "ServiceLabelIndex[1]": [
+    "(nothing) <- 1",
+  ],
+  "ServiceLabelIndex[2]": [
+    "(nothing) <- 1",
+  ],
+  "ServiceLabelIndex[3]": [
+    "(nothing) <- 1",
+  ],
+  "ServiceLabelIndex[4]": [
+    "(nothing) <- 1",
+  ],
+  "StatusLowBattery": [
+    "(nothing) <- 1",
+  ],
+}
+`;
+
+exports[`button/deconz-tradfri-remote > updates characteristics 1`] = `
+{
+  "deconz_tradfri_remote-battery": [
+    "Battery Level=74 Status Low Battery=1 <- "on" "off"",
+    "Battery Level=0 Status Low Battery=1 <- "0"",
+    "Battery Level=1 Status Low Battery=1 <- "1"",
+    "Battery Level=50 Status Low Battery=0 <- "50"",
+    "Battery Level=100 Status Low Battery=0 <- "100"",
+    "Battery Level=22 Status Low Battery=0 <- "21.5"",
+    "Battery Level=22 Status Low Battery=1 <- "closed" "open" "ff8000" """,
+  ],
+  "deconz_tradfri_remote-reachable": [
+    "-=undefined <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
+  ],
+  "deconz_tradfri_remote-state": [
+    "Programmable Switch Event=0 Programmable Switch Event=0 Programmable Switch Event=0 Programmable Switch Event=0 Programmable Switch Event=0 <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
+  ],
+}
+`;
+
+exports[`button/hue-dimmer-switch > converts readings 1`] = `
+{
+  "BatteryLevel": [
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "0 <- "0" "0.35" "000000" "0.4573,0.41"",
+    "1 <- "1"",
+    "2 <- "2"",
+    "3 <- "3"",
+    "20 <- "20"",
+    "50 <- "50"",
+    "99 <- "99"",
+    "100 <- "100"",
+    "254 <- "254"",
+    "1500 <- "1500"",
+    "22 <- "21.5"",
+    "-5 <- "-5"",
+  ],
+  "ProgrammableSwitchEvent[0]": [
+    "undefined <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "ProgrammableSwitchEvent[1]": [
+    "undefined <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "ProgrammableSwitchEvent[2]": [
+    "undefined <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "ProgrammableSwitchEvent[3]": [
+    "undefined <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "Reachable": [
+    "true <- "on" "ON" "1" "true"",
+    "false <- "off" "0" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "ServiceLabel#ServiceLabelNamespace": [
+    ""on" <- "on"",
+    ""off" <- "off"",
+    ""ON" <- "ON"",
+    ""0" <- "0"",
+    ""1" <- "1"",
+    ""2" <- "2"",
+    ""3" <- "3"",
+    ""20" <- "20"",
+    ""50" <- "50"",
+    ""99" <- "99"",
+    ""100" <- "100"",
+    ""254" <- "254"",
+    ""1500" <- "1500"",
+    ""21.5" <- "21.5"",
+    ""-5" <- "-5"",
+    ""0.35" <- "0.35"",
+    ""dim 50" <- "dim 50"",
+    ""dim50%" <- "dim50%"",
+    ""closed" <- "closed"",
+    ""open" <- "open"",
+    ""Closed" <- "Closed"",
+    ""present" <- "present"",
+    ""absent" <- "absent"",
+    ""locked" <- "locked"",
+    ""ok" <- "ok"",
+    ""low" <- "low"",
+    ""A0" <- "A0"",
+    ""000000" <- "000000"",
+    ""ff8000" <- "ff8000"",
+    ""0.4573,0.41" <- "0.4573,0.41"",
+    ""set-on" <- "set-on"",
+    ""set_off" <- "set_off"",
+    ""true" <- "true"",
+    ""false" <- "false"",
+    ""PLAYING" <- "PLAYING"",
+    ""opening" <- "opening"",
+    ""up:on" <- "up:on"",
+    ""auto" <- "auto"",
+    ""manual" <- "manual"",
+    ""home" <- "home"",
+    ""TV" <- "TV"",
+    ""short" <- "short"",
+    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
+    """ <- """,
+  ],
+  "ServiceLabelIndex[0]": [
+    ""on" <- "on"",
+    ""off" <- "off"",
+    ""ON" <- "ON"",
+    ""0" <- "0"",
+    ""1" <- "1"",
+    ""2" <- "2"",
+    ""3" <- "3"",
+    ""20" <- "20"",
+    ""50" <- "50"",
+    ""99" <- "99"",
+    ""100" <- "100"",
+    ""254" <- "254"",
+    ""1500" <- "1500"",
+    ""21.5" <- "21.5"",
+    ""-5" <- "-5"",
+    ""0.35" <- "0.35"",
+    ""dim 50" <- "dim 50"",
+    ""dim50%" <- "dim50%"",
+    ""closed" <- "closed"",
+    ""open" <- "open"",
+    ""Closed" <- "Closed"",
+    ""present" <- "present"",
+    ""absent" <- "absent"",
+    ""locked" <- "locked"",
+    ""ok" <- "ok"",
+    ""low" <- "low"",
+    ""A0" <- "A0"",
+    ""000000" <- "000000"",
+    ""ff8000" <- "ff8000"",
+    ""0.4573,0.41" <- "0.4573,0.41"",
+    ""set-on" <- "set-on"",
+    ""set_off" <- "set_off"",
+    ""true" <- "true"",
+    ""false" <- "false"",
+    ""PLAYING" <- "PLAYING"",
+    ""opening" <- "opening"",
+    ""up:on" <- "up:on"",
+    ""auto" <- "auto"",
+    ""manual" <- "manual"",
+    ""home" <- "home"",
+    ""TV" <- "TV"",
+    ""short" <- "short"",
+    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
+    """ <- """,
+  ],
+  "ServiceLabelIndex[1]": [
+    ""on" <- "on"",
+    ""off" <- "off"",
+    ""ON" <- "ON"",
+    ""0" <- "0"",
+    ""1" <- "1"",
+    ""2" <- "2"",
+    ""3" <- "3"",
+    ""20" <- "20"",
+    ""50" <- "50"",
+    ""99" <- "99"",
+    ""100" <- "100"",
+    ""254" <- "254"",
+    ""1500" <- "1500"",
+    ""21.5" <- "21.5"",
+    ""-5" <- "-5"",
+    ""0.35" <- "0.35"",
+    ""dim 50" <- "dim 50"",
+    ""dim50%" <- "dim50%"",
+    ""closed" <- "closed"",
+    ""open" <- "open"",
+    ""Closed" <- "Closed"",
+    ""present" <- "present"",
+    ""absent" <- "absent"",
+    ""locked" <- "locked"",
+    ""ok" <- "ok"",
+    ""low" <- "low"",
+    ""A0" <- "A0"",
+    ""000000" <- "000000"",
+    ""ff8000" <- "ff8000"",
+    ""0.4573,0.41" <- "0.4573,0.41"",
+    ""set-on" <- "set-on"",
+    ""set_off" <- "set_off"",
+    ""true" <- "true"",
+    ""false" <- "false"",
+    ""PLAYING" <- "PLAYING"",
+    ""opening" <- "opening"",
+    ""up:on" <- "up:on"",
+    ""auto" <- "auto"",
+    ""manual" <- "manual"",
+    ""home" <- "home"",
+    ""TV" <- "TV"",
+    ""short" <- "short"",
+    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
+    """ <- """,
+  ],
+  "ServiceLabelIndex[2]": [
+    ""on" <- "on"",
+    ""off" <- "off"",
+    ""ON" <- "ON"",
+    ""0" <- "0"",
+    ""1" <- "1"",
+    ""2" <- "2"",
+    ""3" <- "3"",
+    ""20" <- "20"",
+    ""50" <- "50"",
+    ""99" <- "99"",
+    ""100" <- "100"",
+    ""254" <- "254"",
+    ""1500" <- "1500"",
+    ""21.5" <- "21.5"",
+    ""-5" <- "-5"",
+    ""0.35" <- "0.35"",
+    ""dim 50" <- "dim 50"",
+    ""dim50%" <- "dim50%"",
+    ""closed" <- "closed"",
+    ""open" <- "open"",
+    ""Closed" <- "Closed"",
+    ""present" <- "present"",
+    ""absent" <- "absent"",
+    ""locked" <- "locked"",
+    ""ok" <- "ok"",
+    ""low" <- "low"",
+    ""A0" <- "A0"",
+    ""000000" <- "000000"",
+    ""ff8000" <- "ff8000"",
+    ""0.4573,0.41" <- "0.4573,0.41"",
+    ""set-on" <- "set-on"",
+    ""set_off" <- "set_off"",
+    ""true" <- "true"",
+    ""false" <- "false"",
+    ""PLAYING" <- "PLAYING"",
+    ""opening" <- "opening"",
+    ""up:on" <- "up:on"",
+    ""auto" <- "auto"",
+    ""manual" <- "manual"",
+    ""home" <- "home"",
+    ""TV" <- "TV"",
+    ""short" <- "short"",
+    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
+    """ <- """,
+  ],
+  "ServiceLabelIndex[3]": [
+    ""on" <- "on"",
+    ""off" <- "off"",
+    ""ON" <- "ON"",
+    ""0" <- "0"",
+    ""1" <- "1"",
+    ""2" <- "2"",
+    ""3" <- "3"",
+    ""20" <- "20"",
+    ""50" <- "50"",
+    ""99" <- "99"",
+    ""100" <- "100"",
+    ""254" <- "254"",
+    ""1500" <- "1500"",
+    ""21.5" <- "21.5"",
+    ""-5" <- "-5"",
+    ""0.35" <- "0.35"",
+    ""dim 50" <- "dim 50"",
+    ""dim50%" <- "dim50%"",
+    ""closed" <- "closed"",
+    ""open" <- "open"",
+    ""Closed" <- "Closed"",
+    ""present" <- "present"",
+    ""absent" <- "absent"",
+    ""locked" <- "locked"",
+    ""ok" <- "ok"",
+    ""low" <- "low"",
+    ""A0" <- "A0"",
+    ""000000" <- "000000"",
+    ""ff8000" <- "ff8000"",
+    ""0.4573,0.41" <- "0.4573,0.41"",
+    ""set-on" <- "set-on"",
+    ""set_off" <- "set_off"",
+    ""true" <- "true"",
+    ""false" <- "false"",
+    ""PLAYING" <- "PLAYING"",
+    ""opening" <- "opening"",
+    ""up:on" <- "up:on"",
+    ""auto" <- "auto"",
+    ""manual" <- "manual"",
+    ""home" <- "home"",
+    ""TV" <- "TV"",
+    ""short" <- "short"",
+    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
+    """ <- """,
+  ],
+  "StatusLowBattery": [
+    "1 <- "on" "off" "ON" "0" "1" "2" "3" "20" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "0 <- "50" "99" "100" "254" "1500" "21.5"",
+    "undefined <- "set-on" "set_off"",
+  ],
+}
+`;
+
+exports[`button/hue-dimmer-switch > gets its services 1`] = `
+{
+  "displayName": "ac88886d-f33f-9170-8d6e-bd590ea42d2e",
+  "log": [],
+  "services": [
+    {
+      "characteristics": [
+        {
+          "name": "Identify",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "pw",
+            ],
+          },
+          "uuid": "00000014-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+        {
+          "name": "Manufacturer",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000020-0000-1000-8000-0026BB765291",
+          "value": "FHEM:HUEDevice",
+        },
+        {
+          "name": "Model",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000021-0000-1000-8000-0026BB765291",
+          "value": "FHEM:RWL021",
+        },
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "Unnamed Service",
+        },
+        {
+          "name": "Serial Number",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000030-0000-1000-8000-0026BB765291",
+          "value": "ac88886d-f33f-9170-8d6e-bd590ea42d2e",
+        },
+        {
+          "name": "Firmware Revision",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000052-0000-1000-8000-0026BB765291",
+          "value": "0.0.0",
+        },
+      ],
+      "linked": [],
+      "name": "",
+      "type": "AccessoryInformation",
+      "uuid": "0000003E-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "button 1",
+        },
+        {
+          "name": "Programmable Switch Event",
+          "props": {
+            "format": "uint8",
+            "maxValue": 2,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              2,
+            ],
+          },
+          "uuid": "00000073-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+        {
+          "name": "Service Label Index",
+          "props": {
+            "format": "uint8",
+            "maxValue": 255,
+            "minStep": 1,
+            "minValue": 1,
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "000000CB-0000-1000-8000-0026BB765291",
+          "value": 1,
+        },
+      ],
+      "linked": [],
+      "name": "hue_dimmer_switch",
+      "subtype": "button 1",
+      "type": "StatelessProgrammableSwitch",
+      "uuid": "00000089-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "button 2",
+        },
+        {
+          "name": "Programmable Switch Event",
+          "props": {
+            "format": "uint8",
+            "maxValue": 2,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              2,
+            ],
+          },
+          "uuid": "00000073-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+        {
+          "name": "Service Label Index",
+          "props": {
+            "format": "uint8",
+            "maxValue": 255,
+            "minStep": 1,
+            "minValue": 1,
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "000000CB-0000-1000-8000-0026BB765291",
+          "value": 2,
+        },
+      ],
+      "linked": [],
+      "name": "button 2 - hue_dimmer_switch",
+      "subtype": "button 2",
+      "type": "StatelessProgrammableSwitch",
+      "uuid": "00000089-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "button 3",
+        },
+        {
+          "name": "Programmable Switch Event",
+          "props": {
+            "format": "uint8",
+            "maxValue": 2,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              2,
+            ],
+          },
+          "uuid": "00000073-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+        {
+          "name": "Service Label Index",
+          "props": {
+            "format": "uint8",
+            "maxValue": 255,
+            "minStep": 1,
+            "minValue": 1,
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "000000CB-0000-1000-8000-0026BB765291",
+          "value": 3,
+        },
+      ],
+      "linked": [],
+      "name": "button 3 - hue_dimmer_switch",
+      "subtype": "button 3",
+      "type": "StatelessProgrammableSwitch",
+      "uuid": "00000089-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "button 4",
+        },
+        {
+          "name": "Programmable Switch Event",
+          "props": {
+            "format": "uint8",
+            "maxValue": 2,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              2,
+            ],
+          },
+          "uuid": "00000073-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+        {
+          "name": "Service Label Index",
+          "props": {
+            "format": "uint8",
+            "maxValue": 255,
+            "minStep": 1,
+            "minValue": 1,
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "000000CB-0000-1000-8000-0026BB765291",
+          "value": 4,
+        },
+      ],
+      "linked": [],
+      "name": "button 4 - hue_dimmer_switch",
+      "subtype": "button 4",
+      "type": "StatelessProgrammableSwitch",
+      "uuid": "00000089-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "hue_dimmer_switch",
+        },
+        {
+          "name": "Service Label Namespace",
+          "props": {
+            "format": "uint8",
+            "maxValue": 1,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+            ],
+          },
+          "uuid": "000000CD-0000-1000-8000-0026BB765291",
+          "value": 1,
+        },
+      ],
+      "linked": [],
+      "name": "hue_dimmer_switch",
+      "subtype": "",
+      "type": "ServiceLabel",
+      "uuid": "000000CC-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "hue_dimmer_switch",
+        },
+        {
+          "name": "Status Low Battery",
+          "props": {
+            "format": "uint8",
+            "maxValue": 1,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+            ],
+          },
+          "uuid": "00000079-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+        {
+          "name": "Battery Level",
+          "props": {
+            "format": "uint8",
+            "maxValue": 100,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "unit": "percentage",
+          },
+          "uuid": "00000068-0000-1000-8000-0026BB765291",
+          "value": 90,
+        },
+      ],
+      "linked": [],
+      "name": "hue_dimmer_switch",
+      "subtype": "",
+      "type": "Battery",
+      "uuid": "00000096-0000-1000-8000-0026BB765291",
+    },
+  ],
+  "subscriptions": {
+    "hue_dimmer_switch-battery": 2,
+    "hue_dimmer_switch-reachable": 1,
+    "hue_dimmer_switch-state": 4,
+  },
+}
+`;
+
+exports[`button/hue-dimmer-switch > is detected 1`] = `
+{
+  "alias": "hue_dimmer_switch",
+  "category": undefined,
+  "device": "hue_dimmer_switch",
+  "fuuid": "ac88886d-f33f-9170-8d6e-bd590ea42d2e",
+  "homekit_uuid": "34567a4c-fe39-47ca-abeb-e9093a900b14",
+  "log": [
+    "log hue_dimmer_switch is StatelessProgrammableSwitch",
+  ],
+  "mappings": {
+    "BatteryLevel": {
+      "cached": 90,
+      "characteristic": "class BatteryLevel",
+      "characteristic_type": "BatteryLevel",
+      "device": "hue_dimmer_switch",
+      "informId": "hue_dimmer_switch-battery",
+      "last_update": 1786881600,
+      "reading": "battery",
+    },
+    "ProgrammableSwitchEvent": [
+      {
+        "cached": 0,
+        "characteristic": "class ProgrammableSwitchEvent",
+        "characteristic_type": "ProgrammableSwitchEvent",
+        "device": "hue_dimmer_switch",
+        "informId": "hue_dimmer_switch-state",
+        "last_update": 1786881600,
+        "reading": "state",
+        "reading2homekit": "[function]",
+        "subtype": "button 1",
+        "valid": [
+          0,
+          2,
+        ],
+      },
+      {
+        "characteristic": "class ProgrammableSwitchEvent",
+        "characteristic_type": "ProgrammableSwitchEvent",
+        "device": "hue_dimmer_switch",
+        "informId": "hue_dimmer_switch-state",
+        "last_update": 1786881600,
+        "reading": "state",
+        "reading2homekit": "[function]",
+        "subtype": "button 2",
+        "valid": [
+          0,
+          2,
+        ],
+      },
+      {
+        "characteristic": "class ProgrammableSwitchEvent",
+        "characteristic_type": "ProgrammableSwitchEvent",
+        "device": "hue_dimmer_switch",
+        "informId": "hue_dimmer_switch-state",
+        "last_update": 1786881600,
+        "reading": "state",
+        "reading2homekit": "[function]",
+        "subtype": "button 3",
+        "valid": [
+          0,
+          2,
+        ],
+      },
+      {
+        "characteristic": "class ProgrammableSwitchEvent",
+        "characteristic_type": "ProgrammableSwitchEvent",
+        "device": "hue_dimmer_switch",
+        "informId": "hue_dimmer_switch-state",
+        "last_update": 1786881600,
+        "reading": "state",
+        "reading2homekit": "[function]",
+        "subtype": "button 4",
+        "valid": [
+          0,
+          2,
+        ],
+      },
+    ],
+    "Reachable": {
+      "characteristic": undefined,
+      "characteristic_type": "Reachable",
+      "device": "hue_dimmer_switch",
+      "informId": "hue_dimmer_switch-reachable",
+      "last_update": 1786881600,
+      "reading": "reachable",
+    },
+    "ServiceLabel#ServiceLabelNamespace": {
+      "characteristic": "class ServiceLabelNamespace",
+      "characteristic_type": "ServiceLabel#ServiceLabelNamespace",
+      "default": 1,
+      "device": "hue_dimmer_switch",
+      "homekit2name": {
+        "1": "ARABIC_NUMERALS",
+      },
+    },
+    "ServiceLabelIndex": [
+      {
+        "characteristic": "class ServiceLabelIndex",
+        "characteristic_type": "ServiceLabelIndex",
+        "default": 1,
+        "device": "hue_dimmer_switch",
+        "subtype": "button 1",
+      },
+      {
+        "characteristic": "class ServiceLabelIndex",
+        "characteristic_type": "ServiceLabelIndex",
+        "default": 2,
+        "device": "hue_dimmer_switch",
+        "subtype": "button 2",
+      },
+      {
+        "characteristic": "class ServiceLabelIndex",
+        "characteristic_type": "ServiceLabelIndex",
+        "default": 3,
+        "device": "hue_dimmer_switch",
+        "subtype": "button 3",
+      },
+      {
+        "characteristic": "class ServiceLabelIndex",
+        "characteristic_type": "ServiceLabelIndex",
+        "default": 4,
+        "device": "hue_dimmer_switch",
+        "subtype": "button 4",
+      },
+    ],
+    "StatusLowBattery": {
+      "cached": 0,
+      "characteristic": "class StatusLowBattery",
+      "characteristic_type": "StatusLowBattery",
+      "device": "hue_dimmer_switch",
+      "homekit2name": {
+        "0": "BATTERY_LEVEL_NORMAL",
+        "1": "BATTERY_LEVEL_LOW",
+      },
+      "informId": "hue_dimmer_switch-battery",
+      "last_update": 1786881600,
+      "reading": "battery",
+      "threshold": 20,
+      "value2homekit": {
+        "0": 1,
+        "1": 0,
+      },
+      "value2homekit_re": [],
+      "values": [
+        "0:BATTERY_LEVEL_LOW",
+        "1:BATTERY_LEVEL_NORMAL",
+      ],
+    },
+  },
+  "model": "RWL021",
+  "name": "hue-dimmer-switch",
+  "published": true,
+  "room": undefined,
+  "sent": [],
+  "serial": "ac88886d-f33f-9170-8d6e-bd590ea42d2e",
+  "service_name": "StatelessProgrammableSwitch",
+  "siriName": "hue_dimmer_switch",
+  "type": "HUEDevice",
+  "uuid_base": "ac88886d-f33f-9170-8d6e-bd590ea42d2e",
+}
+`;
+
+exports[`button/hue-dimmer-switch > sends commands 1`] = `
+{
+  "BatteryLevel": [
+    "(nothing) <- 1",
+  ],
+  "ProgrammableSwitchEvent[0]": [
+    "(nothing) <- 1",
+  ],
+  "ProgrammableSwitchEvent[1]": [
+    "(nothing) <- 1",
+  ],
+  "ProgrammableSwitchEvent[2]": [
+    "(nothing) <- 1",
+  ],
+  "ProgrammableSwitchEvent[3]": [
+    "(nothing) <- 1",
+  ],
+  "Reachable": [
+    "(nothing) <- 1",
+  ],
+  "ServiceLabel#ServiceLabelNamespace": [
+    "(nothing) <- 1",
+  ],
+  "ServiceLabelIndex[0]": [
+    "(nothing) <- 1",
+  ],
+  "ServiceLabelIndex[1]": [
+    "(nothing) <- 1",
+  ],
+  "ServiceLabelIndex[2]": [
+    "(nothing) <- 1",
+  ],
+  "ServiceLabelIndex[3]": [
+    "(nothing) <- 1",
+  ],
+  "StatusLowBattery": [
+    "(nothing) <- 1",
+  ],
+}
+`;
+
+exports[`button/hue-dimmer-switch > updates characteristics 1`] = `
+{
+  "hue_dimmer_switch-battery": [
+    "Battery Level=90 Status Low Battery=1 <- "on" "off"",
+    "Battery Level=0 Status Low Battery=1 <- "0"",
+    "Battery Level=1 Status Low Battery=1 <- "1"",
+    "Battery Level=50 Status Low Battery=0 <- "50"",
+    "Battery Level=100 Status Low Battery=0 <- "100"",
+    "Battery Level=22 Status Low Battery=0 <- "21.5"",
+    "Battery Level=22 Status Low Battery=1 <- "closed" "open" "ff8000" """,
+  ],
+  "hue_dimmer_switch-reachable": [
+    "-=undefined <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
+  ],
+  "hue_dimmer_switch-state": [
+    "Programmable Switch Event=0 Programmable Switch Event=0 Programmable Switch Event=0 Programmable Switch Event=0 <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
+  ],
+}
+`;
+
+exports[`button/hue-tap > converts readings 1`] = `
+{
+  "ProgrammableSwitchEvent[0]": [
+    "undefined <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "ProgrammableSwitchEvent[1]": [
+    "undefined <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "ProgrammableSwitchEvent[2]": [
+    "undefined <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "ProgrammableSwitchEvent[3]": [
+    "undefined <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "ServiceLabel#ServiceLabelNamespace": [
+    ""on" <- "on"",
+    ""off" <- "off"",
+    ""ON" <- "ON"",
+    ""0" <- "0"",
+    ""1" <- "1"",
+    ""2" <- "2"",
+    ""3" <- "3"",
+    ""20" <- "20"",
+    ""50" <- "50"",
+    ""99" <- "99"",
+    ""100" <- "100"",
+    ""254" <- "254"",
+    ""1500" <- "1500"",
+    ""21.5" <- "21.5"",
+    ""-5" <- "-5"",
+    ""0.35" <- "0.35"",
+    ""dim 50" <- "dim 50"",
+    ""dim50%" <- "dim50%"",
+    ""closed" <- "closed"",
+    ""open" <- "open"",
+    ""Closed" <- "Closed"",
+    ""present" <- "present"",
+    ""absent" <- "absent"",
+    ""locked" <- "locked"",
+    ""ok" <- "ok"",
+    ""low" <- "low"",
+    ""A0" <- "A0"",
+    ""000000" <- "000000"",
+    ""ff8000" <- "ff8000"",
+    ""0.4573,0.41" <- "0.4573,0.41"",
+    ""set-on" <- "set-on"",
+    ""set_off" <- "set_off"",
+    ""true" <- "true"",
+    ""false" <- "false"",
+    ""PLAYING" <- "PLAYING"",
+    ""opening" <- "opening"",
+    ""up:on" <- "up:on"",
+    ""auto" <- "auto"",
+    ""manual" <- "manual"",
+    ""home" <- "home"",
+    ""TV" <- "TV"",
+    ""short" <- "short"",
+    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
+    """ <- """,
+  ],
+  "ServiceLabelIndex[0]": [
+    ""on" <- "on"",
+    ""off" <- "off"",
+    ""ON" <- "ON"",
+    ""0" <- "0"",
+    ""1" <- "1"",
+    ""2" <- "2"",
+    ""3" <- "3"",
+    ""20" <- "20"",
+    ""50" <- "50"",
+    ""99" <- "99"",
+    ""100" <- "100"",
+    ""254" <- "254"",
+    ""1500" <- "1500"",
+    ""21.5" <- "21.5"",
+    ""-5" <- "-5"",
+    ""0.35" <- "0.35"",
+    ""dim 50" <- "dim 50"",
+    ""dim50%" <- "dim50%"",
+    ""closed" <- "closed"",
+    ""open" <- "open"",
+    ""Closed" <- "Closed"",
+    ""present" <- "present"",
+    ""absent" <- "absent"",
+    ""locked" <- "locked"",
+    ""ok" <- "ok"",
+    ""low" <- "low"",
+    ""A0" <- "A0"",
+    ""000000" <- "000000"",
+    ""ff8000" <- "ff8000"",
+    ""0.4573,0.41" <- "0.4573,0.41"",
+    ""set-on" <- "set-on"",
+    ""set_off" <- "set_off"",
+    ""true" <- "true"",
+    ""false" <- "false"",
+    ""PLAYING" <- "PLAYING"",
+    ""opening" <- "opening"",
+    ""up:on" <- "up:on"",
+    ""auto" <- "auto"",
+    ""manual" <- "manual"",
+    ""home" <- "home"",
+    ""TV" <- "TV"",
+    ""short" <- "short"",
+    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
+    """ <- """,
+  ],
+  "ServiceLabelIndex[1]": [
+    ""on" <- "on"",
+    ""off" <- "off"",
+    ""ON" <- "ON"",
+    ""0" <- "0"",
+    ""1" <- "1"",
+    ""2" <- "2"",
+    ""3" <- "3"",
+    ""20" <- "20"",
+    ""50" <- "50"",
+    ""99" <- "99"",
+    ""100" <- "100"",
+    ""254" <- "254"",
+    ""1500" <- "1500"",
+    ""21.5" <- "21.5"",
+    ""-5" <- "-5"",
+    ""0.35" <- "0.35"",
+    ""dim 50" <- "dim 50"",
+    ""dim50%" <- "dim50%"",
+    ""closed" <- "closed"",
+    ""open" <- "open"",
+    ""Closed" <- "Closed"",
+    ""present" <- "present"",
+    ""absent" <- "absent"",
+    ""locked" <- "locked"",
+    ""ok" <- "ok"",
+    ""low" <- "low"",
+    ""A0" <- "A0"",
+    ""000000" <- "000000"",
+    ""ff8000" <- "ff8000"",
+    ""0.4573,0.41" <- "0.4573,0.41"",
+    ""set-on" <- "set-on"",
+    ""set_off" <- "set_off"",
+    ""true" <- "true"",
+    ""false" <- "false"",
+    ""PLAYING" <- "PLAYING"",
+    ""opening" <- "opening"",
+    ""up:on" <- "up:on"",
+    ""auto" <- "auto"",
+    ""manual" <- "manual"",
+    ""home" <- "home"",
+    ""TV" <- "TV"",
+    ""short" <- "short"",
+    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
+    """ <- """,
+  ],
+  "ServiceLabelIndex[2]": [
+    ""on" <- "on"",
+    ""off" <- "off"",
+    ""ON" <- "ON"",
+    ""0" <- "0"",
+    ""1" <- "1"",
+    ""2" <- "2"",
+    ""3" <- "3"",
+    ""20" <- "20"",
+    ""50" <- "50"",
+    ""99" <- "99"",
+    ""100" <- "100"",
+    ""254" <- "254"",
+    ""1500" <- "1500"",
+    ""21.5" <- "21.5"",
+    ""-5" <- "-5"",
+    ""0.35" <- "0.35"",
+    ""dim 50" <- "dim 50"",
+    ""dim50%" <- "dim50%"",
+    ""closed" <- "closed"",
+    ""open" <- "open"",
+    ""Closed" <- "Closed"",
+    ""present" <- "present"",
+    ""absent" <- "absent"",
+    ""locked" <- "locked"",
+    ""ok" <- "ok"",
+    ""low" <- "low"",
+    ""A0" <- "A0"",
+    ""000000" <- "000000"",
+    ""ff8000" <- "ff8000"",
+    ""0.4573,0.41" <- "0.4573,0.41"",
+    ""set-on" <- "set-on"",
+    ""set_off" <- "set_off"",
+    ""true" <- "true"",
+    ""false" <- "false"",
+    ""PLAYING" <- "PLAYING"",
+    ""opening" <- "opening"",
+    ""up:on" <- "up:on"",
+    ""auto" <- "auto"",
+    ""manual" <- "manual"",
+    ""home" <- "home"",
+    ""TV" <- "TV"",
+    ""short" <- "short"",
+    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
+    """ <- """,
+  ],
+  "ServiceLabelIndex[3]": [
+    ""on" <- "on"",
+    ""off" <- "off"",
+    ""ON" <- "ON"",
+    ""0" <- "0"",
+    ""1" <- "1"",
+    ""2" <- "2"",
+    ""3" <- "3"",
+    ""20" <- "20"",
+    ""50" <- "50"",
+    ""99" <- "99"",
+    ""100" <- "100"",
+    ""254" <- "254"",
+    ""1500" <- "1500"",
+    ""21.5" <- "21.5"",
+    ""-5" <- "-5"",
+    ""0.35" <- "0.35"",
+    ""dim 50" <- "dim 50"",
+    ""dim50%" <- "dim50%"",
+    ""closed" <- "closed"",
+    ""open" <- "open"",
+    ""Closed" <- "Closed"",
+    ""present" <- "present"",
+    ""absent" <- "absent"",
+    ""locked" <- "locked"",
+    ""ok" <- "ok"",
+    ""low" <- "low"",
+    ""A0" <- "A0"",
+    ""000000" <- "000000"",
+    ""ff8000" <- "ff8000"",
+    ""0.4573,0.41" <- "0.4573,0.41"",
+    ""set-on" <- "set-on"",
+    ""set_off" <- "set_off"",
+    ""true" <- "true"",
+    ""false" <- "false"",
+    ""PLAYING" <- "PLAYING"",
+    ""opening" <- "opening"",
+    ""up:on" <- "up:on"",
+    ""auto" <- "auto"",
+    ""manual" <- "manual"",
+    ""home" <- "home"",
+    ""TV" <- "TV"",
+    ""short" <- "short"",
+    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
+    """ <- """,
+  ],
+}
+`;
+
+exports[`button/hue-tap > gets its services 1`] = `
+{
+  "displayName": "95cfbd32-f33f-bb27-26b3-7f6f8aac5a80",
+  "log": [],
+  "services": [
+    {
+      "characteristics": [
+        {
+          "name": "Identify",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "pw",
+            ],
+          },
+          "uuid": "00000014-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+        {
+          "name": "Manufacturer",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000020-0000-1000-8000-0026BB765291",
+          "value": "FHEM:HUEDevice",
+        },
+        {
+          "name": "Model",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000021-0000-1000-8000-0026BB765291",
+          "value": "FHEM:ZGPSWITCH",
+        },
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "Unnamed Service",
+        },
+        {
+          "name": "Serial Number",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000030-0000-1000-8000-0026BB765291",
+          "value": "95cfbd32-f33f-bb27-26b3-7f6f8aac5a80",
+        },
+        {
+          "name": "Firmware Revision",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000052-0000-1000-8000-0026BB765291",
+          "value": "0.0.0",
+        },
+      ],
+      "linked": [],
+      "name": "",
+      "type": "AccessoryInformation",
+      "uuid": "0000003E-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "button 1",
+        },
+        {
+          "name": "Programmable Switch Event",
+          "props": {
+            "format": "uint8",
+            "maxValue": 2,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+            ],
+          },
+          "uuid": "00000073-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+        {
+          "name": "Service Label Index",
+          "props": {
+            "format": "uint8",
+            "maxValue": 255,
+            "minStep": 1,
+            "minValue": 1,
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "000000CB-0000-1000-8000-0026BB765291",
+          "value": 1,
+        },
+      ],
+      "linked": [],
+      "name": "hue_tap",
+      "subtype": "button 1",
+      "type": "StatelessProgrammableSwitch",
+      "uuid": "00000089-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "button 2",
+        },
+        {
+          "name": "Programmable Switch Event",
+          "props": {
+            "format": "uint8",
+            "maxValue": 2,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+            ],
+          },
+          "uuid": "00000073-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+        {
+          "name": "Service Label Index",
+          "props": {
+            "format": "uint8",
+            "maxValue": 255,
+            "minStep": 1,
+            "minValue": 1,
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "000000CB-0000-1000-8000-0026BB765291",
+          "value": 2,
+        },
+      ],
+      "linked": [],
+      "name": "button 2 - hue_tap",
+      "subtype": "button 2",
+      "type": "StatelessProgrammableSwitch",
+      "uuid": "00000089-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "button 3",
+        },
+        {
+          "name": "Programmable Switch Event",
+          "props": {
+            "format": "uint8",
+            "maxValue": 2,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+            ],
+          },
+          "uuid": "00000073-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+        {
+          "name": "Service Label Index",
+          "props": {
+            "format": "uint8",
+            "maxValue": 255,
+            "minStep": 1,
+            "minValue": 1,
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "000000CB-0000-1000-8000-0026BB765291",
+          "value": 3,
+        },
+      ],
+      "linked": [],
+      "name": "button 3 - hue_tap",
+      "subtype": "button 3",
+      "type": "StatelessProgrammableSwitch",
+      "uuid": "00000089-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "button 4",
+        },
+        {
+          "name": "Programmable Switch Event",
+          "props": {
+            "format": "uint8",
+            "maxValue": 2,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+            ],
+          },
+          "uuid": "00000073-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+        {
+          "name": "Service Label Index",
+          "props": {
+            "format": "uint8",
+            "maxValue": 255,
+            "minStep": 1,
+            "minValue": 1,
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "000000CB-0000-1000-8000-0026BB765291",
+          "value": 4,
+        },
+      ],
+      "linked": [],
+      "name": "button 4 - hue_tap",
+      "subtype": "button 4",
+      "type": "StatelessProgrammableSwitch",
+      "uuid": "00000089-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "hue_tap",
+        },
+        {
+          "name": "Service Label Namespace",
+          "props": {
+            "format": "uint8",
+            "maxValue": 1,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+            ],
+          },
+          "uuid": "000000CD-0000-1000-8000-0026BB765291",
+          "value": 1,
+        },
+      ],
+      "linked": [],
+      "name": "hue_tap",
+      "subtype": "",
+      "type": "ServiceLabel",
+      "uuid": "000000CC-0000-1000-8000-0026BB765291",
+    },
+  ],
+  "subscriptions": {
+    "hue_tap-state": 4,
+  },
+}
+`;
+
+exports[`button/hue-tap > is detected 1`] = `
+{
+  "alias": "hue_tap",
+  "category": undefined,
+  "device": "hue_tap",
+  "fuuid": "95cfbd32-f33f-bb27-26b3-7f6f8aac5a80",
+  "homekit_uuid": "9e813446-73a0-4d93-b6b8-31e5a8bca2e5",
+  "log": [
+    "log hue_tap is StatelessProgrammableSwitch",
+  ],
+  "mappings": {
+    "ProgrammableSwitchEvent": [
+      {
+        "cached": 0,
+        "characteristic": "class ProgrammableSwitchEvent",
+        "characteristic_type": "ProgrammableSwitchEvent",
+        "device": "hue_tap",
+        "informId": "hue_tap-state",
+        "last_update": 1786881600,
+        "reading": "state",
+        "reading2homekit": "[function]",
+        "subtype": "button 1",
+        "valid": [
+          0,
+        ],
+      },
+      {
+        "characteristic": "class ProgrammableSwitchEvent",
+        "characteristic_type": "ProgrammableSwitchEvent",
+        "device": "hue_tap",
+        "informId": "hue_tap-state",
+        "last_update": 1786881600,
+        "reading": "state",
+        "reading2homekit": "[function]",
+        "subtype": "button 2",
+        "valid": [
+          0,
+        ],
+      },
+      {
+        "characteristic": "class ProgrammableSwitchEvent",
+        "characteristic_type": "ProgrammableSwitchEvent",
+        "device": "hue_tap",
+        "informId": "hue_tap-state",
+        "last_update": 1786881600,
+        "reading": "state",
+        "reading2homekit": "[function]",
+        "subtype": "button 3",
+        "valid": [
+          0,
+        ],
+      },
+      {
+        "characteristic": "class ProgrammableSwitchEvent",
+        "characteristic_type": "ProgrammableSwitchEvent",
+        "device": "hue_tap",
+        "informId": "hue_tap-state",
+        "last_update": 1786881600,
+        "reading": "state",
+        "reading2homekit": "[function]",
+        "subtype": "button 4",
+        "valid": [
+          0,
+        ],
+      },
+    ],
+    "ServiceLabel#ServiceLabelNamespace": {
+      "characteristic": "class ServiceLabelNamespace",
+      "characteristic_type": "ServiceLabel#ServiceLabelNamespace",
+      "default": 1,
+      "device": "hue_tap",
+      "homekit2name": {
+        "1": "ARABIC_NUMERALS",
+      },
+    },
+    "ServiceLabelIndex": [
+      {
+        "characteristic": "class ServiceLabelIndex",
+        "characteristic_type": "ServiceLabelIndex",
+        "default": 1,
+        "device": "hue_tap",
+        "subtype": "button 1",
+      },
+      {
+        "characteristic": "class ServiceLabelIndex",
+        "characteristic_type": "ServiceLabelIndex",
+        "default": 2,
+        "device": "hue_tap",
+        "subtype": "button 2",
+      },
+      {
+        "characteristic": "class ServiceLabelIndex",
+        "characteristic_type": "ServiceLabelIndex",
+        "default": 3,
+        "device": "hue_tap",
+        "subtype": "button 3",
+      },
+      {
+        "characteristic": "class ServiceLabelIndex",
+        "characteristic_type": "ServiceLabelIndex",
+        "default": 4,
+        "device": "hue_tap",
+        "subtype": "button 4",
+      },
+    ],
+  },
+  "model": "ZGPSWITCH",
+  "name": "hue-tap",
+  "published": true,
+  "room": undefined,
+  "sent": [],
+  "serial": "95cfbd32-f33f-bb27-26b3-7f6f8aac5a80",
+  "service_name": "StatelessProgrammableSwitch",
+  "siriName": "hue_tap",
+  "type": "HUEDevice",
+  "uuid_base": "95cfbd32-f33f-bb27-26b3-7f6f8aac5a80",
+}
+`;
+
+exports[`button/hue-tap > sends commands 1`] = `
+{
+  "ProgrammableSwitchEvent[0]": [
+    "(nothing) <- 1",
+  ],
+  "ProgrammableSwitchEvent[1]": [
+    "(nothing) <- 1",
+  ],
+  "ProgrammableSwitchEvent[2]": [
+    "(nothing) <- 1",
+  ],
+  "ProgrammableSwitchEvent[3]": [
+    "(nothing) <- 1",
+  ],
+  "ServiceLabel#ServiceLabelNamespace": [
+    "(nothing) <- 1",
+  ],
+  "ServiceLabelIndex[0]": [
+    "(nothing) <- 1",
+  ],
+  "ServiceLabelIndex[1]": [
+    "(nothing) <- 1",
+  ],
+  "ServiceLabelIndex[2]": [
+    "(nothing) <- 1",
+  ],
+  "ServiceLabelIndex[3]": [
+    "(nothing) <- 1",
+  ],
+}
+`;
+
+exports[`button/hue-tap > updates characteristics 1`] = `
+{
+  "hue_tap-state": [
+    "Programmable Switch Event=0 Programmable Switch Event=0 Programmable Switch Event=0 Programmable Switch Event=0 <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
+  ],
+}
+`;
+
 exports[`color/hue-color-ct > converts readings 1`] = `
 {
   "Brightness": [
@@ -34853,6 +38732,385 @@ exports[`hmccu/hmip-psm-power > updates characteristics 1`] = `
 }
 `;
 
+exports[`hmccu/hmip-rgbw-colour > converts readings 1`] = `
+{
+  "Brightness": [
+    "100 <- "on" "ON" "100" "254" "1500" "open"",
+    "0 <- "off" "0" "-5" "0.35" "closed" "Closed" "000000" "0.4573,0.41"",
+    "1 <- "1"",
+    "2 <- "2"",
+    "3 <- "3"",
+    "20 <- "20"",
+    "50 <- "50"",
+    "99 <- "99"",
+    "22 <- "21.5"",
+    "undefined <- "dim 50" "dim50%" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "Hue": [
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "0 <- "0" "000000"",
+    "1 <- "1"",
+    "2 <- "2"",
+    "3 <- "3"",
+    "20 <- "20"",
+    "50 <- "50"",
+    "99 <- "99"",
+    "100 <- "100"",
+    "254 <- "254"",
+    "1500 <- "1500"",
+    "21.5 <- "21.5"",
+    "-5 <- "-5"",
+    "0.35 <- "0.35"",
+    "0.4573 <- "0.4573,0.41"",
+  ],
+  "On": [
+    "true <- "on" "ON" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "false <- "off" "0"",
+    "undefined <- "set-on" "set_off"",
+  ],
+  "Saturation": [
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "0 <- "0" "000000"",
+    "100 <- "1" "100"",
+    "2 <- "2"",
+    "3 <- "3"",
+    "20 <- "20"",
+    "50 <- "50"",
+    "99 <- "99"",
+    "254 <- "254"",
+    "1500 <- "1500"",
+    "21.5 <- "21.5"",
+    "-500 <- "-5"",
+    "35 <- "0.35"",
+    "46 <- "0.4573,0.41"",
+  ],
+}
+`;
+
+exports[`hmccu/hmip-rgbw-colour > gets its services 1`] = `
+{
+  "displayName": "b885c618-f33f-6e7d-c609-962bf7601fc1",
+  "log": [],
+  "services": [
+    {
+      "characteristics": [
+        {
+          "name": "Identify",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "pw",
+            ],
+          },
+          "uuid": "00000014-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+        {
+          "name": "Manufacturer",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000020-0000-1000-8000-0026BB765291",
+          "value": "FHEM:HMCCUCHN",
+        },
+        {
+          "name": "Model",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000021-0000-1000-8000-0026BB765291",
+          "value": "FHEM:HmIP-RGBW",
+        },
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "Unnamed Service",
+        },
+        {
+          "name": "Serial Number",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000030-0000-1000-8000-0026BB765291",
+          "value": "000ABCDEF05678:1",
+        },
+        {
+          "name": "Firmware Revision",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000052-0000-1000-8000-0026BB765291",
+          "value": "0.0.0",
+        },
+      ],
+      "linked": [],
+      "name": "",
+      "type": "AccessoryInformation",
+      "uuid": "0000003E-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "hmip_rgbw_colour",
+        },
+        {
+          "name": "On",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "ev",
+              "pr",
+              "pw",
+            ],
+          },
+          "uuid": "00000025-0000-1000-8000-0026BB765291",
+          "value": true,
+        },
+        {
+          "name": "Brightness",
+          "props": {
+            "format": "int",
+            "maxValue": 100,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+              "pw",
+            ],
+            "unit": "percentage",
+          },
+          "uuid": "00000008-0000-1000-8000-0026BB765291",
+          "value": 60,
+        },
+        {
+          "name": "Hue",
+          "props": {
+            "format": "float",
+            "maxValue": 360,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+              "pw",
+            ],
+            "unit": "arcdegrees",
+          },
+          "uuid": "00000013-0000-1000-8000-0026BB765291",
+          "value": 44,
+        },
+        {
+          "name": "Saturation",
+          "props": {
+            "format": "float",
+            "maxValue": 100,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+              "pw",
+            ],
+            "unit": "percentage",
+          },
+          "uuid": "0000002F-0000-1000-8000-0026BB765291",
+          "value": 69,
+        },
+      ],
+      "linked": [],
+      "name": "hmip_rgbw_colour",
+      "type": "Lightbulb",
+      "uuid": "00000043-0000-1000-8000-0026BB765291",
+    },
+  ],
+  "subscriptions": {
+    "hmip_rgbw_colour-HUE": 1,
+    "hmip_rgbw_colour-SATURATION": 1,
+    "hmip_rgbw_colour-pct": 2,
+  },
+}
+`;
+
+exports[`hmccu/hmip-rgbw-colour > is detected 1`] = `
+{
+  "alias": "hmip_rgbw_colour",
+  "category": undefined,
+  "device": "hmip_rgbw_colour",
+  "fuuid": "b885c618-f33f-6e7d-c609-962bf7601fc1",
+  "homekit_uuid": "b210d287-9665-443b-aeee-c68e2b802743",
+  "log": [
+    "info hmip_rgbw_colour (HmIP-RGBW/UNIVERSAL_LIGHT_RECEIVER) mapped as HMCCU light; LEVEL=pct x1; STATE=state",
+    "log hmip_rgbw_colour is light",
+  ],
+  "mappings": {
+    "Brightness": {
+      "cached": 60,
+      "characteristic": "class Brightness",
+      "characteristic_type": "Brightness",
+      "cmd": "pct",
+      "delay": true,
+      "device": "hmip_rgbw_colour",
+      "homekit2reading": "[function]",
+      "informId": "hmip_rgbw_colour-pct",
+      "last_update": 1786881600,
+      "levelFactor": 1,
+      "levelWriteFactor": 1,
+      "reading": "pct",
+      "reading2homekit": "[function]",
+    },
+    "Hue": {
+      "cached": 44,
+      "characteristic": "class Hue",
+      "characteristic_type": "Hue",
+      "cmd": "datapoint",
+      "device": "hmip_rgbw_colour",
+      "homekit2reading": "[function]",
+      "informId": "hmip_rgbw_colour-HUE",
+      "last_update": 1786881600,
+      "reading": "HUE",
+    },
+    "On": {
+      "cached": true,
+      "characteristic": "class On",
+      "characteristic_type": "On",
+      "cmdOff": "off",
+      "cmdOn": "on",
+      "device": "hmip_rgbw_colour",
+      "informId": "hmip_rgbw_colour-pct",
+      "last_update": 1786881600,
+      "reading": "pct",
+      "valueOff": "/^(0(\\.0*)?|[Oo]ff|OFF)$/",
+    },
+    "Saturation": {
+      "cached": 69,
+      "characteristic": "class Saturation",
+      "characteristic_type": "Saturation",
+      "cmd": "datapoint",
+      "device": "hmip_rgbw_colour",
+      "homekit2reading": "[function]",
+      "informId": "hmip_rgbw_colour-SATURATION",
+      "last_update": 1786881600,
+      "reading": "SATURATION",
+      "reading2homekit": "[function]",
+    },
+  },
+  "model": "HmIP-RGBW",
+  "name": "hmip-rgbw-colour",
+  "published": true,
+  "room": undefined,
+  "sent": [],
+  "serial": "000ABCDEF05678:1",
+  "service_name": "light",
+  "siriName": "hmip_rgbw_colour",
+  "type": "HMCCUCHN",
+  "uuid_base": "000ABCDEF05678:1",
+}
+`;
+
+exports[`hmccu/hmip-rgbw-colour > sends commands 1`] = `
+{
+  "Brightness": [
+    "set hmip_rgbw_colour pct 1 <- true 1",
+    "set hmip_rgbw_colour pct 0 <- false 0",
+    "set hmip_rgbw_colour pct 2 <- 2",
+    "set hmip_rgbw_colour pct 3 <- 3",
+    "set hmip_rgbw_colour pct 10 <- 10",
+    "set hmip_rgbw_colour pct 50 <- 50",
+    "set hmip_rgbw_colour pct 100 <- 100",
+    "set hmip_rgbw_colour pct 21.5 <- 21.5",
+    "set hmip_rgbw_colour pct -90 <- -90",
+    "set hmip_rgbw_colour pct 90 <- 90",
+    "set hmip_rgbw_colour pct 359 <- 359",
+  ],
+  "Hue": [
+    "set hmip_rgbw_colour datapoint HUE 1 SATURATION 0.69 <- true 1",
+    "set hmip_rgbw_colour datapoint HUE 0 SATURATION 0.69 <- false 0",
+    "set hmip_rgbw_colour datapoint HUE 2 SATURATION 0.69 <- 2",
+    "set hmip_rgbw_colour datapoint HUE 3 SATURATION 0.69 <- 3",
+    "set hmip_rgbw_colour datapoint HUE 10 SATURATION 0.69 <- 10",
+    "set hmip_rgbw_colour datapoint HUE 50 SATURATION 0.69 <- 50",
+    "set hmip_rgbw_colour datapoint HUE 100 SATURATION 0.69 <- 100",
+    "set hmip_rgbw_colour datapoint HUE 22 SATURATION 0.69 <- 21.5",
+    "set hmip_rgbw_colour datapoint HUE -90 SATURATION 0.69 <- -90",
+    "set hmip_rgbw_colour datapoint HUE 90 SATURATION 0.69 <- 90",
+    "set hmip_rgbw_colour datapoint HUE 359 SATURATION 0.69 <- 359",
+  ],
+  "On": [
+    "set hmip_rgbw_colour on <- true 1",
+    "set hmip_rgbw_colour off <- false 0",
+    "(nothing) <- 2 3 10 50 100 21.5 -90 90 359",
+  ],
+  "Saturation": [
+    "set hmip_rgbw_colour datapoint HUE 359 SATURATION 0.01 <- true 1",
+    "set hmip_rgbw_colour datapoint HUE 359 SATURATION 0 <- false 0",
+    "set hmip_rgbw_colour datapoint HUE 359 SATURATION 0.02 <- 2",
+    "set hmip_rgbw_colour datapoint HUE 359 SATURATION 0.03 <- 3",
+    "set hmip_rgbw_colour datapoint HUE 359 SATURATION 0.1 <- 10",
+    "set hmip_rgbw_colour datapoint HUE 359 SATURATION 0.5 <- 50",
+    "set hmip_rgbw_colour datapoint HUE 359 SATURATION 1.0 <- 100",
+    "set hmip_rgbw_colour datapoint HUE 359 SATURATION 0.22 <- 21.5",
+    "set hmip_rgbw_colour datapoint HUE 359 SATURATION -0.9 <- -90",
+    "set hmip_rgbw_colour datapoint HUE 359 SATURATION 0.9 <- 90",
+    "set hmip_rgbw_colour datapoint HUE 359 SATURATION 0.0359 <- 359",
+  ],
+}
+`;
+
+exports[`hmccu/hmip-rgbw-colour > updates characteristics 1`] = `
+{
+  "hmip_rgbw_colour-HUE": [
+    "Hue=44 <- "on" "off"",
+    "Hue=0 <- "0"",
+    "Hue=1 <- "1"",
+    "Hue=50 <- "50"",
+    "Hue=100 <- "100"",
+    "Hue=22 <- "21.5" "closed" "open" "ff8000" """,
+  ],
+  "hmip_rgbw_colour-SATURATION": [
+    "Saturation=69 <- "on" "off"",
+    "Saturation=0 <- "0"",
+    "Saturation=100 <- "1" "100"",
+    "Saturation=50 <- "50"",
+    "Saturation=22 <- "21.5" "closed" "open" "ff8000" """,
+  ],
+  "hmip_rgbw_colour-pct": [
+    "On=true Brightness=100 <- "on" "100" "open" "ff8000" """,
+    "On=false Brightness=0 <- "off" "0"",
+    "On=true Brightness=1 <- "1"",
+    "On=true Brightness=50 <- "50"",
+    "On=true Brightness=22 <- "21.5"",
+    "On=true Brightness=0 <- "closed"",
+  ],
+}
+`;
+
 exports[`hmccu/hmip-smi-motion > converts readings 1`] = `
 {
   "LightSensor#CurrentAmbientLightLevel": [
@@ -55323,6 +59581,267 @@ exports[`sensor/cul_hm-motion > updates characteristics 1`] = `
 }
 `;
 
+exports[`sensor/cul_hm-rain > converts readings 1`] = `
+{
+  "LeakDetected": [
+    "1 <- "on" "1" "true"",
+    "0 <- "off" "ON" "0" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
+    "undefined <- "set-on" "set_off" """,
+  ],
+  "StatusLowBattery": [
+    "1 <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
+    "0 <- "ok"",
+    "undefined <- "set-on" "set_off" """,
+  ],
+}
+`;
+
+exports[`sensor/cul_hm-rain > gets its services 1`] = `
+{
+  "displayName": "879d67a8-f33f-c3d3-e8bf-a9a358d9bf15",
+  "log": [],
+  "services": [
+    {
+      "characteristics": [
+        {
+          "name": "Identify",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "pw",
+            ],
+          },
+          "uuid": "00000014-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+        {
+          "name": "Manufacturer",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000020-0000-1000-8000-0026BB765291",
+          "value": "FHEM:CUL_HM",
+        },
+        {
+          "name": "Model",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000021-0000-1000-8000-0026BB765291",
+          "value": "FHEM:HM-SEN-RD-O",
+        },
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "Unnamed Service",
+        },
+        {
+          "name": "Serial Number",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000030-0000-1000-8000-0026BB765291",
+          "value": "CUL_HM.1A2B3F01",
+        },
+        {
+          "name": "Firmware Revision",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000052-0000-1000-8000-0026BB765291",
+          "value": "0.0.0",
+        },
+      ],
+      "linked": [],
+      "name": "",
+      "type": "AccessoryInformation",
+      "uuid": "0000003E-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "cul_hm_rain",
+        },
+        {
+          "name": "Leak Detected",
+          "props": {
+            "format": "uint8",
+            "maxValue": 1,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+            ],
+          },
+          "uuid": "00000070-0000-1000-8000-0026BB765291",
+          "value": 1,
+        },
+        {
+          "name": "Status Low Battery",
+          "props": {
+            "format": "uint8",
+            "maxValue": 1,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+            ],
+          },
+          "uuid": "00000079-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+      ],
+      "linked": [],
+      "name": "cul_hm_rain",
+      "type": "LeakSensor",
+      "uuid": "00000083-0000-1000-8000-0026BB765291",
+    },
+  ],
+  "subscriptions": {
+    "cul_hm_rain-battery": 1,
+    "cul_hm_rain-state": 1,
+  },
+}
+`;
+
+exports[`sensor/cul_hm-rain > is detected 1`] = `
+{
+  "alias": "cul_hm_rain",
+  "category": undefined,
+  "device": "cul_hm_rain",
+  "fuuid": "879d67a8-f33f-c3d3-e8bf-a9a358d9bf15",
+  "homekit_uuid": "b71ac922-d6d6-4b2d-8833-1e032027ff91",
+  "log": [
+    "log cul_hm_rain is leak",
+  ],
+  "mappings": {
+    "LeakDetected": {
+      "cached": 1,
+      "characteristic": "class LeakDetected",
+      "characteristic_type": "LeakDetected",
+      "device": "cul_hm_rain",
+      "homekit2name": {
+        "0": "LEAK_NOT_DETECTED",
+        "1": "LEAK_DETECTED",
+      },
+      "informId": "cul_hm_rain-state",
+      "last_update": 1786881600,
+      "reading": "state",
+      "value2homekit": {},
+      "value2homekit_re": [
+        {
+          "re": "^(wet|damp|rain|alarm|on|1|[Tt]rue|TRUE)\\b",
+          "to": 1,
+        },
+        {
+          "re": ".*",
+          "to": 0,
+        },
+      ],
+      "values": [
+        "/^(wet|damp|rain|alarm|on|1|[Tt]rue|TRUE)\\b/:LEAK_DETECTED",
+        "/.*/:LEAK_NOT_DETECTED",
+      ],
+    },
+    "StatusLowBattery": {
+      "cached": 0,
+      "characteristic": "class StatusLowBattery",
+      "characteristic_type": "StatusLowBattery",
+      "device": "cul_hm_rain",
+      "homekit2name": {
+        "0": "BATTERY_LEVEL_NORMAL",
+        "1": "BATTERY_LEVEL_LOW",
+      },
+      "informId": "cul_hm_rain-battery",
+      "last_update": 1786881600,
+      "reading": "battery",
+      "value2homekit": {
+        "ok": 0,
+      },
+      "value2homekit_re": [
+        {
+          "re": ".*",
+          "to": 1,
+        },
+      ],
+      "values": [
+        "ok:BATTERY_LEVEL_NORMAL",
+        "/.*/:BATTERY_LEVEL_LOW",
+      ],
+    },
+  },
+  "model": "HM-SEN-RD-O",
+  "name": "cul-hm-rain",
+  "published": true,
+  "room": undefined,
+  "sent": [],
+  "serial": "CUL_HM.1A2B3F01",
+  "service_name": "leak",
+  "siriName": "cul_hm_rain",
+  "type": "CUL_HM",
+  "uuid_base": "CUL_HM.1A2B3F01",
+}
+`;
+
+exports[`sensor/cul_hm-rain > sends commands 1`] = `
+{
+  "LeakDetected": [
+    "(nothing) <- 1",
+  ],
+  "StatusLowBattery": [
+    "(nothing) <- 1",
+  ],
+}
+`;
+
+exports[`sensor/cul_hm-rain > updates characteristics 1`] = `
+{
+  "cul_hm_rain-battery": [
+    "Status Low Battery=1 <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
+  ],
+  "cul_hm_rain-state": [
+    "Leak Detected=1 <- "on" "1"",
+    "Leak Detected=0 <- "off" "0" "50" "100" "21.5" "closed" "open" "ff8000" """,
+  ],
+}
+`;
+
 exports[`sensor/cul_hm-smoke > converts readings 1`] = `
 {
   "SmokeDetected": [
@@ -56088,7 +60607,7 @@ exports[`sensor/cul_hm-water > is detected 1`] = `
       "value2homekit": {},
       "value2homekit_re": [
         {
-          "re": "^(wet|damp|alarm|on|1|[Tt]rue|TRUE)\\b",
+          "re": "^(wet|damp|rain|alarm|on|1|[Tt]rue|TRUE)\\b",
           "to": 1,
         },
         {
@@ -56097,7 +60616,7 @@ exports[`sensor/cul_hm-water > is detected 1`] = `
         },
       ],
       "values": [
-        "/^(wet|damp|alarm|on|1|[Tt]rue|TRUE)\\b/:LEAK_DETECTED",
+        "/^(wet|damp|rain|alarm|on|1|[Tt]rue|TRUE)\\b/:LEAK_DETECTED",
         "/.*/:LEAK_NOT_DETECTED",
       ],
     },
@@ -59265,7 +63784,7 @@ exports[`sensor/hue-water > is detected 1`] = `
       "value2homekit": {},
       "value2homekit_re": [
         {
-          "re": "^(wet|damp|alarm|on|1|[Tt]rue|TRUE)\\b",
+          "re": "^(wet|damp|rain|alarm|on|1|[Tt]rue|TRUE)\\b",
           "to": 1,
         },
         {
@@ -59274,7 +63793,7 @@ exports[`sensor/hue-water > is detected 1`] = `
         },
       ],
       "values": [
-        "/^(wet|damp|alarm|on|1|[Tt]rue|TRUE)\\b/:LEAK_DETECTED",
+        "/^(wet|damp|rain|alarm|on|1|[Tt]rue|TRUE)\\b/:LEAK_DETECTED",
         "/.*/:LEAK_NOT_DETECTED",
       ],
     },
@@ -61093,7 +65612,7 @@ exports[`sensor/mqtt2-zigbee-leak > is detected 1`] = `
       "value2homekit": {},
       "value2homekit_re": [
         {
-          "re": "^(wet|damp|alarm|on|1|[Tt]rue|TRUE)\\b",
+          "re": "^(wet|damp|rain|alarm|on|1|[Tt]rue|TRUE)\\b",
           "to": 1,
         },
         {
@@ -61102,7 +65621,7 @@ exports[`sensor/mqtt2-zigbee-leak > is detected 1`] = `
         },
       ],
       "values": [
-        "/^(wet|damp|alarm|on|1|[Tt]rue|TRUE)\\b/:LEAK_DETECTED",
+        "/^(wet|damp|rain|alarm|on|1|[Tt]rue|TRUE)\\b/:LEAK_DETECTED",
         "/.*/:LEAK_NOT_DETECTED",
       ],
     },
@@ -66609,6 +71128,40 @@ exports[`switch/shelly-two-relays > converts readings 1`] = `
     "0.35 <- "0.35"",
     "0.4573 <- "0.4573,0.41"",
   ],
+  "E863F10D-079E-48FF-8F27-9C2605A29F52[0]": [
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "0 <- "0" "000000"",
+    "1 <- "1"",
+    "2 <- "2"",
+    "3 <- "3"",
+    "20 <- "20"",
+    "50 <- "50"",
+    "99 <- "99"",
+    "100 <- "100"",
+    "254 <- "254"",
+    "1500 <- "1500"",
+    "21.5 <- "21.5"",
+    "-5 <- "-5"",
+    "0.35 <- "0.35"",
+    "0.4573 <- "0.4573,0.41"",
+  ],
+  "E863F10D-079E-48FF-8F27-9C2605A29F52[1]": [
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "0 <- "0" "000000"",
+    "1 <- "1"",
+    "2 <- "2"",
+    "3 <- "3"",
+    "20 <- "20"",
+    "50 <- "50"",
+    "99 <- "99"",
+    "100 <- "100"",
+    "254 <- "254"",
+    "1500 <- "1500"",
+    "21.5 <- "21.5"",
+    "-5 <- "-5"",
+    "0.35 <- "0.35"",
+    "0.4573 <- "0.4573,0.41"",
+  ],
   "On[0]": [
     "true <- "on" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
     "false <- "off"",
@@ -66739,6 +71292,18 @@ exports[`switch/shelly-two-relays > gets its services 1`] = `
           "uuid": "E863F10A-079E-48FF-8F27-9C2605A29F52",
           "value": 231.4,
         },
+        {
+          "name": "Power",
+          "props": {
+            "format": "float",
+            "perms": [
+              "pr",
+              "ev",
+            ],
+          },
+          "uuid": "E863F10D-079E-48FF-8F27-9C2605A29F52",
+          "value": 12.4,
+        },
       ],
       "linked": [],
       "name": "shelly_two_relays",
@@ -66772,6 +71337,18 @@ exports[`switch/shelly-two-relays > gets its services 1`] = `
           "uuid": "00000025-0000-1000-8000-0026BB765291",
           "value": false,
         },
+        {
+          "name": "Power",
+          "props": {
+            "format": "float",
+            "perms": [
+              "pr",
+              "ev",
+            ],
+          },
+          "uuid": "E863F10D-079E-48FF-8F27-9C2605A29F52",
+          "value": 0,
+        },
       ],
       "linked": [],
       "name": "relay 1 - shelly_two_relays",
@@ -66781,6 +71358,8 @@ exports[`switch/shelly-two-relays > gets its services 1`] = `
     },
   ],
   "subscriptions": {
+    "shelly_two_relays-power_0": 1,
+    "shelly_two_relays-power_1": 1,
     "shelly_two_relays-relay_0": 1,
     "shelly_two_relays-relay_1": 1,
     "shelly_two_relays-voltage": 1,
@@ -66812,6 +71391,34 @@ exports[`switch/shelly-two-relays > is detected 1`] = `
       "reading": "voltage",
       "subtype": "relay 0",
     },
+    "E863F10D-079E-48FF-8F27-9C2605A29F52": [
+      {
+        "cached": 12.4,
+        "characteristic": undefined,
+        "characteristic_type": "E863F10D-079E-48FF-8F27-9C2605A29F52",
+        "device": "shelly_two_relays",
+        "factor": 1,
+        "format": "FLOAT",
+        "informId": "shelly_two_relays-power_0",
+        "last_update": 1786881600,
+        "name": "Power",
+        "reading": "power_0",
+        "subtype": "relay 0",
+      },
+      {
+        "cached": 0,
+        "characteristic": undefined,
+        "characteristic_type": "E863F10D-079E-48FF-8F27-9C2605A29F52",
+        "device": "shelly_two_relays",
+        "factor": 1,
+        "format": "FLOAT",
+        "informId": "shelly_two_relays-power_1",
+        "last_update": 1786881600,
+        "name": "Power",
+        "reading": "power_1",
+        "subtype": "relay 1",
+      },
+    ],
     "On": [
       {
         "cached": true,
@@ -66859,6 +71466,12 @@ exports[`switch/shelly-two-relays > sends commands 1`] = `
   "E863F10A-079E-48FF-8F27-9C2605A29F52": [
     "(nothing) <- 1",
   ],
+  "E863F10D-079E-48FF-8F27-9C2605A29F52[0]": [
+    "(nothing) <- 1",
+  ],
+  "E863F10D-079E-48FF-8F27-9C2605A29F52[1]": [
+    "(nothing) <- 1",
+  ],
   "On[0]": [
     "set shelly_two_relays on 0 <- true 1",
     "set shelly_two_relays off 0 <- false 0",
@@ -66874,6 +71487,21 @@ exports[`switch/shelly-two-relays > sends commands 1`] = `
 
 exports[`switch/shelly-two-relays > updates characteristics 1`] = `
 {
+  "shelly_two_relays-power_0": [
+    "Power=12.4 <- "on" "off"",
+    "Power=0 <- "0"",
+    "Power=1 <- "1"",
+    "Power=50 <- "50"",
+    "Power=100 <- "100"",
+    "Power=21.5 <- "21.5" "closed" "open" "ff8000" """,
+  ],
+  "shelly_two_relays-power_1": [
+    "Power=0 <- "on" "off" "0"",
+    "Power=1 <- "1"",
+    "Power=50 <- "50"",
+    "Power=100 <- "100"",
+    "Power=21.5 <- "21.5" "closed" "open" "ff8000" """,
+  ],
   "shelly_two_relays-relay_0": [
     "On=true <- "on" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
     "On=false <- "off"",
@@ -69853,6 +74481,626 @@ exports[`thermostat/cul_hm-tc > updates characteristics 1`] = `
 }
 `;
 
+exports[`thermostat/deconz-trv > converts readings 1`] = `
+{
+  "BatteryLevel": [
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "0 <- "0" "0.35" "000000" "0.4573,0.41"",
+    "1 <- "1"",
+    "2 <- "2"",
+    "3 <- "3"",
+    "20 <- "20"",
+    "50 <- "50"",
+    "99 <- "99"",
+    "100 <- "100"",
+    "254 <- "254"",
+    "1500 <- "1500"",
+    "22 <- "21.5"",
+    "-5 <- "-5"",
+  ],
+  "CurrentHeatingCoolingState": [
+    "1 <- "on" "off" "ON" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "0.4573,0.41" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "0 <- "0" "000000"",
+  ],
+  "CurrentTemperature": [
+    "31 <- "on" "ON"",
+    "4 <- "off"",
+    "0 <- "0" "000000"",
+    "1 <- "1"",
+    "2 <- "2"",
+    "3 <- "3"",
+    "20 <- "20"",
+    "50 <- "50"",
+    "99 <- "99"",
+    "100 <- "100"",
+    "254 <- "254"",
+    "1500 <- "1500"",
+    "21.5 <- "21.5"",
+    "-5 <- "-5"",
+    "0.35 <- "0.35"",
+    "undefined <- "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "0.4573 <- "0.4573,0.41"",
+  ],
+  "E863F12E-079E-48FF-8F27-9C2605A29F52": [
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "0 <- "0" "-5" "0.35" "000000" "0.4573,0.41"",
+    "1 <- "1"",
+    "2 <- "2"",
+    "3 <- "3"",
+    "20 <- "20"",
+    "50 <- "50"",
+    "99 <- "99"",
+    "100 <- "100" "254" "1500"",
+    "22 <- "21.5"",
+  ],
+  "Reachable": [
+    "true <- "on" "ON" "1" "true"",
+    "false <- "off" "0" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "set-on" "set_off" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+  ],
+  "StatusLowBattery": [
+    "1 <- "on" "off" "ON" "0" "1" "2" "3" "20" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "0 <- "50" "99" "100" "254" "1500" "21.5"",
+    "undefined <- "set-on" "set_off"",
+  ],
+  "TargetHeatingCoolingState": [
+    "1 <- "on" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
+    "0 <- "off"",
+    "undefined <- "set-on" "set_off" """,
+    "3 <- "auto"",
+  ],
+  "TargetTemperature": [
+    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
+    "5 <- "0" "1" "2" "3" "-5" "0.35" "000000" "0.4573,0.41"",
+    "20 <- "20"",
+    "30 <- "50" "99" "100" "254" "1500"",
+    "21.5 <- "21.5"",
+  ],
+}
+`;
+
+exports[`thermostat/deconz-trv > gets its services 1`] = `
+{
+  "displayName": "1211c0d8-f33f-43a7-10ed-27d79fc3f2f4",
+  "log": [],
+  "services": [
+    {
+      "characteristics": [
+        {
+          "name": "Identify",
+          "props": {
+            "format": "bool",
+            "perms": [
+              "pw",
+            ],
+          },
+          "uuid": "00000014-0000-1000-8000-0026BB765291",
+          "value": false,
+        },
+        {
+          "name": "Manufacturer",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000020-0000-1000-8000-0026BB765291",
+          "value": "FHEM:HUEDevice",
+        },
+        {
+          "name": "Model",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000021-0000-1000-8000-0026BB765291",
+          "value": "FHEM:SPZB0001",
+        },
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "Unnamed Service",
+        },
+        {
+          "name": "Serial Number",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000030-0000-1000-8000-0026BB765291",
+          "value": "1211c0d8-f33f-43a7-10ed-27d79fc3f2f4",
+        },
+        {
+          "name": "Firmware Revision",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000052-0000-1000-8000-0026BB765291",
+          "value": "0.0.0",
+        },
+      ],
+      "linked": [],
+      "name": "",
+      "type": "AccessoryInformation",
+      "uuid": "0000003E-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "deconz_trv",
+        },
+        {
+          "name": "Current Heating Cooling State",
+          "props": {
+            "format": "uint8",
+            "maxValue": 2,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+              2,
+            ],
+          },
+          "uuid": "0000000F-0000-1000-8000-0026BB765291",
+          "value": 1,
+        },
+        {
+          "name": "Target Heating Cooling State",
+          "props": {
+            "format": "uint8",
+            "maxValue": 3,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+              "pw",
+            ],
+            "validValues": [
+              0,
+              1,
+              3,
+            ],
+          },
+          "uuid": "00000033-0000-1000-8000-0026BB765291",
+          "value": 3,
+        },
+        {
+          "name": "Current Temperature",
+          "props": {
+            "format": "float",
+            "maxValue": 100,
+            "minStep": 0.1,
+            "minValue": -270,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "unit": "celsius",
+          },
+          "uuid": "00000011-0000-1000-8000-0026BB765291",
+          "value": 20.400000000000034,
+        },
+        {
+          "name": "Target Temperature",
+          "props": {
+            "format": "float",
+            "maxValue": 30,
+            "minStep": 0.5,
+            "minValue": 5,
+            "perms": [
+              "ev",
+              "pr",
+              "pw",
+            ],
+            "unit": "celsius",
+          },
+          "uuid": "00000035-0000-1000-8000-0026BB765291",
+          "value": 21,
+        },
+        {
+          "name": "Temperature Display Units",
+          "props": {
+            "format": "uint8",
+            "maxValue": 1,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+              "pw",
+            ],
+            "validValues": [
+              0,
+              1,
+            ],
+          },
+          "uuid": "00000036-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+        {
+          "name": "Actuation",
+          "props": {
+            "format": "uint8",
+            "maxValue": 100,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "pr",
+              "ev",
+            ],
+            "unit": "percentage",
+          },
+          "uuid": "E863F12E-079E-48FF-8F27-9C2605A29F52",
+          "value": 35,
+        },
+      ],
+      "linked": [],
+      "name": "deconz_trv",
+      "type": "Thermostat",
+      "uuid": "0000004A-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "deconz_trv",
+        },
+        {
+          "name": "Status Low Battery",
+          "props": {
+            "format": "uint8",
+            "maxValue": 1,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+            ],
+          },
+          "uuid": "00000079-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+        {
+          "name": "Battery Level",
+          "props": {
+            "format": "uint8",
+            "maxValue": 100,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "unit": "percentage",
+          },
+          "uuid": "00000068-0000-1000-8000-0026BB765291",
+          "value": 80,
+        },
+      ],
+      "linked": [],
+      "name": "deconz_trv",
+      "subtype": "",
+      "type": "Battery",
+      "uuid": "00000096-0000-1000-8000-0026BB765291",
+    },
+  ],
+  "subscriptions": {
+    "deconz_trv-battery": 2,
+    "deconz_trv-heatsetpoint": 1,
+    "deconz_trv-mode": 1,
+    "deconz_trv-reachable": 1,
+    "deconz_trv-temperature": 1,
+    "deconz_trv-valve": 2,
+  },
+}
+`;
+
+exports[`thermostat/deconz-trv > is detected 1`] = `
+{
+  "alias": "deconz_trv",
+  "category": undefined,
+  "device": "deconz_trv",
+  "fuuid": "1211c0d8-f33f-43a7-10ed-27d79fc3f2f4",
+  "homekit_uuid": "e976f57b-fa64-4c06-8e92-8192455364a8",
+  "log": [
+    "log deconz_trv is thermostat",
+  ],
+  "mappings": {
+    "BatteryLevel": {
+      "cached": 80,
+      "characteristic": "class BatteryLevel",
+      "characteristic_type": "BatteryLevel",
+      "device": "deconz_trv",
+      "informId": "deconz_trv-battery",
+      "last_update": 1786881600,
+      "reading": "battery",
+    },
+    "CurrentHeatingCoolingState": {
+      "cached": 1,
+      "characteristic": "class CurrentHeatingCoolingState",
+      "characteristic_type": "CurrentHeatingCoolingState",
+      "default": 1,
+      "device": "deconz_trv",
+      "homekit2name": {
+        "0": "OFF",
+        "1": "HEAT",
+      },
+      "informId": "deconz_trv-valve",
+      "last_update": 1786881600,
+      "reading": "valve",
+      "value2homekit": {},
+      "value2homekit_re": [
+        {
+          "re": "^0+(\\.0+)?( |%|$)",
+          "to": 0,
+        },
+        {
+          "re": ".*",
+          "to": 1,
+        },
+      ],
+      "values": [
+        "/^0+(\\.0+)?( |%|$)/:OFF",
+        "/.*/:HEAT",
+      ],
+    },
+    "CurrentTemperature": {
+      "cached": 20.4,
+      "characteristic": "class CurrentTemperature",
+      "characteristic_type": "CurrentTemperature",
+      "device": "deconz_trv",
+      "informId": "deconz_trv-temperature",
+      "last_update": 1786881600,
+      "minValue": -270,
+      "reading": "temperature",
+    },
+    "E863F12E-079E-48FF-8F27-9C2605A29F52": {
+      "cached": 35,
+      "characteristic": undefined,
+      "characteristic_type": "E863F12E-079E-48FF-8F27-9C2605A29F52",
+      "device": "deconz_trv",
+      "format": "UINT8",
+      "informId": "deconz_trv-valve",
+      "last_update": 1786881600,
+      "maxValue": 100,
+      "minStep": 1,
+      "minValue": 0,
+      "name": "Actuation",
+      "reading": "valve",
+      "unit": "PERCENTAGE",
+    },
+    "Reachable": {
+      "characteristic": undefined,
+      "characteristic_type": "Reachable",
+      "device": "deconz_trv",
+      "informId": "deconz_trv-reachable",
+      "last_update": 1786881600,
+      "reading": "reachable",
+    },
+    "StatusLowBattery": {
+      "cached": 0,
+      "characteristic": "class StatusLowBattery",
+      "characteristic_type": "StatusLowBattery",
+      "device": "deconz_trv",
+      "homekit2name": {
+        "0": "BATTERY_LEVEL_NORMAL",
+        "1": "BATTERY_LEVEL_LOW",
+      },
+      "informId": "deconz_trv-battery",
+      "last_update": 1786881600,
+      "reading": "battery",
+      "threshold": 20,
+      "value2homekit": {
+        "0": 1,
+        "1": 0,
+      },
+      "value2homekit_re": [],
+      "values": [
+        "0:BATTERY_LEVEL_LOW",
+        "1:BATTERY_LEVEL_NORMAL",
+      ],
+    },
+    "TargetHeatingCoolingState": {
+      "cached": 3,
+      "characteristic": "class TargetHeatingCoolingState",
+      "characteristic_type": "TargetHeatingCoolingState",
+      "cmds": [
+        "OFF:mode off",
+        "HEAT:mode heat",
+        "AUTO:mode auto",
+      ],
+      "device": "deconz_trv",
+      "homekit2cmd": {
+        "0": "mode off",
+        "1": "mode heat",
+        "3": "mode auto",
+      },
+      "homekit2cmd_re": [],
+      "homekit2name": {
+        "0": "OFF",
+        "1": "HEAT",
+        "3": "AUTO",
+      },
+      "informId": "deconz_trv-mode",
+      "last_update": 1786881600,
+      "reading": "mode",
+      "valid": [
+        0,
+        1,
+        3,
+      ],
+      "value2homekit": {
+        "auto": 3,
+        "heat": 1,
+        "off": 0,
+      },
+      "value2homekit_re": [
+        {
+          "re": ".*",
+          "to": 1,
+        },
+      ],
+      "values": [
+        "off:OFF",
+        "heat:HEAT",
+        "auto:AUTO",
+        "/.*/:HEAT",
+      ],
+    },
+    "TargetTemperature": {
+      "cached": 21,
+      "characteristic": "class TargetTemperature",
+      "characteristic_type": "TargetTemperature",
+      "cmd": "heatsetpoint",
+      "delay": true,
+      "device": "deconz_trv",
+      "informId": "deconz_trv-heatsetpoint",
+      "last_update": 1786881600,
+      "maxValue": 30,
+      "minStep": 0.5,
+      "minValue": 5,
+      "reading": "heatsetpoint",
+    },
+  },
+  "model": "SPZB0001",
+  "name": "deconz-trv",
+  "published": true,
+  "room": undefined,
+  "sent": [],
+  "serial": "1211c0d8-f33f-43a7-10ed-27d79fc3f2f4",
+  "service_name": "thermostat",
+  "siriName": "deconz_trv",
+  "type": "HUEDevice",
+  "uuid_base": "1211c0d8-f33f-43a7-10ed-27d79fc3f2f4",
+}
+`;
+
+exports[`thermostat/deconz-trv > sends commands 1`] = `
+{
+  "BatteryLevel": [
+    "(nothing) <- 1",
+  ],
+  "CurrentHeatingCoolingState": [
+    "(nothing) <- 1",
+  ],
+  "CurrentTemperature": [
+    "(nothing) <- 1",
+  ],
+  "E863F12E-079E-48FF-8F27-9C2605A29F52": [
+    "(nothing) <- 1",
+  ],
+  "Reachable": [
+    "(nothing) <- 1",
+  ],
+  "StatusLowBattery": [
+    "(nothing) <- 1",
+  ],
+  "TargetHeatingCoolingState": [
+    "(nothing) <- true false 2 10 50 100 21.5 -90 90 359",
+    "set deconz_trv mode off <- 0",
+    "set deconz_trv mode heat <- 1",
+    "set deconz_trv mode auto <- 3",
+  ],
+  "TargetTemperature": [
+    "set deconz_trv heatsetpoint true <- true",
+    "set deconz_trv heatsetpoint false <- false",
+    "set deconz_trv heatsetpoint 0 <- 0",
+    "set deconz_trv heatsetpoint 1 <- 1",
+    "set deconz_trv heatsetpoint 2 <- 2",
+    "set deconz_trv heatsetpoint 3 <- 3",
+    "set deconz_trv heatsetpoint 10 <- 10",
+    "set deconz_trv heatsetpoint 50 <- 50",
+    "set deconz_trv heatsetpoint 100 <- 100",
+    "set deconz_trv heatsetpoint 21.5 <- 21.5",
+    "set deconz_trv heatsetpoint -90 <- -90",
+    "set deconz_trv heatsetpoint 90 <- 90",
+    "set deconz_trv heatsetpoint 359 <- 359",
+  ],
+}
+`;
+
+exports[`thermostat/deconz-trv > updates characteristics 1`] = `
+{
+  "deconz_trv-battery": [
+    "Battery Level=80 Status Low Battery=1 <- "on" "off"",
+    "Battery Level=0 Status Low Battery=1 <- "0"",
+    "Battery Level=1 Status Low Battery=1 <- "1"",
+    "Battery Level=50 Status Low Battery=0 <- "50"",
+    "Battery Level=100 Status Low Battery=0 <- "100"",
+    "Battery Level=22 Status Low Battery=0 <- "21.5"",
+    "Battery Level=22 Status Low Battery=1 <- "closed" "open" "ff8000" """,
+  ],
+  "deconz_trv-heatsetpoint": [
+    "Target Temperature=21 <- "on" "off"",
+    "Target Temperature=5 <- "0" "1"",
+    "Target Temperature=30 <- "50" "100"",
+    "Target Temperature=21.5 <- "21.5" "closed" "open" "ff8000" """,
+  ],
+  "deconz_trv-mode": [
+    "Target Heating Cooling State=1 <- "on" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
+    "Target Heating Cooling State=0 <- "off"",
+  ],
+  "deconz_trv-reachable": [
+    "-=undefined <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
+  ],
+  "deconz_trv-temperature": [
+    "Current Temperature=31 <- "on"",
+    "Current Temperature=4 <- "off"",
+    "Current Temperature=0 <- "0"",
+    "Current Temperature=1 <- "1"",
+    "Current Temperature=50 <- "50"",
+    "Current Temperature=100 <- "100"",
+    "Current Temperature=21.5 <- "21.5" "closed" "open" "ff8000" """,
+  ],
+  "deconz_trv-valve": [
+    "Actuation=35 Current Heating Cooling State=1 <- "on" "off"",
+    "Actuation=0 Current Heating Cooling State=0 <- "0"",
+    "Actuation=1 Current Heating Cooling State=1 <- "1"",
+    "Actuation=50 Current Heating Cooling State=1 <- "50"",
+    "Actuation=100 Current Heating Cooling State=1 <- "100"",
+    "Actuation=22 Current Heating Cooling State=1 <- "21.5" "closed" "open" "ff8000" """,
+  ],
+}
+`;
+
 exports[`thermostat/generic-without-set > converts readings 1`] = `
 {
   "CurrentHeatingCoolingState": [
@@ -70294,50 +75542,9 @@ exports[`thermostat/max-heating > converts readings 1`] = `
     "undefined <- "set-on" "set_off" """,
   ],
   "TargetHeatingCoolingState": [
-    ""on" <- "on"",
-    ""off" <- "off"",
-    ""ON" <- "ON"",
-    ""0" <- "0"",
-    ""1" <- "1"",
-    ""2" <- "2"",
-    ""3" <- "3"",
-    ""20" <- "20"",
-    ""50" <- "50"",
-    ""99" <- "99"",
-    ""100" <- "100"",
-    ""254" <- "254"",
-    ""1500" <- "1500"",
-    ""21.5" <- "21.5"",
-    ""-5" <- "-5"",
-    ""0.35" <- "0.35"",
-    ""dim 50" <- "dim 50"",
-    ""dim50%" <- "dim50%"",
-    ""closed" <- "closed"",
-    ""open" <- "open"",
-    ""Closed" <- "Closed"",
-    ""present" <- "present"",
-    ""absent" <- "absent"",
-    ""locked" <- "locked"",
-    ""ok" <- "ok"",
-    ""low" <- "low"",
-    ""A0" <- "A0"",
-    ""000000" <- "000000"",
-    ""ff8000" <- "ff8000"",
-    ""0.4573,0.41" <- "0.4573,0.41"",
-    ""set-on" <- "set-on"",
-    ""set_off" <- "set_off"",
-    ""true" <- "true"",
-    ""false" <- "false"",
-    ""PLAYING" <- "PLAYING"",
-    ""opening" <- "opening"",
-    ""up:on" <- "up:on"",
-    ""auto" <- "auto"",
-    ""manual" <- "manual"",
-    ""home" <- "home"",
-    ""TV" <- "TV"",
-    ""short" <- "short"",
-    ""motion 7 T: 21.5" <- "motion 7 T: 21.5"",
-    """ <- """,
+    "1 <- "on" "off" "ON" "0" "1" "2" "3" "20" "50" "99" "100" "254" "1500" "21.5" "-5" "0.35" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "000000" "ff8000" "0.4573,0.41" "true" "false" "PLAYING" "opening" "up:on" "manual" "home" "TV" "short" "motion 7 T: 21.5"",
+    "undefined <- "set-on" "set_off" """,
+    "3 <- "auto"",
   ],
   "TargetTemperature": [
     "30 <- "on" "ON" "50" "99" "100" "254" "1500"",
@@ -70471,13 +75678,15 @@ exports[`thermostat/max-heating > gets its services 1`] = `
             "perms": [
               "ev",
               "pr",
+              "pw",
             ],
             "validValues": [
               1,
+              3,
             ],
           },
           "uuid": "00000033-0000-1000-8000-0026BB765291",
-          "value": 1,
+          "value": 3,
         },
         {
           "name": "Current Temperature",
@@ -70597,6 +75806,7 @@ exports[`thermostat/max-heating > gets its services 1`] = `
   "subscriptions": {
     "max_heating-battery": 1,
     "max_heating-desiredTemperature": 1,
+    "max_heating-mode": 1,
     "max_heating-temperature": 1,
     "max_heating-valveposition": 2,
   },
@@ -70695,16 +75905,42 @@ exports[`thermostat/max-heating > is detected 1`] = `
       ],
     },
     "TargetHeatingCoolingState": {
+      "cached": 3,
       "characteristic": "class TargetHeatingCoolingState",
       "characteristic_type": "TargetHeatingCoolingState",
-      "default": 1,
+      "cmds": [
+        "HEAT:mode manual",
+        "AUTO:desiredTemperature auto",
+      ],
       "device": "max_heating",
+      "homekit2cmd": {
+        "1": "mode manual",
+        "3": "desiredTemperature auto",
+      },
+      "homekit2cmd_re": [],
       "homekit2name": {
         "1": "HEAT",
+        "3": "AUTO",
       },
-      "readOnly": true,
+      "informId": "max_heating-mode",
+      "last_update": 1786881600,
+      "reading": "mode",
       "valid": [
         1,
+        3,
+      ],
+      "value2homekit": {
+        "auto": 3,
+      },
+      "value2homekit_re": [
+        {
+          "re": ".*",
+          "to": 1,
+        },
+      ],
+      "values": [
+        "auto:AUTO",
+        "/.*/:HEAT",
       ],
     },
     "TargetTemperature": {
@@ -70750,7 +75986,9 @@ exports[`thermostat/max-heating > sends commands 1`] = `
     "(nothing) <- 1",
   ],
   "TargetHeatingCoolingState": [
-    "(nothing) <- 1",
+    "(nothing) <- true false 0 2 10 50 100 21.5 -90 90 359",
+    "set max_heating mode manual <- 1",
+    "set max_heating desiredTemperature auto <- 3",
   ],
   "TargetTemperature": [
     "set max_heating desiredTemperature true <- true",
@@ -70779,6 +76017,9 @@ exports[`thermostat/max-heating > updates characteristics 1`] = `
     "Target Temperature=30 <- "on" "50" "100"",
     "Target Temperature=5 <- "off" "0" "1"",
     "Target Temperature=21.5 <- "21.5" "closed" "open" "ff8000" """,
+  ],
+  "max_heating-mode": [
+    "Target Heating Cooling State=1 <- "on" "off" "0" "1" "50" "100" "21.5" "closed" "open" "ff8000" """,
   ],
   "max_heating-temperature": [
     "Current Temperature=31 <- "on"",

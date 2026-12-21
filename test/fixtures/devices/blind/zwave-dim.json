@@ -1,0 +1,21 @@
+{
+  "Name": "zwave_dim",
+  "PossibleSets": "dim:slider,0,1,99 dimUpDown off:noArg on:noArg stop:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "zwave_dim",
+    "TYPE": "ZWave",
+    "FUUID": "ffebf934-f33f-35a3-d9f0-2c8c7e113c9d",
+    "STATE": "dim 25",
+    "DEF": "c1e2f3a4 22"
+  },
+  "Readings": {
+    "state": {
+      "Value": "dim 25",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "genericDeviceType": "blind"
+  }
+}

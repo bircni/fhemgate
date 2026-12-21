@@ -1,0 +1,26 @@
+{
+  "Name": "cul_hm_rain",
+  "PossibleSets": "getConfig:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "cul_hm_rain",
+    "TYPE": "CUL_HM",
+    "FUUID": "879d67a8-f33f-c3d3-e8bf-a9a358d9bf15",
+    "STATE": "rain",
+    "DEF": "1A2B3F01"
+  },
+  "Readings": {
+    "state": {
+      "Value": "rain",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "battery": {
+      "Value": "ok",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "model": "HM-SEN-RD-O",
+    "genericDeviceType": "leak"
+  }
+}

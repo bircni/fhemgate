@@ -109,8 +109,9 @@ The `eventMap` attribute of a device is honoured for entries that map to `on` or
 | --- | --- | --- |
 | the commands `stop`, `open` and `close` (or `closed`, or `opens` and `closes`), and `set pct` or `set position` | blind | Shelly, ROLLO, zigbee2mqtt, EnOcean and others |
 | type `DUOFERN`, `SOMFY` or `Siro` with `set position` | blind | SOMFY is set with `set pos` |
+| type `ZWave` with `set positionBlinds` and a `position` reading like `Blind 50 Slat 30`, as a Fibaro FGRM-222 or FGR-223 has with venetian blinds | blind with slats | set with `set positionBlinds` and `set positionSlat`. The slats are a horizontal tilt angle from -90 (0 %) to 90 (100 %). 100 % is sent as 99 |
 | type `tahoma` with `set dim` and a `ClosureState` reading | blind | position from `ClosureState`, set with `set dim` |
-| `genericDeviceType blind`, or attribute `subType` `blind` or `blindActuator` (HomeMatic), or internal `type` `blind` | blind | `position` and `set position` if the command exists, else `pct` and `set pct`. A device with neither is opened and closed: the lower half of the slider sends `close` (or `closed`, `closes`, `down`), the upper half `open` (or `opens`, `up`), unless it has a `homebridgeMapping`. A HMCCU blind keeps its position from [its datapoints](#homematic-ip-and-homematic-by-way-of-hmccu) |
+| `genericDeviceType blind`, or attribute `subType` `blind` or `blindActuator` (HomeMatic), or internal `type` `blind` | blind | `position` and `set position` if the command exists, else `pct` and `set pct`. A ZWave blind is read from `state` (`dim 50`) and set with `set dim`. A device with neither is opened and closed: the lower half of the slider sends `close` (or `closed`, `closes`, `down`), the upper half `open` (or `opens`, `up`), unless it has a `homebridgeMapping`. A HMCCU blind keeps its position from [its datapoints](#homematic-ip-and-homematic-by-way-of-hmccu) |
 | a blind with `set stop` | | can be stopped from HomeKit |
 | type `Shelly` with two blinds, `pct_0` and `pct_1` | two blinds | set with the number of the channel, `set pct 50 1` |
 | reading `motor`, `moving` or `direction` | | which way the blind is moving. For Shelly and ROLLO it is taken from a `state` of `drive-up` or `drive-down`. A blind or window without any of them stands still in HomeKit |
@@ -144,12 +145,26 @@ See [blinds in the troubleshooting](troubleshooting.md#blinds) for others that c
 
 A lock behind a CCU is recognised by [its role](#homematic-ip-and-homematic-by-way-of-hmccu).
 
+### Remote controls
+
+| Device has | Becomes | Details |
+| --- | --- | --- |
+| type `HUEDevice` with the internal `type` `ZLLSwitch`, `ZGPSwitch` or `ZHASwitch`, a remote or wall switch of a hue bridge or deCONZ | one programmable switch per button | short and long press from the number in `state`: `2002` is a short press of button 2, `2003` a long one. `ZHASwitch` also has the double press |
+
+- The Home app can start scenes and automations with each press. The press itself is still sent to
+  FHEM only, so a `notify` there goes on working.
+- A hue bridge says how many buttons a remote has. For deCONZ it is known for the common models of
+  Philips, IKEA, Aqara and others. Any other model gets one button; map the rest as shown in
+  [a remote control button](mapping.md#a-remote-control-button).
+- The cube of Aqara is not published by itself, as it has no buttons.
+
 ### Thermostats
 
 | Device has | Becomes | Details |
 | --- | --- | --- |
 | `set desired-temp` (HomeMatic, Comet DECT) | thermostat | target from `desired-temp`, or from `temperature` if that reading does not exist; valve from `actuator` or `ValvePosition`; with a `set mode` without a widget the modes off, heat and auto |
-| `set desiredTemperature` (MAX) | thermostat | target from `desiredTemperature`; valve from `valveposition` |
+| `set desiredTemperature` (MAX) | thermostat | target from `desiredTemperature`; valve from `valveposition`; the modes auto and heat from `mode`. Heat sends `mode manual`, which keeps the temperature, auto sends `desiredTemperature auto` |
+| type `HUEDevice` with `set heatsetpoint` (deCONZ) | thermostat | target from `heatsetpoint`, 5 to 30 degrees; valve from `valve`. The command [has to be added in FHEM](#a-thermostat-of-deconz) |
 | `set desired` (PID20) | thermostat | target from `desired`; current from `measured`; valve from `actuation` |
 | `genericDeviceType thermostat` or attribute `subType` `thermostat` | thermostat | needs one of the commands above, or a mapping for `TargetTemperature` |
 
@@ -167,6 +182,16 @@ A lock behind a CCU is recognised by [its role](#homematic-ip-and-homematic-by-w
 - A device that is a thermostat but has no command for the target temperature is reported with
   `is NOT a thermostat`. A command given in the `homebridgeMapping` attribute is taken as it is,
   also when the device does not list it, like a reading of the `readingList` of a dummy.
+
+#### A thermostat of deCONZ
+
+The HUEDevice module reads these thermostats, but has no command to set them until the attribute
+`configList` adds one. Without it the device is a thermometer. For the temperature and the modes:
+
+```
+attr <device> configList /heatsetpoint (.*)/:perl:{'{"heatsetpoint":'. $VALUE1 * 100 .'}'}\
+/mode (.*)/:auto,heat,off:{"mode":"$1"}
+```
 
 ### Sensors
 
@@ -188,6 +213,7 @@ A lock behind a CCU is recognised by [its role](#homematic-ip-and-homematic-by-w
 | type `HUEDevice`, a sensor of a hue bridge or deCONZ, by the end of its internal `type` | | `OpenClose` contact, `Presence` motion, `Water` leak, `Fire` smoke, `CarbonMonoxide` carbon monoxide |
 | type `EnOcean`, by its `subType` | | `contact` and `windowHandle` contact, `occupSensor` motion, `smokeDetector` and `FRW` smoke, `liquidLeakage` leak |
 | type `MQTT2_DEVICE` without `set on`, with a reading that is `true` or `false`, as zigbee2mqtt has them | | `contact` contact (`true` is closed), `occupancy` motion, `presence` occupancy, `water_leak` leak, `smoke` smoke, `carbon_monoxide` carbon monoxide |
+| `genericDeviceType leak` on a rain sensor, like the HomeMatic HM-SEN-RD-O | leak sensor | `rain` in `state` is a leak. HomeKit has no rain sensor, and announces a leak as an alarm, so this is not done by itself |
 | `genericDeviceType` `contact`, `motion`, `presence`, `smoke` or `leak`, or the service it stands for | that sensor | from the reading of that name, `occupancy` and `water_leak` as well, else from `state`: a contact from `open`, `closed`, `tilted`, `auf`, `zu`, `offen`, `geschlossen` or `gekippt`, the others from `on`, `1`, `true` or their own word. A contact with any other value is reported in the log with `not handled in values` |
 | type `PRESENCE` | occupancy sensor | `state` is `present` |
 | type `ROOMMATE` or `GUEST` | occupancy sensor | `presence` is `present` |
@@ -199,7 +225,7 @@ A lock behind a CCU is recognised by [its role](#homematic-ip-and-homematic-by-w
 | --- | --- |
 | reading `battery`, `batteryState` or `batteryPercent` | low battery, and the level if there is a number. See [battery](troubleshooting.md#the-battery-is-shown-as-low-although-it-is-fine). |
 | reading `volume` or `Volume` | a volume from 0 to 100 the Eve app shows, set with `set volume` or `set Volume` |
-| reading `power`, `energy`, `voltage`, `current` | the values the Eve app shows for a plug. `energy` in Wh is converted to kWh, also for a Shelly, which gives no unit. A `voltage` above 1000 is taken for the millivolt of a battery. |
+| reading `power`, `energy`, `voltage`, `current` | the values the Eve app shows for a plug. `energy` in Wh is converted to kWh, also for a Shelly, which gives no unit. A Shelly with several channels shows `power_0`, `energy_0` and so on with each of them. A `voltage` above 1000 is taken for the millivolt of a battery. |
 | reading `firmware` or `D-firmware` | the firmware revision, if the reading holds a version number |
 | reading `reachable` | while it is not `1`, `true`, `on` or `online`, reads from HomeKit are answered with an error and the accessory shows as not responding |
 
@@ -252,6 +278,11 @@ bare `current` with `ccureadingformat datapointlc`.
   from -90 (slats closed) to 90 (slats open). It is read from the state channel and set on the
   control channel (`cd=` in the definition of a HMCCUDEV, as HmIP-DRBLI4 has). Use
   `homebridgeMapping` for blinds with vertical slats.
+- A HmIP-RGBW is a dimmer until its `homebridgeMapping` asks for the colour. The first channel has
+  the datapoints `HUE` and `SATURATION` also when the device drives plain white lights, and nothing
+  FHEM shows tells which it is. Give the readings the names the device has them under:
+  `attr <device> homebridgeMapping Hue=HUE Saturation=SATURATION`. Both are set in one command,
+  `set <device> datapoint <ch>.HUE 120 <ch>.SATURATION 0.5`.
 - The type is taken from the channel roles in the internals `ccurolectrl` and `ccurolestate`
   (or the internal or attribute `ccurole`), then from `ccutype`, then from the datapoints that
   are there. Set `genericDeviceType` if the result is wrong.

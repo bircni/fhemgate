@@ -66,7 +66,8 @@ const leak: Detector = {
   type: 'leak',
   characteristic: 'LeakDetected',
   readings: ['water_leak', 'water', 'state'],
-  conversion: () => ({ values: [`/^(wet|damp|alarm|${yes})\\b/:LEAK_DETECTED`, '/.*/:LEAK_NOT_DETECTED'] }),
+  // a rain sensor is none by itself, as HomeKit would raise an alarm at every rain, but can be named one
+  conversion: () => ({ values: [`/^(wet|damp|rain|alarm|${yes})\\b/:LEAK_DETECTED`, '/.*/:LEAK_NOT_DETECTED'] }),
 };
 
 const carbonMonoxide: Detector = {

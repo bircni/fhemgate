@@ -1,0 +1,45 @@
+{
+  "Name": "hue_dimmer_switch",
+  "PossibleSets": "statusRequest:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "hue_dimmer_switch",
+    "TYPE": "HUEDevice",
+    "FUUID": "ac88886d-f33f-9170-8d6e-bd590ea42d2e",
+    "STATE": "1002",
+    "type": "ZLLSwitch",
+    "modelid": "RWL021",
+    "inputs": "4",
+    "DEF": "sensor 21 IODev=hue",
+    "ID": "S21"
+  },
+  "Readings": {
+    "state": {
+      "Value": "1002",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "input": {
+      "Value": "1",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "eventtype": {
+      "Value": "short_release",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "battery": {
+      "Value": "90",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "batteryPercent": {
+      "Value": "90",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "reachable": {
+      "Value": "1",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "model": "RWL021"
+  }
+}

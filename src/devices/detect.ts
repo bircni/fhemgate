@@ -5,10 +5,11 @@ import { markDetected } from '../mapping/origin.ts';
 import type { Mapping, Mappings } from '../mapping/types.ts';
 import type { PluginState } from '../state/pluginState.ts';
 import { doorState, garage, blind, hmSecWin, positionState, window } from './rules/blinds.ts';
+import { hueButtons } from './rules/buttons.ts';
 import { colorMode, colorTemperature, hue, milight, rgb, saturation, wifilight } from './rules/color.ts';
 import { detector, namedDetector } from './rules/detectors.ts';
 import { enoceanDimmer, fs20di, fs20Dimmer, homematicDimmer, hueBrightness, mqttBrightness, zwaveDimmer } from './rules/dimmers.ts';
-import { hmccuMappings, hmccuWeatherLight } from './rules/hmccu.ts';
+import { hmccuColour, hmccuMappings, hmccuWeatherLight } from './rules/hmccu.ts';
 import { hmSecKey, lock } from './rules/locks.ts';
 import { harmony, lightScene, sonos, volume } from './rules/media.ts';
 import { current, energy, power, voltage } from './rules/power.ts';
@@ -30,6 +31,7 @@ import {
 import { shelly, shellyMeter } from './rules/shelly.ts';
 import { onOff, setList } from './rules/switches.ts';
 import {
+  deconzSetpoint,
   desiredTemp,
   heatingStateDefault,
   maxDesiredTemperature,
@@ -98,6 +100,7 @@ const rules: Rule[] = [
 
   // before the readings that are measured beside it: a motion detector also tells the brightness
   detector,
+  hueButtons,
 
   volume,
   voltage,
@@ -130,7 +133,7 @@ const rules: Rule[] = [
   ),
   namedDetector,
 
-  firstOf(desiredTemp, maxDesiredTemperature, pid20Desired),
+  firstOf(desiredTemp, maxDesiredTemperature, pid20Desired, deconzSetpoint),
   thermostatMode,
 
   firstOf(sonos, harmony, lightScene, onOff, setList),
@@ -144,6 +147,7 @@ const rules: Rule[] = [
   heatingStateDefault,
 
   hmccuWeatherLight,
+  hmccuColour,
 ];
 
 /**

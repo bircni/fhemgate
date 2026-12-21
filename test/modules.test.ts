@@ -2,7 +2,7 @@
 // words, directions and units each module has of its own
 import { describe, expect, it } from 'vitest';
 import { device, fixtureDevice, hmccuDevice, type DeviceOptions } from './support/devices.ts';
-import { createWorld, customUUIDs } from './support/subject.ts';
+import { createWorld, customUUIDs, hap } from './support/subject.ts';
 import type { FhemDevice, Mapping } from './support/types.ts';
 
 /** the accessory of the device, with what it shows and what it sends by the name of the characteristic */
@@ -92,6 +92,34 @@ describe('a Shelly', () => {
     expect(energy('1.25 kWh')).toBe(1.25);
   });
 
+  it('with several channels shows what each of them measures with it, and its voltage with the first', () => {
+    const relays = fixture('switch/shelly-two-relays', (s) => {
+      s.Readings.energy_0 = { Value: '1250' };
+      s.Readings.energy_1 = { Value: '0.5 kWh' };
+    });
+    const { Power, Energy, Voltage } = customUUIDs;
+    const measured = new Set<string>([Power, Energy, Voltage]);
+
+    expect([relays.shows(Power, undefined, 0), relays.shows(Power, undefined, 1)]).toEqual([12.4, 0]);
+    expect([relays.shows(Energy, undefined, 0), relays.shows(Energy, undefined, 1)]).toEqual([1.25, 0.5]);
+    expect(
+      relays.accessory
+        .getServices()
+        .slice(1)
+        .map((service) => service.characteristics.map((characteristic) => characteristic.UUID).filter((uuid) => measured.has(uuid)).length),
+    ).toEqual([3, 2]);
+  });
+
+  it('with two blinds shows the power of each with it', () => {
+    const blinds = fixture('blind/shelly-two-rollers', (s) => {
+      s.Readings.power_0 = { Value: '0' };
+      s.Readings.power_1 = { Value: '87.5' };
+    });
+
+    expect(blinds.mapping(customUUIDs.Power, 1)).toMatchObject({ reading: 'power_1', subtype: 'blind 1' });
+    expect(blinds.accessory.getServices()).toHaveLength(3);
+  });
+
   it('that drives a blind says so in its state', () => {
     const roller = fixture('blind/shelly-roller');
 
@@ -164,6 +192,52 @@ describe('the position of a blind', () => {
 
   it('is only looked for without a genericDeviceType that says something else', () => {
     expect(fixture('blind/mqtt2-zigbee-cover', (s) => (s.Attributes.genericDeviceType = 'switch')).type).toBe('switch');
+  });
+});
+
+describe('a ZWave blind', () => {
+  it('of Fibaro has its position and its slats in one reading, and a command for each', () => {
+    const blind = fixture('blind/zwave-fibaro-venetian');
+
+    expect(blind.type).toBe('blind');
+    expect([blind.shows('CurrentPosition'), blind.shows('CurrentHorizontalTiltAngle')]).toEqual([40, 90]);
+    expect(['Blind 0 Slat 0', 'Blind 99 Slat 50'].map((position) => blind.shows('TargetPosition', position))).toEqual([0, 100]);
+    expect(['Blind 0 Slat 0', 'Blind 99 Slat 50'].map((position) => blind.shows('TargetHorizontalTiltAngle', position))).toEqual([-90, 0]);
+    expect(blind.sends('TargetPosition', 100)).toBe('set zwave_fibaro_venetian positionBlinds 99');
+    expect([-90, 0, 90].map((angle) => blind.sends('TargetHorizontalTiltAngle', angle))).toEqual([
+      'set zwave_fibaro_venetian positionSlat 0',
+      'set zwave_fibaro_venetian positionSlat 50',
+      'set zwave_fibaro_venetian positionSlat 99',
+    ]);
+    expect(blind.sends('HoldPosition', true)).toBe('set zwave_fibaro_venetian stop');
+  });
+
+  it('reads back every angle and position it was set to, up to the steps of the device', () => {
+    const blind = fixture('blind/zwave-fibaro-venetian');
+
+    for (let level = 0; level <= 99; level++) {
+      const [position, angle] = [blind.shows('TargetPosition', `Blind ${level} Slat 0`), blind.shows('TargetHorizontalTiltAngle', `Blind 0 Slat ${level}`)];
+      expect(blind.sends('TargetPosition', position), `${level}`).toMatch(new RegExp(` ${level}$`));
+      expect(blind.sends('TargetHorizontalTiltAngle', angle), `${level}`).toMatch(new RegExp(` ${level}$`));
+    }
+  });
+
+  it('without slats is a dimmer to fhem, and a blind by its genericDeviceType', () => {
+    const blind = fixture('blind/zwave-dim');
+
+    expect(['off', 'dim 25', 'dim 99', 'on', 'setStop'].map((state) => blind.shows('CurrentPosition', state))).toEqual([0, 25, 100, 100, undefined]);
+    expect(blind.sends('TargetPosition', 25)).toBe('set zwave_dim dim 25');
+    expect(fixture('blind/zwave-dim', (s) => (s.Attributes = {})).type).toBe('light');
+  });
+
+  it('is read as its homebridgeMapping says, if it has one', () => {
+    const blind = fixture('blind/zwave-fibaro-venetian', (s) => {
+      s.Attributes.genericDeviceType = 'blind';
+      s.Attributes.homebridgeMapping =
+        'CurrentPosition=position,part=1 TargetPosition=position,part=1,cmd=positionBlinds CurrentHorizontalTiltAngle=position,part=3 TargetHorizontalTiltAngle=position,part=3,cmd=positionSlat';
+    });
+
+    expect([blind.shows('CurrentPosition', 'Blind 99 Slat 30'), blind.shows('CurrentHorizontalTiltAngle', 'Blind 99 Slat 30')]).toEqual([99, 30]);
   });
 });
 
@@ -343,6 +417,152 @@ describe('a sensor', () => {
   });
 });
 
+describe('a rain sensor', () => {
+  it('is a leak only if it is named one, as HomeKit raises an alarm for it', () => {
+    const rain = fixture('sensor/cul_hm-rain');
+
+    expect(['rain', 'dry'].map((state) => rain.shows('LeakDetected', state))).toEqual([1, 0]);
+    expect(fixture('sensor/cul_hm-rain', (s) => (s.Attributes.genericDeviceType = '')).type).toBeUndefined();
+  });
+});
+
+describe('a remote control', () => {
+  const [SINGLE, DOUBLE, LONG] = [0, 1, 2];
+  /** what each button of the remote tells HomeKit for the states, one after the other */
+  const told = (id: string, states: string[], change?: (s: FhemDevice) => void) => {
+    const { world, accessory } = fixture(id, change);
+    const presses: [string | undefined, unknown][] = [];
+    for (const service of accessory.getServices()) {
+      service.on('characteristic-change', ({ characteristic, reason, newValue }) => {
+        if (characteristic.displayName === 'Programmable Switch Event' && reason === hap.ChangeReason.EVENT) {
+          presses.push([service.subtype, newValue]);
+        }
+      });
+    }
+    for (const state of states) {
+      world.update(`${accessory.device}-state`, state);
+    }
+    return { presses, errors: world.log.errors(), lines: world.log.lines };
+  };
+
+  it('of a hue bridge has a service for each button, and tells of every press once', () => {
+    const { presses, errors, lines } = told('button/hue-dimmer-switch', ['1000', '1002', '1002', '4000', '4001', '4001', '4003']);
+
+    expect(presses).toEqual([
+      ['button 1', SINGLE],
+      ['button 1', SINGLE],
+      ['button 4', LONG],
+    ]);
+    expect(errors).toEqual([]);
+    expect(lines.filter((line) => line.startsWith('warn'))).toEqual([]);
+  });
+
+  it('numbers its buttons for HomeKit', () => {
+    const { accessory } = fixture('button/hue-dimmer-switch');
+    const services = accessory.getServices();
+    const label = (name: string) =>
+      services.flatMap((service) => service.characteristics.filter((each) => each.displayName === name).map((each) => each.value));
+
+    expect(label('Service Label Index')).toEqual([1, 2, 3, 4]);
+    expect(label('Service Label Namespace')).toEqual([1]);
+    expect(services.map((service) => service.constructor.name)).toEqual([
+      'AccessoryInformation',
+      ...Array.from({ length: 4 }, () => 'StatelessProgrammableSwitch'),
+      'ServiceLabel',
+      'Battery',
+    ]);
+  });
+
+  it('of the kind Hue Tap has numbers of its own', () => {
+    expect(told('button/hue-tap', ['34', '16', '17', '18']).presses).toEqual([1, 2, 3, 4].map((button) => [`button ${button}`, SINGLE]));
+  });
+
+  it('of the kind Friends of Hue has others', () => {
+    const friends = (s: FhemDevice) => (s.Internals.modelid = 'FOHSWITCH');
+
+    expect(told('button/hue-tap', ['20', '16', '22', '100'], friends).presses).toEqual([
+      ['button 1', SINGLE],
+      ['button 1', LONG],
+      ['button 4', SINGLE],
+    ]);
+  });
+
+  it('of deCONZ has the buttons of its model', () => {
+    // its middle button reports the long press, and not that it is over. the others report both.
+    const { presses } = told('button/deconz-tradfri-remote', ['1002', '1001', '5001', '5003']);
+
+    expect(fixture('button/deconz-tradfri-remote').accessory.mappings.ProgrammableSwitchEvent).toHaveLength(5);
+    expect(presses).toEqual([
+      ['button 1', SINGLE],
+      ['button 1', LONG],
+      ['button 5', LONG],
+    ]);
+  });
+
+  it('without a battery has the usual numbers at deCONZ, also where a hue bridge has others', () => {
+    const at = (modelid: string) => (s: FhemDevice) => {
+      s.Internals.modelid = modelid;
+      delete s.Internals.inputs;
+    };
+
+    expect(told('button/hue-tap', ['1002', '4003'], at('LEGRANDZGPSCENESWITCH')).presses).toEqual([
+      ['button 1', SINGLE],
+      ['button 4', LONG],
+    ]);
+    expect(told('button/hue-tap', ['2002', '6002'], at('FOHSWITCH')).presses).toEqual([
+      ['button 2', SINGLE],
+      ['button 6', SINGLE],
+    ]);
+  });
+
+  it('with one button is one service, without a number', () => {
+    const { accessory } = fixture('button/deconz-aqara-button');
+
+    expect(told('button/deconz-aqara-button', ['1002', '1004', '1001']).presses).toEqual([
+      [undefined, SINGLE],
+      [undefined, DOUBLE],
+      [undefined, LONG],
+    ]);
+    expect(accessory.getServices().map((service) => service.constructor.name)).toEqual(['AccessoryInformation', 'StatelessProgrammableSwitch', 'Battery']);
+  });
+
+  it('that is a cube, or that its homebridgeMapping describes, is left alone', () => {
+    expect(fixture('button/deconz-aqara-button', (s) => (s.Internals.modelid = 'lumi.sensor_cube')).has('ProgrammableSwitchEvent')).toBe(false);
+
+    const mapped = fixture('button/hue-dimmer-switch', (s) => {
+      s.Attributes.genericDeviceType = 'StatelessProgrammableSwitch';
+      s.Attributes.homebridgeMapping = 'ProgrammableSwitchEvent=state,values=1002:SINGLE_PRESS';
+    });
+    expect(mapped.accessory.mappings.ProgrammableSwitchEvent).toMatchObject({ values: ['1002:SINGLE_PRESS'] });
+    expect(mapped.has('ServiceLabelIndex')).toBe(false);
+  });
+});
+
+describe('the colour of a HmIP-RGBW', () => {
+  it('is set as one command with the hue and the saturation from 0.0 to 1.0', () => {
+    const light = fixture('hmccu/hmip-rgbw-colour');
+
+    expect([light.type, light.shows('Hue'), light.shows('Saturation'), light.shows('Brightness')]).toEqual(['light', 44, 69, 60]);
+    expect(light.sends('Hue', 120)).toBe('set hmip_rgbw_colour datapoint HUE 120 SATURATION 0.69');
+    // HMCCU would take a plain 1 for one percent
+    expect(light.sends('Saturation', 100)).toBe('set hmip_rgbw_colour datapoint HUE 120 SATURATION 1.0');
+    expect(light.sends('Saturation', 0)).toBe('set hmip_rgbw_colour datapoint HUE 120 SATURATION 0');
+  });
+
+  it('is read as a fraction, and as a percentage', () => {
+    const light = fixture('hmccu/hmip-rgbw-colour');
+
+    expect(['0', '0.5', '1', '1.000000', '69.3'].map((saturation) => light.shows('Saturation', saturation))).toEqual([0, 50, 100, 100, 69.3]);
+  });
+
+  it('is only there if the homebridgeMapping asks for it, as a device for white light has the readings as well', () => {
+    const white = fixture('hmccu/captured/hmip-rgbw-1');
+
+    expect(white.type).toBe('light');
+    expect([white.has('Hue'), white.has('Saturation')]).toEqual([false, false]);
+  });
+});
+
 describe('a genericDeviceType that names a sensor', () => {
   it.each([
     ['contact', { state: 'closed' }, 'ContactSensorState', 0],
@@ -484,6 +704,36 @@ describe('the mode of a thermostat', () => {
     expect(thermostat.sends('TargetHeatingCoolingState', 3)).toBe('set cul_hm_rt controlMode auto');
     expect(thermostat.sends('TargetHeatingCoolingState', 1)).toBe('set cul_hm_rt controlMode manual');
     expect(thermostat.mapping('TargetHeatingCoolingState').valid).toEqual([1, 3]);
+  });
+
+  it('of a MAX one is auto or manual, which keeps its temperature', () => {
+    const thermostat = fixture('thermostat/max-heating');
+
+    expect(['auto', 'manual', 'temporary', 'boost'].map((mode) => thermostat.shows('TargetHeatingCoolingState', mode))).toEqual([3, 1, 1, 1]);
+    expect(thermostat.sends('TargetHeatingCoolingState', 1)).toBe('set max_heating mode manual');
+    expect(thermostat.sends('TargetHeatingCoolingState', 3)).toBe('set max_heating desiredTemperature auto');
+    expect(thermostat.mapping('TargetHeatingCoolingState').valid).toEqual([1, 3]);
+  });
+
+  it('of a deCONZ one, and its temperature, are set with the commands of its configList', () => {
+    const thermostat = fixture('thermostat/deconz-trv');
+
+    expect(thermostat.type).toBe('thermostat');
+    expect([thermostat.shows('TargetTemperature'), thermostat.shows('CurrentTemperature'), thermostat.shows('CurrentHeatingCoolingState')]).toEqual([
+      21, 20.4, 1,
+    ]);
+    expect(thermostat.sends('TargetTemperature', 22.5)).toBe('set deconz_trv heatsetpoint 22.5');
+    expect(thermostat.sends('TargetHeatingCoolingState', 0)).toBe('set deconz_trv mode off');
+    expect(thermostat.mapping('TargetTemperature')).toMatchObject({ minValue: 5, maxValue: 30, minStep: 0.5 });
+  });
+
+  it('of a deCONZ one without a configList can not be set, and it is a thermometer', () => {
+    const thermometer = fixture('thermostat/deconz-trv', (s) => {
+      s.PossibleSets = 'statusRequest:noArg';
+      delete s.Attributes.configList;
+    });
+
+    expect([thermometer.type, thermometer.shows('CurrentTemperature')]).toEqual(['thermometer', 20.4]);
   });
 
   it('of a ZWave one is off or heating, and it does not heat while it is off', () => {
