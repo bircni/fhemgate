@@ -14675,19 +14675,6 @@ exports[`hmccu/captured/hmip-broll-2-3 > updates characteristics 1`] = `
 
 exports[`hmccu/captured/hmip-drbli4-1 > converts readings 1`] = `
 {
-  "CurrentHorizontalTiltAngle": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "-90 <- "0" "-5" "000000"",
-    "-88 <- "1"",
-    "-86 <- "2"",
-    "-85 <- "3"",
-    "-54 <- "20"",
-    "0 <- "50"",
-    "88 <- "99"",
-    "90 <- "100" "254" "1500"",
-    "-51 <- "21.5"",
-    "-89 <- "0.35" "0.4573,0.41"",
-  ],
   "CurrentPosition": [
     "100 <- "on" "ON" "100" "254" "1500" "open"",
     "0 <- "off" "0" "-5" "0.35" "closed" "Closed" "000000" "0.4573,0.41"",
@@ -14768,19 +14755,6 @@ exports[`hmccu/captured/hmip-drbli4-1 > converts readings 1`] = `
     "1 <- "1" "opening"",
     "0 <- "2"",
     "undefined <- "set-on" "set_off" """,
-  ],
-  "TargetHorizontalTiltAngle": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "-90 <- "0" "-5" "000000"",
-    "-88 <- "1"",
-    "-86 <- "2"",
-    "-85 <- "3"",
-    "-54 <- "20"",
-    "0 <- "50"",
-    "88 <- "99"",
-    "90 <- "100" "254" "1500"",
-    "-51 <- "21.5"",
-    "-89 <- "0.35" "0.4573,0.41"",
   ],
   "TargetPosition": [
     "100 <- "on" "ON" "100" "254" "1500" "open"",
@@ -14943,39 +14917,6 @@ exports[`hmccu/captured/hmip-drbli4-1 > gets its services 1`] = `
           "value": 100,
         },
         {
-          "name": "Current Horizontal Tilt Angle",
-          "props": {
-            "format": "int",
-            "maxValue": 90,
-            "minStep": 1,
-            "minValue": -90,
-            "perms": [
-              "ev",
-              "pr",
-            ],
-            "unit": "arcdegrees",
-          },
-          "uuid": "0000006C-0000-1000-8000-0026BB765291",
-          "value": -90,
-        },
-        {
-          "name": "Target Horizontal Tilt Angle",
-          "props": {
-            "format": "int",
-            "maxValue": 90,
-            "minStep": 1,
-            "minValue": -90,
-            "perms": [
-              "ev",
-              "pr",
-              "pw",
-            ],
-            "unit": "arcdegrees",
-          },
-          "uuid": "0000007B-0000-1000-8000-0026BB765291",
-          "value": -90,
-        },
-        {
           "name": "Voltage",
           "props": {
             "format": "float",
@@ -15007,7 +14948,6 @@ exports[`hmccu/captured/hmip-drbli4-1 > gets its services 1`] = `
   ],
   "subscriptions": {
     "hmip_drbli4_1-9.ACTIVITY_STATE": 1,
-    "hmip_drbli4_1-9.LEVEL_2": 2,
     "hmip_drbli4_1-pct": 2,
     "hmip_drbli4_1-voltage": 1,
   },
@@ -15026,16 +14966,6 @@ exports[`hmccu/captured/hmip-drbli4-1 > is detected 1`] = `
     "log hmip_drbli4_1 is blind",
   ],
   "mappings": {
-    "CurrentHorizontalTiltAngle": {
-      "characteristic": "class CurrentHorizontalTiltAngle",
-      "characteristic_type": "CurrentHorizontalTiltAngle",
-      "device": "hmip_drbli4_1",
-      "informId": "hmip_drbli4_1-9.LEVEL_2",
-      "last_update": 1795360905,
-      "levelFactor": 1,
-      "reading": "9.LEVEL_2",
-      "reading2homekit": "[function]",
-    },
     "CurrentPosition": {
       "cached": 100,
       "characteristic": "class CurrentPosition",
@@ -15101,20 +15031,6 @@ exports[`hmccu/captured/hmip-drbli4-1 > is detected 1`] = `
         "/.*/:STOPPED",
       ],
     },
-    "TargetHorizontalTiltAngle": {
-      "characteristic": "class TargetHorizontalTiltAngle",
-      "characteristic_type": "TargetHorizontalTiltAngle",
-      "cmd": "datapoint 10.LEVEL_2",
-      "delay": true,
-      "device": "hmip_drbli4_1",
-      "homekit2reading": "[function]",
-      "informId": "hmip_drbli4_1-9.LEVEL_2",
-      "last_update": 1795360905,
-      "levelFactor": 1,
-      "levelWriteFactor": 1,
-      "reading": "9.LEVEL_2",
-      "reading2homekit": "[function]",
-    },
     "TargetPosition": {
       "cached": 100,
       "characteristic": "class TargetPosition",
@@ -15146,9 +15062,6 @@ exports[`hmccu/captured/hmip-drbli4-1 > is detected 1`] = `
 
 exports[`hmccu/captured/hmip-drbli4-1 > sends commands 1`] = `
 {
-  "CurrentHorizontalTiltAngle": [
-    "(nothing) <- 1",
-  ],
   "CurrentPosition": [
     "(nothing) <- 1",
   ],
@@ -15161,18 +15074,6 @@ exports[`hmccu/captured/hmip-drbli4-1 > sends commands 1`] = `
   ],
   "PositionState": [
     "(nothing) <- 1",
-  ],
-  "TargetHorizontalTiltAngle": [
-    "set hmip_drbli4_1 datapoint 10.LEVEL_2 51 <- true 1 2",
-    "set hmip_drbli4_1 datapoint 10.LEVEL_2 50 <- false 0",
-    "set hmip_drbli4_1 datapoint 10.LEVEL_2 52 <- 3",
-    "set hmip_drbli4_1 datapoint 10.LEVEL_2 56 <- 10",
-    "set hmip_drbli4_1 datapoint 10.LEVEL_2 78 <- 50",
-    "set hmip_drbli4_1 datapoint 10.LEVEL_2 106 <- 100",
-    "set hmip_drbli4_1 datapoint 10.LEVEL_2 62 <- 21.5",
-    "set hmip_drbli4_1 datapoint 10.LEVEL_2 0 <- -90",
-    "set hmip_drbli4_1 datapoint 10.LEVEL_2 100 <- 90",
-    "set hmip_drbli4_1 datapoint 10.LEVEL_2 249 <- 359",
   ],
   "TargetPosition": [
     "set hmip_drbli4_1 pct 1 <- true 1",
@@ -15196,13 +15097,6 @@ exports[`hmccu/captured/hmip-drbli4-1 > updates characteristics 1`] = `
     "Position State=2 <- "on" "off" "0" "50" "100" "21.5" "closed" "open" "ff8000" """,
     "Position State=1 <- "1"",
   ],
-  "hmip_drbli4_1-9.LEVEL_2": [
-    "Current Horizontal Tilt Angle=-90 Target Horizontal Tilt Angle=-90 <- "on" "off" "0"",
-    "Current Horizontal Tilt Angle=-88 Target Horizontal Tilt Angle=-88 <- "1"",
-    "Current Horizontal Tilt Angle=0 Target Horizontal Tilt Angle=0 <- "50"",
-    "Current Horizontal Tilt Angle=90 Target Horizontal Tilt Angle=90 <- "100"",
-    "Current Horizontal Tilt Angle=-51 Target Horizontal Tilt Angle=-51 <- "21.5" "closed" "open" "ff8000" """,
-  ],
   "hmip_drbli4_1-pct": [
     "Current Position=100 Target Position=100 <- "on" "100" "open" "ff8000" """,
     "Current Position=0 Target Position=0 <- "off" "0" "closed"",
@@ -15222,19 +15116,6 @@ exports[`hmccu/captured/hmip-drbli4-1 > updates characteristics 1`] = `
 
 exports[`hmccu/captured/hmip-drbli4-2 > converts readings 1`] = `
 {
-  "CurrentHorizontalTiltAngle": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "-90 <- "0" "-5" "000000"",
-    "-88 <- "1"",
-    "-86 <- "2"",
-    "-85 <- "3"",
-    "-54 <- "20"",
-    "0 <- "50"",
-    "88 <- "99"",
-    "90 <- "100" "254" "1500"",
-    "-51 <- "21.5"",
-    "-89 <- "0.35" "0.4573,0.41"",
-  ],
   "CurrentPosition": [
     "100 <- "on" "ON" "100" "254" "1500" "open"",
     "0 <- "off" "0" "-5" "0.35" "closed" "Closed" "000000" "0.4573,0.41"",
@@ -15315,19 +15196,6 @@ exports[`hmccu/captured/hmip-drbli4-2 > converts readings 1`] = `
     "1 <- "1" "opening"",
     "0 <- "2"",
     "undefined <- "set-on" "set_off" """,
-  ],
-  "TargetHorizontalTiltAngle": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "-90 <- "0" "-5" "000000"",
-    "-88 <- "1"",
-    "-86 <- "2"",
-    "-85 <- "3"",
-    "-54 <- "20"",
-    "0 <- "50"",
-    "88 <- "99"",
-    "90 <- "100" "254" "1500"",
-    "-51 <- "21.5"",
-    "-89 <- "0.35" "0.4573,0.41"",
   ],
   "TargetPosition": [
     "100 <- "on" "ON" "100" "254" "1500" "open"",
@@ -15490,39 +15358,6 @@ exports[`hmccu/captured/hmip-drbli4-2 > gets its services 1`] = `
           "value": 100,
         },
         {
-          "name": "Current Horizontal Tilt Angle",
-          "props": {
-            "format": "int",
-            "maxValue": 90,
-            "minStep": 1,
-            "minValue": -90,
-            "perms": [
-              "ev",
-              "pr",
-            ],
-            "unit": "arcdegrees",
-          },
-          "uuid": "0000006C-0000-1000-8000-0026BB765291",
-          "value": -90,
-        },
-        {
-          "name": "Target Horizontal Tilt Angle",
-          "props": {
-            "format": "int",
-            "maxValue": 90,
-            "minStep": 1,
-            "minValue": -90,
-            "perms": [
-              "ev",
-              "pr",
-              "pw",
-            ],
-            "unit": "arcdegrees",
-          },
-          "uuid": "0000007B-0000-1000-8000-0026BB765291",
-          "value": -90,
-        },
-        {
           "name": "Voltage",
           "props": {
             "format": "float",
@@ -15554,7 +15389,6 @@ exports[`hmccu/captured/hmip-drbli4-2 > gets its services 1`] = `
   ],
   "subscriptions": {
     "hmip_drbli4_2-17.ACTIVITY_STATE": 1,
-    "hmip_drbli4_2-17.LEVEL_2": 2,
     "hmip_drbli4_2-pct": 2,
     "hmip_drbli4_2-voltage": 1,
   },
@@ -15573,16 +15407,6 @@ exports[`hmccu/captured/hmip-drbli4-2 > is detected 1`] = `
     "log hmip_drbli4_2 is blind",
   ],
   "mappings": {
-    "CurrentHorizontalTiltAngle": {
-      "characteristic": "class CurrentHorizontalTiltAngle",
-      "characteristic_type": "CurrentHorizontalTiltAngle",
-      "device": "hmip_drbli4_2",
-      "informId": "hmip_drbli4_2-17.LEVEL_2",
-      "last_update": 1795360905,
-      "levelFactor": 1,
-      "reading": "17.LEVEL_2",
-      "reading2homekit": "[function]",
-    },
     "CurrentPosition": {
       "cached": 100,
       "characteristic": "class CurrentPosition",
@@ -15648,20 +15472,6 @@ exports[`hmccu/captured/hmip-drbli4-2 > is detected 1`] = `
         "/.*/:STOPPED",
       ],
     },
-    "TargetHorizontalTiltAngle": {
-      "characteristic": "class TargetHorizontalTiltAngle",
-      "characteristic_type": "TargetHorizontalTiltAngle",
-      "cmd": "datapoint 18.LEVEL_2",
-      "delay": true,
-      "device": "hmip_drbli4_2",
-      "homekit2reading": "[function]",
-      "informId": "hmip_drbli4_2-17.LEVEL_2",
-      "last_update": 1795360905,
-      "levelFactor": 1,
-      "levelWriteFactor": 1,
-      "reading": "17.LEVEL_2",
-      "reading2homekit": "[function]",
-    },
     "TargetPosition": {
       "cached": 100,
       "characteristic": "class TargetPosition",
@@ -15693,9 +15503,6 @@ exports[`hmccu/captured/hmip-drbli4-2 > is detected 1`] = `
 
 exports[`hmccu/captured/hmip-drbli4-2 > sends commands 1`] = `
 {
-  "CurrentHorizontalTiltAngle": [
-    "(nothing) <- 1",
-  ],
   "CurrentPosition": [
     "(nothing) <- 1",
   ],
@@ -15708,18 +15515,6 @@ exports[`hmccu/captured/hmip-drbli4-2 > sends commands 1`] = `
   ],
   "PositionState": [
     "(nothing) <- 1",
-  ],
-  "TargetHorizontalTiltAngle": [
-    "set hmip_drbli4_2 datapoint 18.LEVEL_2 51 <- true 1 2",
-    "set hmip_drbli4_2 datapoint 18.LEVEL_2 50 <- false 0",
-    "set hmip_drbli4_2 datapoint 18.LEVEL_2 52 <- 3",
-    "set hmip_drbli4_2 datapoint 18.LEVEL_2 56 <- 10",
-    "set hmip_drbli4_2 datapoint 18.LEVEL_2 78 <- 50",
-    "set hmip_drbli4_2 datapoint 18.LEVEL_2 106 <- 100",
-    "set hmip_drbli4_2 datapoint 18.LEVEL_2 62 <- 21.5",
-    "set hmip_drbli4_2 datapoint 18.LEVEL_2 0 <- -90",
-    "set hmip_drbli4_2 datapoint 18.LEVEL_2 100 <- 90",
-    "set hmip_drbli4_2 datapoint 18.LEVEL_2 249 <- 359",
   ],
   "TargetPosition": [
     "set hmip_drbli4_2 pct 1 <- true 1",
@@ -15743,13 +15538,6 @@ exports[`hmccu/captured/hmip-drbli4-2 > updates characteristics 1`] = `
     "Position State=2 <- "on" "off" "0" "50" "100" "21.5" "closed" "open" "ff8000" """,
     "Position State=1 <- "1"",
   ],
-  "hmip_drbli4_2-17.LEVEL_2": [
-    "Current Horizontal Tilt Angle=-90 Target Horizontal Tilt Angle=-90 <- "on" "off" "0"",
-    "Current Horizontal Tilt Angle=-88 Target Horizontal Tilt Angle=-88 <- "1"",
-    "Current Horizontal Tilt Angle=0 Target Horizontal Tilt Angle=0 <- "50"",
-    "Current Horizontal Tilt Angle=90 Target Horizontal Tilt Angle=90 <- "100"",
-    "Current Horizontal Tilt Angle=-51 Target Horizontal Tilt Angle=-51 <- "21.5" "closed" "open" "ff8000" """,
-  ],
   "hmip_drbli4_2-pct": [
     "Current Position=100 Target Position=100 <- "on" "100" "open" "ff8000" """,
     "Current Position=0 Target Position=0 <- "off" "0" "closed"",
@@ -15769,19 +15557,6 @@ exports[`hmccu/captured/hmip-drbli4-2 > updates characteristics 1`] = `
 
 exports[`hmccu/captured/hmip-drbli4-3 > converts readings 1`] = `
 {
-  "CurrentHorizontalTiltAngle": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "-90 <- "0" "-5" "000000"",
-    "-88 <- "1"",
-    "-86 <- "2"",
-    "-85 <- "3"",
-    "-54 <- "20"",
-    "0 <- "50"",
-    "88 <- "99"",
-    "90 <- "100" "254" "1500"",
-    "-51 <- "21.5"",
-    "-89 <- "0.35" "0.4573,0.41"",
-  ],
   "CurrentPosition": [
     "100 <- "on" "ON" "100" "254" "1500" "open"",
     "0 <- "off" "0" "-5" "0.35" "closed" "Closed" "000000" "0.4573,0.41"",
@@ -15862,19 +15637,6 @@ exports[`hmccu/captured/hmip-drbli4-3 > converts readings 1`] = `
     "1 <- "1" "opening"",
     "0 <- "2"",
     "undefined <- "set-on" "set_off" """,
-  ],
-  "TargetHorizontalTiltAngle": [
-    "undefined <- "on" "off" "ON" "dim 50" "dim50%" "closed" "open" "Closed" "present" "absent" "locked" "ok" "low" "A0" "ff8000" "set-on" "set_off" "true" "false" "PLAYING" "opening" "up:on" "auto" "manual" "home" "TV" "short" "motion 7 T: 21.5" """,
-    "-90 <- "0" "-5" "000000"",
-    "-88 <- "1"",
-    "-86 <- "2"",
-    "-85 <- "3"",
-    "-54 <- "20"",
-    "0 <- "50"",
-    "88 <- "99"",
-    "90 <- "100" "254" "1500"",
-    "-51 <- "21.5"",
-    "-89 <- "0.35" "0.4573,0.41"",
   ],
   "TargetPosition": [
     "100 <- "on" "ON" "100" "254" "1500" "open"",
@@ -16037,39 +15799,6 @@ exports[`hmccu/captured/hmip-drbli4-3 > gets its services 1`] = `
           "value": 100,
         },
         {
-          "name": "Current Horizontal Tilt Angle",
-          "props": {
-            "format": "int",
-            "maxValue": 90,
-            "minStep": 1,
-            "minValue": -90,
-            "perms": [
-              "ev",
-              "pr",
-            ],
-            "unit": "arcdegrees",
-          },
-          "uuid": "0000006C-0000-1000-8000-0026BB765291",
-          "value": -90,
-        },
-        {
-          "name": "Target Horizontal Tilt Angle",
-          "props": {
-            "format": "int",
-            "maxValue": 90,
-            "minStep": 1,
-            "minValue": -90,
-            "perms": [
-              "ev",
-              "pr",
-              "pw",
-            ],
-            "unit": "arcdegrees",
-          },
-          "uuid": "0000007B-0000-1000-8000-0026BB765291",
-          "value": -90,
-        },
-        {
           "name": "Voltage",
           "props": {
             "format": "float",
@@ -16101,7 +15830,6 @@ exports[`hmccu/captured/hmip-drbli4-3 > gets its services 1`] = `
   ],
   "subscriptions": {
     "hmip_drbli4_3-13.ACTIVITY_STATE": 1,
-    "hmip_drbli4_3-13.LEVEL_2": 2,
     "hmip_drbli4_3-pct": 2,
     "hmip_drbli4_3-voltage": 1,
   },
@@ -16120,16 +15848,6 @@ exports[`hmccu/captured/hmip-drbli4-3 > is detected 1`] = `
     "log hmip_drbli4_3 is blind",
   ],
   "mappings": {
-    "CurrentHorizontalTiltAngle": {
-      "characteristic": "class CurrentHorizontalTiltAngle",
-      "characteristic_type": "CurrentHorizontalTiltAngle",
-      "device": "hmip_drbli4_3",
-      "informId": "hmip_drbli4_3-13.LEVEL_2",
-      "last_update": 1795360905,
-      "levelFactor": 1,
-      "reading": "13.LEVEL_2",
-      "reading2homekit": "[function]",
-    },
     "CurrentPosition": {
       "cached": 100,
       "characteristic": "class CurrentPosition",
@@ -16195,20 +15913,6 @@ exports[`hmccu/captured/hmip-drbli4-3 > is detected 1`] = `
         "/.*/:STOPPED",
       ],
     },
-    "TargetHorizontalTiltAngle": {
-      "characteristic": "class TargetHorizontalTiltAngle",
-      "characteristic_type": "TargetHorizontalTiltAngle",
-      "cmd": "datapoint 14.LEVEL_2",
-      "delay": true,
-      "device": "hmip_drbli4_3",
-      "homekit2reading": "[function]",
-      "informId": "hmip_drbli4_3-13.LEVEL_2",
-      "last_update": 1795360905,
-      "levelFactor": 1,
-      "levelWriteFactor": 1,
-      "reading": "13.LEVEL_2",
-      "reading2homekit": "[function]",
-    },
     "TargetPosition": {
       "cached": 100,
       "characteristic": "class TargetPosition",
@@ -16240,9 +15944,6 @@ exports[`hmccu/captured/hmip-drbli4-3 > is detected 1`] = `
 
 exports[`hmccu/captured/hmip-drbli4-3 > sends commands 1`] = `
 {
-  "CurrentHorizontalTiltAngle": [
-    "(nothing) <- 1",
-  ],
   "CurrentPosition": [
     "(nothing) <- 1",
   ],
@@ -16255,18 +15956,6 @@ exports[`hmccu/captured/hmip-drbli4-3 > sends commands 1`] = `
   ],
   "PositionState": [
     "(nothing) <- 1",
-  ],
-  "TargetHorizontalTiltAngle": [
-    "set hmip_drbli4_3 datapoint 14.LEVEL_2 51 <- true 1 2",
-    "set hmip_drbli4_3 datapoint 14.LEVEL_2 50 <- false 0",
-    "set hmip_drbli4_3 datapoint 14.LEVEL_2 52 <- 3",
-    "set hmip_drbli4_3 datapoint 14.LEVEL_2 56 <- 10",
-    "set hmip_drbli4_3 datapoint 14.LEVEL_2 78 <- 50",
-    "set hmip_drbli4_3 datapoint 14.LEVEL_2 106 <- 100",
-    "set hmip_drbli4_3 datapoint 14.LEVEL_2 62 <- 21.5",
-    "set hmip_drbli4_3 datapoint 14.LEVEL_2 0 <- -90",
-    "set hmip_drbli4_3 datapoint 14.LEVEL_2 100 <- 90",
-    "set hmip_drbli4_3 datapoint 14.LEVEL_2 249 <- 359",
   ],
   "TargetPosition": [
     "set hmip_drbli4_3 pct 1 <- true 1",
@@ -16289,13 +15978,6 @@ exports[`hmccu/captured/hmip-drbli4-3 > updates characteristics 1`] = `
   "hmip_drbli4_3-13.ACTIVITY_STATE": [
     "Position State=2 <- "on" "off" "0" "50" "100" "21.5" "closed" "open" "ff8000" """,
     "Position State=1 <- "1"",
-  ],
-  "hmip_drbli4_3-13.LEVEL_2": [
-    "Current Horizontal Tilt Angle=-90 Target Horizontal Tilt Angle=-90 <- "on" "off" "0"",
-    "Current Horizontal Tilt Angle=-88 Target Horizontal Tilt Angle=-88 <- "1"",
-    "Current Horizontal Tilt Angle=0 Target Horizontal Tilt Angle=0 <- "50"",
-    "Current Horizontal Tilt Angle=90 Target Horizontal Tilt Angle=90 <- "100"",
-    "Current Horizontal Tilt Angle=-51 Target Horizontal Tilt Angle=-51 <- "21.5" "closed" "open" "ff8000" """,
   ],
   "hmip_drbli4_3-pct": [
     "Current Position=100 Target Position=100 <- "on" "100" "open" "ff8000" """,
