@@ -228,6 +228,11 @@ start with the new plugin.
 | Device | Before | Now | To keep the old behaviour |
 |---|---|---|---|
 | a blind that is set with `set pct`, e.g. a CUL_HM blindActuator | Lightbulb with the characteristics of a blind | WindowCovering | `attr <device> genericDeviceType light` |
+| covers of Shelly, ROLLO, zigbee2mqtt and Siro, and Fibaro roller shutters with slats | Lightbulb, Siro a Switch | WindowCovering | `attr <device> genericDeviceType light`, or `switch` |
+| ROLLO, EnOcean and Siro with `genericDeviceType blind` | the position said how far the blind is closed | it says how far the blind is open. A scene or automation with a position moves the blind the other way | map `CurrentPosition` and `TargetPosition` in the `homebridgeMapping` |
+| a Shelly with several channels | one Switch or Lightbulb | one service for each channel | a `homebridgeMapping` that says what the one service does |
+| EnOcean dimmers and zigbee2mqtt lights without colour | Switch | Lightbulb with brightness | `attr <device> genericDeviceType switch` |
+| the HomeMatic water detector HM-SEC-WDS | ContactSensor | LeakSensor | `attr <device> genericDeviceType contact` |
 | DUOFERN and SOMFY devices with a position command and no `genericDeviceType` | Switch | WindowCovering | `attr <device> genericDeviceType switch` |
 | a device with `genericDisplayType` and no `genericDeviceType` | the attribute was ignored | the attribute is used, e.g. Outlet instead of Switch | `attr <device> genericDeviceType switch` |
 | a `genericDeviceType window` device that is set with `set pct` | Window with Brightness | Window with position, without Brightness | none |
