@@ -58,14 +58,14 @@
     "prepublishOnly": "bun run verify"
   },
   "devDependencies": {
-    "@homebridge/hap-nodejs": "2.3.1",
-    "@types/node": "^26.6.11",
+    "@homebridge/hap-nodejs": "2.4.0",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
-    "homebridge": "^2.5.1",
-    "oxfmt": "^0.83.0",
-    "oxlint": "^1.95.0",
-    "oxlint-tsgolint": "^7.0.2009",
-    "typescript": "^7.0.2",
+    "homebridge": "^2.6.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
   "optionalDependencies": {
@@ -75,5 +75,5 @@
     "homebridge": "^1.8.0 || ^2.0.0",
     "node": "^22.12.0 || ^24.0.0 || ^26.0.0"
   },
-  "packageManager": "bun@1.4.5"
+  "packageManager": "bun@1.5.0"
 }
