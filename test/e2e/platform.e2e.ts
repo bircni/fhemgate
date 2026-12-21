@@ -8,7 +8,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, inject, it } from 'vi
 import { selfSignedCertificate } from '../support/tls.ts';
 import { asJsonlist2, realFhemUrl, startStandIn, type StandIn } from './fhem.ts';
 import { freePort, hapType, homebridgeVersion, startHomebridge, type HapAccessory, type HapCharacteristic, type Homebridge } from './homebridge.ts';
-import { eventually, notifying, published, servicesByName, worldOf, type World } from './world.ts';
+import { bridged, eventually, notifying, published, servicesByName, worldOf, type World } from './world.ts';
 
 const lamp = (name: string, room: string) => asJsonlist2({ name, setList: 'on off', readings: { state: 'off' } }, room);
 
@@ -268,7 +268,7 @@ describe.skipIf(realFhemUrl !== undefined)('a platform', () => {
     await says(homebridge, /fetching the devices failed for the 1\. time, trying again in: 3000msec/);
     expect(logged(homebridge, / {2}500: Internal Server Error/)).toHaveLength(1);
     // the bridge is published without the accessory, which homebridge did not have yet
-    expect(names(await homebridge.accessories())).toEqual([]);
+    expect(names(await bridged(homebridge))).toEqual([]);
 
     await says(homebridge, /fetching the devices failed for the 2\. time, trying again in: 6000msec/);
     expect(logged(homebridge, / {2}the answer is no list of devices/)).toHaveLength(1);

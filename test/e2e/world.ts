@@ -34,6 +34,15 @@ export async function eventually<T>(
   }
 }
 
+/**
+ * the accessories of a homebridge once its bridge is published, however many that are. homebridge
+ * 2.6 checks its port before it publishes the bridge, so the bridge may come up after the plugin
+ * logged something.
+ */
+export function bridged(homebridge: Homebridge): Promise<HapAccessory[]> {
+  return eventually('homebridge to publish the bridge', () => homebridge.accessories(), homebridge);
+}
+
 /** the accessories of a homebridge once it publishes at least that many */
 export function published(homebridge: Homebridge, atLeast = 1): Promise<HapAccessory[]> {
   return eventually(

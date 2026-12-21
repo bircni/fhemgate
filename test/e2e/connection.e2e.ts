@@ -5,7 +5,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { asJsonlist2, realFhemUrl, startStandIn, type StandIn } from './fhem.ts';
 import { freePort, hapType, startHomebridge, type Homebridge } from './homebridge.ts';
-import { eventually, published, startStandInWorld, type World } from './world.ts';
+import { bridged, eventually, published, startStandInWorld, type World } from './world.ts';
 
 const lamp = (name: string, state = 'off') => asJsonlist2({ name, setList: 'on off', readings: { state } });
 
@@ -50,9 +50,8 @@ describe.skipIf(realFhemUrl !== undefined)('a fhem that can not be reached when 
 
     // the first attempt can meet whoever had the port a moment ago, so the wait is not part of what is looked for
     await says(homebridge, new RegExp(`longpoll error: Error: connect ECONNREFUSED 127\\.0\\.0\\.1:${port}, retry in: \\d+msec`));
-    // the bridge is published meanwhile, without accessories as homebridge has none of it yet. since
-    // homebridge 2.6 it checks its port before it publishes, so the bridge may come up after the error
-    expect(await eventually('homebridge to publish the bridge', () => homebridge.accessories(), homebridge)).toEqual([]);
+    // the bridge is published meanwhile, without accessories as homebridge has none of it yet
+    expect(await bridged(homebridge)).toEqual([]);
 
     const fhem = await startStandIn([lamp('e2e_c_late')], { port });
     stops.push(() => fhem.close());
@@ -104,7 +103,7 @@ describe.skipIf(realFhemUrl !== undefined)('a fhem that can not be reached when 
     expect(logged(patient, /config: neverTimeout is not needed any more and can be removed\./)).toHaveLength(1);
 
     // the bridge is published meanwhile
-    expect(await patient.accessories()).toEqual([]);
+    expect(await bridged(patient)).toEqual([]);
 
     const fhem = await startStandIn([lamp('e2e_c_patient')], { port: latePort });
     stops.push(() => fhem.close());
