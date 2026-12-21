@@ -207,6 +207,22 @@ function accessoryIds(storage: string, username: string): Record<string, number>
   return Object.fromEntries(Object.entries(cache).filter(([key]) => !key.includes('|')));
 }
 
+/**
+ * the ids in the file of homebridge once they are what is looked for. hap-nodejs writes the file
+ * without waiting for it once it has published, so it may still be the old one when homebridge
+ * says it is running.
+ */
+function keptIds(homebridge: Homebridge, username: string, done: (ids: Record<string, number>) => boolean): Promise<Record<string, number>> {
+  return eventually(
+    'homebridge to keep the ids',
+    () => {
+      const ids = accessoryIds(homebridge.storage, username);
+      return done(ids) ? ids : undefined;
+    },
+    homebridge,
+  );
+}
+
 const idsBefore = (platform: string) => Object.fromEntries(migrated.map((entry) => [uuidBefore(entry, platform), entry.aid]));
 
 const serialNumberOf = (accessory: HapAccessory) =>
@@ -319,12 +335,11 @@ describe.skipIf(realFhemUrl !== undefined)('a homebridge that ran homebridge-fhe
   });
 
   it('finds every accessory in the file of homebridge under the uuid homebridge-fhem gave it', async () => {
-    // homebridge writes the file again once it has published: what was not asked for is dropped from it
-    await eventually('homebridge to keep the ids', () => (logged(homebridge, /Homebridge v.* is running on port/).length ? true : undefined), homebridge);
+    // homebridge writes the file again once it has published: what was not asked for is dropped from
+    // it, and the accessory of the other plugin is added
+    const ids = await keptIds(homebridge, username, (kept) => Object.keys(kept).length === migrated.length + 1);
 
-    expect(accessoryIds(homebridge.storage, username)).toMatchObject(idsBefore('FHEM'));
-    // and the accessory of the other plugin
-    expect(Object.keys(accessoryIds(homebridge.storage, username))).toHaveLength(migrated.length + 1);
+    expect(ids).toMatchObject(idsBefore('FHEM'));
   });
 
   it('keeps the id of a characteristic, which scenes and automations refer to', () => {
@@ -444,8 +459,10 @@ describe.skipIf(realFhemUrl !== undefined)('a homebridge that ran homebridge-fhe
     expect(Object.fromEntries(accessories.map((accessory) => [accessory.name, accessory.aid]))).toEqual(
       Object.fromEntries(migrated.map((entry) => [entry.name, entry.aid])),
     );
-    await eventually('homebridge to keep the ids', () => (logged(homebridge, /Homebridge v.* is running on port/).length ? true : undefined), homebridge);
-    expect(accessoryIds(homebridge.storage, username)).toMatchObject(idsBefore(platform));
+    await eventually('homebridge to publish', () => (logged(homebridge, /Homebridge v.* is running on port/).length ? true : undefined), homebridge);
+    const expected = idsBefore(platform);
+    const ids = await keptIds(homebridge, username, (kept) => Object.entries(expected).every(([uuid, aid]) => kept[uuid] === aid));
+    expect(ids).toMatchObject(expected);
   });
 });
 
