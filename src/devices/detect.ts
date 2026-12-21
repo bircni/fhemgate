@@ -1,6 +1,7 @@
 // works out from the readings, set commands and attributes of a fhem device which HomeKit
 // service it is and how its characteristics map to readings and commands
 import type { Logging } from 'homebridge';
+import { markDetected } from '../mapping/origin.ts';
 import type { Mapping, Mappings } from '../mapping/types.ts';
 import type { PluginState } from '../state/pluginState.ts';
 import { doorState, garage, blind, hmSecWin, positionState, window } from './rules/blinds.ts';
@@ -167,6 +168,14 @@ export function detectMappings(target: DetectionTarget, s: Jsonlist2Device, stat
   if (!target.service_name) {
     target.log.error(s.Internals.NAME + ': no service type detected');
     return 'undetected';
+  }
+
+  for (const entry of Object.values(target.mappings)) {
+    for (const mapping of Array.isArray(entry) ? entry : [entry]) {
+      if (mapping) {
+        markDetected(mapping);
+      }
+    }
   }
 
   return 'detected';

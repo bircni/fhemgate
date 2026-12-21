@@ -1,6 +1,7 @@
 // reads the homebridgeMapping attribute of a device into the mappings of its accessory
 import type { Logging } from 'homebridge';
 import { CustomUUIDs } from '../accessory/customCharacteristics.ts';
+import { markGiven } from './origin.ts';
 import type { Mapping, Mappings } from './types.ts';
 
 // entries of the accessory, not of a service, which never get the service named last
@@ -100,8 +101,9 @@ export function parseHomebridgeMapping(
     let mapping: Mapping;
     const existing = target.mappings[characteristic];
     if (!seen[characteristic] && existing !== undefined) {
-      // a list of mappings is changed as if it was a single one
+      // a list of mappings is changed as if it was a single one. the attribute names it, so it is the user's now.
       mapping = existing as Mapping;
+      markGiven(mapping);
     } else {
       mapping = {};
       if (existing) {

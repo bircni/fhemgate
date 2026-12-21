@@ -12254,6 +12254,25 @@ exports[`hmccu/captured/elv-sh-cth-1 > gets its services 1`] = `
           "uuid": "00000079-0000-1000-8000-0026BB765291",
           "value": 0,
         },
+      ],
+      "linked": [],
+      "name": "elv sh cth 1",
+      "type": "TemperatureSensor",
+      "uuid": "0000008A-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "elv sh cth 1",
+        },
         {
           "name": "Current Relative Humidity",
           "props": {
@@ -12273,8 +12292,9 @@ exports[`hmccu/captured/elv-sh-cth-1 > gets its services 1`] = `
       ],
       "linked": [],
       "name": "elv sh cth 1",
-      "type": "TemperatureSensor",
-      "uuid": "0000008A-0000-1000-8000-0026BB765291",
+      "subtype": "",
+      "type": "HumiditySensor",
+      "uuid": "00000082-0000-1000-8000-0026BB765291",
     },
   ],
   "subscriptions": {
@@ -12619,6 +12639,25 @@ exports[`hmccu/captured/elv-sh-cth-2 > gets its services 1`] = `
           "uuid": "00000079-0000-1000-8000-0026BB765291",
           "value": 0,
         },
+      ],
+      "linked": [],
+      "name": "elv sh cth 2",
+      "type": "TemperatureSensor",
+      "uuid": "0000008A-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "elv sh cth 2",
+        },
         {
           "name": "Current Relative Humidity",
           "props": {
@@ -12638,8 +12677,9 @@ exports[`hmccu/captured/elv-sh-cth-2 > gets its services 1`] = `
       ],
       "linked": [],
       "name": "elv sh cth 2",
-      "type": "TemperatureSensor",
-      "uuid": "0000008A-0000-1000-8000-0026BB765291",
+      "subtype": "",
+      "type": "HumiditySensor",
+      "uuid": "00000082-0000-1000-8000-0026BB765291",
     },
   ],
   "subscriptions": {
@@ -21934,6 +21974,25 @@ exports[`hmccu/captured/hmip-swo-pr-1 > gets its services 1`] = `
           "uuid": "00000079-0000-1000-8000-0026BB765291",
           "value": 0,
         },
+      ],
+      "linked": [],
+      "name": "hmip swo pr 1",
+      "type": "TemperatureSensor",
+      "uuid": "0000008A-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "hmip swo pr 1",
+        },
         {
           "name": "Current Relative Humidity",
           "props": {
@@ -21953,8 +22012,9 @@ exports[`hmccu/captured/hmip-swo-pr-1 > gets its services 1`] = `
       ],
       "linked": [],
       "name": "hmip swo pr 1",
-      "type": "TemperatureSensor",
-      "uuid": "0000008A-0000-1000-8000-0026BB765291",
+      "subtype": "",
+      "type": "HumiditySensor",
+      "uuid": "00000082-0000-1000-8000-0026BB765291",
     },
   ],
   "subscriptions": {
@@ -26687,6 +26747,25 @@ exports[`hmccu/hmip-etrv-thermostat > gets its services 1`] = `
           "uuid": "E863F12E-079E-48FF-8F27-9C2605A29F52",
           "value": 25,
         },
+      ],
+      "linked": [],
+      "name": "hmip_etrv_thermostat",
+      "type": "Thermostat",
+      "uuid": "0000004A-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "hmip_etrv_thermostat",
+        },
         {
           "name": "Status Low Battery",
           "props": {
@@ -26709,8 +26788,9 @@ exports[`hmccu/hmip-etrv-thermostat > gets its services 1`] = `
       ],
       "linked": [],
       "name": "hmip_etrv_thermostat",
-      "type": "Thermostat",
-      "uuid": "0000004A-0000-1000-8000-0026BB765291",
+      "subtype": "",
+      "type": "Battery",
+      "uuid": "00000096-0000-1000-8000-0026BB765291",
     },
   ],
   "subscriptions": {
@@ -28070,6 +28150,25 @@ exports[`hmccu/hmip-ps-switch > gets its services 1`] = `
           "uuid": "00000025-0000-1000-8000-0026BB765291",
           "value": false,
         },
+      ],
+      "linked": [],
+      "name": "hmip_ps_switch",
+      "type": "Switch",
+      "uuid": "00000049-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "hmip_ps_switch",
+        },
         {
           "name": "Status Low Battery",
           "props": {
@@ -28092,8 +28191,9 @@ exports[`hmccu/hmip-ps-switch > gets its services 1`] = `
       ],
       "linked": [],
       "name": "hmip_ps_switch",
-      "type": "Switch",
-      "uuid": "00000049-0000-1000-8000-0026BB765291",
+      "subtype": "",
+      "type": "Battery",
+      "uuid": "00000096-0000-1000-8000-0026BB765291",
     },
   ],
   "subscriptions": {
@@ -32992,25 +33092,6 @@ exports[`lock/hm-sec-key > gets its services 1`] = `
           "value": 1,
         },
         {
-          "name": "Status Low Battery",
-          "props": {
-            "format": "uint8",
-            "maxValue": 1,
-            "minStep": 1,
-            "minValue": 0,
-            "perms": [
-              "ev",
-              "pr",
-            ],
-            "validValues": [
-              0,
-              1,
-            ],
-          },
-          "uuid": "00000079-0000-1000-8000-0026BB765291",
-          "value": 0,
-        },
-        {
           "name": "Target Door State",
           "props": {
             "format": "uint8",
@@ -33035,6 +33116,45 @@ exports[`lock/hm-sec-key > gets its services 1`] = `
       "name": "hm_sec_key",
       "type": "LockMechanism",
       "uuid": "00000045-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "hm_sec_key",
+        },
+        {
+          "name": "Status Low Battery",
+          "props": {
+            "format": "uint8",
+            "maxValue": 1,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+            ],
+          },
+          "uuid": "00000079-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+      ],
+      "linked": [],
+      "name": "hm_sec_key",
+      "subtype": "",
+      "type": "Battery",
+      "uuid": "00000096-0000-1000-8000-0026BB765291",
     },
   ],
   "subscriptions": {
@@ -48947,6 +49067,25 @@ exports[`sensor/cul_ws-temp-humidity > gets its services 1`] = `
           "uuid": "00000011-0000-1000-8000-0026BB765291",
           "value": 21.30000000000001,
         },
+      ],
+      "linked": [],
+      "name": "cul_ws_temp_humidity",
+      "type": "TemperatureSensor",
+      "uuid": "0000008A-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "cul_ws_temp_humidity",
+        },
         {
           "name": "Current Relative Humidity",
           "props": {
@@ -48966,8 +49105,9 @@ exports[`sensor/cul_ws-temp-humidity > gets its services 1`] = `
       ],
       "linked": [],
       "name": "cul_ws_temp_humidity",
-      "type": "TemperatureSensor",
-      "uuid": "0000008A-0000-1000-8000-0026BB765291",
+      "subtype": "",
+      "type": "HumiditySensor",
+      "uuid": "00000082-0000-1000-8000-0026BB765291",
     },
   ],
   "subscriptions": {
@@ -50445,21 +50585,24 @@ exports[`sensor/illuminance > gets its services 1`] = `
           "uuid": "0000006B-0000-1000-8000-0026BB765291",
           "value": 350,
         },
+      ],
+      "linked": [],
+      "name": "illuminance",
+      "type": "LightSensor",
+      "uuid": "00000084-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
         {
-          "name": "Battery Level",
+          "name": "Name",
           "props": {
-            "format": "uint8",
-            "maxValue": 100,
-            "minStep": 1,
-            "minValue": 0,
+            "format": "string",
             "perms": [
-              "ev",
               "pr",
             ],
-            "unit": "percentage",
           },
-          "uuid": "00000068-0000-1000-8000-0026BB765291",
-          "value": 15,
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "illuminance",
         },
         {
           "name": "Status Low Battery",
@@ -50480,11 +50623,28 @@ exports[`sensor/illuminance > gets its services 1`] = `
           "uuid": "00000079-0000-1000-8000-0026BB765291",
           "value": 1,
         },
+        {
+          "name": "Battery Level",
+          "props": {
+            "format": "uint8",
+            "maxValue": 100,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "unit": "percentage",
+          },
+          "uuid": "00000068-0000-1000-8000-0026BB765291",
+          "value": 15,
+        },
       ],
       "linked": [],
       "name": "illuminance",
-      "type": "LightSensor",
-      "uuid": "00000084-0000-1000-8000-0026BB765291",
+      "subtype": "",
+      "type": "Battery",
+      "uuid": "00000096-0000-1000-8000-0026BB765291",
     },
   ],
   "subscriptions": {
@@ -51317,6 +51477,37 @@ exports[`sensor/netatmo-co2 > gets its services 1`] = `
           "value": 1250,
         },
         {
+          "name": "AirPressure",
+          "props": {
+            "format": "uint16",
+            "perms": [
+              "pr",
+              "ev",
+            ],
+          },
+          "uuid": "E863F10F-079E-48FF-8F27-9C2605A29F52",
+          "value": 1013,
+        },
+      ],
+      "linked": [],
+      "name": "netatmo_co2",
+      "type": "AirQualitySensor",
+      "uuid": "0000008D-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "netatmo_co2",
+        },
+        {
           "name": "Current Temperature",
           "props": {
             "format": "float",
@@ -51331,6 +51522,26 @@ exports[`sensor/netatmo-co2 > gets its services 1`] = `
           },
           "uuid": "00000011-0000-1000-8000-0026BB765291",
           "value": 21.900000000000034,
+        },
+      ],
+      "linked": [],
+      "name": "netatmo_co2",
+      "subtype": "",
+      "type": "TemperatureSensor",
+      "uuid": "0000008A-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "netatmo_co2",
         },
         {
           "name": "Current Relative Humidity",
@@ -51348,23 +51559,12 @@ exports[`sensor/netatmo-co2 > gets its services 1`] = `
           "uuid": "00000010-0000-1000-8000-0026BB765291",
           "value": 47,
         },
-        {
-          "name": "AirPressure",
-          "props": {
-            "format": "uint16",
-            "perms": [
-              "pr",
-              "ev",
-            ],
-          },
-          "uuid": "E863F10F-079E-48FF-8F27-9C2605A29F52",
-          "value": 1013,
-        },
       ],
       "linked": [],
       "name": "netatmo_co2",
-      "type": "AirQualitySensor",
-      "uuid": "0000008D-0000-1000-8000-0026BB765291",
+      "subtype": "",
+      "type": "HumiditySensor",
+      "uuid": "00000082-0000-1000-8000-0026BB765291",
     },
   ],
   "subscriptions": {
@@ -52108,21 +52308,24 @@ exports[`sensor/zwave-multisensor > gets its services 1`] = `
           "uuid": "0000006B-0000-1000-8000-0026BB765291",
           "value": 120,
         },
+      ],
+      "linked": [],
+      "name": "zwave_multisensor",
+      "type": "LightSensor",
+      "uuid": "00000084-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
         {
-          "name": "Battery Level",
+          "name": "Name",
           "props": {
-            "format": "uint8",
-            "maxValue": 100,
-            "minStep": 1,
-            "minValue": 0,
+            "format": "string",
             "perms": [
-              "ev",
               "pr",
             ],
-            "unit": "percentage",
           },
-          "uuid": "00000068-0000-1000-8000-0026BB765291",
-          "value": 85,
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "zwave_multisensor",
         },
         {
           "name": "Status Low Battery",
@@ -52144,6 +52347,42 @@ exports[`sensor/zwave-multisensor > gets its services 1`] = `
           "value": 0,
         },
         {
+          "name": "Battery Level",
+          "props": {
+            "format": "uint8",
+            "maxValue": 100,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "unit": "percentage",
+          },
+          "uuid": "00000068-0000-1000-8000-0026BB765291",
+          "value": 85,
+        },
+      ],
+      "linked": [],
+      "name": "zwave_multisensor",
+      "subtype": "",
+      "type": "Battery",
+      "uuid": "00000096-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "zwave_multisensor",
+        },
+        {
           "name": "Current Temperature",
           "props": {
             "format": "float",
@@ -52158,6 +52397,26 @@ exports[`sensor/zwave-multisensor > gets its services 1`] = `
           },
           "uuid": "00000011-0000-1000-8000-0026BB765291",
           "value": 22.400000000000034,
+        },
+      ],
+      "linked": [],
+      "name": "zwave_multisensor",
+      "subtype": "",
+      "type": "TemperatureSensor",
+      "uuid": "0000008A-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "zwave_multisensor",
         },
         {
           "name": "Current Relative Humidity",
@@ -52178,8 +52437,9 @@ exports[`sensor/zwave-multisensor > gets its services 1`] = `
       ],
       "linked": [],
       "name": "zwave_multisensor",
-      "type": "LightSensor",
-      "uuid": "00000084-0000-1000-8000-0026BB765291",
+      "subtype": "",
+      "type": "HumiditySensor",
+      "uuid": "00000082-0000-1000-8000-0026BB765291",
     },
   ],
   "subscriptions": {
@@ -56682,21 +56942,24 @@ exports[`thermostat/comet-dect > gets its services 1`] = `
           "uuid": "00000036-0000-1000-8000-0026BB765291",
           "value": 0,
         },
+      ],
+      "linked": [],
+      "name": "comet_dect",
+      "type": "Thermostat",
+      "uuid": "0000004A-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
         {
-          "name": "Battery Level",
+          "name": "Name",
           "props": {
-            "format": "uint8",
-            "maxValue": 100,
-            "minStep": 1,
-            "minValue": 0,
+            "format": "string",
             "perms": [
-              "ev",
               "pr",
             ],
-            "unit": "percentage",
           },
-          "uuid": "00000068-0000-1000-8000-0026BB765291",
-          "value": 80,
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "comet_dect",
         },
         {
           "name": "Status Low Battery",
@@ -56717,11 +56980,28 @@ exports[`thermostat/comet-dect > gets its services 1`] = `
           "uuid": "00000079-0000-1000-8000-0026BB765291",
           "value": 0,
         },
+        {
+          "name": "Battery Level",
+          "props": {
+            "format": "uint8",
+            "maxValue": 100,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "unit": "percentage",
+          },
+          "uuid": "00000068-0000-1000-8000-0026BB765291",
+          "value": 80,
+        },
       ],
       "linked": [],
       "name": "comet_dect",
-      "type": "Thermostat",
-      "uuid": "0000004A-0000-1000-8000-0026BB765291",
+      "subtype": "",
+      "type": "Battery",
+      "uuid": "00000096-0000-1000-8000-0026BB765291",
     },
   ],
   "subscriptions": {
@@ -57174,25 +57454,6 @@ exports[`thermostat/cul_hm-rt > gets its services 1`] = `
           "value": 0,
         },
         {
-          "name": "Status Low Battery",
-          "props": {
-            "format": "uint8",
-            "maxValue": 1,
-            "minStep": 1,
-            "minValue": 0,
-            "perms": [
-              "ev",
-              "pr",
-            ],
-            "validValues": [
-              0,
-              1,
-            ],
-          },
-          "uuid": "00000079-0000-1000-8000-0026BB765291",
-          "value": 0,
-        },
-        {
           "name": "Actuation",
           "props": {
             "format": "uint8",
@@ -57213,6 +57474,45 @@ exports[`thermostat/cul_hm-rt > gets its services 1`] = `
       "name": "cul_hm_rt",
       "type": "Thermostat",
       "uuid": "0000004A-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "cul_hm_rt",
+        },
+        {
+          "name": "Status Low Battery",
+          "props": {
+            "format": "uint8",
+            "maxValue": 1,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+            ],
+          },
+          "uuid": "00000079-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+      ],
+      "linked": [],
+      "name": "cul_hm_rt",
+      "subtype": "",
+      "type": "Battery",
+      "uuid": "00000096-0000-1000-8000-0026BB765291",
     },
   ],
   "subscriptions": {
@@ -58152,25 +58452,6 @@ exports[`thermostat/cul_hm-tc > gets its services 1`] = `
           "value": 0,
         },
         {
-          "name": "Status Low Battery",
-          "props": {
-            "format": "uint8",
-            "maxValue": 1,
-            "minStep": 1,
-            "minValue": 0,
-            "perms": [
-              "ev",
-              "pr",
-            ],
-            "validValues": [
-              0,
-              1,
-            ],
-          },
-          "uuid": "00000079-0000-1000-8000-0026BB765291",
-          "value": 1,
-        },
-        {
           "name": "Actuation",
           "props": {
             "format": "uint8",
@@ -58207,6 +58488,45 @@ exports[`thermostat/cul_hm-tc > gets its services 1`] = `
       "name": "cul_hm_tc",
       "type": "Thermostat",
       "uuid": "0000004A-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "cul_hm_tc",
+        },
+        {
+          "name": "Status Low Battery",
+          "props": {
+            "format": "uint8",
+            "maxValue": 1,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+            ],
+          },
+          "uuid": "00000079-0000-1000-8000-0026BB765291",
+          "value": 1,
+        },
+      ],
+      "linked": [],
+      "name": "cul_hm_tc",
+      "subtype": "",
+      "type": "Battery",
+      "uuid": "00000096-0000-1000-8000-0026BB765291",
     },
   ],
   "subscriptions": {
@@ -59162,25 +59482,6 @@ exports[`thermostat/max-heating > gets its services 1`] = `
           "value": 0,
         },
         {
-          "name": "Status Low Battery",
-          "props": {
-            "format": "uint8",
-            "maxValue": 1,
-            "minStep": 1,
-            "minValue": 0,
-            "perms": [
-              "ev",
-              "pr",
-            ],
-            "validValues": [
-              0,
-              1,
-            ],
-          },
-          "uuid": "00000079-0000-1000-8000-0026BB765291",
-          "value": 0,
-        },
-        {
           "name": "Actuation",
           "props": {
             "format": "uint8",
@@ -59201,6 +59502,45 @@ exports[`thermostat/max-heating > gets its services 1`] = `
       "name": "max_heating",
       "type": "Thermostat",
       "uuid": "0000004A-0000-1000-8000-0026BB765291",
+    },
+    {
+      "characteristics": [
+        {
+          "name": "Name",
+          "props": {
+            "format": "string",
+            "perms": [
+              "pr",
+            ],
+          },
+          "uuid": "00000023-0000-1000-8000-0026BB765291",
+          "value": "max_heating",
+        },
+        {
+          "name": "Status Low Battery",
+          "props": {
+            "format": "uint8",
+            "maxValue": 1,
+            "minStep": 1,
+            "minValue": 0,
+            "perms": [
+              "ev",
+              "pr",
+            ],
+            "validValues": [
+              0,
+              1,
+            ],
+          },
+          "uuid": "00000079-0000-1000-8000-0026BB765291",
+          "value": 0,
+        },
+      ],
+      "linked": [],
+      "name": "max_heating",
+      "subtype": "",
+      "type": "Battery",
+      "uuid": "00000096-0000-1000-8000-0026BB765291",
     },
   ],
   "subscriptions": {

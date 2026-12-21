@@ -80,7 +80,8 @@ describe.skipIf(realFhemUrl !== undefined)('devices behind a CCU', () => {
     it.each<[string, TypeName, string | undefined, TypeName, number]>([
       // the readings are named after the datapoints of the ccu, with or without their channel
       ['hmip_ps_switch', 'Switch', undefined, 'On', 0],
-      ['hmip_ps_switch', 'Switch', undefined, 'StatusLowBattery', 0],
+      // a Switch or a Thermostat has no place for the battery: it gets a Battery service of its own
+      ['hmip_ps_switch', 'BatteryService', undefined, 'StatusLowBattery', 0],
       ['hmip_ps_switch_datapoint_only', 'Switch', undefined, 'On', 1],
       ['hmip_address_reading_format', 'Switch', undefined, 'On', 0],
       // a real HmIP-FSM that genericDeviceType makes a light
@@ -117,7 +118,7 @@ describe.skipIf(realFhemUrl !== undefined)('devices behind a CCU', () => {
       ['hmip_etrv_thermostat', 'Thermostat', undefined, 'Actuation', 25],
       ['hmip_etrv_thermostat', 'Thermostat', undefined, 'CurrentHeatingCoolingState', 1],
       ['hmip_etrv_thermostat', 'Thermostat', undefined, 'TargetHeatingCoolingState', 3],
-      ['hmip_etrv_thermostat', 'Thermostat', undefined, 'StatusLowBattery', 0],
+      ['hmip_etrv_thermostat', 'BatteryService', undefined, 'StatusLowBattery', 0],
       ['hmip_etrv_datapoint_only', 'Thermostat', undefined, 'TargetTemperature', 18],
       ['hmip_etrv_datapoint_only', 'Thermostat', undefined, 'CurrentTemperature', 17],
       ['hmip_wth_wall_thermostat', 'Thermostat', undefined, 'TargetTemperature', 22],
@@ -198,7 +199,7 @@ describe.skipIf(realFhemUrl !== undefined)('devices behind a CCU', () => {
       // the ccu reports a state as true and false or as 1 and 0, depending on how fhem is set up
       ['hmip_ps_switch', '3.STATE', '0', 'Switch', undefined, 'On', 0],
       ['hmip_ps_switch', '3.STATE', 'true', 'Switch', undefined, 'On', 1],
-      ['hmip_ps_switch', '0.LOW_BAT', '1', 'Switch', undefined, 'StatusLowBattery', 1],
+      ['hmip_ps_switch', '0.LOW_BAT', '1', 'BatteryService', undefined, 'StatusLowBattery', 1],
       ['hmip_ps_switch_datapoint_only', '3.STATE', '1', 'Switch', undefined, 'On', 1],
       ['hmip_ps_switch_datapoint_only', '3.STATE', '0', 'Switch', undefined, 'On', 0],
       // a reading that is named with the address of the device at the ccu
@@ -233,7 +234,7 @@ describe.skipIf(realFhemUrl !== undefined)('devices behind a CCU', () => {
       ['hmip_etrv_thermostat', '1.LEVEL', '60', 'Thermostat', undefined, 'CurrentHeatingCoolingState', 1],
       ['hmip_etrv_thermostat', '1.SET_POINT_MODE', '1', 'Thermostat', undefined, 'TargetHeatingCoolingState', 1],
       ['hmip_etrv_thermostat', '1.SET_POINT_MODE', '0', 'Thermostat', undefined, 'TargetHeatingCoolingState', 3],
-      ['hmip_etrv_thermostat', '0.LOW_BAT', '1', 'Thermostat', undefined, 'StatusLowBattery', 1],
+      ['hmip_etrv_thermostat', '0.LOW_BAT', '1', 'BatteryService', undefined, 'StatusLowBattery', 1],
       ['hmip_etrv_datapoint_only', '1.SET_POINT_TEMPERATURE', '21.0', 'Thermostat', undefined, 'TargetTemperature', 21],
       ['hmip_wth_wall_thermostat', '1.HUMIDITY', '55', 'Thermostat', undefined, 'CurrentRelativeHumidity', 55],
       ['hmip_wth_wall_thermostat', '1.CONTROL_MODE', 'MANU-MODE', 'Thermostat', undefined, 'TargetHeatingCoolingState', 1],
