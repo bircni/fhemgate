@@ -378,8 +378,10 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
       // venetian blinds (HmIP-BBL/FBL) expose the slat position as LEVEL_2. homekit wants a
       // tilt angle of -90..90, so closed slats (0) map to -90 and open slats (100, or 1.0) to 90.
       // horizontal is assumed; use homebridgeMapping for blinds with vertical slats.
+      // an actor that can drive slats but has none configured, like a HmIP-DRBLI4 channel for
+      // a roller shutter, has the datapoint all the same and leaves it empty: that has no slats.
       const LEVEL_2 = hmccuReading(s, 'LEVEL_2');
-      if (LEVEL_2) {
+      if (LEVEL_2 && (s.Readings[LEVEL_2]?.Value ?? '').trim() !== '') {
         const slatDatapoint = hmccuDatapoint(s, LEVEL_2, 'LEVEL_2');
 
         const tiltFactor = hmccuScalesLevel(s, 'LEVEL_2') ? 1 : 100;

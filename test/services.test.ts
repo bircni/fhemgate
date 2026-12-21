@@ -2,7 +2,7 @@
 // does not list it, and HAP-NodeJS warns about every such one with a stack trace.
 import type { Service } from '@homebridge/hap-nodejs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { device } from './support/devices.ts';
+import { device, hmccuDevice } from './support/devices.ts';
 import { serviceOf } from './support/homekit.ts';
 import { createWorld, hap } from './support/subject.ts';
 
@@ -94,4 +94,31 @@ it('stays where the homebridgeMapping attribute puts it', () => {
   expect(names(serviceOf(services, 'TemperatureSensor'))).toContain('Current Relative Humidity');
   expect(services.map((service) => service.constructor.name)).not.toContain('HumiditySensor');
   expect(warnings).toEqual([]);
+});
+
+describe('a HMCCU blind actor', () => {
+  const blind = (level2: string) =>
+    createWorld()
+      .accessory(
+        hmccuDevice({
+          Internals: {
+            NAME: 'rollo',
+            TYPE: 'HMCCUDEV',
+            DEF: '000ABC00000011 sd=9.LEVEL cd=10.LEVEL',
+            ccutype: 'HmIP-DRBLI4',
+            ccurole: 'BLIND_VIRTUAL_RECEIVER',
+          },
+          Readings: { '9.LEVEL': '1', '10.LEVEL': '1', '9.LEVEL_2': level2, '10.LEVEL_2': level2, '9.LEVEL_2_STATUS': level2 === '' ? 'UNKNOWN' : 'NORMAL' },
+          PossibleSets: 'datapoint config pct up down stop',
+        }),
+      )
+      .getServices();
+
+  it('without slats, whose LEVEL_2 is empty, has no tilt that HomeKit would wait for fhem to answer', () => {
+    expect(names(serviceOf(blind(''), 'WindowCovering'))).not.toContain('Current Horizontal Tilt Angle');
+  });
+
+  it('with slats has their tilt', () => {
+    expect(names(serviceOf(blind('0.5'), 'WindowCovering'))).toContain('Current Horizontal Tilt Angle');
+  });
 });
