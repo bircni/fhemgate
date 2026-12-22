@@ -2,7 +2,8 @@
 // `bun run verify`, sets the new version in package.json, commits that as
 // `chore(release): vX.Y.Z` and tags the commit with the release notes as the message of the tag.
 // the notes are made from the conventional commits since the release before, or since the ref
-// that --notes-from names.
+// that --notes-from names. they say what the `RELEASE NOTE:` of a commit says, and its subject if
+// it has none.
 //
 // nothing leaves the machine: the script neither pushes nor publishes, and ends by printing the
 // commands that push. pushing the tag is what starts .github/workflows/release.yml, which
@@ -214,90 +215,122 @@ export interface ReleaseNotes {
   other: string[];
   /** how many commits are left out because they change nothing for someone who uses the package */
   internal: number;
+  /** the subjects that are listed as they are, as their commits say nothing for users */
+  unexplained: string[];
 }
 
 /** the types of commits that change nothing for someone who uses the package. they are counted, not listed. */
 const INTERNAL = new Set(['build', 'chore', 'ci', 'docs', 'refactor', 'style', 'test']);
 
-/** what the body of a commit says behind `BREAKING CHANGE:`, up to the next empty line, as one line. undefined without such a line. */
-function breakingChange(body: string): string | undefined {
-  const marker = /^BREAKING[ -]CHANGE:\s*/m.exec(body);
-  if (!marker) {
-    return undefined;
-  }
-  const paragraph = body.slice(marker.index + marker[0].length).split(/\n\s*\n/)[0] ?? '';
-  return paragraph
-    .split('\n')
-    .map((line) => line.trim())
-    .join(' ')
-    .trim();
+/**
+ * What the body of a commit says behind a marker like `BREAKING CHANGE:`, up to the next empty
+ * line or marker. Each entry is one line. A list has an entry for each of its items.
+ */
+function paragraphsBehind(marker: RegExp, body: string): string[] {
+  return body
+    .split(marker)
+    .slice(1)
+    .flatMap((rest) => (rest.trimStart().split(/\n\s*\n|\n(?=(?:BREAKING[ -]CHANGE|RELEASE[ -]NOTE):)/)[0] ?? '').split(/^\s*[-*]\s+/m))
+    .map((entry) => entry.replace(/\s+/g, ' ').trim())
+    .filter((entry) => entry !== '');
 }
 
+const BREAKING_CHANGE = /^BREAKING[ -]CHANGE:/m;
+const RELEASE_NOTE = /^RELEASE[ -]NOTE:/m;
+
+/** a subject as a sentence begins. a word with a capital in it, like homebridgeMapping, is a name and stays. */
+const capitalised = (text: string): string => text.replace(/^[a-z]+(?=\s)/, (word) => word.charAt(0).toUpperCase() + word.slice(1));
+
 /**
- * Sorts the commits into the groups of the release notes, each as one line, in the order given.
+ * Sorts the commits into the groups of the release notes, in the order given.
+ *
+ * Subjects are written for who works on the package. What users are to read stands in the body,
+ * behind `RELEASE NOTE:`. A commit without one is listed with its subject, and one with
+ * `RELEASE NOTE: none` is only counted.
  *
  * A commit is breaking with a `!` before the colon of its subject, or with a `BREAKING CHANGE:`
- * line in its body, whose text is put below the subject. `feat` commits are features and `fix`
- * commits fixes. Commits of the types that only matter to who works on the package (tests, ci,
- * build, chores, documentation, refactoring, style) are counted and not listed, unless they are
- * breaking. Everything else is listed with its subject as it is, also commits that do not follow
- * the convention. The commits of earlier releases, `chore(release): ...`, are left out entirely.
+ * in its body, which says what users have to do. If it has a release note as well, that is
+ * listed too. `feat` commits are features and `fix` commits fixes. Commits of the types that only
+ * matter to who works on the package (tests, ci, build, chores, documentation, refactoring, style)
+ * are counted, unless they are breaking or have a release note. Everything else is listed, also
+ * commits that do not follow the convention. The commits of earlier releases,
+ * `chore(release): ...`, are left out entirely.
  */
 export function groupCommits(commits: Commit[]): ReleaseNotes {
-  const notes: ReleaseNotes = { breaking: [], features: [], fixes: [], other: [], internal: 0 };
+  const notes: ReleaseNotes = { breaking: [], features: [], fixes: [], other: [], internal: 0, unexplained: [] };
 
   for (const commit of commits) {
     const subject = commit.subject.trim();
-    const hash = ' (' + commit.hash.slice(0, 7) + ')';
     const match = /^(\w+)(?:\(([^)]*)\))?(!)?:\s*(.+)$/.exec(subject);
     const type = match?.[1]?.toLowerCase();
     const scope = match?.[2];
-    const description = match?.[4] ?? subject;
 
     if (type === 'chore' && scope === 'release') {
       continue;
     }
 
-    const footer = breakingChange(commit.body);
-    if (match?.[3] === '!' || footer !== undefined) {
-      notes.breaking.push('- ' + subject + hash + (footer === undefined ? '' : '\n  ' + footer));
-    } else if (type === 'feat') {
-      notes.features.push('- ' + (scope ? scope + ': ' : '') + description + hash);
-    } else if (type === 'fix') {
-      notes.fixes.push('- ' + (scope ? scope + ': ' : '') + description + hash);
-    } else if (type !== undefined && INTERNAL.has(type)) {
+    const actions = paragraphsBehind(BREAKING_CHANGE, commit.body);
+    const written = paragraphsBehind(RELEASE_NOTE, commit.body);
+    const silent = written.length === 1 && /^none\.?$/i.test(written[0] as string);
+    const explained = silent ? [] : written;
+    const breaking = match?.[3] === '!' || actions.length > 0;
+
+    if (!breaking && !explained.length && (silent || (type !== undefined && INTERNAL.has(type)))) {
       notes.internal++;
+      continue;
+    }
+
+    let entries = explained;
+    if (!explained.length && !actions.length) {
+      entries = [(scope ? scope + ': ' : '') + capitalised(match?.[4] ?? subject)];
+      notes.unexplained.push(subject);
+    }
+
+    notes.breaking.push(...actions);
+    if (breaking && !actions.length) {
+      notes.breaking.push(...entries);
+    } else if (type === 'feat') {
+      notes.features.push(...entries);
+    } else if (type === 'fix') {
+      notes.fixes.push(...entries);
     } else {
-      notes.other.push('- ' + subject + hash);
+      notes.other.push(...entries);
     }
   }
 
   return notes;
 }
 
-/** the release notes as the message of the tag: plain text, with the groups that have entries */
-export function formatNotes(name: string, version: string, notes: ReleaseNotes): string {
+/**
+ * The release notes as the message of the tag, which GitHub shows as markdown and `git show` as
+ * it is, with the groups that have entries.
+ *
+ * @param details the address of a page with every commit of the release
+ */
+export function formatNotes(name: string, version: string, notes: ReleaseNotes, details?: string): string {
   const sections: [string, string[]][] = [
-    ['Breaking changes', notes.breaking],
-    ['Features', notes.features],
-    ['Fixes', notes.fixes],
-    ['Other changes', notes.other],
+    ['Check before you update', notes.breaking],
+    ['New', notes.features],
+    ['Fixed', notes.fixes],
+    ['Also changed', notes.other],
   ];
 
   let text = name + ' v' + version + '\n';
-  for (const [title, lines] of sections) {
-    if (lines.length) {
-      text += '\n' + title + ':\n' + lines.join('\n') + '\n';
+  for (const [title, entries] of sections) {
+    if (entries.length) {
+      text += '\n**' + title + '**\n\n' + entries.map((entry) => '- ' + entry + '\n').join('');
     }
   }
-  const listed = sections.some(([, lines]) => lines.length);
-  const internal = notes.internal + ' internal change' + (notes.internal === 1 ? '' : 's') + ' (tests, build, documentation)';
-  if (!listed) {
-    text += notes.internal ? '\nNothing changes for users: ' + internal + '.\n' : '\nNo changes.\n';
-  } else if (notes.internal) {
-    text += '\nand ' + internal + '.\n';
+  if (!sections.some(([, entries]) => entries.length)) {
+    text += notes.internal ? '\nNothing changes for you: only tests, build or documentation did.\n' : '\nNo changes.\n';
   }
-  return text;
+  return details === undefined ? text : text + '\nEvery change in detail: ' + details + '\n';
+}
+
+/** the page of GitHub that compares two tags. undefined if the repository of the package is not on GitHub. */
+export function comparison(repository: string | undefined, from: string, to: string): string | undefined {
+  const path = /github\.com[/:]([\w.-]+\/[\w.-]+?)(?:\.git)?$/.exec(repository ?? '')?.[1];
+  return path === undefined ? undefined : 'https://github.com/' + path + '/compare/' + from + '...' + to;
 }
 
 // ---- the command line
@@ -458,6 +491,8 @@ interface NotesStart {
   range: string;
   /** the same for a reader */
   described: string;
+  /** the tag of the release before, if they start there */
+  previous?: string;
 }
 
 /**
@@ -477,7 +512,7 @@ function notesStart(name: string, version: string, notesFrom: string | undefined
 
   const previous = previousRelease(releaseTags(), name, version);
   if (previous !== undefined) {
-    return { range: previous + '..HEAD', described: 'the commits since ' + previous };
+    return { range: previous + '..HEAD', described: 'the commits since ' + previous, previous };
   }
 
   const first = firstCommitOfPackage();
@@ -518,7 +553,7 @@ function main(argv: string[]): number {
 
   const packagePath = join(root, 'package.json');
   const packageJson = readFileSync(packagePath, 'utf8');
-  const pkg = JSON.parse(packageJson) as { name: string; version: string; private?: boolean };
+  const pkg = JSON.parse(packageJson) as { name: string; version: string; private?: boolean; repository?: { url?: string } };
 
   let version: string;
   try {
@@ -539,7 +574,12 @@ function main(argv: string[]): number {
   }
 
   const problems = obstacles(tag, pkg.private === true);
-  const notes = formatNotes(pkg.name, version, groupCommits(commitsIn(start.range)));
+  const grouped = groupCommits(commitsIn(start.range));
+  const details = start.previous === undefined ? undefined : comparison(pkg.repository?.url, start.previous, tag);
+  const notes = formatNotes(pkg.name, version, grouped, details);
+  const unexplained = grouped.unexplained.length
+    ? 'These have no RELEASE NOTE: in their commit, so users read the subject:\n' + grouped.unexplained.map((subject) => '  - ' + subject).join('\n') + '\n'
+    : '';
   const npmTag = distTag(parseVersion(version) as Version);
   const pushCommands = ['git push ' + REMOTE + ' ' + MAIN, 'git push ' + REMOTE + ' ' + tag];
   const aboutPublishing =
@@ -564,6 +604,9 @@ function main(argv: string[]): number {
     console.log('  3. commit package.json as: ' + message);
     console.log('  4. create the annotated tag ' + tag + ' with these notes as its message:\n');
     console.log(notes);
+    if (unexplained) {
+      console.log(unexplained);
+    }
     console.log('and would then leave it to you to run:');
     console.log(pushCommands.map((command) => '  ' + command).join('\n'));
     console.log('\n' + aboutPublishing);
@@ -610,6 +653,9 @@ function main(argv: string[]): number {
   }
 
   console.log('\n' + notes);
+  if (unexplained) {
+    console.log(unexplained);
+  }
   console.log('committed "' + message + '" and tagged it ' + tag + '. Nothing was pushed or published.\n');
   console.log('To push the commit and the tag:');
   console.log(pushCommands.map((command) => '  ' + command).join('\n'));
