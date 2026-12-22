@@ -1,0 +1,27 @@
+{
+  "Name": "hue_openclose",
+  "PossibleSets": "statusRequest:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "hue_openclose",
+    "TYPE": "HUEDevice",
+    "FUUID": "6938492f-f33f-65ce-ebd9-0b50bdeb999b",
+    "STATE": "open",
+    "type": "ZHAOpenClose",
+    "DEF": "sensor 14 IODev=deconz",
+    "ID": "S14"
+  },
+  "Readings": {
+    "state": {
+      "Value": "open",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "batteryPercent": {
+      "Value": "63",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "model": "lumi.sensor_magnet.aq2"
+  }
+}

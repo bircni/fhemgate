@@ -1,0 +1,33 @@
+{
+  "Name": "enocean_occupancy",
+  "PossibleSets": "teach:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "enocean_occupancy",
+    "TYPE": "EnOcean",
+    "FUUID": "5ff26d79-f33f-c849-6564-42fe9b23488e",
+    "STATE": "M: on E: 130 U: 3.6",
+    "DEF": "0180A1B3"
+  },
+  "Readings": {
+    "state": {
+      "Value": "M: on E: 130 U: 3.6",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "motion": {
+      "Value": "on",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "brightness": {
+      "Value": "130",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "battery": {
+      "Value": "ok",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "subType": "occupSensor.01"
+  }
+}

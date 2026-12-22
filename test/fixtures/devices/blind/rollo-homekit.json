@@ -1,0 +1,28 @@
+{
+  "Name": "rollo_homekit",
+  "PossibleSets": "blocked closed down drive extern half open pct:0,10,20,30,40,50,60,70,80,90,100 reset:open,closed stop unblocked up",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "rollo_homekit",
+    "TYPE": "ROLLO",
+    "FUUID": "e36b4c58-f33f-2026-7157-44f221fbda93",
+    "STATE": "drive-down"
+  },
+  "Readings": {
+    "state": {
+      "Value": "drive-down",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "pct": {
+      "Value": "80",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "desired_pct": {
+      "Value": "20",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "rl_type": "HomeKit"
+  }
+}

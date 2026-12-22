@@ -3,6 +3,8 @@ import { CustomUUIDs } from '../../accessory/customCharacteristics.ts';
 import type { Mapping } from '../../mapping/types.ts';
 import type { PluginState } from '../../state/pluginState.ts';
 import type { Rule } from '../detect.ts';
+import { isMappedByUser } from '../inspect.ts';
+import type { Jsonlist2Device } from '../types.ts';
 
 export const lightLevel: Rule = ({ s, target }) => {
   if (s.Attributes.model?.toUpperCase() === 'HM-SEN-LI-O') {
@@ -26,6 +28,22 @@ export const lightLevel: Rule = ({ s, target }) => {
   } else {
     return false;
   }
+  return true;
+};
+
+/**
+ * A brightness in lux beside what the device was recognised by: a reading `lux`, as the sensors
+ * of a hue bridge have, or the `brightness` of the EnOcean sensors, which is one in lux as well.
+ */
+export const lux: Rule = ({ s, target }) => {
+  const enocean = s.Internals.TYPE === 'EnOcean' && /^(occup|light)Sensor\b/.test(s.Attributes.subType ?? '');
+  const reading = s.Readings.lux ? 'lux' : enocean && s.Readings.brightness ? 'brightness' : undefined;
+  if (reading === undefined || target.mappings.CurrentAmbientLightLevel || isMappedByUser(s, 'CurrentAmbientLightLevel')) {
+    return false;
+  }
+
+  target.service_name ??= 'LightSensor';
+  target.mappings.CurrentAmbientLightLevel = { reading, minValue: 0 };
   return true;
 };
 
@@ -71,21 +89,34 @@ function ppm2airQuality(state: PluginState, _mapping: Mapping, orig: string): nu
   }
 }
 
-/** a battery reading is either a level in percent, or `ok` and anything else */
+const isNumber = (s: Jsonlist2Device, reading: string): boolean => !isNaN(parseInt(s.Readings[reading]?.Value ?? ''));
+
+/**
+ * The battery, in the readings fhem modules agree on: `battery` is either a level in percent, or
+ * `ok` and anything else. Newer modules have the level in `batteryPercent` and the word in
+ * `batteryState`. The word says best whether the battery is low, a level alone is low up to 20 %.
+ */
 export const battery: Rule = ({ s, target }) => {
-  if (!s.Readings.battery) {
-    return false;
+  // pilight has 1 for a battery that is fine, and 0 for one that is low
+  if (s.Internals.TYPE.startsWith('pilight') && /^[01]$/.test(s.Readings.battery?.Value ?? '')) {
+    target.mappings.StatusLowBattery = { reading: 'battery', values: ['1:BATTERY_LEVEL_NORMAL', '0:BATTERY_LEVEL_LOW'] };
+    return true;
   }
 
-  const value = parseInt(s.Readings.battery.Value);
-
-  if (isNaN(value)) {
-    target.mappings.StatusLowBattery = { reading: 'battery', values: ['ok:BATTERY_LEVEL_NORMAL', '/.*/:BATTERY_LEVEL_LOW'] };
-  } else {
-    target.mappings.BatteryLevel = { reading: 'battery' };
-    target.mappings.StatusLowBattery = { reading: 'battery', threshold: 20, values: ['0:BATTERY_LEVEL_LOW', '1:BATTERY_LEVEL_NORMAL'] };
+  const level = ['battery', 'batteryPercent'].find((reading) => isNumber(s, reading));
+  const word = level === 'battery' ? undefined : ['battery', 'batteryState'].find((reading) => s.Readings[reading]);
+  if (level !== undefined) {
+    target.mappings.BatteryLevel = { reading: level };
   }
-  return true;
+
+  if (word === 'battery') {
+    target.mappings.StatusLowBattery = { reading: word, values: ['ok:BATTERY_LEVEL_NORMAL', '/.*/:BATTERY_LEVEL_LOW'] };
+  } else if (word !== undefined) {
+    target.mappings.StatusLowBattery = { reading: word, values: ['/^(ok|unknown)/:BATTERY_LEVEL_NORMAL', '/.*/:BATTERY_LEVEL_LOW'] };
+  } else if (level !== undefined) {
+    target.mappings.StatusLowBattery = { reading: level, threshold: 20, values: ['0:BATTERY_LEVEL_LOW', '1:BATTERY_LEVEL_NORMAL'] };
+  }
+  return level !== undefined || word !== undefined;
 };
 
 export const firmware: Rule = ({ s, target }) => {
@@ -136,7 +167,8 @@ export const maxShutterContact: Rule = ({ s, target }) => {
 
 /** the HomeMatic contacts with the states closed, tilted and open */
 export const threeStateSensor: Rule = ({ s, target }) => {
-  if (s.Attributes.subType !== 'threeStateSensor') {
+  // the water detector is one of them by its subType, and was recognised as what it is
+  if (s.Attributes.subType !== 'threeStateSensor' || target.mappings.LeakDetected) {
     return false;
   }
 

@@ -143,7 +143,6 @@ export class FhemServer {
     );
   }
 
-  /** whether FHEMWEB answers the long poll */
   /**
    * A mapping of the device carries JavaScript that was accepted. Without allowInlineFunctions in
    * the configuration this is said once: the code runs inside homebridge, and whoever can set
@@ -161,6 +160,7 @@ export class FhemServer {
     );
   }
 
+  /** whether FHEMWEB answers the long poll */
   get reachable(): boolean {
     return this.connection !== undefined && this.#plugin.state.longpoll[this.connection.base_url]?.reachable === true;
   }

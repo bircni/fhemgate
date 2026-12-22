@@ -33,7 +33,7 @@ export interface ConnectionConfig {
   jsFunctions?: string;
   /** the scopes this platform serves, separated by commas or as a list. devices are published unless scopes are given and `siri` is not one of them. */
   scope?: unknown;
-  /** keep trying to reach fhem for ever instead of giving up after the fourth failed attempt */
+  /** has no effect any more: fhem is tried for as long as homebridge runs. see connectionFindings. */
   neverTimeout?: boolean;
   /**
    * Whether a mapping may carry the body of a JavaScript function between braces, as
@@ -62,7 +62,7 @@ export interface FhemPlatformConfig extends PlatformConfig, ConnectionConfig {
    * 8282 if not given, or 8283 when that is taken. There is no such page with false or 0.
    */
   debugPort?: number | false;
-  /** the address the debug page is served on, e.g. `127.0.0.1` for this machine only. all addresses of the machine if not given. */
+  /** the address the debug page is served on. `127.0.0.1`, this machine only, if not given. `0.0.0.0` opens it to the network. */
   debugHost?: string;
 }
 

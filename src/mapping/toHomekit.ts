@@ -164,7 +164,8 @@ function convert(mapping: PreparedMapping, orig: unknown): unknown {
   } else if (reading === 'onoff') {
     value = toInt(value);
   } else if (reading === 'reachable') {
-    value = looselyEqual(toInt(value), true);
+    // 1 with most modules, a word with others
+    value = looselyEqual(toInt(value), true) || /^(true|on|online|yes)$/i.test(value);
   } else if (
     reading === 'state' &&
     mapping.On &&

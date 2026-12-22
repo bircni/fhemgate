@@ -35,14 +35,18 @@ attribute, start Homebridge once with the platform configured.
 | `thermostat` | Thermostat |
 | `thermometer` | TemperatureSensor |
 | `contact` | ContactSensor |
+| `motion` | MotionSensor |
+| `presence` | OccupancySensor |
+| `smoke` | SmokeSensor |
+| `leak` | LeakSensor |
 | `security` | SecuritySystem |
 | `ignore` | none: the device is not published |
 
 The name of any other HomeKit service works as well, written as HAP-NodeJS names it, for example
-`MotionSensor`, `OccupancySensor`, `Fan`, `Television` or `StatelessProgrammableSwitch`. The
-drop-down list in FHEM only offers the values of the table; type other names with
-`attr <device> genericDeviceType MotionSensor`. Such a service usually needs a `homebridgeMapping`
-that says where its characteristics come from. A name that is no service is reported in the log
+`Fan`, `Television`, `CarbonMonoxideSensor` or `StatelessProgrammableSwitch`. The drop-down list in
+FHEM does not offer these, nor `motion`, `presence`, `smoke` and `leak`; type them with
+`attr <device> genericDeviceType motion`. Such a service usually needs a `homebridgeMapping` that
+says where its characteristics come from. The [sensors](#sensors) of the table do not. A name that is no service is reported in the log
 with `service name ... unknown`, and the device becomes a switch.
 
 Notes:
@@ -67,8 +71,11 @@ is a switch that also shows a temperature.
 | --- | --- | --- |
 | `set dim` with a slider from 0 to 99 (ZWave) | light with brightness | brightness from the `state` reading (`dim 50`), a state of `on` keeps the last brightness (100 % without one), 100 % is sent as `dim 99` |
 | `set bri` (HUEDevice) | light with brightness | on from `onoff`, brightness from `bri`, set with `set pct` |
+| type `Shelly` with a `light` reading, or `light_0` and `light_1` | light with brightness | on from `light`, brightness from `pct`, which the module keeps while the light is off. Several channels are [one light each](#switches) |
 | `set pct` (HomeMatic) | light with brightness | on and brightness from `pct` |
 | `set dim06%` ... `dim100%` (FS20) | light with brightness | brightness from `state`, set to the nearest of the sixteen steps |
+| type `EnOcean` with `set dim` and a `dim` reading | light with brightness | brightness from `dim`, range from the slider of the command |
+| a MQTT device with `set brightness` and a `brightness` reading, as the zigbee2mqtt templates make one | light with brightness | range from the widget of the command, 0 to 254 or 255; also for a light with `set rgb`. A `homebridgeMapping` for `Brightness`, as a template can bring one, is kept as it is |
 | attribute `model` is `fs20di` | light | |
 | `set hue` | light with hue | range from the slider of the command, else 0 to 359 |
 | `set sat` | light with saturation | range from the slider of the command, else 0 to 100 |
@@ -85,8 +92,10 @@ right colour in HomeKit after it was set as xy colour or as colour temperature.
 
 | Device has | Becomes | Details |
 | --- | --- | --- |
+| type `Shelly` with a `relay` reading | switch | on from `relay`, not from `state`, which also reports errors |
+| type `Shelly` with several channels, `relay_0`, `relay_1` and so on | one switch per channel | set with the number of the channel, `set on 0`. With a `homebridgeMapping` the device is one switch, and the attribute says what it does |
 | `set on` and `set off` | switch | off when `state` matches `off` in any case, `A0` or `000000`, on otherwise |
-| attribute `setList` with exactly two commands | switch | the first command switches on, the second off; on when `state` is the first. A FHEMWEB widget on a command (`on:noArg`) is left out. Also a light or an outlet by `genericDeviceType`, but no sensor |
+| attribute `setList` with exactly two commands | switch | the first command switches on, the second off; on when `state` is the first. A FHEMWEB widget on a command (`on:noArg`) is left out. Also a light or an outlet by `genericDeviceType`, but no sensor and no `MQTT2_DEVICE` |
 | type `SONOSPLAYER` | switch | on while `transportState` is `PLAYING`; `set play` and `set pause` |
 | type `harmony`, the hub | one switch per activity | on while `activity` is that activity; `set activity <name>` and `set off` |
 | type `harmony`, a device of the hub | not published | with a `genericDeviceType`: on from `power`, `set on` and `set off` |
@@ -98,31 +107,64 @@ The `eventMap` attribute of a device is honoured for entries that map to `on` or
 
 | Device has | Becomes | Details |
 | --- | --- | --- |
-| type `DUOFERN` or `SOMFY` with `set position` | blind | position inverted; SOMFY is set with `set pos`, and not inverted with `attr positionInverse 1` |
-| `genericDeviceType blind`, or attribute `subType` `blind` or `blindActuator` (HomeMatic), or internal `type` `blind` | blind | `position` and `set position` if the command exists, else `pct` and `set pct`; inverted for a `param` attribute with `levelInverse`. A HMCCU blind keeps its position from [its datapoints](#homematic-ip-and-homematic-by-way-of-hmccu) |
+| the commands `stop`, `open` and `close` (or `closed`, or `opens` and `closes`), and `set pct` or `set position` | blind | Shelly, ROLLO, zigbee2mqtt, EnOcean and others |
+| type `DUOFERN`, `SOMFY` or `Siro` with `set position` | blind | SOMFY is set with `set pos` |
+| type `ZWave` with `set positionBlinds` and a `position` reading like `Blind 50 Slat 30`, as a Fibaro FGRM-222 or FGR-223 has with venetian blinds | blind with slats | set with `set positionBlinds` and `set positionSlat`. The slats are a horizontal tilt angle from -90 (0 %) to 90 (100 %). 100 % is sent as 99 |
+| type `tahoma` with `set dim` and a `ClosureState` reading | blind | position from `ClosureState`, set with `set dim` |
+| `genericDeviceType blind`, or attribute `subType` `blind` or `blindActuator` (HomeMatic), or internal `type` `blind` | blind | `position` and `set position` if the command exists, else `pct` and `set pct`. A ZWave blind is read from `state` (`dim 50`) and set with `set dim`. A device with neither is opened and closed: the lower half of the slider sends `close` (or `closed`, `closes`, `down`), the upper half `open` (or `opens`, `up`), unless it has a `homebridgeMapping`. A HMCCU blind keeps its position from [its datapoints](#homematic-ip-and-homematic-by-way-of-hmccu) |
 | a blind with `set stop` | | can be stopped from HomeKit |
-| reading `motor`, `moving` or `direction` | | which way the blind is moving. A blind or window without one of them stands still in HomeKit |
+| type `Shelly` with two blinds, `pct_0` and `pct_1` | two blinds | set with the number of the channel, `set pct 50 1` |
+| reading `motor`, `moving` or `direction` | | which way the blind is moving. For Shelly and ROLLO it is taken from a `state` of `drive-up` or `drive-down`. A blind or window without any of them stands still in HomeKit |
 | attribute `model` is `HM-SEC-WIN` | window | position from `state`, 0 for `locked`; position 0 sends `set lock` |
 | `genericDeviceType window` with `set pct` | window | position from `pct` |
 | `genericDeviceType garage` | garage door | the two commands of the `setList` attribute open and close, without their FHEMWEB widget (`open:noArg`); `on off` for a device that can have a `setList` and has none. Any other door follows its `doorState`, else its `state`, and is set with `open` and `close` if the commands exist, else with `on` and `off`; a door without them only follows the device, unless its `homebridgeMapping` gives `TargetDoorState` a command |
 | reading `doorState` | | current door state: `open`, `closed`, `opening`, `closing`. For `genericDeviceType GarageDoorOpener` the target door state follows it as well: open while the door is open or opening, closed otherwise |
 
-HomeKit counts how far a blind is open: 100 is open. See
-[blinds in the troubleshooting](troubleshooting.md#blinds) for devices that count the other way.
+HomeKit counts how far a blind is open: 100 is open. These count how far it is closed, and are
+turned round:
+
+- DUOFERN, EnOcean and Siro
+- SOMFY, unless it has `attr positionInverse 1`
+- ROLLO, unless it has `attr rl_type HomeKit`
+- tahoma, unless it has `attr levelInvert 1`
+- Shelly with `attr pct100 closed`
+- a device with `levelInverse` in its attribute `param`
+
+EnOcean, Siro, ROLLO, tahoma and Shelly are not turned round if the `homebridgeMapping` has a
+`CurrentPosition` or `TargetPosition`: then it says which way they count, with `invert` if needed.
+
+See [blinds in the troubleshooting](troubleshooting.md#blinds) for others that count the other way.
 
 ### Locks
 
 | Device has | Becomes | Details |
 | --- | --- | --- |
 | attribute `model` starts with `HM-SEC-KEY` | lock | state from the `lock` reading; `set lock`, `set unlock`, and `set open` as a push button |
-| `genericDeviceType lock` | lock | state from `state` (`locked`, or `lock locked` as a dummy shows it after locking); `set lock locked`, `set lock unlocked`, `set open` |
+| type `NUKIDevice`, or `genericDeviceType lock` with the commands `lock` and `unlock` | lock | state from `state` (`locked` or `lock`); `set lock`, `set unlock`, and `set open` or `set unlatch` as a push button if there is one |
+| any other `genericDeviceType lock` | lock | state from `state` (`locked`, or `lock locked` as a dummy shows it after locking); `set lock locked`, `set lock unlocked`, `set open` |
+
+A lock behind a CCU is recognised by [its role](#homematic-ip-and-homematic-by-way-of-hmccu).
+
+### Remote controls
+
+| Device has | Becomes | Details |
+| --- | --- | --- |
+| type `HUEDevice` with the internal `type` `ZLLSwitch`, `ZGPSwitch` or `ZHASwitch`, a remote or wall switch of a hue bridge or deCONZ | one programmable switch per button | short and long press from the number in `state`: `2002` is a short press of button 2, `2003` a long one. `ZHASwitch` also has the double press |
+
+- The Home app can start scenes and automations with each press. The press itself is still sent to
+  FHEM only, so a `notify` there goes on working.
+- A hue bridge says how many buttons a remote has. For deCONZ it is known for the common models of
+  Philips, IKEA, Aqara and others. Any other model gets one button; map the rest as shown in
+  [a remote control button](mapping.md#a-remote-control-button).
+- The cube of Aqara is not published by itself, as it has no buttons.
 
 ### Thermostats
 
 | Device has | Becomes | Details |
 | --- | --- | --- |
-| `set desired-temp` (HomeMatic, Comet DECT) | thermostat | target from `desired-temp`, or from `temperature` if that reading does not exist; valve from `actuator` or `ValvePosition`; with `set mode` the modes off, heat and auto |
-| `set desiredTemperature` (MAX) | thermostat | target from `desiredTemperature`; valve from `valveposition` |
+| `set desired-temp` (HomeMatic, Comet DECT) | thermostat | target from `desired-temp`, or from `temperature` if that reading does not exist; valve from `actuator` or `ValvePosition`; with a `set mode` without a widget the modes off, heat and auto |
+| `set desiredTemperature` (MAX) | thermostat | target from `desiredTemperature`; valve from `valveposition`; the modes auto and heat from `mode`. Heat sends `mode manual`, which keeps the temperature, auto sends `desiredTemperature auto` |
+| type `HUEDevice` with `set heatsetpoint` (deCONZ) | thermostat | target from `heatsetpoint`, 5 to 30 degrees; valve from `valve`. The command [has to be added in FHEM](#a-thermostat-of-deconz) |
 | `set desired` (PID20) | thermostat | target from `desired`; current from `measured`; valve from `actuation` |
 | `genericDeviceType thermostat` or attribute `subType` `thermostat` | thermostat | needs one of the commands above, or a mapping for `TargetTemperature` |
 
@@ -130,11 +172,26 @@ HomeKit counts how far a blind is open: 100 is open. See
 - The current temperature comes from `measured-temp` or `temperature`.
 - A thermostat with a valve position is shown as heating while the valve is open. One without is
   always shown as heating.
+- The modes come from the values the widget of `set mode` or `set controlMode` lists, if it lists
+  two or more of them: `off`, `heat` or `manual`, `cool`, `auto`. zigbee2mqtt has
+  `mode:heat,auto,off`, HomeMatic `controlMode:auto,manual,...`. A ZWave thermostat with the
+  commands `tmOff` and `tmHeating` can be off or heating.
+- A thermostat that is off is not shown as heating. A `running_state` reading says whether it heats.
 - HomeKit only offers the modes the device has commands for. See
   [thermostat modes](troubleshooting.md#a-thermostat-offers-modes-it-does-not-have).
 - A device that is a thermostat but has no command for the target temperature is reported with
   `is NOT a thermostat`. A command given in the `homebridgeMapping` attribute is taken as it is,
   also when the device does not list it, like a reading of the `readingList` of a dummy.
+
+#### A thermostat of deCONZ
+
+The HUEDevice module reads these thermostats, but has no command to set them until the attribute
+`configList` adds one. Without it the device is a thermometer. For the temperature and the modes:
+
+```
+attr <device> configList /heatsetpoint (.*)/:perl:{'{"heatsetpoint":'. $VALUE1 * 100 .'}'}\
+/mode (.*)/:auto,heat,off:{"mode":"$1"}
+```
 
 ### Sensors
 
@@ -143,12 +200,21 @@ HomeKit counts how far a blind is open: 100 is open. See
 | reading `measured-temp` or `temperature` | temperature sensor | down to -270 degrees, as low as homekit goes |
 | reading `humidity` | humidity sensor | |
 | reading `pressure` | | air pressure, shown by the Eve app |
-| reading `luminance`, `illuminance` or `luminosity` | light sensor | |
+| reading `luminance`, `illuminance`, `luminosity` or `lux` | light sensor | a device that is something else as well, like a motion detector, shows it as a light sensor next to it |
+| type `EnOcean` with the `subType` `occupSensor` or `lightSensor` | | the `brightness` reading as a light sensor |
 | attribute `model` is `HM-Sen-LI-O` | light sensor | from the `brightness` reading |
 | reading `voc` or `co2` (CO20, netatmo) | air quality sensor | judged from the ppm value: up to 600 excellent, 800 good, 1000 fair, 1500 inferior, above poor; `co2` also as carbon dioxide level |
 | type `CUL_FHTTK` | contact sensor | from the `Window` reading |
 | type `MAX` with internal `type` `ShutterContact` | contact sensor | from `state` |
 | attribute `subType` is `threeStateSensor` (HomeMatic) | contact sensor | from the `contact` reading; tilted counts as open |
+| the same with a `model` of `HM-SEC-WDS`, the water detector | leak sensor | `damp` and `wet` are a leak |
+| type `CUL_HM` with the `subType` `motionDetector` or `motionAndBtn` | motion sensor | from `motion` |
+| type `CUL_HM` with the `subType` `smokeDetector` | smoke sensor | `state` begins with `smoke` |
+| type `HUEDevice`, a sensor of a hue bridge or deCONZ, by the end of its internal `type` | | `OpenClose` contact, `Presence` motion, `Water` leak, `Fire` smoke, `CarbonMonoxide` carbon monoxide |
+| type `EnOcean`, by its `subType` | | `contact` and `windowHandle` contact, `occupSensor` motion, `smokeDetector` and `FRW` smoke, `liquidLeakage` leak |
+| type `MQTT2_DEVICE` without `set on`, with a reading that is `true` or `false`, as zigbee2mqtt has them | | `contact` contact (`true` is closed), `occupancy` motion, `presence` occupancy, `water_leak` leak, `smoke` smoke, `carbon_monoxide` carbon monoxide |
+| `genericDeviceType leak` on a rain sensor, like the HomeMatic HM-SEN-RD-O | leak sensor | `rain` in `state` is a leak. HomeKit has no rain sensor, and announces a leak as an alarm, so this is not done by itself |
+| `genericDeviceType` `contact`, `motion`, `presence`, `smoke` or `leak`, or the service it stands for | that sensor | from the reading of that name, `occupancy` and `water_leak` as well, else from `state`: a contact from `open`, `closed`, `tilted`, `auf`, `zu`, `offen`, `geschlossen` or `gekippt`, the others from `on`, `1`, `true` or their own word. A contact with any other value is reported in the log with `not handled in values` |
 | type `PRESENCE` | occupancy sensor | `state` is `present` |
 | type `ROOMMATE` or `GUEST` | occupancy sensor | `presence` is `present` |
 | type `RESIDENTS` | security system | `home`, `awoken` and `none` disarmed, `gotosleep` and `asleep` night, `absent` stay, `gone` away; can be set from HomeKit |
@@ -157,11 +223,11 @@ HomeKit counts how far a blind is open: 100 is open. See
 
 | Device has | Adds |
 | --- | --- |
-| reading `battery` | low battery, and the level if the reading is a number. See [battery](troubleshooting.md#the-battery-is-shown-as-low-although-it-is-fine). |
+| reading `battery`, `batteryState` or `batteryPercent` | low battery, and the level if there is a number. See [battery](troubleshooting.md#the-battery-is-shown-as-low-although-it-is-fine). |
 | reading `volume` or `Volume` | a volume from 0 to 100 the Eve app shows, set with `set volume` or `set Volume` |
-| reading `power`, `energy`, `voltage`, `current` | the values the Eve app shows for a plug. `energy` in Wh is converted to kWh. |
+| reading `power`, `energy`, `voltage`, `current` | the values the Eve app shows for a plug. `energy` in Wh is converted to kWh, also for a Shelly, which gives no unit. A Shelly with several channels shows `power_0`, `energy_0` and so on with each of them. A `voltage` above 1000 is taken for the millivolt of a battery. |
 | reading `firmware` or `D-firmware` | the firmware revision, if the reading holds a version number |
-| reading `reachable` | while it is not `1`, reads from HomeKit are answered with an error and the accessory shows as not responding |
+| reading `reachable` | while it is not `1`, `true`, `on` or `online`, reads from HomeKit are answered with an error and the accessory shows as not responding |
 
 For SONOS the `Volume` reading is asked from FHEM on every read, as the module sends no events for
 it. With `attr <device> generateVolumeEvent 1` it is followed like any other reading.
@@ -179,6 +245,7 @@ readings of CUL_HM, so HomeMatic IP devices are detected automatically:
 | blind, shutter | `pct` or `LEVEL`, `LEVEL_2`, `ACTIVITY_STATE` or `DIRECTION` | `pct`, else `datapoint <ch>.LEVEL` |
 | thermostat | `SET_POINT_TEMPERATURE`, `SET_TEMPERATURE` or `SETPOINT`, `ACTUAL_TEMPERATURE`, `HUMIDITY`, `LEVEL`, `CONTROL_MODE` or `SET_POINT_MODE` | `desired-temp`, else `datapoint <ch>.<set point datapoint>` |
 | garage door (role `DOOR_RECEIVER`, as HmIP-MOD-HO has) | `DOOR_STATE` | `open` and `close`, else `datapoint <ch>.DOOR_COMMAND` |
+| lock (role `DOOR_LOCK_STATE_TRANSMITTER`, as HmIP-DLD has, or `KEYMATIC`) | `LOCK_STATE`, or `STATE` for a KeyMatic | `lock`, `unlock` and `open`, else `datapoint <ch>.LOCK_TARGET_LEVEL` |
 | contact | `STATE` | read only |
 | motion | `MOTION`, `ILLUMINATION` | read only |
 | presence | `PRESENCE_DETECTION_STATE`, `ILLUMINATION` | read only |
@@ -211,10 +278,14 @@ bare `current` with `ccureadingformat datapointlc`.
   from -90 (slats closed) to 90 (slats open). It is read from the state channel and set on the
   control channel (`cd=` in the definition of a HMCCUDEV, as HmIP-DRBLI4 has). Use
   `homebridgeMapping` for blinds with vertical slats.
+- A HmIP-RGBW is a dimmer until its `homebridgeMapping` asks for the colour. The first channel has
+  the datapoints `HUE` and `SATURATION` also when the device drives plain white lights, and nothing
+  FHEM shows tells which it is. Give the readings the names the device has them under:
+  `attr <device> homebridgeMapping Hue=HUE Saturation=SATURATION`. Both are set in one command,
+  `set <device> datapoint <ch>.HUE 120 <ch>.SATURATION 0.5`.
 - The type is taken from the channel roles in the internals `ccurolectrl` and `ccurolestate`
   (or the internal or attribute `ccurole`), then from `ccutype`, then from the datapoints that
-  are there. Set `genericDeviceType` if the result is wrong. Besides the usual values,
-  `motion`, `presence`, `smoke` and `leak` are understood for these devices.
+  are there. Set `genericDeviceType` if the result is wrong.
 - A bare `STATE` or `LEVEL` datapoint is only taken for an actuator if the device also has a
   command to set it, so sensors do not become switches.
 - A garage door is open in `OPEN` and `VENTILATION_POSITION`, and stopped in `POSITION_UNKNOWN`,

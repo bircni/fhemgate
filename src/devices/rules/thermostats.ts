@@ -2,6 +2,8 @@
 import { CustomUUIDs } from '../../accessory/customCharacteristics.ts';
 import type { Mapping, Mappings } from '../../mapping/types.ts';
 import type { Rule } from '../detect.ts';
+import { hasSet, isMappedByUser, setValues } from '../inspect.ts';
+import type { Jsonlist2Device } from '../types.ts';
 
 /** the opening of the valve in percent, shown with the characteristic Eve knows */
 const actuation = (reading: string): Mapping => ({
@@ -137,6 +139,37 @@ export const maxDesiredTemperature: Rule = ({ s, target, isHMCCU }) => {
   }
 
   temperatureRange(targetTemperature, match);
+
+  // `mode manual` keeps the temperature. it is no part of the commands the module lists. a boost and a
+  // temperature that is set until some time are left by hand, and heat.
+  if (s.Internals.TYPE === 'MAX' && s.Readings.mode && !isMappedByUser(s, 'TargetHeatingCoolingState')) {
+    target.mappings.TargetHeatingCoolingState = {
+      reading: 'mode',
+      values: ['auto:AUTO', '/.*/:HEAT'],
+      cmds: ['HEAT:mode manual', 'AUTO:desiredTemperature auto'],
+    };
+  }
+  return true;
+};
+
+/**
+ * The thermostats of deCONZ: a reading `heatsetpoint`. The command for it is there once the
+ * attribute configList has one, as the module only knows how to read these sensors.
+ */
+export const deconzSetpoint: Rule = ({ s, target }) => {
+  const match = s.PossibleSets.match(/(^| )heatsetpoint(:[^\d]*([^$ ]*))?/);
+  if (s.Internals.TYPE !== 'HUEDevice' || !match || !s.Readings.heatsetpoint) {
+    return false;
+  }
+
+  target.service_name ??= 'thermostat';
+  const targetTemperature: Mapping = { reading: 'heatsetpoint', cmd: 'heatsetpoint', delay: true, minValue: 5, maxValue: 30, minStep: 0.5 };
+  target.mappings.TargetTemperature = targetTemperature;
+  temperatureRange(targetTemperature, match);
+
+  if (s.Readings.valve) {
+    target.mappings[CustomUUIDs.Actuation] = actuation('valve');
+  }
   return true;
 };
 
@@ -157,6 +190,71 @@ export const pid20Desired: Rule = ({ s, target, isHMCCU }) => {
 
   if (s.Readings.measured) {
     target.mappings.CurrentTemperature = { reading: 'measured' };
+  }
+  return true;
+};
+
+/** the words for the modes HomeKit has, in a set command of a thermostat and the reading that goes with it */
+const modeWords: [mode: string, words: RegExp][] = [
+  ['OFF', /^off$/i],
+  ['HEAT', /^(heat|heating|manual|manu)$/i],
+  ['COOL', /^(cool|cooling)$/i],
+  ['AUTO', /^auto$/i],
+];
+
+/**
+ * The modes of a thermostat whose command lists them, like `mode:heat,auto,off` with
+ * zigbee2mqtt or `controlMode:auto,manual,boost,...` with CUL_HM. Undefined unless there are two
+ * to choose from. A mode HomeKit does not have, like a boost, heats.
+ */
+function listedModes(s: Jsonlist2Device, command: string): Mapping | undefined {
+  const values = setValues(s, command);
+  const modes = modeWords.flatMap(([mode, words]) => values.filter((value) => words.test(value)).map((value) => [mode, value] as const));
+  const first = modes.filter(([mode], i) => modes.findIndex(([other]) => other === mode) === i);
+  if (!s.Readings[command] || first.length < 2 || !first.some(([mode]) => mode === 'HEAT')) {
+    return undefined;
+  }
+
+  return {
+    reading: command,
+    values: [...modes.map(([mode, value]) => `${value}:${mode}`), '/.*/:HEAT'],
+    cmds: first.map(([mode, value]) => `${mode}:${command} ${value}`),
+  };
+}
+
+/** ZWave lists the commands for all modes there are, whatever the device can do. any thermostat can be heating or off. */
+function zwaveModes(s: Jsonlist2Device): Mapping | undefined {
+  if (!s.Readings.thermostatMode || !hasSet(s, 'tmOff') || !hasSet(s, 'tmHeating')) {
+    return undefined;
+  }
+  // right after it was set the reading is `setTmOff`
+  return { reading: 'thermostatMode', values: ['/^(off|setTmOff)$/:OFF', '/.*/:HEAT'], cmds: ['OFF:tmOff', 'HEAT:tmHeating'] };
+}
+
+/** the mode of a thermostat. one that can be off is not heating while it is, and may say itself whether it heats. */
+export const thermostatMode: Rule = ({ s, target, isHMCCU }) => {
+  if (
+    isHMCCU ||
+    (target.service_name !== 'thermostat' && target.service_name !== 'Thermostat') ||
+    !target.mappings.TargetTemperature ||
+    target.mappings.TargetHeatingCoolingState ||
+    isMappedByUser(s, 'TargetHeatingCoolingState')
+  ) {
+    return false;
+  }
+
+  const mode = listedModes(s, 'mode') ?? listedModes(s, 'controlMode') ?? zwaveModes(s);
+  if (!mode) {
+    return false;
+  }
+  target.mappings.TargetHeatingCoolingState = mode;
+
+  if (s.Readings.running_state) {
+    target.mappings.CurrentHeatingCoolingState = { reading: 'running_state', values: ['/^idle/:OFF', '/^cool/:COOL', '/.*/:HEAT'] };
+  } else if (mode.cmds?.some((cmd) => cmd.startsWith('OFF:')) && !target.mappings[CustomUUIDs.Actuation]) {
+    // auto is no current state. what the thermostat does then is not known, and it is shown as heating
+    const values = (mode.values as string[]).filter((pair) => /:(OFF|COOL)$/.test(pair));
+    target.mappings.CurrentHeatingCoolingState = { reading: mode.reading as string, values: [...values, '/.*/:HEAT'] };
   }
   return true;
 };

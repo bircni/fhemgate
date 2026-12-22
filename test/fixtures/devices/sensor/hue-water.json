@@ -1,0 +1,43 @@
+{
+  "Name": "hue_water",
+  "PossibleSets": "statusRequest:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "hue_water",
+    "TYPE": "HUEDevice",
+    "FUUID": "9b2e2450-f33f-1367-1701-3e925bbbb149",
+    "STATE": "0",
+    "type": "ZHAWater",
+    "DEF": "sensor 12 IODev=deconz",
+    "ID": "S12"
+  },
+  "Readings": {
+    "state": {
+      "Value": "0",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "water": {
+      "Value": "0",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "battery": {
+      "Value": "100",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "batteryPercent": {
+      "Value": "100",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "reachable": {
+      "Value": "1",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "tampered": {
+      "Value": "0",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "model": "lumi.sensor_wleak.aq1"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "Name": "deconz_aqara_button",
+  "PossibleSets": "statusRequest:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "deconz_aqara_button",
+    "TYPE": "HUEDevice",
+    "FUUID": "a4aa1ad0-f33f-4ac6-8fba-7a06b6a8544d",
+    "STATE": "1004",
+    "type": "ZHASwitch",
+    "modelid": "lumi.remote.b186acn01",
+    "DEF": "sensor 24 IODev=deconz",
+    "ID": "S24"
+  },
+  "Readings": {
+    "state": {
+      "Value": "1004",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "battery": {
+      "Value": "100",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "batteryPercent": {
+      "Value": "100",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "reachable": {
+      "Value": "1",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "model": "lumi.remote.b186acn01"
+  }
+}

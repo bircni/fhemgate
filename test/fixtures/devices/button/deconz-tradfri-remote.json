@@ -1,0 +1,36 @@
+{
+  "Name": "deconz_tradfri_remote",
+  "PossibleSets": "statusRequest:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "deconz_tradfri_remote",
+    "TYPE": "HUEDevice",
+    "FUUID": "ee2d932a-f33f-03e8-246a-129116e7dfec",
+    "STATE": "5002",
+    "type": "ZHASwitch",
+    "modelid": "TRADFRI remote control",
+    "DEF": "sensor 23 IODev=deconz",
+    "ID": "S23"
+  },
+  "Readings": {
+    "state": {
+      "Value": "5002",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "battery": {
+      "Value": "74",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "batteryPercent": {
+      "Value": "74",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "reachable": {
+      "Value": "1",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "model": "TRADFRI remote control"
+  }
+}

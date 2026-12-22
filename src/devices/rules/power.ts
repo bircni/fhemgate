@@ -4,6 +4,7 @@ import type { Mapping } from '../../mapping/types.ts';
 import type { Jsonlist2Device } from '../types.ts';
 import type { Rule } from '../detect.ts';
 import { hmccuMeasurement } from './hmccu.ts';
+import { energyFactor } from './shelly.ts';
 
 /** the HomeMatic power meter plugs report milliampere and watt hours */
 function isHomematicPowerMeter(s: Jsonlist2Device): boolean {
@@ -20,7 +21,9 @@ export const voltage: Rule = ({ s, target }) => {
     return false;
   }
 
-  target.mappings[CustomUUIDs.Voltage] = { name: 'Voltage', reading, format: 'FLOAT', factor: 1 };
+  // no mains has a thousand volt: that is a battery in millivolt, as zigbee2mqtt reports it
+  const millivolt = parseFloat(s.Readings[reading]?.Value ?? '') > 1000;
+  target.mappings[CustomUUIDs.Voltage] = { name: 'Voltage', reading, format: 'FLOAT', factor: millivolt ? 0.001 : 1 };
   return true;
 };
 
@@ -59,6 +62,8 @@ export const energy: Rule = ({ s, target, isHMCCU }) => {
     mapping.factor = 0.001;
   } else if (s.Readings.energy.Value.match(/ Wh/)) {
     mapping.factor = 0.001;
+  } else if (s.Internals.TYPE === 'Shelly') {
+    mapping.factor = energyFactor(s.Readings.energy.Value);
   }
   return true;
 };

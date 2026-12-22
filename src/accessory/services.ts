@@ -57,6 +57,7 @@ const companionServices: Record<string, string | undefined> = {
   CurrentRelativeHumidity: 'HumiditySensor',
   CurrentTemperature: 'TemperatureSensor',
   ContactSensorState: 'ContactSensor',
+  CurrentAmbientLightLevel: 'LightSensor',
 };
 
 /** whether the service has the characteristic or lists it as one it may have */
@@ -146,7 +147,8 @@ export function createServices(accessory: FhemAccessory, state: PluginState): Se
   // worked out here once and then with every event for xy or ct.
   const colormode = single('colormode');
   const xy = single('xy');
-  const ct = single('ct');
+  // a ct mapping of the attribute, or the one the detection made
+  const ct = single('ct') ?? single('ColorTemperature');
   if (colormode && (xy || ct)) {
     accessory.subscribe(xy);
     accessory.subscribe(colormode);
@@ -154,9 +156,12 @@ export function createServices(accessory: FhemAccessory, state: PluginState): Se
     let hsv: Hsv | undefined = undefined;
     let device: string | undefined = undefined;
     if (xy && cached[colormode.informId as string] === 'xy') {
-      const value = (cached[xy.informId as string] as string).split(',');
-      hsv = rgb2hsv(xyY2rgb(value[0] as string, value[1] as string, 1));
-      device = xy.device;
+      // a light that was never reached has the reading, and nothing in it
+      const [x, y] = ((cached[xy.informId as string] as string | undefined) ?? '').split(',');
+      if (x && y) {
+        hsv = rgb2hsv(xyY2rgb(x, y, 1));
+        device = xy.device;
+      }
     } else if (ct && cached[colormode.informId as string] === 'ct') {
       hsv = rgb2hsv(ct2rgb(cached[ct.informId as string] as string));
       device = ct.device;
@@ -215,7 +220,14 @@ export function createServices(accessory: FhemAccessory, state: PluginState): Se
     }
 
     if (service_name === 'ContactSensor' && characteristic_type === 'CurrentDoorState' && accessory.mappings.history && accessory.mappings.ContactSensorState) {
-      log.error(accessory.name + ': skipping CurrentDoorState characteristic as ContactSensor is also given and history is enabled');
+      // the detection finds both for a contact. only somebody who asked for both needs to know
+      const given = (Array.isArray(entry) ? entry : [entry]).some((mapping) => mapping && !isDetected(mapping));
+      const text = accessory.name + ': skipping CurrentDoorState characteristic as ContactSensor is also given and history is enabled';
+      if (given) {
+        log.error(text);
+      } else {
+        log.debug(text);
+      }
       continue;
     }
 

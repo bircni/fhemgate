@@ -1,0 +1,25 @@
+{
+  "Name": "hue_tap",
+  "PossibleSets": "statusRequest:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "hue_tap",
+    "TYPE": "HUEDevice",
+    "FUUID": "95cfbd32-f33f-bb27-26b3-7f6f8aac5a80",
+    "STATE": "34",
+    "type": "ZGPSwitch",
+    "modelid": "ZGPSWITCH",
+    "inputs": "4",
+    "DEF": "sensor 22 IODev=hue",
+    "ID": "S22"
+  },
+  "Readings": {
+    "state": {
+      "Value": "34",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "model": "ZGPSWITCH"
+  }
+}

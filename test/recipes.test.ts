@@ -29,6 +29,30 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
+describe('a remote control of deCONZ of a model that is not known', () => {
+  it('gets the buttons its homebridgeMapping names, and each is told of its own presses only', () => {
+    const world = createWorld();
+    const remote = fixtureDevice('button/deconz-aqara-button');
+    remote.Attributes.genericDeviceType = 'StatelessProgrammableSwitch';
+    // as fhem keeps it: the ;; of the command is a single ; in the attribute
+    remote.Attributes.homebridgeMapping =
+      'clear ProgrammableSwitchEvent=state,subtype=one,values=1002:SINGLE_PRESS;1003:LONG_PRESS ProgrammableSwitchEvent=state,subtype=two,values=2002:SINGLE_PRESS;2003:LONG_PRESS ServiceLabelIndex=default=1,subtype=one ServiceLabelIndex=default=2,subtype=two';
+    const accessory = world.accessory(remote);
+    const buttons = accessory.getServices().filter((service) => service.UUID === hap.Service.StatelessProgrammableSwitch.UUID);
+    const presses = buttons.map((button) => told([button], characteristicOf(button, Characteristic.ProgrammableSwitchEvent)));
+
+    for (const state of ['1002', '2002', '2003', '1002', '3002']) {
+      world.update(`${accessory.device}-state`, state);
+    }
+
+    expect(buttons.map((button) => characteristicOf(button, Characteristic.ServiceLabelIndex).value)).toEqual([1, 2]);
+    expect(presses).toEqual([
+      [0, 0],
+      [0, 2],
+    ]);
+  });
+});
+
 describe('a doorbell', () => {
   // attr Bell genericDeviceType Doorbell
   // attr Bell homebridgeMapping clear ProgrammableSwitchEvent=state,values=ring:SINGLE_PRESS

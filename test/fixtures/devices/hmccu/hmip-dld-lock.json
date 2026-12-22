@@ -1,0 +1,36 @@
+{
+  "Name": "hmip_dld_lock",
+  "PossibleSets": "clear config datapoint lock:noArg open:noArg unlock:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr ccureadingformat controldatapoint statedatapoint",
+  "Internals": {
+    "NAME": "hmip_dld_lock",
+    "TYPE": "HMCCUDEV",
+    "FUUID": "5e6abc4f-f33f-bd1e-d7e8-a9be8356ba15",
+    "STATE": "1",
+    "DEF": "HmIP-DLD 000ABCDEF01234 sd=1.LOCK_STATE cd=1.LOCK_TARGET_LEVEL",
+    "ccutype": "HmIP-DLD",
+    "ccurolectrl": "DOOR_LOCK_STATE_TRANSMITTER",
+    "ccurolestate": "DOOR_LOCK_STATE_TRANSMITTER"
+  },
+  "Readings": {
+    "state": {
+      "Value": "1",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "1.LOCK_STATE": {
+      "Value": "1",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "1.ACTIVITY_STATE": {
+      "Value": "3",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "0.LOW_BAT": {
+      "Value": "false",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "ccureadingformat": "datapoint"
+  }
+}

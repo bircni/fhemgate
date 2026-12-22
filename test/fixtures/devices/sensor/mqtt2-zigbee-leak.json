@@ -1,0 +1,26 @@
+{
+  "Name": "mqtt2_zigbee_leak",
+  "PossibleSets": "",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "mqtt2_zigbee_leak",
+    "TYPE": "MQTT2_DEVICE",
+    "FUUID": "fa8c54ad-f33f-37c1-05ed-20633caeb224",
+    "STATE": "???"
+  },
+  "Readings": {
+    "water_leak": {
+      "Value": "true",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "battery": {
+      "Value": "100",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "linkquality": {
+      "Value": "33",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {}
+}

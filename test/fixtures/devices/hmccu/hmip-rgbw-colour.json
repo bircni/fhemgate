@@ -1,0 +1,46 @@
+{
+  "Name": "hmip_rgbw_colour",
+  "PossibleSets": "clear config datapoint up off:noArg pct level color on:noArg toggle:noArg down",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr ccureadingformat controldatapoint statedatapoint",
+  "Internals": {
+    "NAME": "hmip_rgbw_colour",
+    "TYPE": "HMCCUCHN",
+    "FUUID": "b885c618-f33f-6e7d-c609-962bf7601fc1",
+    "STATE": "60",
+    "DEF": "000ABCDEF05678:1",
+    "ccuaddr": "000ABCDEF05678:1",
+    "ccutype": "HmIP-RGBW",
+    "ccurolectrl": "UNIVERSAL_LIGHT_RECEIVER",
+    "ccurolestate": "UNIVERSAL_LIGHT_RECEIVER"
+  },
+  "Readings": {
+    "state": {
+      "Value": "60",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "pct": {
+      "Value": "60",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "LEVEL": {
+      "Value": "60",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "HUE": {
+      "Value": "44",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "SATURATION": {
+      "Value": "0.693",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "COLOR_TEMPERATURE": {
+      "Value": "0",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "ccureadingname": "LEVEL:+pct",
+    "homebridgeMapping": "Hue=HUE Saturation=SATURATION"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "Name": "deconz_trv",
+  "PossibleSets": "statusRequest:noArg heatsetpoint mode:auto,heat,off",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "deconz_trv",
+    "TYPE": "HUEDevice",
+    "FUUID": "1211c0d8-f33f-43a7-10ed-27d79fc3f2f4",
+    "STATE": "on",
+    "type": "ZHAThermostat",
+    "modelid": "SPZB0001",
+    "DEF": "sensor 25 IODev=deconz",
+    "ID": "S25"
+  },
+  "Readings": {
+    "state": {
+      "Value": "on",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "heatsetpoint": {
+      "Value": "21.0",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "temperature": {
+      "Value": "20.4",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "valve": {
+      "Value": "35",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "mode": {
+      "Value": "auto",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "battery": {
+      "Value": "80",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "batteryPercent": {
+      "Value": "80",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "reachable": {
+      "Value": "1",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "model": "SPZB0001",
+    "configList": "/heatsetpoint (.*)/:perl:{'{\"heatsetpoint\":'. $VALUE1 * 100 .'}'}\n/mode (.*)/:auto,heat,off:{\"mode\":\"$1\"}"
+  }
+}

@@ -6,6 +6,7 @@
 import { CustomUUIDs } from '../../accessory/customCharacteristics.ts';
 import type { Mapping } from '../../mapping/types.ts';
 import type { DetectionTarget, Rule } from '../detect.ts';
+import { hasSet, isMappedByUser } from '../inspect.ts';
 import type { Jsonlist2Device } from '../types.ts';
 import { minTemperature } from './sensors.ts';
 
@@ -278,6 +279,56 @@ export const hmccuWeatherLight: Rule = ({ s, target }) => {
 };
 
 /**
+ * The colour of a HmIP-RGBW. Its first channel has the datapoints HUE and SATURATION in every mode
+ * of the device, also where it is a dimmer for white light, and no reading tells the mode. So the
+ * colour is only there if the homebridgeMapping asks for it with `Hue=HUE Saturation=SATURATION`.
+ *
+ * The CCU keeps the saturation from 0.0 to 1.0. The two belong together, and are sent in one command.
+ */
+export const hmccuColour: Rule = ({ s, target, state, isHMCCU }) => {
+  const HUE = hmccuReading(s, 'HUE');
+  const SATURATION = hmccuReading(s, 'SATURATION');
+  if (!isHMCCU || !HUE || !SATURATION || !target.mappings.Brightness || !(isMappedByUser(s, 'Hue') || isMappedByUser(s, 'Saturation'))) {
+    return false;
+  }
+
+  const cached = state.cache.values as Record<string, string | undefined>;
+  const hueId = `${s.Internals.NAME}-${HUE}`;
+  const saturationId = `${s.Internals.NAME}-${SATURATION}`;
+  const command = () => {
+    // HMCCU takes a plain 1 for one percent, and 1.0 for all of it
+    const saturation = saturation2percent(cached[saturationId] ?? '1.0') / 100;
+    return `${hmccuDatapoint(s, HUE, 'HUE')} ${cached[hueId] ?? 0} ${hmccuDatapoint(s, SATURATION, 'SATURATION')} ${saturation === 1 ? '1.0' : saturation}`;
+  };
+
+  // what is set is kept as if the device had reported it: HomeKit sets the hue and the saturation one after the other
+  target.mappings.Hue = {
+    reading: HUE,
+    cmd: 'datapoint',
+    homekit2reading: (hue: number) => {
+      cached[hueId] = String(Math.round(hue));
+      return command();
+    },
+  };
+  target.mappings.Saturation = {
+    reading: SATURATION,
+    cmd: 'datapoint',
+    reading2homekit: saturation2percent,
+    homekit2reading: (saturation: number) => {
+      cached[saturationId] = saturation === 100 ? '1.0' : String(saturation / 100);
+      return command();
+    },
+  };
+  return true;
+};
+
+/** 0.0 to 1.0, or a percentage if HMCCU scales it like a level */
+function saturation2percent(orig: string): number {
+  const value = parseFloat(orig);
+  return value > 1 ? value : Math.round(value * 100);
+}
+
+/**
  * Sets up the mappings for a HMCCUCHN/HMCCUDEV device. Returns false if the device is none of
  * the types handled here, in which case the general rules are left to recognise it.
  */
@@ -304,6 +355,7 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
   const SMOKE = hmccuReading(s, 'SMOKE_DETECTOR_ALARM_STATUS');
   const WATER = hmccuReading(s, 'WATERLEVEL_DETECTED') || hmccuReading(s, 'MOISTURE_DETECTED');
   const DOOR = hmccuReading(s, 'DOOR_STATE');
+  const LOCK = hmccuReading(s, 'LOCK_STATE');
   const LUX = hmccuIllumination(s);
 
   let type = genericType;
@@ -312,6 +364,8 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
     // otherwise be taken for a shutter actuator.
     if (ccurole.match(/DOOR_RECEIVER/)) {
       type = 'garage';
+    } else if (ccurole.match(/(DOOR_LOCK_STATE_TRANSMITTER|KEYMATIC)/)) {
+      type = 'lock';
     } else if (ccurole.match(/(SHUTTER_CONTACT|CONTACT_TRANSCEIVER|ROTARY_HANDLE)/)) {
       type = 'contact';
     } else if (ccurole.match(/MOTIONDETECTOR/)) {
@@ -361,7 +415,15 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
     type = undefined;
   }
 
-  if (type === undefined || !['blind', 'light', 'switch', 'outlet', 'thermostat', 'contact', 'motion', 'presence', 'smoke', 'leak', 'garage'].includes(type)) {
+  // so is a lock without a reading for its bolt, which is set with `set lock` and `set unlock`
+  if (type === 'lock' && !LOCK && !STATE) {
+    type = undefined;
+  }
+
+  if (
+    type === undefined ||
+    !['blind', 'light', 'switch', 'outlet', 'thermostat', 'contact', 'motion', 'presence', 'smoke', 'leak', 'garage', 'lock'].includes(type)
+  ) {
     log.info(s.Internals.NAME + ' (' + (ccutype || '?') + '/' + (ccurole || '?') + '): no HMCCU mapping, using generic autodetection');
     return false;
   }
@@ -552,6 +614,34 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
       targetDoorState.cmds = ['OPEN:datapoint ' + dp + ' 1', 'CLOSED:datapoint ' + dp + ' 3'];
     }
     accessory.mappings.TargetDoorState = targetDoorState;
+  } else if (type === 'lock') {
+    accessory.service_name = 'lock';
+
+    // HmIP-DLD: LOCK_STATE 0 = UNKNOWN, 1 = LOCKED, 2 = UNLOCKED. a KeyMatic has a STATE instead,
+    // which is true while it is unlocked.
+    const bolt = (LOCK ?? STATE) as string;
+    const secured = LOCK ? '/^(1|LOCKED|locked)$/:SECURED' : '/^(0|[Ff]alse|FALSE|LOCKED|locked)$/:SECURED';
+    const unknown = LOCK ? ['/^(0|UNKNOWN|unknown)$/:UNKNOWN'] : [];
+    accessory.mappings.LockCurrentState = { reading: bolt, values: [...unknown, secured, '/.*/:UNSECURED'] };
+    const targetState: Mapping = { reading: bolt, values: [secured, '/.*/:UNSECURED'] };
+    accessory.mappings.LockTargetState = targetState;
+
+    if (hasSet(s, 'lock') && hasSet(s, 'unlock')) {
+      targetState.cmds = ['SECURED:lock', 'UNSECURED:unlock'];
+    } else if (hasSet(s, 'datapoint')) {
+      // LOCK_TARGET_LEVEL: 0 = LOCKED, 1 = UNLOCKED, 2 = OPEN
+      const dp = LOCK ? hmccuDatapoint(s, LOCK, 'LOCK_TARGET_LEVEL') : hmccuDatapoint(s, STATE, 'STATE');
+      targetState.cmds = LOCK
+        ? [`SECURED:datapoint ${dp} 0`, `UNSECURED:datapoint ${dp} 1`]
+        : [`SECURED:datapoint ${dp} false`, `UNSECURED:datapoint ${dp} true`];
+    } else {
+      targetState.readOnly = true;
+    }
+
+    // opening the door is a push button, as it is for the other locks
+    if (hasSet(s, 'open')) {
+      accessory.mappings.TargetDoorState = { reading: '', default: 'CLOSED', timeout: 500, cmds: ['OPEN:open'] };
+    }
   } else if (type === 'contact') {
     if (!STATE) {
       log.error(s.Internals.NAME + ': detected as contact but has no STATE reading');
@@ -665,6 +755,7 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
       (LEVEL ? '; LEVEL=' + levelShown(s, sets, LEVEL, levelFactor) : '') +
       (STATE && type !== 'garage' ? '; STATE=' + STATE : '') +
       (DOOR && type === 'garage' ? '; DOOR_STATE=' + DOOR : '') +
+      (LOCK && type === 'lock' ? '; LOCK_STATE=' + LOCK : '') +
       (SETPOINT ? '; setpoint=' + SETPOINT : ''),
   );
 

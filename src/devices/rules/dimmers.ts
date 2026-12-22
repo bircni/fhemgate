@@ -1,6 +1,8 @@
 // lights that can be dimmed, recognised by the set command they dim with
 import type { Mapping, PreparedMapping } from '../../mapping/types.ts';
 import type { Rule } from '../detect.ts';
+import { isMappedByUser } from '../inspect.ts';
+import { switchedServices } from './switches.ts';
 
 /** ZWave: `set dim <0-99>`, the state reads `dim <value>` */
 export const zwaveDimmer: Rule = ({ s, target }) => {
@@ -74,6 +76,39 @@ export const homematicDimmer: Rule = ({ s, target, isHMCCU }) => {
   }
   target.mappings.On = { reading: 'pct', valueOff: '0', cmdOn: 'on', cmdOff: 'off' };
   target.mappings.Brightness = { reading: 'pct', cmd: 'pct', delay: true };
+  return true;
+};
+
+/** EnOcean: `set dim` with a slider from 0, and the level in a reading `dim`. it is switched by its state. */
+export const enoceanDimmer: Rule = ({ s, target }) => {
+  const match = s.PossibleSets.match(/(^| )dim:slider,0,\d+,(\d+)/);
+  if (s.Internals.TYPE !== 'EnOcean' || !match || !s.Readings.dim) {
+    return false;
+  }
+
+  if (!target.service_name) {
+    target.service_name = 'light';
+  }
+  target.mappings.Brightness = { reading: 'dim', cmd: 'dim', max: parseInt(match[2] as string), maxValue: 100, delay: true };
+  return true;
+};
+
+/**
+ * MQTT, as the templates for zigbee2mqtt make a light: `set brightness` up to the 254 or 255 its
+ * widget ends at. It runs after the rule for rgb: the brightness is a value of its own here, and
+ * no part of the colour. The templates can also bring a homebridgeMapping for it, which is kept.
+ */
+export const mqttBrightness: Rule = ({ s, target }) => {
+  const match = s.PossibleSets.match(/(^| )brightness:(colorpicker,BRI|slider),\d+,\d+,(\d+)/);
+  if (!match || !s.Internals.TYPE.startsWith('MQTT') || !s.Readings.brightness || isMappedByUser(s, 'Brightness')) {
+    return false;
+  }
+  if (target.service_name !== undefined && !switchedServices.has(target.service_name)) {
+    return false;
+  }
+
+  target.service_name ??= 'light';
+  target.mappings.Brightness = { reading: 'brightness', cmd: 'brightness', max: parseInt(match[3] as string), maxValue: 100, delay: true };
   return true;
 };
 

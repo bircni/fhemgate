@@ -1,0 +1,31 @@
+{
+  "Name": "zwave_fibaro_venetian",
+  "PossibleSets": "dim:slider,0,1,99 dimUpDown off:noArg on:noArg stop:noArg positionBlinds positionSlat",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "zwave_fibaro_venetian",
+    "TYPE": "ZWave",
+    "FUUID": "c211af75-f33f-5491-2fe4-6960239e1284",
+    "STATE": "dim 40",
+    "DEF": "c1e2f3a4 21"
+  },
+  "Readings": {
+    "state": {
+      "Value": "dim 40",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "position": {
+      "Value": "Blind 40 Slat 99",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "power": {
+      "Value": "0 W",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "model": {
+      "Value": "FIBARO System FGRM222 Roller Shutter Controller 2",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {}
+}

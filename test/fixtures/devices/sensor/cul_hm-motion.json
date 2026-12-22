@@ -1,0 +1,34 @@
+{
+  "Name": "cul_hm_motion",
+  "PossibleSets": "getConfig:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "cul_hm_motion",
+    "TYPE": "CUL_HM",
+    "FUUID": "c8b82a26-f33f-bfd4-d6c0-4b1e50128451",
+    "STATE": "motion",
+    "DEF": "1A2B3C"
+  },
+  "Readings": {
+    "state": {
+      "Value": "motion",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "motion": {
+      "Value": "on (to vccu)",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "brightness": {
+      "Value": "97",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "battery": {
+      "Value": "ok",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "model": "HM-SEC-MDIR-2",
+    "subType": "motionDetector"
+  }
+}

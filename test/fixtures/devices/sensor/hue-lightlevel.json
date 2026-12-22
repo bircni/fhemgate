@@ -1,0 +1,35 @@
+{
+  "Name": "hue_lightlevel",
+  "PossibleSets": "statusRequest:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "hue_lightlevel",
+    "TYPE": "HUEDevice",
+    "FUUID": "42d47cab-f33f-c4e5-1b08-d6397f48b9f1",
+    "STATE": "15442",
+    "type": "ZLLLightLevel",
+    "DEF": "sensor 15 IODev=hue",
+    "ID": "S15"
+  },
+  "Readings": {
+    "state": {
+      "Value": "15442",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "lightlevel": {
+      "Value": "15442",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "lux": {
+      "Value": "35",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "batteryPercent": {
+      "Value": "87",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "model": "SML001"
+  }
+}

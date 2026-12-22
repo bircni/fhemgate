@@ -1,0 +1,28 @@
+{
+  "Name": "rollo",
+  "PossibleSets": "blocked closed down drive extern half open pct:0,10,20,30,40,50,60,70,80,90,100 reset:open,closed stop unblocked up",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "rollo",
+    "TYPE": "ROLLO",
+    "FUUID": "d9139ba0-f33f-be94-655b-449f399a6f43",
+    "STATE": "pct-20"
+  },
+  "Readings": {
+    "state": {
+      "Value": "pct-20",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "pct": {
+      "Value": "20",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "desired_pct": {
+      "Value": "20",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "rl_type": "normal"
+  }
+}

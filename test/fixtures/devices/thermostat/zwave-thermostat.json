@@ -1,0 +1,39 @@
+{
+  "Name": "zwave_thermostat",
+  "PossibleSets": "desired-temp:slider,7,1,28,1 thermostatMode:Off,Heating,Cooling,Auto,Auxiliary,Resume,Fan,Furnace tmAuto:noArg tmCooling:noArg tmHeating:noArg tmOff:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "zwave_thermostat",
+    "TYPE": "ZWave",
+    "FUUID": "249e836e-f33f-566d-e4ad-5289be6e0293",
+    "STATE": "desired-temp 21",
+    "DEF": "c1e2f3a4 17"
+  },
+  "Readings": {
+    "state": {
+      "Value": "desired-temp 21",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "desired-temp": {
+      "Value": "21.0",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "setpointTemp": {
+      "Value": "21.0 C heating",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "temperature": {
+      "Value": "20.1 C",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "thermostatMode": {
+      "Value": "heating",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "battery": {
+      "Value": "88 %",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {}
+}

@@ -81,8 +81,10 @@ How entries and detected mappings go together:
 
 What the text form can not say:
 
-- A value can not contain a blank, a comma or a `=`. Write a blank as `+`: `cmdOn=activity+TV`
-  sends `set <device> activity TV`.
+- A value can not contain a blank or a comma. Write a blank as `+`: `cmdOn=activity+TV` sends
+  `set <device> activity TV`.
+- Nor can it contain a `=`, except in `default`, `value` and the two [functions](#functions):
+  `DisplayOrder=default=AQEBAgEC==` works.
 - The lists of `values`, `cmds` and `valid` are separated by `;` and their pairs by `:`, so a value
   in them can not contain these either.
 - Use [the JSON form](#the-json-form) for values with such characters.
@@ -203,7 +205,7 @@ attr Lamp homebridgeMapping Brightness=level::level,reading2homekit=byteToPercen
 attr Lamp homebridgeMapping Brightness=level::level,reading2homekit={return+Math.round(orig/2.55)},homekit2reading={return+Math.round(orig*2.55)}
 ```
 
-In the text form such a body can not contain a comma or a `=`, and every `+` becomes a blank. Use
+In the text form such a body can not contain a comma, and every `+` becomes a blank. Use
 [the JSON form](#the-json-form) or a file for anything longer than a formula. Code in attributes is
 run inside Homebridge; see [who is trusted](configuration.md#who-is-trusted) and the option
 `allowInlineFunctions`.
@@ -424,6 +426,15 @@ attr Remote homebridgeMapping ProgrammableSwitchEvent=button,values=short:SINGLE
 ```
 
 Every event of the reading is a press, also when the value is the same as before.
+
+The remotes of a hue bridge or deCONZ [have their buttons by themselves](devices.md#remote-controls).
+One of a model that is not known gets the first button only. This gives it two. The log names every
+number the mapping does not list, once:
+
+```
+attr Remote genericDeviceType StatelessProgrammableSwitch
+attr Remote homebridgeMapping clear ProgrammableSwitchEvent=state,subtype=one,values=1002:SINGLE_PRESS;;1003:LONG_PRESS ProgrammableSwitchEvent=state,subtype=two,values=2002:SINGLE_PRESS;;2003:LONG_PRESS ServiceLabelIndex=default=1,subtype=one ServiceLabelIndex=default=2,subtype=two
+```
 
 ### A television with inputs
 

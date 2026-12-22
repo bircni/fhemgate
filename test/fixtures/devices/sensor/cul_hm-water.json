@@ -1,0 +1,30 @@
+{
+  "Name": "cul_hm_water",
+  "PossibleSets": "getConfig:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "cul_hm_water",
+    "TYPE": "CUL_HM",
+    "FUUID": "fb3808eb-f33f-3c46-496f-e47ea6842b01",
+    "STATE": "damp",
+    "DEF": "1A2B3E"
+  },
+  "Readings": {
+    "state": {
+      "Value": "damp",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "contact": {
+      "Value": "damp (to vccu)",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "battery": {
+      "Value": "ok",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "model": "HM-SEC-WDS-2",
+    "subType": "threeStateSensor"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "Name": "shelly_roller",
+  "PossibleSets": "closed:noArg open:noArg stop:noArg pct:slider,0,1,100 delta zero:noArg predefAttr",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr",
+  "Internals": {
+    "NAME": "shelly_roller",
+    "TYPE": "Shelly",
+    "FUUID": "5a515e58-f33f-322e-d42d-4c32d5ad51af",
+    "STATE": "drive-up",
+    "DEF": "192.0.2.21"
+  },
+  "Readings": {
+    "state": {
+      "Value": "drive-up",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "pct": {
+      "Value": "30",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "position": {
+      "Value": "30",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "last_dir": {
+      "Value": "up",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "mode": "roller",
+    "model": "shelly2.5"
+  }
+}

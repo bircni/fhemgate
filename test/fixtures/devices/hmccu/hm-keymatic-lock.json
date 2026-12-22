@@ -1,0 +1,32 @@
+{
+  "Name": "hm_keymatic_lock",
+  "PossibleSets": "clear config datapoint lock:noArg open:noArg unlock:noArg",
+  "PossibleAttrs": "alias comment eventMap genericDeviceType group homebridgeMapping room siriName userattr ccureadingformat controldatapoint statedatapoint",
+  "Internals": {
+    "NAME": "hm_keymatic_lock",
+    "TYPE": "HMCCUDEV",
+    "FUUID": "4d7dcacd-f33f-8c4e-ad4d-35e972f623a8",
+    "STATE": "unlocked",
+    "DEF": "HM-Sec-Key ABC1234567",
+    "ccutype": "HM-Sec-Key",
+    "ccurolectrl": "KEYMATIC",
+    "ccurolestate": "KEYMATIC"
+  },
+  "Readings": {
+    "state": {
+      "Value": "unlocked",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "1.STATE": {
+      "Value": "true",
+      "Time": "2026-08-16 12:00:00"
+    },
+    "1.STATE_UNCERTAIN": {
+      "Value": "false",
+      "Time": "2026-08-16 12:00:00"
+    }
+  },
+  "Attributes": {
+    "ccureadingformat": "datapoint"
+  }
+}
