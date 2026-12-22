@@ -46,7 +46,7 @@ function expected(group: FhemDevice[]): Record<string, string[]> {
   const services: Record<string, string[]> = {};
   for (const device of group) {
     const world = createWorld({ jsFunctions: functions });
-    const accessory = world.accessory(structuredClone(device));
+    const accessory = world.accessory(structuredClone(device), { allowInlineFunctions: true });
     if (accessory.service_name === undefined || accessory.siriName === undefined) {
       continue;
     }
@@ -82,7 +82,7 @@ describe.skipIf(realFhemUrl !== undefined).each(groups.map((group, index) => ({ 
   it('are published by homebridge with the services and characteristics the plugin builds', async () => {
     const built = expected(group);
     fhem = await startStandIn(group);
-    homebridge = await startHomebridge({ ...fhem.platformConfig, jsFunctions: 'functions.cjs' }, { 'functions.cjs': jsFunctions });
+    homebridge = await startHomebridge({ ...fhem.platformConfig, jsFunctions: 'functions.cjs', allowInlineFunctions: true }, { 'functions.cjs': jsFunctions });
 
     const deadline = performance.now() + 60_000;
     let published: Record<string, string[]> = {};

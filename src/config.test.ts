@@ -4,7 +4,16 @@ import { join } from 'node:path';
 import type { Logging } from 'homebridge';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createLog } from '../test/support/log.ts';
-import { baseUrl, connectionConfigs, isSwitchedOff, loadJsFunctions, optionalSwitch, type ConnectionConfig, type FhemPlatformConfig } from './config.ts';
+import {
+  baseUrl,
+  connectionConfigs,
+  isSwitchedOff,
+  isSwitchedOn,
+  loadJsFunctions,
+  optionalSwitch,
+  type ConnectionConfig,
+  type FhemPlatformConfig,
+} from './config.ts';
 import { PLATFORM_NAME } from './settings.ts';
 
 // node:path as on windows, for a test that turns it on, else as on the host the tests run on
@@ -131,6 +140,16 @@ describe('isSwitchedOff', () => {
 
   it.each([undefined, null, true, 'true', 1, '', 'no', {}])('leaves an option on for %j', (value) => {
     expect(isSwitchedOff(value)).toBe(false);
+  });
+});
+
+describe('isSwitchedOn', () => {
+  it.each([true, 'true', ' TRUE ', 1, '1'])('takes %j for on', (value) => {
+    expect(isSwitchedOn(value)).toBe(true);
+  });
+
+  it.each([undefined, null, false, 'false', 0, '', 'no', 'yes', {}])('leaves an option off for %j', (value) => {
+    expect(isSwitchedOn(value)).toBe(false);
   });
 });
 

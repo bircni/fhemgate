@@ -579,27 +579,25 @@ describe.skipIf(realFhemUrl !== undefined)('a platform', () => {
     ).toHaveLength(1);
   });
 
-  it('refuses javascript in a mapping when allowInlineFunctions is false, and publishes the device with the rest of the mapping', async () => {
-    const { homebridge } = await start(
-      [
-        asJsonlist2({
-          name: 'e2e_p_code',
-          setList: 'on off',
-          readings: { state: 'on', level: '40' },
-          attributes: {
-            genericDeviceType: 'light',
-            homebridgeMapping: JSON.stringify({ Brightness: { reading: 'level', reading2homekit: '{return 1}' } }),
-          },
-        }),
-      ],
-      {},
-      { allowInlineFunctions: false },
-    );
+  it('refuses javascript in a mapping unless allowInlineFunctions is true, and publishes the device with the rest of the mapping', async () => {
+    const { homebridge } = await start([
+      asJsonlist2({
+        name: 'e2e_p_code',
+        setList: 'on off',
+        readings: { state: 'on', level: '40' },
+        attributes: {
+          genericDeviceType: 'light',
+          homebridgeMapping: JSON.stringify({ Brightness: { reading: 'level', reading2homekit: '{return 1}' } }),
+        },
+      }),
+    ]);
 
     const world = worldOf(undefined as never, homebridge, await published(homebridge), (device) => device);
     // the reading as it is, not what the function would make of it
     expect(world.characteristic('e2e_p_code', hapType.Lightbulb, hapType.Brightness).value).toBe(40);
-    expect(logged(homebridge, /reading2homekit: JavaScript in a mapping is refused, as allowInlineFunctions is false for this platform/)).toHaveLength(1);
+    expect(
+      logged(homebridge, /e2e_p_code-level reading2homekit: JavaScript in a mapping is refused unless allowInlineFunctions is true for this platform/),
+    ).toHaveLength(1);
   });
 
   it('logs one line per device, and neither reads nor requests, when homebridge does not run with debug', async () => {

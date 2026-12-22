@@ -1,7 +1,7 @@
 // one fhem a platform publishes the devices of
 import type { Logging } from 'homebridge';
 import { FhemAccessory, type Skipped } from './accessory/accessory.ts';
-import { baseUrl, isSwitchedOff, loadJsFunctions, optionalSwitch, type ConnectionConfig } from './config.ts';
+import { baseUrl, isSwitchedOn, loadJsFunctions, optionalSwitch, type ConnectionConfig } from './config.ts';
 import { IdentityStore } from './devices/identityStore.ts';
 import type { Jsonlist2Device } from './devices/types.ts';
 import { describeError, execute, fetchDevices, type FhemConnection } from './fhem/client.ts';
@@ -52,10 +52,8 @@ export class FhemServer {
   jsFunctions?: unknown;
   /** the scopes this platform serves, as text separated by commas or as a list */
   readonly scope: unknown;
-  /** false if mappings must not carry JavaScript */
+  /** whether mappings may carry JavaScript */
   readonly allowInlineFunctions: boolean;
-  /** the configuration leaves allowInlineFunctions out, and nobody was warned about JavaScript in a mapping yet */
-  #warnAboutInlineFunctions: boolean;
 
   /** not there for a fhem without a server */
   declare connection?: FhemConnection;
@@ -86,8 +84,7 @@ export class FhemServer {
       log.error('config: scope has to be text or a list. publishing every device.');
       this.scope = undefined;
     }
-    this.allowInlineFunctions = !isSwitchedOff(config.allowInlineFunctions);
-    this.#warnAboutInlineFunctions = config.allowInlineFunctions === undefined;
+    this.allowInlineFunctions = isSwitchedOn(config.allowInlineFunctions);
 
     if (config.server === undefined) {
       log.error('incomplete configuration ');
@@ -140,23 +137,6 @@ export class FhemServer {
         rejectUnauthorized: this.connection.rejectUnauthorized,
         filter: this.filter,
       }
-    );
-  }
-
-  /**
-   * A mapping of the device carries JavaScript that was accepted. Without allowInlineFunctions in
-   * the configuration this is said once: the code runs inside homebridge, and whoever can set
-   * attributes in fhem can put it there.
-   */
-  inlineFunctionUsed(device: string): void {
-    if (!this.#warnAboutInlineFunctions) {
-      return;
-    }
-    this.#warnAboutInlineFunctions = false;
-    this.log.warn(
-      device +
-        ': the homebridgeMapping carries JavaScript, which runs inside homebridge. whoever can set attributes in fhem can run code there. ' +
-        'set allowInlineFunctions to true to keep it and no longer be warned, or to false to refuse it.',
     );
   }
 

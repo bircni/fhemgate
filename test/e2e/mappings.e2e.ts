@@ -427,7 +427,11 @@ const devices: DummyDevice[] = [
 let world: World;
 
 beforeAll(async () => {
-  world = await startWorld(devices, { room: 'e2e_mappings', platform: { jsFunctions: 'functions.cjs' }, files: { 'functions.cjs': functions } });
+  world = await startWorld(devices, {
+    room: 'e2e_mappings',
+    platform: { jsFunctions: 'functions.cjs', allowInlineFunctions: true },
+    files: { 'functions.cjs': functions },
+  });
 });
 
 afterAll(async () => {

@@ -167,8 +167,7 @@ different filters and run each as a child bridge. See
 | `homebridgeMapping attribute created.` | First start against this FHEM. Nothing to do. |
 | `wrong syntax: ...` | An entry of a `homebridgeMapping` can not be read and is skipped. See the [syntax](mapping.md#syntax). |
 | `... value ... not handled in values` | A reading has a value the `values` of its mapping do not cover. Add it, or a `default`. |
-| `JavaScript in a mapping is refused, as allowInlineFunctions is false for this platform` | See [who is trusted](configuration.md#who-is-trusted). |
-| `... the homebridgeMapping carries JavaScript, which runs inside homebridge` | A warning, once, as `allowInlineFunctions` is not set. Set it to `true` or `false`, see [who is trusted](configuration.md#who-is-trusted). |
+| `... JavaScript in a mapping is refused unless allowInlineFunctions is true for this platform` | The mapping has a function between braces. Set the option to `true`, or move the function to the `jsFunctions` file. See [who is trusted](configuration.md#who-is-trusted). |
 | `fakegato-history not installed` | See [history](history.md). |
 | `fakegato-history failed to load, the plugin runs without the Eve history` | fakegato-history is installed but broken. Install it again, see [history](history.md). |
 | `... fakegato-history failed to create the history, the accessory goes without it` | The fakegato-history that was found is too old for Homebridge 2 (`reading 'DATA'`). Install it again, see [history](history.md). |

@@ -45,7 +45,7 @@ A device FHEM lists but the plugin can not make an accessory of keeps its access
 | `filter` | text | all devices | The FHEM devspec of the devices to publish. |
 | `scope` | text or list | none | See [scope](#scope). |
 | `jsFunctions` | text | none | A file with functions for mappings. See [jsFunctions](#jsfunctions). |
-| `allowInlineFunctions` | boolean | `true` | `false` to refuse JavaScript in mappings. See [who is trusted](#who-is-trusted). |
+| `allowInlineFunctions` | boolean | `false` | `true` to allow JavaScript in mappings. See [who is trusted](#who-is-trusted). |
 | `migrateFrom` | text | none | Only for an entry that was a platform of homebridge-fhem: what it said for `platform`. See [moving from homebridge-fhem](migration.md). |
 | `neverTimeout` | boolean | | Not needed any more: FHEM is tried for as long as Homebridge runs. |
 | `debugPort` | number or `false` | `8282` | The port of the [debug page](#debug-page). `false` or `0` switches it off. |
@@ -131,7 +131,7 @@ plugin keeps trying.
 One entry can publish the devices of several FHEM servers. `connections` lists the others, each
 with the options of the table above that are about one FHEM: `server`, `port`, `webname`, `ssl`,
 `rejectUnauthorized`, `auth`, `filter`, `scope`, `jsFunctions` and `allowInlineFunctions`. A connection takes none of them from the entry, not even `allowInlineFunctions`: give each
-connection `"allowInlineFunctions": false` that is to refuse JavaScript.
+connection `"allowInlineFunctions": true` whose mappings carry JavaScript.
 
 ```json
 {
@@ -210,15 +210,16 @@ mappings that name a function from it then work without the function.
 The plugin does what FHEM tells it to. Two things reach further than the devices themselves:
 
 - A `homebridgeMapping` can carry JavaScript: `reading2homekit` and `homekit2reading` take the body
-  of a function between braces, and the plugin runs it inside Homebridge with the rights Homebridge
-  has. **Whoever can set attributes in FHEM can therefore run code on the machine Homebridge runs
-  on.** If FHEM is not as protected as Homebridge, or you do not use this, set
-  `"allowInlineFunctions": false` for the platform, and for each of its `connections`. Mappings with such a function then lose it,
-  with a line in the log, and everything else goes on working. Functions from the `jsFunctions`
-  file are not affected: that file lies on the Homebridge machine.
-  Without `allowInlineFunctions` in the configuration, JavaScript in a mapping runs, and the log
-  warns once, at the first device that has some. Set it to `true` to keep the JavaScript without
-  the warning.
+  of a function between braces. Where it is allowed, the plugin runs it inside Homebridge with the
+  rights Homebridge has, so **whoever can set attributes in FHEM can run code on the machine
+  Homebridge runs on.** It is therefore refused, with an error in the log for each function. If you
+  use such functions and FHEM is as protected as Homebridge, set `"allowInlineFunctions": true` for
+  the platform, and for each of its `connections` that needs it. Or move them to the
+  [`jsFunctions`](#jsfunctions) file, which works without the option, as it lies on the Homebridge
+  machine.
+  Where a `reading2homekit` is refused, HomeKit shows the reading as it is. Where a
+  `homekit2reading` is refused, HomeKit can not change the characteristic, as the device would be
+  sent a value that was not converted.
 - The `jsFunctions` file is loaded as code. Keep it where only the Homebridge user can write.
 
 ## Debug page

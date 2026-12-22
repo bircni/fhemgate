@@ -817,9 +817,9 @@ describe('javascript in a mapping', () => {
     });
   const jsFunctions = { twice: (_mapping: Mapping, orig: string) => Number(orig) * 2 };
 
-  it('is run unless the platform says otherwise', () => {
+  it('is run when the platform allows it', () => {
     const world = createWorld({ jsFunctions });
-    const accessory = world.accessory(doubled());
+    const accessory = world.accessory(doubled(), { allowInlineFunctions: true });
 
     expect((accessory.mappings.Brightness as Mapping).cached).toBe(8);
     accessory.command(accessory.mappings.Brightness as Mapping, 50);
@@ -827,22 +827,24 @@ describe('javascript in a mapping', () => {
     expect(world.log.errors()).toEqual([]);
   });
 
-  it('is refused when the platform does not allow it, while the rest of the mapping and the named functions go on working', () => {
+  it('is refused unless the platform allows it, while the rest of the mapping and the named functions go on working', () => {
     const world = createWorld({ jsFunctions });
-    const accessory = world.accessory(doubled(), { allowInlineFunctions: false });
+    const accessory = world.accessory(doubled());
 
     expect(world.log.errors()).toEqual([
-      'error   reading2homekit: JavaScript in a mapping is refused, as allowInlineFunctions is false for this platform',
+      'error d-a reading2homekit: JavaScript in a mapping is refused unless allowInlineFunctions is true for this platform',
       'error   reading2homekit disabled.',
-      'error   homekit2reading: JavaScript in a mapping is refused, as allowInlineFunctions is false for this platform',
+      'error d-a homekit2reading: JavaScript in a mapping is refused unless allowInlineFunctions is true for this platform',
+      'error   HomeKit can not change it, as the device would be sent the value unconverted.',
       'error   homekit2reading disabled.',
     ]);
     expect(accessory.mappings.Brightness).not.toHaveProperty('reading2homekit');
     expect(accessory.mappings.Brightness).not.toHaveProperty('homekit2reading');
     expect((accessory.mappings.Brightness as Mapping).cached).toBe(4);
     expect((accessory.mappings.Saturation as Mapping).cached).toBe(8);
+    // 50 would be twice what the function makes of it
     accessory.command(accessory.mappings.Brightness as Mapping, 50);
-    expect(world.sent).toEqual(['set d a 50']);
+    expect(world.sent).toEqual([]);
   });
 });
 

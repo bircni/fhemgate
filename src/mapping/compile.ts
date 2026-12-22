@@ -42,10 +42,8 @@ export interface PrepareEnvironment {
   update: (informId: string, value: unknown) => void;
   /** converts a reading with a mapping */
   reading2homekit: (mapping: PreparedMapping, reading: unknown) => HomekitValue | undefined;
-  /** false if the platform accepts no JavaScript between braces in a mapping */
+  /** true if the platform accepts JavaScript between braces in a mapping */
   allowInlineFunctions?: boolean;
-  /** told each time a mapping gets a converter from JavaScript between braces */
-  inlineFunctionUsed?: () => void;
 }
 
 type ValueNames = Record<string, unknown> | undefined;
@@ -245,11 +243,9 @@ export function prepareMappings(owner: MappingOwner, s: Jsonlist2Device, environ
         }
       }
 
-      const allowInline = environment.allowInlineFunctions !== false;
-      const fromInline = resolveConverter(mapping, 'reading2homekit', owner.jsFunctions, owner.log, allowInline);
-      if (resolveConverter(mapping, 'homekit2reading', owner.jsFunctions, owner.log, allowInline) || fromInline) {
-        environment.inlineFunctionUsed?.();
-      }
+      const allowInline = environment.allowInlineFunctions === true;
+      resolveConverter(mapping, 'reading2homekit', owner.jsFunctions, owner.log, allowInline);
+      resolveConverter(mapping, 'homekit2reading', owner.jsFunctions, owner.log, allowInline);
 
       const reading = mapping.reading as string;
       const own = device === owner.device;

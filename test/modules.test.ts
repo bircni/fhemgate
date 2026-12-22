@@ -8,7 +8,8 @@ import type { FhemDevice, Mapping } from './support/types.ts';
 /** the accessory of the device, with what it shows and what it sends by the name of the characteristic */
 function accessoryOf(s: FhemDevice) {
   const world = createWorld();
-  const accessory = world.accessory(s);
+  // a homebridgeMapping may turn a value round with a function
+  const accessory = world.accessory(s, { allowInlineFunctions: true });
   const mapping = (characteristic: string, index = 0): Mapping => {
     const entry = accessory.mappings[characteristic];
     const found = Array.isArray(entry) ? entry[index] : index === 0 ? entry : undefined;
