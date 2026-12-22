@@ -60,6 +60,9 @@ export const QUERY_TIMEOUT = 2000;
 /** milliseconds in which fhem is asked at most once for a reading that HomeKit reads from the cache */
 export const READ_REFRESH_INTERVAL = 60 * 1000;
 
+/** milliseconds after a tap switched a light on in which more values are taken for a slider that is moved */
+export const SLIDER_PAUSE = 2000;
+
 /**
  * Why a device fhem listed is no accessory: listed twice, without readings or attributes, left
  * out on purpose (`ignored`), or nothing was recognised of it (`undetected`).
@@ -169,6 +172,10 @@ export class FhemAccessory {
   #services?: Service[];
   /** when fhem was last asked for a reading that is cached, by the id of the reading */
   readonly #refreshed = new Map<string, number>();
+  /** sends a command that waits right away, by the id in delayed_timers */
+  readonly #waiting = new Map<string, () => void>();
+  /** when `On` last sent the commands that waited, in milliseconds since the epoch */
+  #sentWaiting = -Infinity;
   /** the reads sent to fhem that are not answered yet, by the id of the reading and the command */
   readonly #pending = new Map<string, PendingRead>();
 
@@ -342,14 +349,40 @@ export class FhemAccessory {
     }
 
     this.log.info(this.name + ' delaying command ' + mapping.characteristic_type + ' with value ' + String(value));
-    this.delayed_timers[pending] = setTimeout(() => {
+    const send = () => {
+      clearTimeout(this.delayed_timers?.[pending]);
       delete this.delayed_timers?.[pending];
+      this.#waiting.delete(pending);
       this.command(mapping, value);
-    }, milliseconds);
+    };
+    this.#waiting.set(pending, send);
+    this.delayed_timers[pending] = setTimeout(send, milliseconds);
+  }
+
+  /**
+   * HomeKit switches a light on that is off, and set its brightness right before: it does both for
+   * a tap on a dimmed light. The brightness switches the light on and is sent without the wait,
+   * which is there for the slider. While that is moved more values follow, and those wait again.
+   *
+   * @returns whether that switched the light on, so that `On` has nothing left to do
+   */
+  #sendWaiting(mapping: PreparedMapping | string, value: unknown): boolean {
+    const switchesOn = typeof mapping === 'object' && mapping.characteristic_type === 'On' && Boolean(value) && !mapping.cached;
+    if (!switchesOn || this.#waiting.size === 0 || Date.now() - this.#sentWaiting < SLIDER_PAUSE) {
+      return false;
+    }
+    this.#sentWaiting = Date.now();
+    for (const send of this.#waiting.values()) {
+      send();
+    }
+    return true;
   }
 
   /** sends the fhem command for a value HomeKit wrote. see commandFor. */
   command(mapping: PreparedMapping | string, value?: unknown): void {
+    if (this.#sendWaiting(mapping, value)) {
+      return;
+    }
     const command = commandFor(this, mapping, value);
     if (command === undefined) {
       return;

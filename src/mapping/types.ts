@@ -108,6 +108,8 @@ export interface Mapping {
   homekit2cmd_re?: { re: string; to: string }[];
   /** names of the HomeKit values, for the log */
   homekit2name?: Record<string, string>;
+  /** the value to show in place of the one the reading was converted to, for the target of a blind, see movement.ts */
+  whileMoving?: (reported: HomekitValue) => HomekitValue;
   /** the value of the characteristic as last converted */
   cached?: HomekitValue;
   /** seconds since the epoch of the last change of the reading */

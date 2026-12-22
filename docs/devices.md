@@ -120,6 +120,10 @@ The `eventMap` attribute of a device is honoured for entries that map to `on` or
 | `genericDeviceType garage` | garage door | the two commands of the `setList` attribute open and close, without their FHEMWEB widget (`open:noArg`); `on off` for a device that can have a `setList` and has none. Any other door follows its `doorState`, else its `state`, and is set with `open` and `close` if the commands exist, else with `on` and `off`; a door without them only follows the device, unless its `homebridgeMapping` gives `TargetDoorState` a command |
 | reading `doorState` | | current door state: `open`, `closed`, `opening`, `closing`. For `genericDeviceType GarageDoorOpener` the target door state follows it as well: open while the door is open or opening, closed otherwise |
 
+While a blind moves, the Home app shows it as opening or closing. The plugin keeps the target
+HomeKit asked for until the blind stops. A blind that something else moves, like a switch on the
+wall, is shown on its way to the end if it reports which way it is moving.
+
 HomeKit counts how far a blind is open: 100 is open. These count how far it is closed, and are
 turned round:
 

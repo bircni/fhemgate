@@ -11,6 +11,7 @@ import type { FhemAccessory, NamedService, QueryCallback } from './accessory.ts'
 import { acceptableValue } from './acceptable.ts';
 import { CustomUUIDs } from './customCharacteristics.ts';
 import { addEveCharacteristics, addHistoryService } from './history.ts';
+import { showMovement } from './movement.ts';
 
 const uuidFormat = /[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}/i;
 
@@ -471,6 +472,8 @@ export function createServices(accessory: FhemAccessory, state: PluginState): Se
         });
     }
   }
+
+  showMovement(accessory.mappings, state.hap);
 
   if (accessory.historyService != null) {
     addEveCharacteristics(accessory, state, services, controlService, seen);

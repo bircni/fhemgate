@@ -182,7 +182,8 @@ Things to know:
 
 - A device named in the mapping (`<device>:<reading>`) also receives the command.
 - While a delayed command is waiting, like a new brightness, switching `On` is not sent as well:
-  the waiting command switches the device on.
+  the waiting command switches the device on. If the device is off, that command is sent at once,
+  so a tap on a light does not wait.
 - Give a characteristic HomeKit can write a `cmd`, `cmdOn`/`cmdOff` or `cmds`, or make it
   `readOnly`.
 
