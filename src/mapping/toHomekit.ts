@@ -47,6 +47,10 @@ export function reading2homekit(mapping: PreparedMapping, reading: unknown): Hom
     }
   }
 
+  if (mapping.whileMoving) {
+    value = mapping.whileMoving(value as HomekitValue);
+  }
+
   let defined: string | undefined = undefined;
   if (mapping.homekit2name !== undefined) {
     defined = mapping.homekit2name[value as string];
