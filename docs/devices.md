@@ -281,8 +281,10 @@ bare `current` with `ccureadingformat datapointlc`.
 - A HmIP-RGBW is a dimmer until its `homebridgeMapping` asks for the colour. The first channel has
   the datapoints `HUE` and `SATURATION` also when the device drives plain white lights, and nothing
   FHEM shows tells which it is. Give the readings the names the device has them under:
-  `attr <device> homebridgeMapping Hue=HUE Saturation=SATURATION`. Both are set in one command,
-  `set <device> datapoint <ch>.HUE 120 <ch>.SATURATION 0.5`.
+  `attr <device> homebridgeMapping Hue=HUE Saturation=SATURATION`. The CCU only takes a colour
+  together with the brightness, so all three are set with `set <device> color <brightness> <hue>
+  <saturation>`, like `color 60 120 100`. A colour switches a light on that is off. An HMCCU without
+  the command `color` for the device only shows the colour.
 - The type is taken from the channel roles in the internals `ccurolectrl` and `ccurolestate`
   (or the internal or attribute `ccurole`), then from `ccutype`, then from the datapoints that
   are there. Set `genericDeviceType` if the result is wrong.

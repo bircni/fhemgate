@@ -1,6 +1,6 @@
 // what HomeKit shows for the devices of single fhem modules, and what fhem is sent for it: the
 // words, directions and units each module has of its own
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { device, fixtureDevice, hmccuDevice, type DeviceOptions } from './support/devices.ts';
 import { createWorld, customUUIDs, hap } from './support/subject.ts';
 import type { FhemDevice, Mapping } from './support/types.ts';
@@ -578,14 +578,53 @@ describe('a remote control', () => {
 });
 
 describe('the colour of a HmIP-RGBW', () => {
-  it('is set as one command with the hue and the saturation from 0.0 to 1.0', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('is set together with the brightness, as the CCU refuses it alone', () => {
     const light = fixture('hmccu/hmip-rgbw-colour');
 
     expect([light.type, light.shows('Hue'), light.shows('Saturation'), light.shows('Brightness')]).toEqual(['light', 44, 69, 60]);
-    expect(light.sends('Hue', 120)).toBe('set hmip_rgbw_colour datapoint HUE 120 SATURATION 0.69');
-    // HMCCU would take a plain 1 for one percent
-    expect(light.sends('Saturation', 100)).toBe('set hmip_rgbw_colour datapoint HUE 120 SATURATION 1.0');
-    expect(light.sends('Saturation', 0)).toBe('set hmip_rgbw_colour datapoint HUE 120 SATURATION 0');
+    expect(light.sends('Hue', 120)).toBe('set hmip_rgbw_colour color 60 120 69');
+    expect([100, 1, 0].map((saturation) => light.sends('Saturation', saturation))).toEqual([
+      'set hmip_rgbw_colour color 60 120 100',
+      'set hmip_rgbw_colour color 60 120 1',
+      'set hmip_rgbw_colour color 60 120 0',
+    ]);
+    expect(light.sends('Hue', 360)).toBe('set hmip_rgbw_colour color 60 0 0');
+  });
+
+  it('keeps what HomeKit just set, until the device had the time to report it', () => {
+    vi.useFakeTimers({ now: 0 });
+    const light = fixture('hmccu/hmip-rgbw-colour');
+
+    expect(light.sends('Brightness', 30)).toBe('set hmip_rgbw_colour pct 30');
+    expect(light.sends('Hue', 120)).toBe('set hmip_rgbw_colour color 30 120 69');
+    expect(light.sends('On', false)).toBe('set hmip_rgbw_colour off');
+    expect(light.sends('Hue', 120)).toBe('set hmip_rgbw_colour color 0 120 69');
+    expect(light.sends('On', true)).toBe('set hmip_rgbw_colour on');
+    expect(light.sends('Hue', 120)).toBe('set hmip_rgbw_colour color 100 120 69');
+
+    vi.setSystemTime(6000);
+    expect(light.sends('Hue', 120)).toBe('set hmip_rgbw_colour color 60 120 69');
+  });
+
+  it('switches a light on that is off', () => {
+    const light = fixture('hmccu/hmip-rgbw-colour', (s) => {
+      s.Readings.pct = { Value: '0' };
+      s.Readings.LEVEL = { Value: 'off' };
+    });
+
+    expect(light.sends('Hue', 120)).toBe('set hmip_rgbw_colour color 100 120 69');
+  });
+
+  it('is only shown where HMCCU has no command for it', () => {
+    const light = fixture('hmccu/hmip-rgbw-colour', (s) => (s.PossibleSets = s.PossibleSets.replace(' color', '')));
+
+    expect(light.shows('Hue')).toBe(44);
+    expect(light.sends('Hue', 120)).toBe('');
+    expect(light.sends('On', true)).toBe('set hmip_rgbw_colour on');
   });
 
   it('is read as a fraction, and as a percentage', () => {
