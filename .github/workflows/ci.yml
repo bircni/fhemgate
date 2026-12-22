@@ -148,6 +148,11 @@ jobs:
           test/e2e/history.e2e.ts
         env:
           E2E_FHEM_URL: http://127.0.0.1:8083/fhem
+      # on its own: the plugin lists the devices at most once a minute, and the devices the other
+      # files define would have it do so just before the changes this one waits for
+      - run: bunx vitest run --config vitest.e2e.config.ts test/e2e/live.e2e.ts
+        env:
+          E2E_FHEM_URL: http://127.0.0.1:8083/fhem
 
   audit:
     name: Audit production dependencies

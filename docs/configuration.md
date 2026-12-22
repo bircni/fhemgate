@@ -19,9 +19,8 @@ The plugin is one platform entry in the `config.json` of Homebridge. The platfor
 ```
 
 Homebridge keeps the accessories from one start to the next and publishes them as soon as it
-starts, before FHEM answers. The plugin reads the devices and their attributes every time it
-reaches FHEM: when Homebridge starts, and when FHEM comes back after it was away. After a change to
-the configuration, to the filter result or to an attribute of a device, restart Homebridge.
+starts, before FHEM answers. The plugin reads the devices and their attributes when Homebridge
+starts, when FHEM comes back after it was away, and [when they change](#changes-in-fhem).
 
 While FHEM can not be reached, the accessories stay, and HomeKit shows them as not responding. An
 accessory is removed when FHEM no longer lists its device, or lists it left out on purpose (with
@@ -29,6 +28,23 @@ accessory is removed when FHEM no longer lists its device, or lists it left out 
 So is the old accessory of a device that gets a new identity, as when it is deleted and defined
 again in FHEM or given a `SerialNumber` in `homebridgeMapping`: the device lives on in a new one.
 A device FHEM lists but the plugin can not make an accessory of keeps its accessory.
+
+## Changes in FHEM
+
+A device that is defined, renamed or deleted in FHEM, or whose attributes change, is seen without a
+restart of Homebridge. The plugin waits until FHEM has reported no such change for five seconds, or
+for half a minute while more of them keep coming, and then reads the devices again. It does so at
+most once a minute, and less often when FHEM needs long to list its devices, so a second change can
+take a little over a minute. Only the accessories of devices that did change are built again. A
+device that is renamed keeps its accessory, with its room, scenes and automations.
+
+Restart Homebridge after:
+
+- a change to the configuration of the plugin, or to the [`jsFunctions`](#jsfunctions) file
+- an update of the plugin
+- a change that FHEM does not report as one of the device: when the filter depends on a reading, as
+  `battery=ok` does, or when a device got other readings or `set` commands by itself.
+  The next change to any device brings these in as well.
 
 ## Options
 

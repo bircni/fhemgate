@@ -3,7 +3,7 @@ import type { PluginState } from '../state/pluginState.ts';
 import { ct2rgb, rgb2hsv, xyY2rgb, type Hsv } from '../util/color.ts';
 import { COMMAND_TIMEOUT, csrfTokenOf, describeError, rememberCsrfToken, requestOptions, type ConnectionStatus, type FhemConnection } from './client.ts';
 import { get, getText, type GetRequest, type HttpResponse } from './http.ts';
-import { commandUrl, longpollUrl, parseEventLine, reconnectDelayAfterEnd, retryDelayAfterError } from './protocol.ts';
+import { commandUrl, definitionChange, longpollUrl, parseEventLine, reconnectDelayAfterEnd, retryDelayAfterError, type DefinitionChange } from './protocol.ts';
 
 /**
  * Milliseconds without a single byte from fhem after which the long poll is looked at. fhem
@@ -47,8 +47,25 @@ function connectionStatus(state: PluginState, url: string): ConnectionStatus {
   return (state.longpoll[url] ??= { connects: 0, disconnects: 0, received_total: 0, reachable: false });
 }
 
-// who is told that FHEMWEB answered, by the status of the long poll. two connections to one fhem share it.
-const listeners = new WeakMap<ConnectionStatus, Set<() => void>>();
+/** who is told of what happens to a long poll */
+export interface LongpollListener {
+  /**
+   * FHEMWEB has answered the request of the long poll, also when it was opened for another
+   * connection to the same fhem.
+   *
+   * @param reopened the long poll was open until now and was opened again by reopenLongpoll:
+   *   fhem was there all the time
+   */
+  connected(reopened: boolean): void;
+  /** the definition of a device changed in fhem */
+  changed(change: DefinitionChange): void;
+}
+
+// who is told, by the status of the long poll. two connections to one fhem share it.
+const listeners = new WeakMap<ConnectionStatus, Set<LongpollListener>>();
+
+// the long polls that reopenLongpoll opened again and FHEMWEB has not answered yet
+const reopening = new WeakSet<ConnectionStatus>();
 
 // the states whose long polls were stopped because homebridge shuts down: none is opened again
 const stopped = new WeakSet<PluginState>();
@@ -66,8 +83,28 @@ export function stopLongpolls(state: PluginState): void {
     if (status) {
       stops.get(status)?.();
       stops.delete(status);
+      status.reachable = false;
     }
   }
+}
+
+/**
+ * Opens the long poll again although it is fine. Before December 2026 FHEMWEB decided when it was
+ * asked which devices it sends the events of. Of a device that is defined later, or gets another
+ * name, it tells just that, and neither its readings nor the attributes it is given.
+ *
+ * The fhem stays reachable meanwhile. What it tells between the two is lost, so the listeners are
+ * told once the new one is answered. Does nothing while the long poll is not open.
+ */
+export function reopenLongpoll(state: PluginState, connection: FhemConnection, listener: LongpollListener): void {
+  const status = connectionStatus(state, connection.base_url);
+  if (stopped.has(state) || !status.connected || !status.reachable || reopening.has(status)) {
+    return;
+  }
+  connection.log.debug('longpoll: opening it again to hear of the devices that are new');
+  stops.get(status)?.();
+  reopening.add(status);
+  startLongpoll(state, connection, listener);
 }
 
 /**
@@ -77,10 +114,9 @@ export function stopLongpolls(state: PluginState): void {
  *
  * A long poll nothing arrives on is checked: see watchSilence below.
  *
- * @param onConnected called every time FHEMWEB has answered the request, also when the long
- *   poll was opened for another connection to the same fhem
+ * @param listener told every time FHEMWEB has answered the request, and of the devices that change
  */
-export function startLongpoll(state: PluginState, connection: FhemConnection, onConnected: () => void): void {
+export function startLongpoll(state: PluginState, connection: FhemConnection, listener: LongpollListener): void {
   if (stopped.has(state)) {
     return;
   }
@@ -90,7 +126,7 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
     told = new Set();
     listeners.set(status, told);
   }
-  told.add(onConnected);
+  told.add(listener);
 
   if (status.connected) {
     return;
@@ -115,6 +151,12 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
 
     const subscriptions = state.subscriptions.byInformId[event.informId];
     if (!subscriptions) {
+      const change = definitionChange(event);
+      if (change) {
+        for (const each of told) {
+          each.changed(change);
+        }
+      }
       return;
     }
 
@@ -153,7 +195,7 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
   /** opens the long poll again after the pause, unless homebridge shuts down before */
   const again = (timeout: number): void => {
     const timer = setTimeout(() => {
-      startLongpoll(state, connection, onConnected);
+      startLongpoll(state, connection, listener);
     }, timeout);
     stops.set(status, () => {
       clearTimeout(timer);
@@ -166,6 +208,7 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
     clearTimeout(silence);
     status.connected = false;
     status.reachable = false;
+    reopening.delete(status);
 
     status.disconnects++;
     const timeout = retryDelayAfterError(status.disconnects);
@@ -217,7 +260,7 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
         connection.log.info('longpoll: nothing arrived for ' + minutes + ' minutes while fhem answers. opening the long poll again.');
         status.reopened_silent = (status.reopened_silent ?? 0) + 1;
         status.connected = false;
-        startLongpoll(state, connection, onConnected);
+        startLongpoll(state, connection, listener);
       });
     }, milliseconds);
     // homebridge is not kept from ending by this wait
@@ -282,8 +325,9 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
         status.reachable = true;
 
         watchSilence();
-        for (const listener of told) {
-          listener();
+        const reopened = reopening.delete(status);
+        for (const each of told) {
+          each.connected(reopened);
         }
       },
 
@@ -291,6 +335,7 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
         clearTimeout(silence);
         status.connected = false;
         status.reachable = false;
+        reopening.delete(status);
 
         status.disconnects++;
 
@@ -332,7 +377,6 @@ export function startLongpoll(state: PluginState, connection: FhemConnection, on
     clearTimeout(silence);
     request.abort();
     status.connected = false;
-    status.reachable = false;
   });
 }
 

@@ -243,11 +243,11 @@ describe.skipIf(realFhemUrl !== undefined)('a platform', () => {
     expect(fhem.fake.requests).toEqual([]);
   });
 
-  it('creates the attributes fhem does not know yet, says that homebridge is to be restarted for them, and goes on', async () => {
+  it('creates the attributes fhem does not know yet, says what the one for the type is for, and goes on', async () => {
     const { fhem, homebridge } = await start([lamp('e2e_p_lamp', 'a')], { userattr: 'siriName' });
 
     expect(names(await published(homebridge))).toEqual(['e2e_p_lamp']);
-    await says(homebridge, /genericDeviceType attribute was not known to fhem and was created\. restart homebridge after giving it to devices\./);
+    await says(homebridge, /genericDeviceType attribute created\. give it to the devices the plugin does not recognise\./);
     expect(fhem.fake.commands).toContain('{ addToAttrList( "homebridgeMapping:textField-long" ) }');
     expect(fhem.fake.commands).toContain(
       '{addToAttrList( "genericDeviceType:security,ignore,switch,outlet,light,blind,thermometer,thermostat,contact,garage,window,lock" ) }',

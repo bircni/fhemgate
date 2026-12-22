@@ -74,7 +74,8 @@ https and several FHEM installations, are in [docs/configuration.md](docs/config
    ```
 
    `siriName` is the name HomeKit shows. Without it the `alias` of the device is used, or its name.
-3. Restart Homebridge. The devices and their attributes are read once, when Homebridge starts.
+3. Wait a few seconds. The plugin sees what changes in FHEM and publishes the device, without a
+   restart of Homebridge.
 
 The log of Homebridge then has a line `Lamp is light`. Many devices need no `genericDeviceType`:
 see [docs/devices.md](docs/devices.md) for what is recognised by itself.

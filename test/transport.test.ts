@@ -113,7 +113,7 @@ describe('connecting', () => {
 
   it('creates the homebridgeMapping and genericDeviceType attributes when they are missing, and goes on', async () => {
     const platform = await connect({ userattr: 'siriName', devices: [{ Name: 'lamp', ...lamp() }] });
-    await waitFor(() => world.log.errors().length > 0, 'the note about the attribute');
+    await waitFor(() => world.log.lines.some((line) => line.includes('genericDeviceType attribute created')), 'the note about the attribute');
 
     expect(fhem.commands).toEqual(
       expect.arrayContaining([
@@ -122,9 +122,8 @@ describe('connecting', () => {
       ]),
     );
     expect(world.log.lines).toContain('info homebridgeMapping attribute created.');
-    expect(world.log.errors()).toEqual([
-      'error genericDeviceType attribute was not known to fhem and was created. restart homebridge after giving it to devices.',
-    ]);
+    expect(world.log.lines).toContain('info genericDeviceType attribute created. give it to the devices the plugin does not recognise.');
+    expect(world.log.errors()).toEqual([]);
     expect(exit).not.toHaveBeenCalled();
     expect(await accessoriesOf(platform)).toHaveLength(1);
   });

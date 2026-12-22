@@ -100,6 +100,48 @@ export function parseEventLine(line: string, log?: { warn(message: string): void
   return { informId: informId, device: match[1] as string, reading: match[2] as string, value: value };
 }
 
+/** what fhem tells of a device whose definition changed: that it is new, gone, or set up in another way */
+export type DefinitionChange =
+  | { kind: 'defined' | 'deleted' | 'modified'; device: string }
+  | { kind: 'renamed'; device: string; to: string }
+  /** an attribute was set to the value, or deleted if there is none */
+  | { kind: 'attribute'; device: string; attribute: string; value?: string };
+
+/**
+ * Reads an event of the stream as a change of the definition of a device. FHEMWEB passes on what
+ * the device `global` tells of the others in two forms: `global-DEFINED` with the name of the
+ * device, and in the same way DELETED, RENAMED and DELETEATTR, but `<device>-MODIFIED` with the
+ * name again, and `<device>-a-<attribute>` with the value of an attribute that was set.
+ *
+ * Devices fhem defines for a moment only are not told of. Neither is a `rereadcfg`, which ends the
+ * long poll. The attributes of `global` itself are none of a device.
+ */
+export function definitionChange({ informId, value }: FhemEvent): DefinitionChange | undefined {
+  const told = /^global-(DEFINED|DELETED|RENAMED|DELETEATTR)$/.exec(informId);
+  if (told) {
+    const [device, second] = value.split(' ');
+    if (!device) {
+      return undefined;
+    }
+    if (told[1] === 'RENAMED') {
+      return second ? { kind: 'renamed', device, to: second } : undefined;
+    }
+    if (told[1] === 'DELETEATTR') {
+      return second ? { kind: 'attribute', device, attribute: second } : { kind: 'modified', device };
+    }
+    return { kind: told[1] === 'DEFINED' ? 'defined' : 'deleted', device };
+  }
+
+  const [, device, attribute] = /^([^-]+)-(?:MODIFIED|a-(.+))$/.exec(informId) ?? [];
+  if (device === undefined || device === 'global') {
+    return undefined;
+  }
+  if (attribute !== undefined) {
+    return { kind: 'attribute', device, attribute, value };
+  }
+  return value === device ? { kind: 'modified', device } : undefined;
+}
+
 /** milliseconds to wait before the long poll is opened again after it ended for the nth time in a row */
 export function reconnectDelayAfterEnd(disconnects: number): number {
   const timeout = 500 * disconnects - 300;

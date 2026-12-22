@@ -276,6 +276,8 @@ selects them. A HomeKit bridge takes 149 accessories; the plugin logs a warning 
   not respond, until fhem is back.
 - An accessory is removed only when fhem has listed its devices without it, or with it left out
   on purpose, and still does ten minutes later. A device the plugin fails on keeps its accessory.
+- Devices that are defined, changed, renamed or deleted in fhem are seen without a restart of
+  homebridge. homebridge-fhem read them once, when homebridge started.
 - When fhem refuses to list the devices, the plugin asks again.
 - A long poll that died without notice is noticed and opened again. Reads are answered within
   two seconds.
