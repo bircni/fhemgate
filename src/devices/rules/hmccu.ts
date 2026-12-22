@@ -278,33 +278,56 @@ export const hmccuWeatherLight: Rule = ({ s, target }) => {
   return true;
 };
 
+/** for how long what HomeKit asked for counts more than what the device reports, which takes a moment to follow */
+const REPORT_DELAY = 5000;
+
 /**
  * The colour of a HmIP-RGBW. Its first channel has the datapoints HUE and SATURATION in every mode
  * of the device, also where it is a dimmer for white light, and no reading tells the mode. So the
  * colour is only there if the homebridgeMapping asks for it with `Hue=HUE Saturation=SATURATION`.
  *
- * The CCU keeps the saturation from 0.0 to 1.0. The two belong together, and are sent in one command.
+ * The CCU refuses a hue or saturation that comes without the brightness (MISSING_NON_OPTIONAL_PARAMETER),
+ * and `set datapoint` hands it one after the other. `set color` sends all three as one value: the
+ * brightness and the saturation in percent, the hue in degrees.
  */
 export const hmccuColour: Rule = ({ s, target, state, isHMCCU }) => {
   const HUE = hmccuReading(s, 'HUE');
   const SATURATION = hmccuReading(s, 'SATURATION');
-  if (!isHMCCU || !HUE || !SATURATION || !target.mappings.Brightness || !(isMappedByUser(s, 'Hue') || isMappedByUser(s, 'Saturation'))) {
+  const { On: on, Brightness: brightness } = target.mappings as Record<string, Mapping | undefined>;
+  if (!isHMCCU || !HUE || !SATURATION || !hasSet(s, 'color') || !on || !brightness || !(isMappedByUser(s, 'Hue') || isMappedByUser(s, 'Saturation'))) {
     return false;
   }
 
   const cached = state.cache.values as Record<string, string | undefined>;
   const hueId = `${s.Internals.NAME}-${HUE}`;
   const saturationId = `${s.Internals.NAME}-${SATURATION}`;
+  const levelId = `${s.Internals.NAME}-${brightness.reading}`;
+
+  // HomeKit switches the light on and sets its brightness and colour at once, before the device reports any of it
+  let asked = { level: 0, until: 0 };
+  const ask = (level: number) => (asked = { level, until: Date.now() + REPORT_DELAY });
+  const convertLevel = brightness.homekit2reading as (level: number) => unknown;
+  brightness.homekit2reading = (level: number) => {
+    ask(level);
+    return convertLevel(level);
+  };
+  on.homekit2reading = (value: unknown) => {
+    ask(value ? 100 : 0);
+    return value ? 1 : 0;
+  };
+
   const command = () => {
-    // HMCCU takes a plain 1 for one percent, and 1.0 for all of it
-    const saturation = saturation2percent(cached[saturationId] ?? '1.0') / 100;
-    return `${hmccuDatapoint(s, HUE, 'HUE')} ${cached[hueId] ?? 0} ${hmccuDatapoint(s, SATURATION, 'SATURATION')} ${saturation === 1 ? '1.0' : saturation}`;
+    // a colour switches a light on that is off, as bright as `set on` does
+    const reported = level2homekit(brightness, cached[levelId] ?? '') || 100;
+    const level = Date.now() < asked.until ? asked.level : reported;
+    const hue = Math.round(Number(cached[hueId] ?? 0)) % 360;
+    return `${Math.round(level)} ${hue} ${Math.round(saturation2percent(cached[saturationId] ?? '1.0'))}`;
   };
 
   // what is set is kept as if the device had reported it: HomeKit sets the hue and the saturation one after the other
   target.mappings.Hue = {
     reading: HUE,
-    cmd: 'datapoint',
+    cmd: 'color',
     homekit2reading: (hue: number) => {
       cached[hueId] = String(Math.round(hue));
       return command();
@@ -312,7 +335,7 @@ export const hmccuColour: Rule = ({ s, target, state, isHMCCU }) => {
   };
   target.mappings.Saturation = {
     reading: SATURATION,
-    cmd: 'datapoint',
+    cmd: 'color',
     reading2homekit: saturation2percent,
     homekit2reading: (saturation: number) => {
       cached[saturationId] = saturation === 100 ? '1.0' : String(saturation / 100);
