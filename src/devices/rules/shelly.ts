@@ -3,8 +3,8 @@
 // a device with one channel, and says `OK` for the others and `Error: ...` when it is not reached.
 import { CustomUUIDs } from '../../accessory/customCharacteristics.ts';
 import type { Mapping } from '../../mapping/types.ts';
-import type { Rule } from '../detect.ts';
-import { hasSet } from '../inspect.ts';
+import type { DetectionTarget, Rule } from '../detect.ts';
+import { hasSet, isMappedByUser } from '../inspect.ts';
 import type { Jsonlist2Device } from '../types.ts';
 import { switchedServices } from './switches.ts';
 
@@ -24,7 +24,7 @@ export function energyFactor(energy: string): number {
 /**
  * The relays and lights of a Shelly. A dimmer keeps its `pct` while it is off, so only the output
  * says whether it is on. Several channels are one switch or light each, as a command without the
- * number of the channel is refused then. That is left to a homebridgeMapping, if there is one.
+ * number of the channel is refused then. That is left to a homebridgeMapping that says what is switched.
  */
 export const shelly: Rule = ({ s, target }) => {
   if (s.Internals.TYPE !== 'Shelly' || !hasSet(s, 'on') || !hasSet(s, 'off')) {
@@ -47,7 +47,7 @@ export const shelly: Rule = ({ s, target }) => {
   }
 
   const channels = shellyChannels(s, output);
-  if (!channels.length || s.Attributes.homebridgeMapping) {
+  if (!channels.length || isMappedByUser(s, 'On') || isMappedByUser(s, 'Brightness')) {
     return false;
   }
 
@@ -81,20 +81,21 @@ const measurements = [
 
 /**
  * What the channels of a Shelly measure, in readings like `power_0`, is shown with each of them.
- * What the device measures as a whole, like its voltage, is shown with the first. Without a
- * subtype it would get a switch of its own, which switches nothing.
+ * What the homebridgeMapping names is left to it.
  */
 export const shellyMeter: Rule = ({ s, target }) => {
-  // a blind still has the On of its commands here, which is dropped at the end
-  const channels = target.mappings.CurrentPosition ?? target.mappings.On;
-  if (s.Internals.TYPE !== 'Shelly' || !Array.isArray(channels)) {
+  const channels = channelsOf(s, target);
+  if (!channels) {
     return false;
   }
 
   for (const [reading, name] of measurements) {
     const uuid = CustomUUIDs[name];
+    if (isMappedByUser(s, name) || isMappedByUser(s, uuid)) {
+      continue;
+    }
     const measured = channels.flatMap(({ reading: output, subtype }): Mapping[] => {
-      const channel = `${reading}_${/\d+$/.exec(output ?? '')?.[0]}`;
+      const channel = `${reading}_${channelNumber(output)}`;
       const value = s.Readings[channel]?.Value;
       if (value === undefined) {
         return [];
@@ -102,12 +103,37 @@ export const shellyMeter: Rule = ({ s, target }) => {
       return [{ name, reading: channel, subtype, format: 'FLOAT', factor: reading === 'energy' ? energyFactor(value) : 1 }];
     });
 
-    const whole = target.mappings[uuid];
     if (measured.length) {
       target.mappings[uuid] = measured;
-    } else if (whole && !Array.isArray(whole)) {
-      whole.subtype = channels[0]?.subtype;
     }
   }
   return true;
 };
+
+/**
+ * What a Shelly with several channels measures as a whole, like its voltage, is shown with the
+ * first, and a reading like `power_1` that the homebridgeMapping names with its channel. Without
+ * a subtype it would need a switch of its own, which switches nothing. Run once the
+ * homebridgeMapping attribute was applied.
+ */
+export function placeShellyMeter(target: DetectionTarget, s: Jsonlist2Device): void {
+  const channels = channelsOf(s, target);
+  for (const [, name] of channels ? measurements : []) {
+    const whole = target.mappings[CustomUUIDs[name]];
+    if (whole && !Array.isArray(whole) && whole.subtype === undefined) {
+      const number = channelNumber(whole.reading);
+      const own = number === undefined ? undefined : channels?.find(({ reading }) => channelNumber(reading) === number);
+      whole.subtype = (own ?? channels?.[0])?.subtype;
+    }
+  }
+}
+
+/** the number at the end of a reading like `power_1` */
+const channelNumber = (reading: string | undefined): string | undefined => /_(\d+)$/.exec(reading ?? '')?.[1];
+
+/** the blinds, relays or lights of a Shelly that has several */
+function channelsOf(s: Jsonlist2Device, target: DetectionTarget): Mapping[] | undefined {
+  // a blind still has the On of its commands during the detection
+  const channels = target.mappings.CurrentPosition ?? target.mappings.On;
+  return s.Internals.TYPE === 'Shelly' && Array.isArray(channels) ? channels : undefined;
+}

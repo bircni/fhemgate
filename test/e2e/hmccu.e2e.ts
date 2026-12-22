@@ -127,7 +127,6 @@ describe.skipIf(realFhemUrl !== undefined)('devices behind a CCU', () => {
       ['hmip_wth_wall_thermostat', 'Thermostat', undefined, 'TargetHeatingCoolingState', 1],
       // a real HmIP-SWDO that is closed, with its battery ok
       ['hmip_swdo_1', 'ContactSensor', undefined, 'ContactSensorState', 0],
-      ['hmip_swdo_1', 'ContactSensor', undefined, 'CurrentDoorState', 1],
       ['hmip_swdo_1', 'ContactSensor', undefined, 'StatusLowBattery', 0],
       // a window handle that is turned to open
       ['hmip_srh_handle', 'ContactSensor', undefined, 'ContactSensorState', 1],

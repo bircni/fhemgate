@@ -28,7 +28,7 @@ import {
   temperature,
   threeStateSensor,
 } from './rules/sensors.ts';
-import { shelly, shellyMeter } from './rules/shelly.ts';
+import { placeShellyMeter, shelly, shellyMeter } from './rules/shelly.ts';
 import { onOff, setList } from './rules/switches.ts';
 import {
   deconzSetpoint,
@@ -212,6 +212,8 @@ export function detectMappings(target: DetectionTarget, s: Jsonlist2Device, stat
  * @param targetCmdMapped the homebridgeMapping attribute gave the command of the target temperature
  */
 export function reviseMappings(target: DetectionTarget, s: Jsonlist2Device, targetCmdMapped = false): void {
+  placeShellyMeter(target, s);
+
   // a door named by its HomeKit service gets only its current state from its doorState reading.
   // its target follows the same reading, or HomeKit keeps the target it starts with and the Home
   // app shows the door as opening or closing whenever it is moved by other means than HomeKit.

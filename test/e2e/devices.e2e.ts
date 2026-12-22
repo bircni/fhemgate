@@ -203,7 +203,7 @@ describe('what homebridge publishes', () => {
       'Thermostat',
       ['CurrentHeatingCoolingState', 'TargetHeatingCoolingState', 'CurrentTemperature', 'TargetTemperature', 'TemperatureDisplayUnits', 'Actuation'],
     ],
-    ['e2e_window_contact', 'ContactSensor', ['ContactSensorState', 'CurrentDoorState']],
+    ['e2e_window_contact', 'ContactSensor', ['ContactSensorState']],
     ['e2e_garage', 'GarageDoorOpener', ['CurrentDoorState', 'TargetDoorState', 'ObstructionDetected']],
     // it is set with pct like a dimmer, and has a position and no brightness
     ['e2e_skylight', 'Window', ['CurrentPosition', 'PositionState', 'TargetPosition']],
@@ -253,7 +253,6 @@ describe('what homebridge publishes', () => {
     // heating, as the valve is open
     ['e2e_heating', 'Thermostat', 'CurrentHeatingCoolingState', 1],
     ['e2e_window_contact', 'ContactSensor', 'ContactSensorState', 0],
-    ['e2e_window_contact', 'ContactSensor', 'CurrentDoorState', 1],
     ['e2e_garage', 'GarageDoorOpener', 'CurrentDoorState', 1],
     ['e2e_garage', 'GarageDoorOpener', 'TargetDoorState', 1],
     ['e2e_skylight', 'Window', 'CurrentPosition', 10],
@@ -445,7 +444,7 @@ describe('a reading that changes in fhem', () => {
     ['e2e_heating', 'actuator', '15', 'Thermostat', 'CurrentHeatingCoolingState', 1],
     ['e2e_heating', 'mode', 'auto', 'Thermostat', 'TargetHeatingCoolingState', 3],
     ['e2e_window_contact', 'contact', 'open (to VCCU)', 'ContactSensor', 'ContactSensorState', 1],
-    ['e2e_window_contact', 'contact', 'closed (to VCCU)', 'ContactSensor', 'CurrentDoorState', 1],
+    ['e2e_window_contact', 'contact', 'closed (to VCCU)', 'ContactSensor', 'ContactSensorState', 0],
     ['e2e_garage', 'state', 'down', 'GarageDoorOpener', 'CurrentDoorState', 1],
     ['e2e_garage', 'state', 'up', 'GarageDoorOpener', 'TargetDoorState', 0],
     // a door moved by its own switch moves its target too, else the Home app shows it as opening or closing

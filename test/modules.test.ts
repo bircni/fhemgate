@@ -67,11 +67,26 @@ describe('a Shelly', () => {
     ).toEqual(['relay 0', 'relay 1']);
   });
 
-  it('with several channels is left to its homebridgeMapping, if it has one', () => {
+  it('with several channels is left to its homebridgeMapping, if that says what is switched', () => {
     const relays = fixture('switch/shelly-two-relays-with-mapping');
 
     expect(relays.accessory.mappings.On).not.toBeInstanceOf(Array);
     expect(relays.sends('On', true)).toBe('set shelly_two_relays_with_mapping on 1');
+  });
+
+  it('with several channels keeps them with a homebridgeMapping for something else', () => {
+    const mapped = (id: string, mapping: string) => fixture(id, (s) => (s.Attributes.homebridgeMapping = mapping));
+    const relays = mapped('switch/shelly-two-relays', 'SerialNumber=serial=x Power=power_1');
+    const lights = mapped('dimmer/shelly-two-lights', 'SerialNumber=serial=x');
+    const blinds = mapped('blind/shelly-two-rollers', 'SerialNumber=serial=x');
+
+    expect(relays.accessory.mappings.On).toHaveLength(2);
+    // what the attribute names is shown with its channel, and not on a switch of its own
+    expect(relays.accessory.mappings[customUUIDs.Power]).toMatchObject({ reading: 'power_1', subtype: 'relay 1' });
+    expect(relays.accessory.getServices()).toHaveLength(3);
+    expect(lights.accessory.mappings.Brightness).toHaveLength(2);
+    expect(blinds.accessory.mappings.TargetPosition).toHaveLength(2);
+    expect(mapped('blind/shelly-two-rollers', 'TargetPosition=pct_1,cmd=pct').accessory.mappings.TargetPosition).not.toBeInstanceOf(Array);
   });
 
   it('keeps what its genericDeviceType says it is', () => {
@@ -192,6 +207,29 @@ describe('the position of a blind', () => {
 
   it('is only looked for without a genericDeviceType that says something else', () => {
     expect(fixture('blind/mqtt2-zigbee-cover', (s) => (s.Attributes.genericDeviceType = 'switch')).type).toBe('switch');
+  });
+});
+
+describe('a harmony hub and a LightScene', () => {
+  const switches = (id: string, attributes: Record<string, string> = {}) => {
+    const { On } = fixture(id, (s) => Object.assign(s.Attributes, attributes)).accessory.mappings;
+    return Array.isArray(On) ? On.map((mapping) => mapping.subtype) : On;
+  };
+
+  it('are a switch for each activity and scene, but not for being off', () => {
+    expect(switches('media/harmony-hub')).toEqual(['TV', 'Musik']);
+    expect(switches('scene/lightscene')).toEqual(['Abend', 'Kino', 'Aus']);
+  });
+
+  it('keep the switches with a homebridgeMapping for something else', () => {
+    expect(switches('media/harmony-hub', { homebridgeMapping: 'SerialNumber=serial=x' })).toEqual(['TV', 'Musik']);
+    expect(switches('scene/lightscene', { homebridgeMapping: 'SerialNumber=serial=x' })).toEqual(['Abend', 'Kino', 'Aus']);
+  });
+
+  it('leave the switches to a homebridgeMapping that has some, and to one for a device that is no switch', () => {
+    expect(switches('media/harmony-hub-with-mapping')).toMatchObject({ subtype: 'TV' });
+    expect(switches('scene/lightscene-with-mapping')).toMatchObject({ valueOn: 'Kino' });
+    expect(switches('media/harmony-hub', { genericDeviceType: 'Television', homebridgeMapping: 'Active=activity' })).toBeUndefined();
   });
 });
 

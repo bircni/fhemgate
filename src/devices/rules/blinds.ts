@@ -119,6 +119,9 @@ interface Position {
   conversion?: Pick<Mapping, 'reading2homekit' | 'homekit2reading'>;
 }
 
+/** whether the homebridgeMapping says how the position is read or set */
+const isPositionMapped = (s: Jsonlist2Device): boolean => isMappedByUser(s, 'CurrentPosition') || isMappedByUser(s, 'TargetPosition');
+
 /** ZWave counts from 0 to 99, and has `on` and `off` for the ends in the state */
 function zwavePosition(level: string | undefined): number | undefined {
   const position = level === 'on' ? 99 : level === 'off' ? 0 : parseInt(level ?? '');
@@ -153,7 +156,7 @@ function positionOf(s: Jsonlist2Device): Position | undefined {
   const type = s.Internals.TYPE;
   // a homebridgeMapping for the position may turn it round already, in ways that can not be seen here,
   // like a function. it was written for a position that was not inverted, and turning it again would undo it.
-  const mapped = isMappedByUser(s, 'CurrentPosition') || isMappedByUser(s, 'TargetPosition');
+  const mapped = isPositionMapped(s);
   if (type === 'tahoma' && s.Readings.ClosureState && hasSet(s, 'dim')) {
     return { reading: 'ClosureState', cmd: 'dim', inverted: !mapped && !Number(s.Attributes.levelInvert ?? 0) };
   }
@@ -235,7 +238,7 @@ export const blind: Rule = ({ s, target, genericType, isHMCCU }) => {
     delete target.mappings.Brightness;
 
     // a Shelly can drive two blinds, with the position of each in a reading of its own
-    if (s.Internals.TYPE === 'Shelly' && !s.Readings.pct && !s.Attributes.homebridgeMapping) {
+    if (s.Internals.TYPE === 'Shelly' && !s.Readings.pct && !isPositionMapped(s)) {
       channels = shellyChannels(s, 'pct');
     }
     mapPosition(s, target, channels);
@@ -294,12 +297,12 @@ function mapPosition(s: Jsonlist2Device, target: DetectionTarget, channels: stri
 
 /**
  * A blind that is only opened and closed: the half of the slider that is chosen says which. Its
- * state is open, closed, or halfway where it was stopped. A homebridgeMapping, if there is one,
+ * state is open, closed, or halfway where it was stopped. A homebridgeMapping for the position
  * says how such a blind is moved, and the commands found here would take the place of its own.
  */
 function mapMoves(s: Jsonlist2Device, target: DetectionTarget): boolean {
   const move = moves.find(([open, close]) => hasSet(s, open) && hasSet(s, close));
-  if (!move || !s.Readings.state || s.Attributes.homebridgeMapping) {
+  if (!move || !s.Readings.state || isPositionMapped(s)) {
     return false;
   }
 

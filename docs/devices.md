@@ -93,13 +93,13 @@ right colour in HomeKit after it was set as xy colour or as colour temperature.
 | Device has | Becomes | Details |
 | --- | --- | --- |
 | type `Shelly` with a `relay` reading | switch | on from `relay`, not from `state`, which also reports errors |
-| type `Shelly` with several channels, `relay_0`, `relay_1` and so on | one switch per channel | set with the number of the channel, `set on 0`. With a `homebridgeMapping` the device is one switch, and the attribute says what it does |
+| type `Shelly` with several channels, `relay_0`, `relay_1` and so on | one switch per channel | set with the number of the channel, `set on 0`. With an `On` or `Brightness` in its `homebridgeMapping` the device is one switch, and the attribute says what it does |
 | `set on` and `set off` | switch | off when `state` matches `off` in any case, `A0` or `000000`, on otherwise |
 | attribute `setList` with exactly two commands | switch | the first command switches on, the second off; on when `state` is the first. A FHEMWEB widget on a command (`on:noArg`) is left out. Also a light or an outlet by `genericDeviceType`, but no sensor and no `MQTT2_DEVICE` |
 | type `SONOSPLAYER` | switch | on while `transportState` is `PLAYING`; `set play` and `set pause` |
-| type `harmony`, the hub | one switch per activity | on while `activity` is that activity; `set activity <name>` and `set off` |
+| type `harmony`, the hub | one switch per activity | on while `activity` is that activity; `set activity <name>` and `set off`. There is none for `PowerOff`. With an `On` in its `homebridgeMapping` the attribute says what is switched |
 | type `harmony`, a device of the hub | not published | with a `genericDeviceType`: on from `power`, `set on` and `set off` |
-| type `LightScene` | one switch per scene | on while `state` is that scene; switching it on sends `set scene <name>`, switching it off sends nothing |
+| type `LightScene` | one switch per scene | on while `state` is that scene; switching it on sends `set scene <name>`, switching it off sends nothing. With an `On` in its `homebridgeMapping` the attribute says what is switched |
 
 The `eventMap` attribute of a device is honoured for entries that map to `on` or `off`.
 

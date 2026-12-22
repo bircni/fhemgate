@@ -361,7 +361,11 @@ const devices: DummyDevice[] = [
   {
     name: 'e2e_m_window',
     readings: { state: 'closed', contact: 'closed (to VCCU)' },
-    attributes: { genericDeviceType: 'contact', subType: 'threeStateSensor', homebridgeMapping: 'history=size=1024' },
+    attributes: {
+      genericDeviceType: 'contact',
+      subType: 'threeStateSensor',
+      homebridgeMapping: 'CurrentDoorState=contact,values=/^closed/:CLOSED;/.*/:OPEN history=size=1024',
+    },
   },
   // a history for a contact whose reading is not there yet
   {
@@ -617,7 +621,7 @@ describe('what homebridge publishes', () => {
     expect(logged(/e2e-m-typed: the firmware reading "1\.2\.3" holds no version number\. HomeKit is not told a firmware revision\./)).toHaveLength(1);
   });
 
-  it('shows a contact with a history as a contact only, not as a door as well', () => {
+  it('shows a contact with a history as a contact only, also if it is mapped as a door', () => {
     expect(world.characteristicsOf('e2e_m_window', hapType.ContactSensor)).toEqual([
       hapType.ContactSensorState,
       eveType.TimesOpened,

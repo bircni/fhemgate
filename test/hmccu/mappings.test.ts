@@ -192,7 +192,7 @@ describe('datapoint lookup and service type detection for HMCCUCHN/HMCCUDEV devi
     check('SWDO is a contact sensor', swdo.accessory.service_name === 'contact', swdo.accessory.service_name);
     check('SWDO is not switchable', swdo.accessory.mappings.On === undefined);
     check('SWDO maps contact state', !!swdo.accessory.mappings.ContactSensorState);
-    check('SWDO maps door state', !!swdo.accessory.mappings.CurrentDoorState);
+    check('SWDO has no door state, which HomeKit does not know there', swdo.accessory.mappings.CurrentDoorState === undefined);
     check('SWDO maps battery', !!swdo.accessory.mappings.StatusLowBattery);
 
     const srh = mappingsFor(

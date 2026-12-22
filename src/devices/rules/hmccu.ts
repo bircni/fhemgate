@@ -655,10 +655,6 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
       reading: STATE,
       values: ['/^(0|CLOSED|closed|[Ff]alse|FALSE)$/:CONTACT_DETECTED', '/.*/:CONTACT_NOT_DETECTED'],
     };
-    accessory.mappings.CurrentDoorState = {
-      reading: STATE,
-      values: ['/^(0|CLOSED|closed|[Ff]alse|FALSE)$/:CLOSED', '/.*/:OPEN'],
-    };
   } else if (type === 'motion') {
     if (!MOTION) {
       log.error(s.Internals.NAME + ': detected as motion sensor but has no MOTION reading');

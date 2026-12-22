@@ -245,6 +245,20 @@ describe('a garage door', () => {
     return target;
   };
 
+  it('that is a contact follows it, which a contact sensor does not show', () => {
+    const contacts: Parameters<typeof detect>[0][] = [
+      { TYPE: 'CUL_FHTTK', Readings: { Window: { Value: 'Closed' } } },
+      { TYPE: 'CUL_HM', Readings: { contact: { Value: 'closed' } }, Attributes: { subType: 'threeStateSensor' } },
+    ];
+    for (const contact of contacts) {
+      const target = door({ ...contact, Attributes: { ...contact.Attributes, genericDeviceType: 'GarageDoorOpener' } });
+
+      expect(target.mappings.CurrentDoorState, contact.TYPE).toMatchObject({ values: [expect.stringContaining(':CLOSED'), '/.*/:OPEN'] });
+      expect(target.mappings.TargetDoorState, contact.TYPE).toMatchObject({ readOnly: true });
+      expect(detect(contact).target.mappings.CurrentDoorState, contact.TYPE).toBeUndefined();
+    }
+  });
+
   it('without a setList follows its state and is set on and off', () => {
     const target = door({ TYPE: 'CUL_HM', PossibleSets: 'on off toggle:noArg', Readings: { state: { Value: 'off' } } });
 

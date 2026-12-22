@@ -386,7 +386,8 @@ attr Dual homebridgeMapping CurrentTemperature=temperature1,subtype=inside Curre
 
 ### One switch per activity of a harmony hub
 
-The plugin does this by itself for a hub without `homebridgeMapping`. To choose the activities:
+The plugin does this by itself, unless the `homebridgeMapping` of the hub has an `On`. To choose the
+activities, or to have a switch that is on while everything is off, like `Off` here:
 
 ```
 attr Hub genericDeviceType switch

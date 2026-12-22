@@ -81,6 +81,12 @@ export function recordHistory(
   value: HomekitValue,
   state: PluginState,
 ): void {
+  // a device with several channels has one history, which is that of the first
+  const channels = accessory.mappings[mapping.characteristic_type as string];
+  if (Array.isArray(channels) && channels[0] !== mapping) {
+    return;
+  }
+
   // only a door or motion history has extra data. one of another type, like the weather of a
   // thermometer that also has a contact, has none, and keeps the empty one it was created with.
   const loaded = historyService.isHistoryLoaded() ? (historyService.getExtraPersistedData() as ExtraPersistedData | undefined) : undefined;

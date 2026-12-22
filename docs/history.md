@@ -42,7 +42,8 @@ with a valve position of 0 if it has none.
 
 ## What to know
 
-- An accessory has one history. A second `history` entry is refused with a line in the log.
+- An accessory has one history. A second `history` entry is refused with a line in the log. If the
+  device has several channels, like a Shelly with two relays, it is the history of the first.
 - The history is stored in the storage directory of Homebridge, in files whose names end in
   `_persist.json`, and survives a restart. It is written again when Homebridge shuts down.
 - A contact sensor with a history also gets the counters Eve shows: times opened and last
