@@ -29,6 +29,8 @@ export interface Mapping {
   /** set commands for the values 1 and 0 */
   cmdOn?: string;
   cmdOff?: string;
+  /** what the reading becomes by `cmdOn`, where that is known before the device reports it */
+  readingWhenOn?: string;
   /** text appended to every command */
   cmdSuffix?: string;
   commandSuffix?: string;

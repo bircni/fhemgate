@@ -176,6 +176,8 @@ export class FhemAccessory {
   readonly #waiting = new Map<string, () => void>();
   /** when `On` last sent the commands that waited, in milliseconds since the epoch */
   #sentWaiting = -Infinity;
+  /** how many commands HomeKit had sent */
+  #commands = 0;
   /** the reads sent to fhem that are not answered yet, by the id of the reading and the command */
   readonly #pending = new Map<string, PendingRead>();
 
@@ -388,7 +390,18 @@ export class FhemAccessory {
       return;
     }
 
-    this.execute(command);
+    const count = ++this.#commands;
+    const { informId, readingWhenOn } = typeof mapping === 'object' ? mapping : {};
+    if (!value || informId === undefined || readingWhenOn === undefined) {
+      this.execute(command);
+      return;
+    }
+    this.execute(command, (refused) => {
+      // what HomeKit asked for since is newer
+      if (!refused && count === this.#commands && this.#waiting.size === 0) {
+        this.#state.update(informId, readingWhenOn);
+      }
+    });
   }
 
   execute(cmd: string, callback?: (result: string) => void, failed?: () => void): void {

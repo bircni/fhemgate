@@ -2,6 +2,7 @@
 // target differs from its position, and shows the position in percent when both are the same.
 import type { Characteristic } from '@homebridge/hap-nodejs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { FhemAccessory } from '../src/accessory/accessory.ts';
 import { ARRIVES_WITHIN, SETS_OFF_WITHIN, TURNS_WITHIN } from '../src/accessory/movement.ts';
 import { device, fixtureDevice } from './support/devices.ts';
 import { characteristicOf, read, serviceOf } from './support/homekit.ts';
@@ -275,5 +276,67 @@ describe('a tap on a dimmed light', () => {
 
     vi.advanceTimersByTime(1000);
     expect(world.sent).toEqual(['set hmip_rgbw_1 pct 20']);
+  });
+});
+
+describe('a dimmed light that is switched on again right after it was switched off', () => {
+  /** at 80 percent, with what fhem answers to a command. nothing is answered until then if it is none. */
+  function light(answer: string | undefined, attributes: Record<string, string> = {}) {
+    const world = createWorld({ respond: (cmd) => (cmd.startsWith('set ') ? answer : undefined) });
+    const lamp = fixtureDevice('hmccu/captured/hmip-rgbw-1', (s) => {
+      Object.assign(s.Readings, { state: { Value: '80' }, pct: { Value: '80' }, LEVEL: { Value: '80' } });
+      Object.assign(s.Attributes, attributes);
+    });
+    const service = serviceOf(world.accessory(lamp).getServices(), 'Lightbulb');
+    return { world, on: characteristicOf(service, On), brightness: characteristicOf(service, Brightness) };
+  }
+
+  it('is shown as bright as it gets, before it reports that', async () => {
+    const { world, on, brightness } = light('');
+
+    await set(on, false);
+    expect(brightness.value).toBe(80);
+    await set(on, true);
+
+    expect(world.sent).toEqual(['set hmip_rgbw_1 off', 'set hmip_rgbw_1 on']);
+    expect([on.value, brightness.value]).toEqual([true, 100]);
+  });
+
+  it('is shown as it was when fhem refuses the command', async () => {
+    const { on, brightness } = light('HMCCUCHN: hmip_rgbw_1 Execution of CCU script or command failed');
+
+    await set(on, false);
+    await set(on, true);
+
+    expect(brightness.value).toBe(80);
+  });
+
+  it('is shown as it was when its homebridgeMapping says how it is switched on', async () => {
+    const { world, on, brightness } = light('', { homebridgeMapping: 'On=pct,cmdOn=pct+30' });
+
+    await set(on, false);
+    await set(on, true);
+
+    expect(world.sent.at(-1)).toBe('set hmip_rgbw_1 pct 30');
+    expect(brightness.value).toBe(80);
+  });
+
+  it('keeps the brightness HomeKit asks for meanwhile', async () => {
+    const answers: (() => void)[] = [];
+    const { world, on, brightness } = light(undefined);
+    vi.spyOn(FhemAccessory.prototype, 'execute').mockImplementation((cmd, callback) => {
+      world.sent.push(cmd);
+      answers.push(() => callback?.(''));
+    });
+
+    await set(on, true);
+    await set(brightness, 30);
+    answers[0]?.();
+    expect(brightness.value).toBe(30);
+
+    vi.advanceTimersByTime(1000);
+    expect(world.sent).toEqual(['set hmip_rgbw_1 on', 'set hmip_rgbw_1 pct 30']);
+    answers[0]?.();
+    expect(brightness.value).toBe(30);
   });
 });
