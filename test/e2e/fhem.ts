@@ -24,6 +24,14 @@ export interface FhemUnderTest {
   wasSet(device: string, command: string, reading: string, value: string): Promise<void>;
   /** a reading changes in fhem */
   change(device: string, reading: string, value: string): Promise<void>;
+  /** a device is defined in fhem, in the room of the others */
+  define(device: DummyDevice): Promise<void>;
+  /** an attribute of a device is set in fhem, or deleted if no value is given */
+  setAttribute(device: string, attribute: string, value?: string): Promise<void>;
+  /** a device gets another name in fhem */
+  rename(device: string, to: string): Promise<void>;
+  /** a device is deleted in fhem */
+  remove(device: string): Promise<void>;
   close(): Promise<void>;
 }
 
@@ -88,16 +96,63 @@ function select(devices: FhemDevice[], devspec: string): FhemDevice[] {
  * answers `jsonlist2` for the devspec it is asked with, answers `ReadingsVal` from the readings
  * of the devices, and takes a `set` for a dummy the way fhem does: the reading named in the
  * readingList, or else the state, gets the value, and the change is sent as an event.
+ *
+ * What it tells of a device that is defined, changed, renamed or deleted is what FHEMWEB makes
+ * of the events of `global`. As a FHEMWEB from before December 2026 it sends nothing else of a
+ * device that is new, or has a new name, to a long poll that was opened before.
+ *
+ * @param room the one the devices are put into that are defined later
  */
-export async function startStandIn(devices: FhemDevice[], options: FakeFhemOptions = {}): Promise<StandIn> {
+export async function startStandIn(devices: FhemDevice[], options: FakeFhemOptions = {}, room?: string): Promise<StandIn> {
   const byName = new Map(devices.map((device) => [device.Internals.NAME, device]));
+  /** how many long polls were opened before the device was there */
+  const streamsBefore = new Map<string, number>();
+
+  /** an event of the device itself */
+  const tell = (name: string, what: string, value: string): void => {
+    if (fake.streams.length > (streamsBefore.get(name) ?? 0)) {
+      fake.event(`${name}-${what}`, value);
+    }
+  };
 
   const setReading = (name: string, reading: string, value: string): void => {
     const device = byName.get(name);
     if (device) {
       device.Readings[reading] = { Value: value, Time: now() };
     }
-    fake.event(`${name}-${reading}`, value);
+    tell(name, reading, value);
+  };
+
+  const setAttribute = (name: string, attribute: string, value: string | undefined): void => {
+    const device = byName.get(name);
+    if (!device) {
+      throw new Error(`there is no device ${name}`);
+    }
+    if (value === undefined) {
+      delete device.Attributes[attribute];
+      fake.event('global-DELETEATTR', `${name} ${attribute}`);
+    } else {
+      device.Attributes[attribute] = value;
+      tell(name, `a-${attribute}`, value.replaceAll('\n', ' '));
+    }
+    if (attribute === 'setList') {
+      device.PossibleSets = value ?? '';
+    }
+  };
+
+  const remove = (name: string): FhemDevice | undefined => {
+    const device = byName.get(name);
+    if (device) {
+      devices.splice(devices.indexOf(device), 1);
+      byName.delete(name);
+    }
+    return device;
+  };
+
+  const add = (device: FhemDevice): void => {
+    devices.push(device);
+    byName.set(device.Internals.NAME, device);
+    streamsBefore.set(device.Internals.NAME, fake.streams.length);
   };
 
   const answer = (cmd: string): { status?: number; body: string } | undefined => {
@@ -151,6 +206,35 @@ export async function startStandIn(devices: FhemDevice[], options: FakeFhemOptio
       setReading(device, reading, value);
       return Promise.resolve();
     },
+    define: (dummy) => {
+      const { Attributes, Readings, ...device } = asJsonlist2(dummy, room);
+      add({ ...device, Attributes: {}, Readings: {} });
+      fake.event('global-DEFINED', dummy.name);
+      for (const [attribute, value] of Object.entries(Attributes)) {
+        setAttribute(dummy.name, attribute, value);
+      }
+      for (const [reading, entry] of Object.entries(Readings)) {
+        setReading(dummy.name, reading, entry?.Value ?? '');
+      }
+      return Promise.resolve();
+    },
+    setAttribute: (device, attribute, value) => {
+      setAttribute(device, attribute, value);
+      return Promise.resolve();
+    },
+    rename: (name, to) => {
+      const device = remove(name);
+      if (device) {
+        add({ ...device, Name: to, Internals: { ...device.Internals, NAME: to } });
+        fake.event('global-RENAMED', `${name} ${to}`);
+      }
+      return Promise.resolve();
+    },
+    remove: (name) => {
+      remove(name);
+      fake.event('global-DELETED', name);
+      return Promise.resolve();
+    },
     close: () => fake.close(),
   };
 }
@@ -177,9 +261,10 @@ async function realFhem(address: string, dummies: DummyDevice[], room: string): 
     }
   };
 
-  // the devices are given a genericDeviceType, which fhem only takes once it knows the attribute
-  await done(`attr global userattr ${userattr}`);
-  for (const dummy of dummies) {
+  /** the devices to delete in the end */
+  const names = new Set<string>();
+  const define = async (dummy: DummyDevice): Promise<void> => {
+    names.add(dummy.name);
     const { Attributes, Readings } = asJsonlist2(dummy, room);
     // a device left over from an earlier run would keep its attributes and readings
     await command(`delete ${dummy.name}`);
@@ -190,6 +275,12 @@ async function realFhem(address: string, dummies: DummyDevice[], room: string): 
     for (const [reading, entry] of Object.entries(Readings)) {
       await done(`setreading ${dummy.name} ${reading} ${entry?.Value ?? ''}`);
     }
+  };
+
+  // the devices are given a genericDeviceType, which fhem only takes once it knows the attribute
+  await done(`attr global userattr ${userattr}`);
+  for (const dummy of dummies) {
+    await define(dummy);
   }
 
   return {
@@ -205,9 +296,17 @@ async function realFhem(address: string, dummies: DummyDevice[], room: string): 
       }
     },
     change: (device, reading, value) => done(`setreading ${device} ${reading} ${value}`),
+    define,
+    setAttribute: (device, attribute, value) => done(value === undefined ? `deleteattr ${device} ${attribute}` : `attr ${device} ${attribute} ${value}`),
+    rename: async (device, to) => {
+      names.add(to);
+      await command(`delete ${to}`);
+      await done(`rename ${device} ${to}`);
+    },
+    remove: (device) => done(`delete ${device}`),
     close: async () => {
-      for (const dummy of dummies) {
-        await command(`delete ${dummy.name}`);
+      for (const name of names) {
+        await command(`delete ${name}`);
       }
     },
   };
@@ -225,6 +324,10 @@ export async function startFhemWith(dummies: DummyDevice[], room = 'e2e'): Promi
   if (realFhemUrl) {
     return realFhem(realFhemUrl, dummies, room);
   }
-  const standIn = await startStandIn(dummies.map((dummy) => asJsonlist2(dummy, room)));
+  const standIn = await startStandIn(
+    dummies.map((dummy) => asJsonlist2(dummy, room)),
+    {},
+    room,
+  );
   return { ...standIn, platformConfig: { ...standIn.platformConfig, filter: `room=${room}` } };
 }

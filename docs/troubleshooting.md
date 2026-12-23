@@ -15,18 +15,20 @@
 
 ## The log is too long, or says too little
 
-At the usual log level the plugin writes one line per device when Homebridge starts, what HomeKit
-writes to a device, and warnings and errors. Reads, the events of FHEM, the mappings of each device
-and the addresses that are asked are logged for debugging only. To see them start Homebridge with
-`-D`, or switch on the debug mode in the settings of the Homebridge UI (for a child bridge: in the
-settings of that bridge). The plugin has no option for this, the log level is the one of
-Homebridge.
+At the usual log level the plugin writes one line per device when Homebridge starts or the device is
+changed in FHEM, what HomeKit writes to a device, and warnings and errors. Reads, the events of
+FHEM, the mappings of each device and the addresses that are asked are logged for debugging only. To
+see them start Homebridge with `-D`, or switch on the debug mode in the settings of the Homebridge
+UI (for a child bridge: in the settings of that bridge). The plugin has no option for this, the log
+level is the one of Homebridge.
 
 ## A device does not appear in HomeKit
 
 1. Is it selected? Run `list <your filter>` in FHEM, for example `list room=HomeKit`. The device
    has to be in the result.
-2. Was Homebridge restarted? Devices are read once, when Homebridge starts.
+2. Was it changed just now? The plugin waits a few seconds after a change in FHEM, and up to a
+   little over a minute after a second one, see
+   [changes in FHEM](configuration.md#changes-in-fhem).
 3. What does the log say about it? Look for the name of the device:
 
    | Log line | Meaning |
@@ -43,9 +45,15 @@ in the log with the error.
 
 ## A change in FHEM does not show up
 
-The attributes `genericDeviceType`, `homebridgeMapping`, `siriName` and `alias`, the set commands
-of a device and the result of the filter are read when Homebridge starts. Restart Homebridge after
-changing any of them.
+New, renamed and deleted devices and changed attributes show up without a restart, a few seconds
+to a little over a minute later. A deleted device is gone from HomeKit ten minutes later. What
+needs a restart of Homebridge is listed under
+[changes in FHEM](configuration.md#changes-in-fhem).
+
+With debug logging the log has a line `fhem changed <device>` for each change the plugin acts on.
+
+After a change to `siriName` or `alias` the Home app may keep the name the accessory had when it
+was added. Change it there.
 
 ## A value in HomeKit is not the one in FHEM
 
@@ -163,7 +171,7 @@ different filters and run each as a child bridge. See
 | `removing <name>, which fhem no longer publishes` | The accessory of the device was removed. |
 | `<name> has the identity of an accessory that is published already, and is left out` | Two devices have the same serial number. Give one of them its own with `SerialNumber=serial=<text>` in its `homebridgeMapping`. |
 | `no siri device found. please define it.` | The plugin looks for a device of the FHEM module `siri` and notes its version there. Nothing else depends on it. `define siri siri` in FHEM ends the message. |
-| `genericDeviceType attribute was not known to fhem and was created. restart homebridge after giving it to devices.` | First start against this FHEM. Set the attribute where needed and restart Homebridge. |
+| `genericDeviceType attribute created. give it to the devices the plugin does not recognise.` | First start against this FHEM. Set the attribute where needed. |
 | `homebridgeMapping attribute created.` | First start against this FHEM. Nothing to do. |
 | `wrong syntax: ...` | An entry of a `homebridgeMapping` can not be read and is skipped. See the [syntax](mapping.md#syntax). |
 | `... value ... not handled in values` | A reading has a value the `values` of its mapping do not cover. Add it, or a `default`. |

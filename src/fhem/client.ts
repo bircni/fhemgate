@@ -162,6 +162,8 @@ function reachedAgain(state: PluginState, log: Logging, baseUrl: string): void {
 /**
  * Asks fhem for the devices of the filter. The callback gets the response and the list of
  * devices, or no list when fhem answered something else.
+ *
+ * @param level the level the address that is asked is logged at
  */
 export function fetchDevices(
   state: PluginState,
@@ -169,9 +171,10 @@ export function fetchDevices(
   connection: FhemConnection,
   filter: string | undefined,
   callback: (error: Error | undefined, response?: HttpResponse, devices?: DeviceList) => void,
+  level: 'info' | 'debug' = 'info',
 ): void {
   const url = devicesUrl(connection.base_url, filter, state.csrfToken[connection.base_url]);
-  log.info('fetching: ' + withoutToken(url));
+  log[level]('fetching: ' + withoutToken(url));
 
   getText(url, { ...requestOptions(connection), gzip: true, timeout: DEVICE_LIST_TIMEOUT }, (err, response, body) => {
     if (response) {

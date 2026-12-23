@@ -2,12 +2,14 @@
 import type { Logging } from 'homebridge';
 import { FhemAccessory, type Skipped } from './accessory/accessory.ts';
 import { baseUrl, isSwitchedOn, loadJsFunctions, optionalSwitch, type ConnectionConfig } from './config.ts';
+import { definitionOf } from './devices/definition.ts';
 import { IdentityStore } from './devices/identityStore.ts';
 import type { Jsonlist2Device } from './devices/types.ts';
+import { ChangeTimer } from './fhem/changeTimer.ts';
 import { describeError, execute, fetchDevices, type FhemConnection } from './fhem/client.ts';
-import { startLongpoll } from './fhem/eventStream.ts';
+import { reopenLongpoll, startLongpoll, type LongpollListener } from './fhem/eventStream.ts';
 import type { DevicesRequest } from './fhem/fetchNow.ts';
-import { retryDelayAfterError } from './fhem/protocol.ts';
+import { retryDelayAfterError, type DefinitionChange } from './fhem/protocol.ts';
 import type { Plugin } from './platform.ts';
 import { version } from './settings.ts';
 import type { PluginState } from './state/pluginState.ts';
@@ -18,8 +20,29 @@ export type Outcome = 'published' | Skipped | 'outOfScope' | 'failed';
 /** the devices fhem listed, and the accessories made of them */
 export interface Listing {
   accessories: FhemAccessory[];
+  /** those of the accessories that are the ones of the listing before, as nothing changed for them */
+  kept: Set<FhemAccessory>;
   /** what became of each device, by its name in fhem */
   devices: Map<string, Outcome>;
+}
+
+/** a device of the last listing */
+interface Listed {
+  /** what was made of it, see definitionOf */
+  definition: string;
+  attributes: Record<string, string | undefined>;
+  readings: Set<string>;
+  outcome: Outcome;
+  /** none for a device that is no accessory, or whose accessory the platform turned down */
+  accessory?: FhemAccessory;
+}
+
+/** what is done when the long poll of a fhem says there is something to list */
+export interface ServerListener {
+  /** FHEMWEB has answered the long poll: when homebridge starts, and when fhem is back after it was away */
+  connected?: () => void;
+  /** the definition of devices changed in fhem, which has been quiet since: see update */
+  changed?: () => void;
 }
 
 // the fhem that looks at the attributes of each FHEMWEB, by its url
@@ -37,6 +60,9 @@ function checkedBy(state: PluginState, url: string, server: FhemServer): boolean
   }
   return byUrl.get(url) === server;
 }
+
+/** the name of a listed device. a device without internals, which fhem should not send, has none and is reported where it is built. */
+const nameOf = (s: Jsonlist2Device | null): string | undefined => (s as { Internals?: { NAME?: string } } | null)?.Internals?.NAME;
 
 /**
  * One fhem: the connection to its FHEMWEB, the long poll that keeps the readings current, and
@@ -61,8 +87,17 @@ export class FhemServer {
   declare siri_device?: string;
 
   readonly #plugin: Plugin;
-  /** the accessories of the last listing */
-  #published: FhemAccessory[] = [];
+  /** the devices of the last listing, by their name in fhem */
+  readonly #listed = new Map<string, Listed>();
+  /** the devices that are new, or have a new name, since the long poll was opened. see reopenLongpoll. */
+  readonly #unheard = new Set<string>();
+  /** waits for a good moment to list the devices after something changed */
+  readonly #changes = new ChangeTimer(() => {
+    this.#listChanges();
+  });
+  #onChanged?: () => void;
+  /** how the long poll tells what happens to it, once it was started */
+  #longpoll?: LongpollListener;
   /** set while fhem is asked for its devices */
   #listing = false;
   /** the wait before fhem is asked again for its devices, after it did not list them */
@@ -110,22 +145,84 @@ export class FhemServer {
     Object.defineProperty(this.connection, 'auth', { value: config.auth, enumerable: false });
   }
 
-  /**
-   * Opens the long poll to fhem, which is kept open for as long as homebridge runs.
-   *
-   * @param onConnected called every time FHEMWEB has answered the long poll
-   */
-  start(onConnected?: () => void): void {
+  /** Opens the long poll to fhem, which is kept open for as long as homebridge runs. */
+  start(listener: ServerListener = {}): void {
     const connection = this.connection;
-    if (connection) {
-      startLongpoll(this.#plugin.state, connection, () => {
+    if (!connection) {
+      return;
+    }
+    this.#onChanged = listener.changed;
+    this.#longpoll = {
+      connected: (reopened) => {
+        this.#unheard.clear();
+        // all that changed until now is in the list that is asked for now
+        this.#changes.cancel();
+        if (reopened) {
+          listener.changed?.();
+          return;
+        }
         // two connections to one fhem share its long poll, and fhem is looked at once for both
         if (checkedBy(this.#plugin.state, connection.base_url, this)) {
           this.checkAndSetGenericDeviceType();
         }
-        onConnected?.();
-      });
+        listener.connected?.();
+      },
+      changed: (change) => {
+        if (change.kind === 'defined') {
+          this.#unheard.add(change.device);
+        } else if (change.kind === 'renamed') {
+          this.#unheard.delete(change.device);
+          this.#unheard.add(change.to);
+        } else if (change.kind === 'deleted') {
+          this.#unheard.delete(change.device);
+        }
+        if (this.#matters(change)) {
+          this.log.debug('fhem changed ' + change.device + ' (' + change.kind + '), the devices are listed again');
+          this.#changes.changed();
+        }
+      },
+    };
+    startLongpoll(this.#plugin.state, connection, this.#longpoll);
+  }
+
+  /**
+   * Something changed and fhem has been quiet since. With a new device the long poll is opened
+   * again first, and its answer has the devices listed: whatever fhem did not tell of the device
+   * until then is in the list, and what happens to it later is heard.
+   */
+  #listChanges(): void {
+    if (this.#listing) {
+      this.#changes.changed();
+    } else if (!this.reachable) {
+      // a fhem that is away is listed once it is back
+    } else if (this.#unheard.size && this.connection && this.#longpoll) {
+      reopenLongpoll(this.#plugin.state, this.connection, this.#longpoll);
+    } else {
+      this.#onChanged?.();
     }
+  }
+
+  /** whether the change can make a difference to what the last listing said */
+  #matters(change: DefinitionChange): boolean {
+    if (this.#listing) {
+      // whether the list that is on its way has it can not be told
+      return true;
+    }
+    const listed = this.#listed.get(change.device);
+    if (change.kind === 'deleted') {
+      return listed !== undefined;
+    }
+    if (change.kind !== 'attribute') {
+      return true;
+    }
+    if (listed) {
+      // a reading can have a name that looks like the event of an attribute
+      return !listed.readings.has('a-' + change.attribute) && listed.attributes[change.attribute] !== change.value;
+    }
+    // an attribute gets a device into the list if the filter asks for it, or a filter in perl does.
+    // fhem leaves a device with the attribute ignore out of every filter.
+    const { filter } = this;
+    return filter === undefined || filter.includes('{') || filter.includes(change.attribute) || change.attribute === 'ignore';
   }
 
   /** how fetchDevicesNow asks this fhem for its devices. none for a fhem without a server. */
@@ -166,8 +263,7 @@ export class FhemServer {
       if (!result.match(/(^| )genericDeviceType\b/)) {
         const cmd = '{addToAttrList( "genericDeviceType:security,ignore,switch,outlet,light,blind,thermometer,thermostat,contact,garage,window,lock" ) }';
         this.execute(cmd, () => {
-          // the devices were or are listed without it. homebridge goes on with what it has.
-          this.log.error('genericDeviceType attribute was not known to fhem and was created. restart homebridge after giving it to devices.');
+          this.log.info('genericDeviceType attribute created. give it to the devices the plugin does not recognise.');
         });
       }
     });
@@ -218,19 +314,87 @@ export class FhemServer {
     }, 0);
   }
 
+  /**
+   * Asks fhem for the devices again after something changed, while the long poll was open all the
+   * time. The accessory of a device whose definition is the same is kept as it is and only takes
+   * over the readings that differ. The others are given up and built anew.
+   *
+   * A call while fhem is asked already is made up for later.
+   *
+   * @param retry whether a device whose accessory the platform turned down is tried again
+   */
+  update(callback: (listing: Listing) => void, retry = true): void {
+    if (this.#listing) {
+      this.#changes.changed();
+      return;
+    }
+    this.#listing = true;
+    const { state } = this.#plugin;
+    const before = new Map(Object.keys(state.subscriptions.byInformId).map((informId) => [informId, state.changesOf(informId)]));
+    this.#fetch(
+      (listed, took) => {
+        this.#listing = false;
+        this.#changes.listed(took);
+
+        const devices = listed.filter((s) => nameOf(s) !== undefined) as Jsonlist2Device[];
+        const definitions = new Map(devices.map((s) => [s.Internals.NAME, definitionOf(s)]));
+        for (const [name, { definition, outcome, accessory }] of this.#listed) {
+          const again = outcome === 'duplicate' ? !state.subscriptions.publishedAccessory(name) : outcome === 'published' && !accessory && retry;
+          if (definitions.get(name) !== definition || again) {
+            accessory?.unsubscribe();
+            this.#listed.delete(name);
+          }
+        }
+        const listing = this.#build(listed);
+        for (const s of devices) {
+          this.#takeReadings(s, before);
+        }
+        callback(listing);
+      },
+      0,
+      'debug',
+    );
+  }
+
+  /**
+   * Hands the readings of a listed device to the characteristics that follow them, where they
+   * differ from what the plugin knows. One that changed after fhem was asked for the list is
+   * left alone, as an event is newer than the list.
+   *
+   * @param before how often each reading had changed when fhem was asked
+   */
+  #takeReadings(s: Jsonlist2Device, before: Map<string, number>): void {
+    const { state } = this.#plugin;
+    for (const [reading, entry] of Object.entries((s.Readings as Jsonlist2Device['Readings'] | undefined) ?? {})) {
+      const informId = s.Internals.NAME + '-' + reading;
+      if (entry?.Value && before.get(informId) === state.changesOf(informId)) {
+        state.answer(informId, entry.Value);
+      }
+    }
+  }
+
   /** gives up an accessory of the last listing that the platform does not publish */
   reject(accessory: FhemAccessory): void {
     accessory.unsubscribe();
-    this.#published = this.#published.filter((each) => each !== accessory);
+    for (const listed of this.#listed.values()) {
+      if (listed.accessory === accessory) {
+        delete listed.accessory;
+      }
+    }
   }
 
   /** the accessories for devices fhem listed. the accessories of the listing before are given up. */
   build(devices: (Jsonlist2Device | null)[]): Listing {
-    for (const accessory of this.#published) {
-      accessory.unsubscribe();
+    for (const { accessory } of this.#listed.values()) {
+      accessory?.unsubscribe();
     }
+    this.#listed.clear();
+    return this.#build(devices);
+  }
 
-    const listing: Listing = { accessories: [], devices: new Map() };
+  /** the accessories for devices fhem listed: the one it has for a device that is still known from the listing before, and new ones for the others */
+  #build(devices: (Jsonlist2Device | null)[]): Listing {
+    const listing: Listing = { accessories: [], kept: new Set(), devices: new Map() };
     // an entry that is no device, which no fhem should send, sorts first and is reported below
     const sorted = [...devices].sort((a, b) => {
       const x = a?.Name ?? '';
@@ -238,38 +402,56 @@ export class FhemServer {
       return x < y ? -1 : x > y ? 1 : 0;
     });
     for (const s of sorted) {
+      const name = nameOf(s);
+      const known = name === undefined ? undefined : this.#listed.get(name);
+      if (name !== undefined && known) {
+        listing.devices.set(name, known.outcome);
+        if (known.accessory) {
+          listing.accessories.push(known.accessory);
+          listing.kept.add(known.accessory);
+        }
+        continue;
+      }
+
+      // the plugin changes what it is given
+      const definition = name === undefined ? '' : definitionOf(s as Jsonlist2Device);
+      const attributes = { ...s?.Attributes };
+      const readings = new Set(Object.keys(s?.Readings ?? {}));
       const { accessory, outcome } = this.#accessoryFor(s);
-      // what fhem should not send, a device without internals, is reported by #accessoryFor
-      const name = (s as { Internals?: { NAME?: string } } | null)?.Internals?.NAME;
       if (name !== undefined) {
         listing.devices.set(name, outcome);
+        this.#listed.set(name, { definition, attributes, readings, outcome, accessory });
       }
       if (accessory) {
         listing.accessories.push(accessory);
       }
     }
 
-    this.#published = listing.accessories;
     this.identities.save(this.log);
     return listing;
   }
 
-  /** @param failures how often fhem did not list the devices so far */
-  #fetch(callback: (devices: (Jsonlist2Device | null)[]) => void, failures: number): void {
+  /**
+   * @param callback gets the devices, and how many milliseconds fhem took to list them
+   * @param failures how often fhem did not list the devices so far
+   * @param level the level a listing that goes well is logged at
+   */
+  #fetch(callback: (devices: (Jsonlist2Device | null)[], took: number) => void, failures: number, level: 'info' | 'debug' = 'info'): void {
     const state = this.#plugin.state;
 
     const connection = this.connection;
     if (!connection) {
-      callback([]);
+      callback([], 0);
       return;
     }
 
-    this.log.info('Fetching FHEM devices...');
+    this.log[level]('Fetching FHEM devices...');
 
-    fetchDevices(state, this.log, connection, this.filter, (err, response, json) => {
+    const asked = performance.now();
+    const listed: Parameters<typeof fetchDevices>[4] = (err, response, json) => {
       if (!err && response?.statusCode === 200 && json) {
-        this.log.info('got: ' + json.totalResultsReturned + ' results');
-        callback(json.totalResultsReturned ? json.Results : []);
+        this.log[level]('got: ' + json.totalResultsReturned + ' results');
+        callback(json.totalResultsReturned ? json.Results : [], performance.now() - asked);
       } else {
         this.log.error('There was a problem connecting to FHEM');
         if (err) {
@@ -285,10 +467,11 @@ export class FhemServer {
         this.log.error('fetching the devices failed for the ' + attempt + '. time, trying again in: ' + pause + 'msec');
         this.#retry = setTimeout(() => {
           this.#retry = undefined;
-          this.#fetch(callback, attempt);
+          this.#fetch(callback, attempt, level);
         }, pause);
       }
-    });
+    };
+    fetchDevices(state, this.log, connection, this.filter, listed, level);
   }
 
   /**

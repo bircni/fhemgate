@@ -89,8 +89,8 @@ function isChildBridge(): boolean {
 /**
  * The devices of one or more fhem, as a dynamic platform. homebridge keeps the accessories from
  * one start to the next and publishes them before fhem answers. The platform keeps the long poll
- * to each fhem open for as long as homebridge runs, and builds the accessories every time it was
- * opened, from what fhem lists then.
+ * to each fhem open for as long as homebridge runs. It builds the accessories every time it was
+ * opened, from what fhem lists then, and those of single devices when they change in fhem.
  */
 export class FhemPlatform implements DynamicPlatformPlugin {
   readonly log: Logging;
@@ -225,7 +225,8 @@ export class FhemPlatform implements DynamicPlatformPlugin {
   /**
    * homebridge has restored what it kept. With migrateFrom and nothing restored, the devices are
    * fetched from fhem right away, see #publishBeforeHomebridge. Then the long poll to each fhem
-   * is opened, and every time fhem answers it its devices are listed and published.
+   * is opened. Every time fhem answers it its devices are listed and published, and once more when
+   * some of them change.
    *
    * A child bridge is not waited for: it publishes a bridge of its own, which is empty then, and
    * homebridge drops no ids for an empty one.
@@ -246,8 +247,15 @@ export class FhemPlatform implements DynamicPlatformPlugin {
     }
 
     for (const server of this.servers) {
-      server.start(() => {
-        this.#list(server);
+      server.start({
+        connected: () => {
+          server.list((listing) => {
+            this.#publish(server, listing);
+          });
+        },
+        changed: () => {
+          this.#update(server);
+        },
       });
     }
   }
@@ -278,17 +286,17 @@ export class FhemPlatform implements DynamicPlatformPlugin {
     });
   }
 
-  /** asks the fhem for its devices and publishes them */
-  #list(server: FhemServer): void {
-    server.list((listing) => {
+  /** asks the fhem for its devices again and publishes what changed. what the bridge had no room for is tried again once there is some. */
+  #update(server: FhemServer): void {
+    server.update((listing) => {
       this.#publish(server, listing);
-    });
+    }, this.#cached.size < MAX_BRIDGED_ACCESSORIES);
   }
 
   /**
    * Publishes the accessories of a listing of a fhem: the ones homebridge restored get the
-   * services built now, the others are registered. Then the accessories of devices that are
-   * gone are looked at, see #removeGone.
+   * services built now, the others are registered. One that was kept from the listing before is
+   * published already. Then the accessories of devices that are gone are looked at, see #removeGone.
    */
   #publish(server: FhemServer, listing: Listing, now = Date.now()): void {
     const index = this.servers.indexOf(server);
@@ -298,7 +306,10 @@ export class FhemPlatform implements DynamicPlatformPlugin {
     const claimed = new Set<string>();
     let tooMany = 0;
 
-    for (const accessory of listing.accessories) {
+    // what is published stays so when a new device has the same identity
+    const kept = listing.accessories.filter((accessory) => listing.kept.has(accessory));
+    const built = listing.accessories.filter((accessory) => !listing.kept.has(accessory));
+    for (const accessory of [...kept, ...built]) {
       const uuid = accessoryUuid(generate, this.#uuidPrefix, accessory);
       const elsewhere = [...this.#claimed].some(([other, uuids]) => other !== server && uuids.has(uuid));
       if (claimed.has(uuid) || elsewhere) {
@@ -308,6 +319,10 @@ export class FhemPlatform implements DynamicPlatformPlugin {
       }
 
       let target = this.#cached.get(uuid);
+      if (target !== undefined && listing.kept.has(accessory)) {
+        claimed.add(uuid);
+        continue;
+      }
       if (target === undefined) {
         if (this.#cached.size + added.length >= MAX_BRIDGED_ACCESSORIES) {
           this.log.error(accessory.name + ' is not published: the bridge has ' + MAX_BRIDGED_ACCESSORIES + ' accessories, which is all a HomeKit bridge takes');
@@ -461,7 +476,7 @@ export class FhemPlatform implements DynamicPlatformPlugin {
         // a fhem that can not be reached is listed once it is back
         this.servers.forEach((server, index) => {
           if (server.reachable && missing.some((accessory) => this.#belongsTo(accessory, index))) {
-            this.#list(server);
+            this.#update(server);
           }
         });
       },

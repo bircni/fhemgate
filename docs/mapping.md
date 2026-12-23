@@ -17,8 +17,9 @@ services on one device.
 - [The JSON form](#the-json-form)
 - [Recipes](#recipes)
 
-The plugin adds the attribute to FHEM the first time it connects. It is read when Homebridge
-starts: **restart Homebridge after changing it.**
+The plugin adds the attribute to FHEM the first time it connects. A change to it is
+[taken over a few seconds later](configuration.md#changes-in-fhem), without a restart of
+Homebridge.
 
 The examples are `attr` commands for the command field of FHEM. There a `;` has to be written as
 `;;`. In the attribute itself, as `list` shows it and as the tables below give it, it is a single

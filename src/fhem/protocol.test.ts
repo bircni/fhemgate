@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { commandUrl, devicesUrl, longpollUrl, parseEventLine, reconnectDelayAfterEnd, retryDelayAfterError, withoutToken } from './protocol.ts';
+import {
+  commandUrl,
+  definitionChange,
+  devicesUrl,
+  longpollUrl,
+  parseEventLine,
+  reconnectDelayAfterEnd,
+  retryDelayAfterError,
+  withoutToken,
+  type FhemEvent,
+} from './protocol.ts';
 
 const fhem = 'http://fhem:8083/fhem';
 
@@ -78,5 +88,42 @@ describe('pauses before the long poll is opened again', () => {
 
   it('grow from 3 seconds to half a minute after it failed', () => {
     expect([1, 2, 4, 10, 11].map(retryDelayAfterError)).toEqual([3000, 6000, 12000, 30000, 30000]);
+  });
+});
+
+describe('the change of a definition', () => {
+  /** what the line FHEMWEB sends for it is read as */
+  const change = (informId: string, value: string) =>
+    definitionChange(parseEventLine(JSON.stringify([informId, value, value]), { error: () => undefined } as never) as FhemEvent);
+
+  it('is read from what global tells of the other devices', () => {
+    expect(change('global-DEFINED', 'lamp')).toEqual({ kind: 'defined', device: 'lamp' });
+    expect(change('global-DELETED', 'lamp')).toEqual({ kind: 'deleted', device: 'lamp' });
+    expect(change('global-RENAMED', 'lamp desk_lamp')).toEqual({ kind: 'renamed', device: 'lamp', to: 'desk_lamp' });
+    expect(change('global-DELETEATTR', 'lamp alias')).toEqual({ kind: 'attribute', device: 'lamp', attribute: 'alias' });
+    // deleteattr without an attribute deletes all of them
+    expect(change('global-DELETEATTR', 'lamp')).toEqual({ kind: 'modified', device: 'lamp' });
+  });
+
+  it('is read from what is told at the device itself', () => {
+    expect(change('lamp-MODIFIED', 'lamp')).toEqual({ kind: 'modified', device: 'lamp' });
+    expect(change('lamp-a-genericDeviceType', 'light')).toEqual({ kind: 'attribute', device: 'lamp', attribute: 'genericDeviceType', value: 'light' });
+    expect(change('lamp.1-a-my-attr', '')).toEqual({ kind: 'attribute', device: 'lamp.1', attribute: 'my-attr', value: '' });
+  });
+
+  it('is none of the readings, and none of what global tells of itself', () => {
+    expect(change('lamp-state', 'on')).toBeUndefined();
+    expect(change('lamp-alarm', 'off')).toBeUndefined();
+    expect(change('lamp-MODIFIED', '2026-12-22')).toBeUndefined();
+    expect(change('global-SAVE', '')).toBeUndefined();
+    expect(change('global-UPDATE', 'lamp')).toBeUndefined();
+    // the plugin sets it itself
+    expect(change('global-a-userattr', 'genericDeviceType homebridgeMapping')).toBeUndefined();
+    expect(change('global-MODIFIED', 'global')).toBeUndefined();
+  });
+
+  it('is none without the name of a device', () => {
+    expect(change('global-DEFINED', '')).toBeUndefined();
+    expect(change('global-RENAMED', 'lamp')).toBeUndefined();
   });
 });

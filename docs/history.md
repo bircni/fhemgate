@@ -7,8 +7,7 @@ together with the plugin as an optional dependency. Apple's Home app does not sh
 
 ## Switching it on
 
-Add a `history` entry to the [`homebridgeMapping`](mapping.md) of the device and restart
-Homebridge:
+Add a `history` entry to the [`homebridgeMapping`](mapping.md) of the device:
 
 ```
 attr Door homebridgeMapping history=size=1024
