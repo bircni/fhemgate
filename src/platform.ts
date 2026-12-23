@@ -336,7 +336,7 @@ export class FhemPlatform implements DynamicPlatformPlugin {
       information?.getCharacteristic(this.api.hap.Characteristic.Identify).on('set', (_value, callback) => {
         accessory.identify(callback);
       });
-      applyServices(target, services);
+      applyServices(target, services, this.api.hap);
       claimed.add(uuid);
 
       // homebridge writes all it keeps to disk for an update. only what it keeps of the accessory counts.

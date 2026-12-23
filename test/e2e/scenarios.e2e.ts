@@ -254,4 +254,24 @@ describe('the connection to fhem', () => {
     await world.notifies(on, 0, () => world.fhem.change('e2e_outlet', 'state', 'off'));
     await world.notifies(on, 1, () => world.fhem.change('e2e_outlet', 'state', 'on'));
   });
+
+  it('has HomeKit told of what changed in fhem meanwhile', async (context) => {
+    const fake = world.fhem.fake;
+    if (!fake) {
+      context.skip();
+      return;
+    }
+
+    const contact = world.characteristic('e2e_contact', hapType.ContactSensor, hapType.ContactSensorState);
+    for (const [state, value] of [
+      ['open', 1],
+      ['closed', 0],
+    ] as const) {
+      await world.notifies(contact, value, () => {
+        fake.endStreams();
+        // nobody hears of it
+        return world.fhem.change('e2e_contact', 'state', state);
+      });
+    }
+  });
 });
