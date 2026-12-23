@@ -1,5 +1,5 @@
 // the accessories homebridge keeps for the platform from one start to the next
-import type { Characteristic, Service } from '@homebridge/hap-nodejs';
+import type { Characteristic, CharacteristicValue, Service } from '@homebridge/hap-nodejs';
 import type { HAP, PlatformAccessory } from 'homebridge';
 
 /** what the platform keeps at an accessory, which homebridge stores with it */
@@ -17,6 +17,10 @@ export interface AccessoryContext {
 /** the service fakegato-history publishes the Eve history with */
 const EVE_HISTORY = 'E863F007-079E-48FF-8F27-9C2605A29F52';
 
+/** whether HomeKit is told of another value. for a button that would be a press. */
+const isTold = ({ UUID, props, value }: Characteristic, hap: HAP): boolean =>
+  value !== null && props.perms.includes(hap.Perms.NOTIFY) && UUID !== hap.Characteristic.ProgrammableSwitchEvent.UUID;
+
 const sameService = (a: Service, b: Service): boolean => a.getServiceId() === b.getServiceId();
 
 /**
@@ -24,9 +28,14 @@ const sameService = (a: Service, b: Service): boolean => a.getServiceId() === b.
  * accessory had. A service or characteristic the accessory had takes over its id, which HomeKit
  * knows it by, so that HomeKit is not told of a new one and its events reach HomeKit at once. A
  * service the device no longer has is removed.
+ *
+ * HomeKit is told of the values that differ. They changed while the plugin did not hear of it, as
+ * fhem was away, and the characteristics have them already: a later event of the same value is no
+ * change to them.
  */
-export function applyServices(accessory: PlatformAccessory, services: Service[]): void {
+export function applyServices(accessory: PlatformAccessory, services: Service[], hap: HAP): void {
   const before = [...accessory.services];
+  const changed: Characteristic[] = [];
 
   for (const service of services) {
     const old = before.find((each) => sameService(each, service));
@@ -37,7 +46,11 @@ export function applyServices(accessory: PlatformAccessory, services: Service[])
     if (old !== undefined) {
       service.iid = old.iid;
       for (const characteristic of service.characteristics) {
-        characteristic.iid = old.characteristics.find((each: Characteristic) => each.UUID === characteristic.UUID)?.iid ?? null;
+        const known = old.characteristics.find((each: Characteristic) => each.UUID === characteristic.UUID);
+        characteristic.iid = known?.iid ?? null;
+        if (known !== undefined && isTold(characteristic, hap) && characteristic.value !== known.value) {
+          changed.push(characteristic);
+        }
       }
       accessory.removeService(old);
     }
@@ -48,6 +61,10 @@ export function applyServices(accessory: PlatformAccessory, services: Service[])
     if (!services.some((service) => sameService(service, old))) {
       accessory.removeService(old);
     }
+  }
+
+  for (const characteristic of changed) {
+    characteristic.sendEventNotification(characteristic.value as CharacteristicValue);
   }
 }
 
