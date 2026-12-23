@@ -538,6 +538,10 @@ export function hmccuMappings(accessory: DetectionTarget, s: Jsonlist2Device, ge
         on.cmdOn = 'datapoint ' + dp + ' ' + (levelFactor === 1 ? 100 : 1);
         on.cmdOff = 'datapoint ' + dp + ' 0';
       }
+      // both are full brightness, which a lamp can take five seconds to report
+      if (!isMappedByUser(s, 'On')) {
+        on.readingWhenOn = readFactor === 1 ? '100' : '1.0';
+      }
 
       const brightness: Mapping = { reading: levelReading, cmd: levelCmd, delay: true, levelFactor: readFactor, levelWriteFactor: writeFactor };
       accessory.mappings.Brightness = brightness;

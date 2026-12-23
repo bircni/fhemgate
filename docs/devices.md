@@ -282,6 +282,8 @@ bare `current` with `ccureadingformat datapointlc`.
   from -90 (slats closed) to 90 (slats open). It is read from the state channel and set on the
   control channel (`cd=` in the definition of a HMCCUDEV, as HmIP-DRBLI4 has). Use
   `homebridgeMapping` for blinds with vertical slats.
+- Switching a dimmer on sends `on`, which is full brightness, whatever it had before. HomeKit shows
+  the 100 % as soon as FHEM took the command, as a lamp can take some seconds to report it.
 - A HmIP-RGBW is a dimmer until its `homebridgeMapping` asks for the colour. The first channel has
   the datapoints `HUE` and `SATURATION` also when the device drives plain white lights, and nothing
   FHEM shows tells which it is. Give the readings the names the device has them under:
