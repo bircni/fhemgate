@@ -199,6 +199,7 @@ describe('config.schema.json', () => {
     type: string;
     title?: string;
     default?: unknown;
+    required?: unknown;
     properties?: Record<string, SchemaProperty>;
     items?: SchemaProperty;
   }
@@ -271,6 +272,16 @@ describe('config.schema.json', () => {
     const defaults = all(schema.schema.properties).filter((property) => property.default !== undefined);
 
     expect(defaults.map((property) => [property.title, typeOf(property.default)])).toEqual(defaults.map((property) => [property.title, property.type]));
+  });
+
+  // JSON Schema knows `required` as a list on the object only. the checks of homebridge refuse a
+  // plugin that says true or false on the field itself.
+  it('names the required fields in a list on the object that holds them', () => {
+    const connection = schema.schema.properties.connections?.items;
+
+    expect(schema.schema.required).toEqual(['server', 'port', 'filter']);
+    expect(connection?.required).toEqual(['server', 'port', 'filter']);
+    expect([...all(schema.schema.properties), ...all(connection?.properties ?? {})].filter((property) => property.required !== undefined)).toEqual([]);
   });
 
   it('labels no two fields alike', () => {

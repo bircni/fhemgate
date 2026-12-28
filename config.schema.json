@@ -7,11 +7,11 @@
 
   "schema": {
     "type": "object",
+    "required": ["server", "port", "filter"],
     "properties": {
       "name": {
         "type": "string",
         "title": "Name",
-        "required": false,
         "default": "fhemgate",
         "placeholder": "e.g. fhemgate",
         "description": "Name for this FHEM connection."
@@ -20,7 +20,6 @@
       "server": {
         "type": "string",
         "title": "Server",
-        "required": true,
         "default": "localhost",
         "placeholder": "e.g. localhost",
         "description": "IP address or hostname of the FHEM server, an IPv6 address with or without brackets"
@@ -29,7 +28,6 @@
       "port": {
         "type": "integer",
         "title": "FHEM port",
-        "required": true,
         "default": 8083,
         "description": "fhemweb port"
       },
@@ -37,7 +35,6 @@
       "filter": {
         "type": "string",
         "title": "Filter",
-        "required": true,
         "default": "siriName=.+",
         "placeholder": "devspec",
         "description": "devspec that matches the devices that should be exported to homebridge."
@@ -46,7 +43,6 @@
       "ssl": {
         "type": "boolean",
         "title": "Use https",
-        "required": false,
         "default": false,
         "description": "use ssl/https when connecting to fhem"
       },
@@ -54,14 +50,12 @@
       "rejectUnauthorized": {
         "type": "boolean",
         "title": "Verify the certificate",
-        "required": false,
         "description": "with ssl: on to only talk to a fhem whose certificate is trusted, off to accept any certificate. if not set, the certificate is not checked when user and password are configured, and checked when they are not."
       },
 
       "webname": {
         "type": "string",
         "title": "Webname",
-        "required": false,
         "placeholder": "fhem",
         "description": "the webname of the FHEMWEB instance. fhem if not given."
       },
@@ -69,20 +63,17 @@
       "auth": {
         "type": "object",
         "title": "Login",
-        "required": false,
         "#description": "user & password for this FHEM connection",
         "properties": {
           "user": {
             "type": "string",
             "title": "User",
-            "required": false,
             "#placeholder": "<user>",
             "description": "user for this FHEM connection."
           },
           "pass": {
             "type": "string",
             "title": "Password",
-            "required": false,
             "#placeholder": "<password>",
             "description": "password for this FHEM connection."
           }
@@ -92,7 +83,6 @@
       "jsFunctions": {
         "type": "string",
         "title": "Functions file",
-        "required": false,
         "placeholder": "e.g. functions.js",
         "description": "a file with functions that mappings can name as reading2homekit and homekit2reading. absolute, or relative to the storage directory of homebridge. it is loaded as code."
       },
@@ -100,7 +90,6 @@
       "scope": {
         "type": "string",
         "title": "Scope",
-        "required": false,
         "placeholder": "e.g. siri",
         "description": "the scopes this platform serves, separated by commas. the devices are published unless scopes are given and siri is not one of them."
       },
@@ -108,7 +97,6 @@
       "neverTimeout": {
         "type": "boolean",
         "title": "Never give up",
-        "required": false,
         "default": false,
         "description": "not needed any more: fhem is tried for as long as homebridge runs, and the accessories stay meanwhile."
       },
@@ -116,7 +104,6 @@
       "allowInlineFunctions": {
         "type": "boolean",
         "title": "Allow JavaScript in mappings",
-        "required": false,
         "default": false,
         "description": "allow a homebridgeMapping to carry the body of a JavaScript function as reading2homekit or homekit2reading. such code runs inside homebridge, so whoever can set attributes in fhem can run code there. leave this off unless you use it."
       },
@@ -124,15 +111,14 @@
       "connections": {
         "type": "array",
         "title": "More FHEM servers",
-        "required": false,
         "description": "more fhem to publish the devices of, each with the fields above. device names have to differ between them: a device two of them list is published by one of them only.",
         "items": {
           "type": "object",
+          "required": ["server", "port", "filter"],
           "properties": {
             "server": {
               "type": "string",
               "title": "Server",
-              "required": true,
               "default": "localhost",
               "placeholder": "e.g. localhost",
               "description": "IP address or hostname of the FHEM server, an IPv6 address with or without brackets"
@@ -140,14 +126,12 @@
             "port": {
               "type": "integer",
               "title": "FHEM port",
-              "required": true,
               "default": 8083,
               "description": "fhemweb port"
             },
             "filter": {
               "type": "string",
               "title": "Filter",
-              "required": true,
               "default": "siriName=.+",
               "placeholder": "devspec",
               "description": "devspec that matches the devices that should be exported to homebridge."
@@ -155,40 +139,34 @@
             "ssl": {
               "type": "boolean",
               "title": "Use https",
-              "required": false,
               "default": false,
               "description": "use ssl/https when connecting to fhem"
             },
             "rejectUnauthorized": {
               "type": "boolean",
               "title": "Verify the certificate",
-              "required": false,
               "description": "with ssl: on to only talk to a fhem whose certificate is trusted, off to accept any certificate. if not set, the certificate is not checked when user and password are configured, and checked when they are not."
             },
             "webname": {
               "type": "string",
               "title": "Webname",
-              "required": false,
               "placeholder": "fhem",
               "description": "the webname of the FHEMWEB instance. fhem if not given."
             },
             "auth": {
               "type": "object",
               "title": "Login",
-              "required": false,
               "#description": "user & password for this FHEM connection",
               "properties": {
                 "user": {
                   "type": "string",
                   "title": "User",
-                  "required": false,
                   "#placeholder": "<user>",
                   "description": "user for this FHEM connection."
                 },
                 "pass": {
                   "type": "string",
                   "title": "Password",
-                  "required": false,
                   "#placeholder": "<password>",
                   "description": "password for this FHEM connection."
                 }
@@ -197,28 +175,24 @@
             "jsFunctions": {
               "type": "string",
               "title": "Functions file",
-              "required": false,
               "placeholder": "e.g. functions.js",
               "description": "a file with functions that mappings can name as reading2homekit and homekit2reading. absolute, or relative to the storage directory of homebridge. it is loaded as code."
             },
             "scope": {
               "type": "string",
               "title": "Scope",
-              "required": false,
               "placeholder": "e.g. siri",
               "description": "the scopes this platform serves, separated by commas. the devices are published unless scopes are given and siri is not one of them."
             },
             "neverTimeout": {
               "type": "boolean",
               "title": "Never give up",
-              "required": false,
               "default": false,
               "description": "not needed any more: fhem is tried for as long as homebridge runs, and the accessories stay meanwhile."
             },
             "allowInlineFunctions": {
               "type": "boolean",
               "title": "Allow JavaScript in mappings",
-              "required": false,
               "default": false,
               "description": "allow a homebridgeMapping to carry the body of a JavaScript function as reading2homekit or homekit2reading. such code runs inside homebridge, so whoever can set attributes in fhem can run code there. leave this off unless you use it."
             }
@@ -229,7 +203,6 @@
       "migrateFrom": {
         "type": "string",
         "title": "Moving from homebridge-fhem",
-        "required": false,
         "enum": ["FHEM", "homebridge-fhem.FHEM", "homebridge-fhemgate.FHEM"],
         "description": "only when this entry was a platform of homebridge-fhem: what it said for platform. the accessories keep their rooms, scenes and automations in HomeKit. see docs/migration.md."
       },
@@ -237,7 +210,6 @@
       "debugPort": {
         "type": "integer",
         "title": "Debug port",
-        "required": false,
         "minimum": 0,
         "maximum": 65535,
         "placeholder": "8282",
@@ -247,7 +219,6 @@
       "debugHost": {
         "type": "string",
         "title": "Debug address",
-        "required": false,
         "placeholder": "127.0.0.1",
         "description": "address the debug page listens on. 127.0.0.1 if not given: only the machine homebridge runs on reaches it. 0.0.0.0 opens it to every address of the machine, so that anybody who reaches the port can read the names and readings of the devices, without a password."
       }
