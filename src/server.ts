@@ -4,6 +4,7 @@ import { FhemAccessory, type Skipped } from './accessory/accessory.ts';
 import { baseUrl, isSwitchedOn, loadJsFunctions, optionalSwitch, type ConnectionConfig } from './config.ts';
 import { definitionOf } from './devices/definition.ts';
 import { IdentityStore } from './devices/identityStore.ts';
+import { awaitsCcu } from './devices/rules/hmccu.ts';
 import type { Jsonlist2Device } from './devices/types.ts';
 import { ChangeTimer } from './fhem/changeTimer.ts';
 import { describeError, execute, fetchDevices, type FhemConnection } from './fhem/client.ts';
@@ -13,6 +14,15 @@ import { retryDelayAfterError, type DefinitionChange } from './fhem/protocol.ts'
 import type { Plugin } from './platform.ts';
 import { version } from './settings.ts';
 import type { PluginState } from './state/pluginState.ts';
+
+/**
+ * Milliseconds before the devices are listed again while HMCCU has not read from the CCU what some
+ * of them are. Each further wait is twice as long.
+ */
+export const CCU_WAIT = 30 * 1000;
+
+/** how often they are listed again for that, which is for about an hour. some devices never get a role. */
+export const CCU_ATTEMPTS = 7;
 
 /** what became of a device fhem listed: an accessory, or why not */
 export type Outcome = 'published' | Skipped | 'outOfScope' | 'failed';
@@ -98,6 +108,10 @@ export class FhemServer {
   #onChanged?: () => void;
   /** how the long poll tells what happens to it, once it was started */
   #longpoll?: LongpollListener;
+  /** the wait before the devices are listed again for those that wait for the CCU, see #awaitCcu */
+  #ccuWait?: ReturnType<typeof setTimeout>;
+  /** how often they were listed again for that since fhem was reached */
+  #ccuAttempts = 0;
   /** set while fhem is asked for its devices */
   #listing = false;
   /** the wait before fhem is asked again for its devices, after it did not list them */
@@ -161,6 +175,7 @@ export class FhemServer {
           listener.changed?.();
           return;
         }
+        this.#ccuAttempts = 0;
         // two connections to one fhem share its long poll, and fhem is looked at once for both
         if (checkedBy(this.#plugin.state, connection.base_url, this)) {
           this.checkAndSetGenericDeviceType();
@@ -200,6 +215,25 @@ export class FhemServer {
     } else {
       this.#onChanged?.();
     }
+  }
+
+  /**
+   * Has the devices listed again later if HMCCU has not read yet what some of them are, as after a
+   * restart of fhem. Without that a light would be missing and a blind could not be moved until
+   * something else changes in fhem.
+   */
+  #awaitCcu(devices: (Jsonlist2Device | null)[]): void {
+    clearTimeout(this.#ccuWait);
+    this.#ccuWait = undefined;
+    const waiting = devices.filter((s) => s !== null && nameOf(s) !== undefined && awaitsCcu(s)).length;
+    if (waiting === 0 || this.#ccuAttempts >= CCU_ATTEMPTS) {
+      return;
+    }
+    const pause = CCU_WAIT * 2 ** this.#ccuAttempts++;
+    this.log.info('HMCCU has not read from the CCU yet what ' + waiting + ' of the devices are. they are listed again in ' + pause / 1000 + ' seconds.');
+    this.#ccuWait = setTimeout(() => {
+      this.#listChanges();
+    }, pause).unref();
   }
 
   /** whether the change can make a difference to what the last listing said */
@@ -314,6 +348,7 @@ export class FhemServer {
       // before the readings are taken: they are for the accessories built now
       this.#giveUp();
       this.#takeReadings(devices, before);
+      this.#awaitCcu(devices);
       callback(this.#build(devices));
     }, 0);
   }
@@ -350,6 +385,7 @@ export class FhemServer {
           }
         }
         this.#takeReadings(listed, before);
+        this.#awaitCcu(devices);
         callback(this.#build(listed));
       },
       0,
