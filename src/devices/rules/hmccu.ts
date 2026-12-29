@@ -246,6 +246,16 @@ function hmccuRoles(s: Jsonlist2Device): string {
     .toUpperCase();
 }
 
+/**
+ * Whether HMCCU may still have to read from the CCU what the device is. After a start of fhem it
+ * does so some seconds later, or minutes when the CCU was not there yet, and sends no event for it.
+ * Until then the device has no roles and hardly a set command. A device HMCCU does not know well
+ * never gets a role.
+ */
+export function awaitsCcu(s: Jsonlist2Device): boolean {
+  return (s.Internals.TYPE === 'HMCCUCHN' || s.Internals.TYPE === 'HMCCUDEV') && hmccuRoles(s) === '';
+}
+
 /** the reading of the brightness the device measures, in lux */
 function hmccuIllumination(s: Jsonlist2Device): string | undefined {
   return hmccuReading(s, 'ILLUMINATION') || hmccuReading(s, 'CURRENT_ILLUMINATION') || hmccuReading(s, 'AVERAGE_ILLUMINATION');

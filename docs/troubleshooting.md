@@ -174,6 +174,7 @@ different filters and run each as a child bridge. See
 | `genericDeviceType attribute created. give it to the devices the plugin does not recognise.` | First start against this FHEM. Set the attribute where needed. |
 | `homebridgeMapping attribute created.` | First start against this FHEM. Nothing to do. |
 | `wrong syntax: ...` | An entry of a `homebridgeMapping` can not be read and is skipped. See the [syntax](mapping.md#syntax). |
+| `HMCCU has not read from the CCU yet what <n> of the devices are. ...` | FHEM was started a moment ago. Until HMCCU has read its devices from the CCU, some are missing or can not be controlled. The plugin looks again by itself, less and less often for about an hour. A device HMCCU does not know well can cause the line too, and works as it is. |
 | `... Invalid regular expression: ... it is skipped.` | A `/regex/` in the `values`, `cmds`, `valueOn` or `valueOff` of a mapping has a mistake, like a missing bracket. The rest of the mapping works without it. |
 | `<name>: fhem answered "set ..." with: ...` | FHEM did not take the command, and says why. Try the same command in FHEM, and check the `cmds` or `cmd` of the mapping. |
 | `... value ... not handled in values` | A reading has a value the `values` of its mapping do not cover. Add it, or a `default`. |

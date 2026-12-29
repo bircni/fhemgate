@@ -12,6 +12,7 @@ import { EveUUIDs } from '../src/accessory/customCharacteristics.ts';
 import type { HistoryServiceClass } from '../src/accessory/history.ts';
 import { CHANGES_PATIENCE, CHANGES_QUIET, LISTING_PAUSE } from '../src/fhem/changeTimer.ts';
 import { FhemPlatform, MAX_BRIDGED_ACCESSORIES, REMOVAL_DELAY, type Plugin } from '../src/platform.ts';
+import { CCU_ATTEMPTS, CCU_WAIT } from '../src/server.ts';
 import { PluginState } from '../src/state/pluginState.ts';
 import { device } from './support/devices.ts';
 import { startFakeFhem, waitFor, type FakeFhem } from './support/fhemweb.ts';
@@ -789,6 +790,76 @@ describe('a change in fhem while homebridge runs', () => {
 
     server.event('lamp_a-state', 'on');
     await waitFor(() => switchOf(accessoryOf(bridge, 'lamp_a')).value === true, 'the next event');
+  });
+
+  describe('of a CCU', () => {
+    /** a HmIP-RGBW as fhem lists it, with or without what HMCCU reads from the CCU some time after fhem started */
+    const rgbw = (known: boolean): FhemDevice => ({
+      Name: 'rgbw',
+      ...device({
+        Internals: {
+          NAME: 'rgbw',
+          TYPE: 'HMCCUCHN',
+          FUUID: 'fuuid-rgbw',
+          ccutype: 'HmIP-RGBW',
+          ...(known ? { ccurolectrl: 'UNIVERSAL_LIGHT_RECEIVER', ccurolestate: 'UNIVERSAL_LIGHT_RECEIVER' } : {}),
+        },
+        Readings: { state: 'on', pct: '40', level: '40' },
+        PossibleSets: known ? 'on off pct' : '',
+      }),
+    });
+
+    it('has its light back after a restart of fhem, once HMCCU has read from the CCU what it is', async () => {
+      const bridge = await running([rgbw(true)]);
+      log.lines.push('info got: ');
+      await relist([rgbw(false)], 0);
+      await waitFor(() => log.lines.some((line) => line.includes('no accessory created for rgbw')), 'the light to be missing');
+      const light = () => lightOf(accessoryOf(bridge, 'rgbw'))?.getCharacteristic(hap.Characteristic.On) as hap.Characteristic;
+      expect(await read(light())).toBe(hap.HAPStatus.SERVICE_COMMUNICATION_FAILURE);
+
+      // no event tells that HMCCU is done
+      (fhem as FakeFhem).options.devices = [rgbw(true)];
+      vi.advanceTimersByTime(CCU_WAIT);
+      await waitFor(() => log.lines.includes('log rgbw is light'), 'the light');
+      await settled();
+
+      expect(await read(light())).toBe(true);
+      const before = lists();
+      vi.advanceTimersByTime(CCU_WAIT * 10);
+      await settled();
+      expect(lists()).toBe(before);
+    });
+
+    it('is asked for less and less often, and not for ever, when a device never gets a role', async () => {
+      fhem = await startFakeFhem({ devices: [rgbw(false)] });
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+      const bridge = homebridge();
+      platform(bridge);
+      bridge.launch();
+      /** lets the time pass in steps, with an event in each: a long poll that is quiet for 15 minutes is opened again */
+      const pass = async (milliseconds: number) => {
+        for (let left = milliseconds; left > 0; left -= 5 * 60_000) {
+          (fhem as FakeFhem).event('other-state', 'on');
+          await settled();
+          vi.advanceTimersByTime(Math.min(left, 5 * 60_000));
+        }
+        await settled();
+      };
+      const told = () => log.lines.filter((line) => line.includes('HMCCU has not read')).length;
+
+      for (let attempt = 0; attempt < CCU_ATTEMPTS; attempt++) {
+        await waitFor(() => told() === attempt + 1, 'the wait to start');
+        expect(lists()).toBe(attempt + 1);
+        await pass(CCU_WAIT * 2 ** attempt - 1);
+        expect(lists()).toBe(attempt + 1);
+        vi.advanceTimersByTime(1);
+      }
+      await waitFor(() => lists() === CCU_ATTEMPTS + 1, 'the last listing');
+      await pass(CCU_WAIT * 2 ** CCU_ATTEMPTS);
+
+      expect(lists()).toBe(CCU_ATTEMPTS + 1);
+      expect(told()).toBe(CCU_ATTEMPTS);
+    });
   });
 
   it('leaves a blind on its way to where HomeKit moved it, also when the list has it somewhere else', async () => {
