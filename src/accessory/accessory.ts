@@ -57,6 +57,9 @@ export interface AccessoryPlatform {
  */
 export const QUERY_TIMEOUT = 2000;
 
+/** characters of the answer to a refused command that are logged: fhem lists every command the device has */
+const LOGGED_ANSWER = 200;
+
 /** milliseconds in which fhem is asked at most once for a reading that HomeKit reads from the cache */
 export const READ_REFRESH_INTERVAL = 60 * 1000;
 
@@ -355,7 +358,12 @@ export class FhemAccessory {
       clearTimeout(this.delayed_timers?.[pending]);
       delete this.delayed_timers?.[pending];
       this.#waiting.delete(pending);
-      this.command(mapping, value);
+      // nothing is there to catch what a timer throws: homebridge would stop
+      try {
+        this.command(mapping, value);
+      } catch (error) {
+        this.log.error(this.name + ': no command sent for ' + mapping.characteristic_type + ' with value ' + String(value) + ': ' + String(error));
+      }
     };
     this.#waiting.set(pending, send);
     this.delayed_timers[pending] = setTimeout(send, milliseconds);
@@ -392,13 +400,18 @@ export class FhemAccessory {
 
     const count = ++this.#commands;
     const { informId, readingWhenOn } = typeof mapping === 'object' ? mapping : {};
-    if (!value || informId === undefined || readingWhenOn === undefined) {
-      this.execute(command);
-      return;
-    }
     this.execute(command, (refused) => {
+      // fhem answers a set command it took with nothing, and one it did not take with the reason
+      if (refused.trim()) {
+        const reason = refused.length > LOGGED_ANSWER ? refused.slice(0, LOGGED_ANSWER) + '...' : refused;
+        this.log.warn(this.name + ': fhem answered "' + command + '" with: ' + reason);
+        return;
+      }
+      if (!value || informId === undefined || readingWhenOn === undefined) {
+        return;
+      }
       // what HomeKit asked for since is newer
-      if (!refused && count === this.#commands && this.#waiting.size === 0) {
+      if (count === this.#commands && this.#waiting.size === 0) {
         this.#state.update(informId, readingWhenOn);
       }
     });
@@ -719,10 +732,15 @@ export class FhemAccessory {
     return new this.#state.hap.Service.Switch(name, subtype);
   }
 
-  /** HomeKit asks the accessory to show which one it is */
+  /**
+   * HomeKit asks the accessory to show which one it is. Only a light does, by blinking: toggled
+   * twice, a garage door would move, and whatever a switch or an outlet feeds would lose its power.
+   */
   identify(callback: () => void): void {
     this.log('[' + this.name + '] identify requested!');
-    if ((this.PossibleSets as string).match(/(^| )toggle\b/)) {
+    const service = this.service_name as string;
+    const isLight = (serviceNameOfGenericDeviceType[service] ?? service) === 'Lightbulb';
+    if ((isLight || this.type === 'HUEDevice') && (this.PossibleSets as string).match(/(^| )toggle\b/)) {
       this.command('identify');
     }
     callback();

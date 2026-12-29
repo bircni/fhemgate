@@ -62,6 +62,18 @@ function nameOfValue(names: Record<string, unknown>, value: string | number): st
   return undefined;
 }
 
+/** whether the text between the slashes of a /regex/ is a regular expression. says so in the log if it is none. */
+function isPattern(log: Logging, parameter: string, pattern: string): boolean {
+  try {
+    // the way the pattern is used later
+    ''.match(pattern);
+    return true;
+  } catch (error) {
+    log.error(parameter + ': ' + (error as Error).message + '. it is skipped.');
+    return false;
+  }
+}
+
 export function prepareMappings(owner: MappingOwner, s: Jsonlist2Device, environment: PrepareEnvironment): void {
   // the key changes within a list of mappings: the first mapping of a list is stored under
   // `<service>#<characteristic>`, the following ones only see the characteristic.
@@ -165,7 +177,9 @@ export function prepareMappings(owner: MappingOwner, s: Jsonlist2Device, environ
 
           const pattern = from.match('^/(.*)/$');
           if (pattern) {
-            mapping.value2homekit_re.push({ re: pattern[1] as string, to: to });
+            if (isPattern(owner.log, mapping.informId + ' values', pattern[1] as string)) {
+              mapping.value2homekit_re.push({ re: pattern[1] as string, to: to });
+            }
           } else {
             from = from.replace(/\+/g, ' ');
             mapping.value2homekit[from] = to;
@@ -181,6 +195,13 @@ export function prepareMappings(owner: MappingOwner, s: Jsonlist2Device, environ
           owner.log.debug('homekit2name: ' + util.inspect(mapping.homekit2name));
         } else {
           delete mapping.homekit2name;
+        }
+      }
+
+      for (const parameter of ['valueOn', 'valueOff'] as const) {
+        const pattern = mapping[parameter]?.match('^/(.*)/$');
+        if (pattern && !isPattern(owner.log, mapping.informId + ' ' + parameter, pattern[1] as string)) {
+          delete mapping[parameter];
         }
       }
 
@@ -224,7 +245,9 @@ export function prepareMappings(owner: MappingOwner, s: Jsonlist2Device, environ
 
           const pattern = from.match('^/(.*)/$');
           if (pattern) {
-            mapping.homekit2cmd_re.push({ re: pattern[1] as string, to: to });
+            if (isPattern(owner.log, mapping.informId + ' cmds', pattern[1] as string)) {
+              mapping.homekit2cmd_re.push({ re: pattern[1] as string, to: to });
+            }
           } else {
             if (names?.[from] !== undefined) {
               from = names[from] as string;

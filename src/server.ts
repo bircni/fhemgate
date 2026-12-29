@@ -308,9 +308,13 @@ export class FhemServer {
       return;
     }
     this.#listing = true;
+    const before = this.#plugin.state.changes();
     this.#fetch((devices) => {
       this.#listing = false;
-      callback(this.build(devices));
+      // before the readings are taken: they are for the accessories built now
+      this.#giveUp();
+      this.#takeReadings(devices, before);
+      callback(this.#build(devices));
     }, 0);
   }
 
@@ -330,7 +334,7 @@ export class FhemServer {
     }
     this.#listing = true;
     const { state } = this.#plugin;
-    const before = new Map(Object.keys(state.subscriptions.byInformId).map((informId) => [informId, state.changesOf(informId)]));
+    const before = state.changes();
     this.#fetch(
       (listed, took) => {
         this.#listing = false;
@@ -345,11 +349,8 @@ export class FhemServer {
             this.#listed.delete(name);
           }
         }
-        const listing = this.#build(listed);
-        for (const s of devices) {
-          this.#takeReadings(s, before);
-        }
-        callback(listing);
+        this.#takeReadings(listed, before);
+        callback(this.#build(listed));
       },
       0,
       'debug',
@@ -357,18 +358,32 @@ export class FhemServer {
   }
 
   /**
-   * Hands the readings of a listed device to the characteristics that follow them, where they
-   * differ from what the plugin knows. One that changed after fhem was asked for the list is
-   * left alone, as an event is newer than the list.
+   * Brings the cache and the list in line, before accessories are built from the list. An
+   * accessory that starts with another value than the cache holds would miss the next event: one
+   * that repeats the value of the cache is taken for no change.
+   *
+   * The readings the plugin knows or follows are taken over from the list, and handed to the
+   * characteristics that follow them. One that changed after fhem was asked for the list is newer
+   * than the list, which gets it instead.
    *
    * @param before how often each reading had changed when fhem was asked
    */
-  #takeReadings(s: Jsonlist2Device, before: Map<string, number>): void {
+  #takeReadings(devices: (Jsonlist2Device | null)[], before: ReadonlyMap<string, number>): void {
     const { state } = this.#plugin;
-    for (const [reading, entry] of Object.entries((s.Readings as Jsonlist2Device['Readings'] | undefined) ?? {})) {
-      const informId = s.Internals.NAME + '-' + reading;
-      if (entry?.Value && before.get(informId) === state.changesOf(informId)) {
-        state.answer(informId, entry.Value);
+    for (const s of devices) {
+      const name = nameOf(s);
+      for (const [reading, entry] of Object.entries(s?.Readings ?? {})) {
+        const informId = name + '-' + reading;
+        const known = state.cache.get(informId);
+        if (!entry?.Value || (known === undefined && !state.subscriptions.byInformId[informId])) {
+          continue;
+        }
+        if ((before.get(informId) ?? 0) === state.changesOf(informId)) {
+          state.answer(informId, entry.Value);
+        } else if (typeof known === 'string' && known !== entry.Value) {
+          entry.Value = known;
+          entry.Time = new Date((state.cache.changed[informId] ?? 0) * 1000).toISOString();
+        }
       }
     }
   }
@@ -385,11 +400,16 @@ export class FhemServer {
 
   /** the accessories for devices fhem listed. the accessories of the listing before are given up. */
   build(devices: (Jsonlist2Device | null)[]): Listing {
+    this.#giveUp();
+    return this.#build(devices);
+  }
+
+  /** gives up the accessories of the last listing */
+  #giveUp(): void {
     for (const { accessory } of this.#listed.values()) {
       accessory?.unsubscribe();
     }
     this.#listed.clear();
-    return this.#build(devices);
   }
 
   /** the accessories for devices fhem listed: the one it has for a device that is still known from the listing before, and new ones for the others */
