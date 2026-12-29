@@ -95,6 +95,11 @@ export class PluginState {
     return this.#changes.get(informId) ?? 0;
   }
 
+  /** changesOf for every reading that changed so far, as it is now */
+  changes(): ReadonlyMap<string, number> {
+    return new Map(this.#changes);
+  }
+
   /**
    * @param source an event, a value the plugin sets itself and HomeKit is not told of, an answer of
    * fhem, or one to a read from HomeKit, which is not told of it either

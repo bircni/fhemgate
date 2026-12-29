@@ -81,6 +81,22 @@ describe('prepareMappings', () => {
     expect(mapping.homekit2cmd).toEqual({ 0: 'at 12:00' });
   });
 
+  it('skips a search pattern that is none, says so, and keeps the others', () => {
+    const mapping: Mapping = { values: ['/(auf/:1', '/zu/:0'], cmds: ['/[1/:auf', '/0/:zu'], valueOn: '/(on/', valueOff: '/off/' };
+
+    const { log } = prepare({ On: mapping });
+
+    expect(mapping.value2homekit_re).toEqual([{ re: 'zu', to: '0' }]);
+    expect(mapping.homekit2cmd_re).toEqual([{ re: '0', to: 'zu' }]);
+    expect(mapping).not.toHaveProperty('valueOn');
+    expect(mapping.valueOff).toBe('/off/');
+    expect(log).toEqual([
+      expect.stringMatching(/^error dev-state values: Invalid regular expression: \/\(auf\/.* it is skipped\.$/),
+      expect.stringMatching(/^error dev-state valueOn: Invalid regular expression: \/\(on\/.* it is skipped\.$/),
+      expect.stringMatching(/^error dev-state cmds: Invalid regular expression: \/\[1\/.* it is skipped\.$/),
+    ]);
+  });
+
   it('refuses a pair of values that runs over the end of its line', () => {
     const mapping: Mapping = { values: ['an:1\n', 'aus:0'] };
 

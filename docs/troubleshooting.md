@@ -174,6 +174,8 @@ different filters and run each as a child bridge. See
 | `genericDeviceType attribute created. give it to the devices the plugin does not recognise.` | First start against this FHEM. Set the attribute where needed. |
 | `homebridgeMapping attribute created.` | First start against this FHEM. Nothing to do. |
 | `wrong syntax: ...` | An entry of a `homebridgeMapping` can not be read and is skipped. See the [syntax](mapping.md#syntax). |
+| `... Invalid regular expression: ... it is skipped.` | A `/regex/` in the `values`, `cmds`, `valueOn` or `valueOff` of a mapping has a mistake, like a missing bracket. The rest of the mapping works without it. |
+| `<name>: fhem answered "set ..." with: ...` | FHEM did not take the command, and says why. Try the same command in FHEM, and check the `cmds` or `cmd` of the mapping. |
 | `... value ... not handled in values` | A reading has a value the `values` of its mapping do not cover. Add it, or a `default`. |
 | `... JavaScript in a mapping is refused unless allowInlineFunctions is true for this platform` | The mapping has a function between braces. Set the option to `true`, or move the function to the `jsFunctions` file. See [who is trusted](configuration.md#who-is-trusted). |
 | `fakegato-history not installed` | See [history](history.md). |

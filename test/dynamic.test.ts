@@ -752,6 +752,45 @@ describe('a change in fhem while homebridge runs', () => {
     expect(log.lines).toEqual([]);
   });
 
+  it('hears an event after an outage that has the value from before it', async () => {
+    const bridge = await running([lamp('lamp_a')]);
+    const missed = lamp('lamp_a');
+    missed.Readings.state = { Value: 'off', Time: '2026-12-22 10:00:00' };
+
+    // it was on, and was switched off while fhem could not be reached. relist counts the first list, whose line was cleared.
+    log.lines.push('info got: ');
+    await relist([missed], 0);
+    await waitFor(() => switchOf(accessoryOf(bridge, 'lamp_a')).value === false, 'the reading from the list');
+
+    (fhem as FakeFhem).event('lamp_a-state', 'on');
+    await waitFor(() => switchOf(accessoryOf(bridge, 'lamp_a')).value === true, 'the event');
+  });
+
+  it('builds an accessory with an event that is newer than the list, and hears the next one', async () => {
+    const bridge = await running([lamp('lamp_a')]);
+    const server = fhem as FakeFhem;
+    const before = switchOf(accessoryOf(bridge, 'lamp_a'));
+    server.options.holds = (cmd) => cmd === 'jsonlist2';
+    await send(before, ['lamp_a-MODIFIED', 'lamp_a']);
+    vi.advanceTimersByTime(CHANGES_QUIET);
+    await waitFor(() => server.held() === 1, 'the devices to be asked for');
+
+    // the list has the lamp on, and an attribute that has its accessory built again
+    server.event('lamp_a-state', 'off');
+    await waitFor(() => before.value === false, 'the event');
+    const changed = lamp('lamp_a');
+    changed.Attributes.alias = 'Lampe';
+    server.options.devices = [changed];
+    const got = log.debugLines.filter((line) => line.includes('got: ')).length;
+    server.release();
+    await waitFor(() => log.debugLines.filter((line) => line.includes('got: ')).length > got, 'the list');
+    await settled();
+    expect(switchOf(accessoryOf(bridge, 'lamp_a')).value).toBe(false);
+
+    server.event('lamp_a-state', 'on');
+    await waitFor(() => switchOf(accessoryOf(bridge, 'lamp_a')).value === true, 'the next event');
+  });
+
   it('leaves a blind on its way to where HomeKit moved it, also when the list has it somewhere else', async () => {
     const blind = (pct: string): FhemDevice => ({
       Name: 'blind_c',

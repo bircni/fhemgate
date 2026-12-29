@@ -8,6 +8,7 @@ import { hapType, type HapCharacteristic } from './homebridge.ts';
 import { eventually, servicesByName, startWorld, type World } from './world.ts';
 
 const devices: DummyDevice[] = [
+  { name: 'e2e_blinker', setList: 'on off toggle', readings: { state: 'on' }, attributes: { genericDeviceType: 'light' } },
   { name: 'e2e_lamp', setList: 'on off toggle', readings: { state: 'on' }, attributes: { alias: 'Stehlampe', siriName: 'Stehlampe Wohnzimmer' } },
   { name: 'e2e_dimmer', setList: 'on off pct:slider,0,1,100', readingList: 'pct', readings: { state: 'on', pct: '40' } },
   {
@@ -45,6 +46,7 @@ describe('what homebridge publishes', () => {
   it('is one accessory per device, with the service of its kind', () => {
     expect(servicesByName(world.accessories)).toEqual({
       'Stehlampe Wohnzimmer': [hapType.Switch],
+      e2e_blinker: [hapType.Lightbulb],
       e2e_dimmer: [hapType.Lightbulb],
       e2e_thermostat: [hapType.Thermostat],
       e2e_blind: [hapType.WindowCovering],
@@ -185,11 +187,11 @@ describe('a lock', () => {
 });
 
 describe('a request to identify', () => {
-  it('toggles a device that can be toggled, twice', async () => {
-    await world.homebridge.write(world.characteristic('e2e_lamp', hapType.AccessoryInformation, hapType.Identify), true);
+  it('toggles a light that can be toggled, twice', async () => {
+    await world.homebridge.write(world.characteristic('e2e_blinker', hapType.AccessoryInformation, hapType.Identify), true);
 
     // fhem runs the three commands one after the other, a dummy shows the last toggle as its state
-    await world.fhem.wasSet('e2e_lamp', 'toggle; sleep 1; set e2e_lamp toggle', 'state', 'toggle');
+    await world.fhem.wasSet('e2e_blinker', 'toggle; sleep 1; set e2e_blinker toggle', 'state', 'toggle');
   });
 
   it('does nothing for a device without a toggle command', async () => {

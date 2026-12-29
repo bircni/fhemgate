@@ -721,9 +721,9 @@ describe('readings without a value in the values list', () => {
 });
 
 describe('commands', () => {
-  it('identifies a device that can toggle by toggling it twice', () => {
+  it('identifies a light that can toggle by toggling it twice', () => {
     const world = createWorld();
-    const accessory = world.accessory(lamp());
+    const accessory = world.accessory({ ...lamp(), Attributes: { genericDeviceType: 'light' } });
     const identified = vi.fn();
 
     accessory.identify(identified);
@@ -747,9 +747,55 @@ describe('commands', () => {
     expect(world.sent).toEqual(['set bulb alert select']);
   });
 
+  it.each(['garage', 'lock', 'blind', 'switch', 'outlet'])('does not toggle a %s to identify it', (genericDeviceType) => {
+    const world = createWorld();
+    const accessory = world.accessory({ ...lamp(), Attributes: { genericDeviceType } });
+    const identified = vi.fn();
+
+    accessory.identify(identified);
+
+    expect(world.sent).toEqual([]);
+    expect(identified).toHaveBeenCalledOnce();
+  });
+
+  it('logs why fhem refused a command, without the whole list of commands', () => {
+    const world = createWorld({ respond: (cmd) => (cmd === 'set lamp off' ? 'Unknown argument off, choose one of ' + 'x'.repeat(500) : '') });
+    const on = characteristicOf(serviceOf(world.accessory(lamp()).getServices(), 'Switch'), Characteristic.On);
+    world.log.clear();
+
+    write(on, true);
+    expect(world.log.lines.filter((line) => line.startsWith('warn'))).toEqual([]);
+
+    write(on, false);
+    const warnings = world.log.lines.filter((line) => line.startsWith('warn'));
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0]).toMatch(/^warn lamp: fhem answered "set lamp off" with: Unknown argument off, choose one of x+\.\.\.$/);
+    expect(warnings[0]?.length).toBeLessThan(300);
+  });
+
+  it('does not stop homebridge when a delayed command fails', () => {
+    vi.useFakeTimers();
+    const world = createWorld({ jsFunctions: { nothing: () => null } });
+    const accessory = world.accessory(
+      device({
+        Internals: { NAME: 'dimmer' },
+        Readings: { state: 'on', level: '10' },
+        Attributes: { genericDeviceType: 'light', homebridgeMapping: 'Brightness=level,cmds=/^1/:one,delay=true,homekit2reading=nothing' },
+        PossibleSets: 'on off level',
+      }),
+    );
+    write(characteristicOf(serviceOf(accessory.getServices(), 'Lightbulb'), Characteristic.Brightness), 20);
+
+    expect(() => vi.advanceTimersByTime(1000)).not.toThrow();
+    expect(world.sent).toEqual([]);
+    expect(world.log.errors()).toEqual([expect.stringContaining('dimmer: no command sent for Brightness with value 20: TypeError')]);
+  });
+
   it('does not identify a device that can not toggle', () => {
     const world = createWorld();
-    const accessory = world.accessory(device({ Internals: { NAME: 'lamp' }, Readings: { state: 'on' }, PossibleSets: 'on off' }));
+    const accessory = world.accessory(
+      device({ Internals: { NAME: 'lamp' }, Readings: { state: 'on' }, Attributes: { genericDeviceType: 'light' }, PossibleSets: 'on off' }),
+    );
     const identified = vi.fn();
 
     accessory.identify(identified);
