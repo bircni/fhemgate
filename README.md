@@ -4,6 +4,7 @@
 
 [![npm](https://img.shields.io/npm/v/homebridge-fhemgate)](https://www.npmjs.com/package/homebridge-fhemgate)
 [![CI](https://github.com/bircni/fhemgate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/bircni/fhemgate/actions/workflows/ci.yml)
+[![certified-by-homebridge](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/homebridge/plugins/latest/assets/badges/homebridge-fhemgate.json&style=flat)](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge)
 
 A [Homebridge](https://homebridge.io) platform plugin that publishes the devices of a
 [FHEM](https://fhem.de) installation to HomeKit. It follows the events of FHEM over a long poll, so
